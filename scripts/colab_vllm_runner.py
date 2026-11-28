@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import inspect
 import json
 import os
 import sys
@@ -19,7 +20,8 @@ def _ensure_workspace() -> None:
     if not (EXP_DIR / "src" / "ricl_experiment" / "runtime").is_dir() and BUNDLE_TAR.is_file():
         WORKSPACE.mkdir(parents=True, exist_ok=True)
         with tarfile.open(BUNDLE_TAR, "r:gz") as tar:
-            tar.extractall(WORKSPACE, filter="data")
+            kw = {"filter": "data"} if "filter" in inspect.signature(tar.extractall).parameters else {}
+            tar.extractall(WORKSPACE, **kw)
 
 
 def _verify_vllm(model: str, port: int) -> None:
@@ -61,6 +63,12 @@ def main() -> int:
     max_tokens = int(os.environ.get("MAX_TOKENS", "8192"))
     reasoning_effort = os.environ.get("REASONING_EFFORT", "high").strip()
     conditions = [c.strip() for c in os.environ.get("CONDITIONS", "B1,RiCL_v0.3").split(",") if c.strip()]
+    raw_pids = os.environ.get("PROBLEM_IDS", "").strip()
+    problem_ids: list[str] | None = [p.strip() for p in raw_pids.split(",") if p.strip()] if raw_pids else None
+    if problem_ids is None and os.environ.get("LIMIT_PROBLEMS", "").strip():
+        limit_n = int(os.environ["LIMIT_PROBLEMS"].strip())
+        prob_lines = [l for l in (dataset_dir / "problems.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
+        problem_ids = [json.loads(l)["problem_id"] for l in prob_lines[:limit_n]]
 
     if mode == "phase_c":
         from ricl_experiment.track1_phase_c import run_phase_c
@@ -73,11 +81,34 @@ def main() -> int:
             base_url=os.environ["BASE_URL"],
             model=model,
             conditions=conditions,
+            problem_ids=problem_ids,
             token_limit=token_limit,
             request_limit=request_limit,
             cost_limit_usd="0.25",
             max_tokens=max_tokens,
             reasoning_effort=reasoning_effort,
+            max_workers=max_workers,
+            resume=True,
+            max_wall_seconds=max_wall_s,
+        )
+        print(json.dumps(summary, ensure_ascii=False, indent=2), flush=True)
+        return 0
+
+    if mode == "budget_sc":
+        from ricl_experiment.track1_phase_c import run_budget_matched_sc
+
+        summary = run_budget_matched_sc(
+            RUNTIME_DIR,
+            dataset_dir,
+            output_dir,
+            base_url=os.environ["BASE_URL"],
+            model=model,
+            problem_ids=problem_ids,
+            max_rollouts=int(os.environ.get("MAX_ROLLOUTS", "8")),
+            max_tokens=max_tokens,
+            reasoning_effort=reasoning_effort,
+            token_limit=token_limit,
+            cost_limit_usd="0.25",
             max_workers=max_workers,
             resume=True,
             max_wall_seconds=max_wall_s,
@@ -109,6 +140,8 @@ def main() -> int:
     if mode == "a5_ccl":
         from ricl_experiment.ccl_replay import run_a5_colab_stage
 
+        raw_arms = os.environ.get("A5_ARMS", "").strip()
+        arms = [a.strip() for a in raw_arms.split(",") if a.strip()] if raw_arms else None
         summary = run_a5_colab_stage(
             runtime_dir=RUNTIME_DIR,
             dataset_dir=dataset_dir,
@@ -116,6 +149,12 @@ def main() -> int:
             base_url=os.environ["BASE_URL"],
             model=model,
             stage=os.environ.get("A5_STAGE", "harvest"),
+            max_tokens=max_tokens,
+            token_limit=token_limit,
+            request_limit=request_limit,
+            reasoning_effort=reasoning_effort,
+            arms=arms,
+            repeats=int(os.environ.get("A5_REPEATS", "1")),
             max_workers=max_workers,
             max_wall_seconds=max_wall_s,
         )

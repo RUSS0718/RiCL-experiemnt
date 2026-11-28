@@ -257,7 +257,8 @@ def harvest_checkpoints(
             return {"problem_id": prob.problem_id, "deferred": True}
 
         events: list[dict[str, Any]] = []
-        budget = rt["SharedBudget"](provider, 32768, 6, Decimal("0.50"), events.append)
+        harvest_token_limit = max(32768, max_tokens * 3)
+        budget = rt["SharedBudget"](provider, harvest_token_limit, 6, Decimal("0.50"), events.append)
         row: dict[str, Any] = {
             "problem_id": prob.problem_id,
             "question_group_id": prob.question_group_id,
@@ -702,38 +703,59 @@ def run_a5_colab_stage(
     base_url: str,
     model: str,
     stage: str,
+    max_tokens: int = 16384,
+    token_limit: int = 49152,
+    request_limit: int = 8,
+    reasoning_effort: str = "high",
+    arms: Sequence[str] | None = None,
+    repeats: int = 1,
     max_workers: int = 8,
     max_wall_seconds: float | None = 450.0,
 ) -> dict[str, Any]:
     """Unified stage dispatcher invoked by colab_vllm_runner.py for T5 Pilot or T6 Full A5."""
     harvest_dir = output_dir / "harvest"
+    cont_limit = max(16384, max_tokens * 2)
     if stage == "harvest":
         return harvest_checkpoints(
             runtime_dir, dataset_dir, harvest_dir, base_url=base_url, model=model,
+            max_tokens=max_tokens, reasoning_effort=reasoning_effort,
             max_workers=max_workers, max_wall_seconds=max_wall_seconds,
         )
     if stage == "ccl_consensus":
         return run_ccl_consensus(
             runtime_dir, dataset_dir, harvest_dir / "frozen_consensus.jsonl", output_dir / "ccl_consensus",
-            base_url=base_url, model=model, max_workers=max_workers, max_wall_seconds=max_wall_seconds,
+            base_url=base_url, model=model,
+            arms=tuple(arms) if arms else ("C0", "C1", "C2", "C3"),
+            repeats=repeats, max_tokens=max_tokens, cont_token_limit=cont_limit,
+            reasoning_effort=reasoning_effort, max_workers=max_workers, max_wall_seconds=max_wall_seconds,
         )
     if stage == "ccl_failure":
         return run_ccl_failure(
             runtime_dir, dataset_dir, harvest_dir / "frozen_failure.jsonl", output_dir / "ccl_failure",
-            base_url=base_url, model=model, max_workers=max_workers, max_wall_seconds=max_wall_seconds,
+            base_url=base_url, model=model,
+            arms=tuple(arms) if arms else ("T1", "T2", "T3", "T5"),
+            repeats=repeats, max_tokens=max_tokens, cont_token_limit=cont_limit,
+            reasoning_effort=reasoning_effort, max_workers=max_workers, max_wall_seconds=max_wall_seconds,
         )
-    if stage == "e2e_pilot":
+    if stage in ("e2e_pilot", "e2e_budget_sc", "e2e_ricl"):
         manifest = json.loads((dataset_dir / "manifest.json").read_text(encoding="utf-8"))
         e2e_ids = list(manifest["e2e30_problem_ids"])
         e2e_dir = output_dir / "e2e30"
-        bsc = run_budget_matched_sc(
-            runtime_dir, dataset_dir, e2e_dir / "budget_sc", base_url=base_url, model=model,
-            max_workers=max_workers, max_wall_seconds=max_wall_seconds,
-        )
-        pc = run_phase_c(
-            runtime_dir, dataset_dir, None, e2e_dir / "ricl_compare", base_url=base_url, model=model,
-            conditions=("RiCL_wo_DAG", "RiCL_v0.3"), problem_ids=e2e_ids,
-            max_workers=max_workers, max_wall_seconds=max_wall_seconds,
-        )
-        return {"stage": "e2e_pilot", "budget_sc": bsc, "ricl_compare": pc}
+        out: dict[str, Any] = {"stage": stage}
+        if stage in ("e2e_pilot", "e2e_budget_sc"):
+            bsc = run_budget_matched_sc(
+                runtime_dir, dataset_dir, e2e_dir / "budget_sc", base_url=base_url, model=model,
+                problem_ids=e2e_ids, max_tokens=max_tokens, token_limit=token_limit,
+                reasoning_effort=reasoning_effort, max_workers=max_workers, max_wall_seconds=max_wall_seconds,
+            )
+            out["budget_sc"] = bsc
+        if stage in ("e2e_pilot", "e2e_ricl"):
+            pc = run_phase_c(
+                runtime_dir, dataset_dir, None, e2e_dir / "ricl_compare", base_url=base_url, model=model,
+                conditions=("RiCL_wo_DAG", "RiCL_v0.3"), problem_ids=e2e_ids,
+                token_limit=token_limit, request_limit=request_limit, max_tokens=max_tokens,
+                reasoning_effort=reasoning_effort, max_workers=max_workers, max_wall_seconds=max_wall_seconds,
+            )
+            out["ricl_compare"] = pc
+        return out
     raise ValueError(f"Unsupported A5 stage: {stage}")

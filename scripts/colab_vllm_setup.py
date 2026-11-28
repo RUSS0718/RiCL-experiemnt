@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import importlib.util
+import inspect
 import json
 import os
 import subprocess
@@ -23,7 +24,8 @@ def _extract_bundle() -> None:
         return
     WORKSPACE.mkdir(parents=True, exist_ok=True)
     with tarfile.open(BUNDLE_TAR, "r:gz") as tar:
-        tar.extractall(WORKSPACE, filter="data")
+        kw = {"filter": "data"} if "filter" in inspect.signature(tar.extractall).parameters else {}
+        tar.extractall(WORKSPACE, **kw)
     print(f"Extracted {BUNDLE_TAR} -> {WORKSPACE}")
 
 
@@ -57,40 +59,63 @@ def _serving_models(port: int) -> list[str]:
         return []
 
 
+VLLM_PID = Path("/content/vllm.pid")
+
+
+def _pid_alive(pid: int) -> bool:
+    try:
+        os.kill(pid, 0)
+        return True
+    except OSError:
+        return False
+
+
 def _ensure_vllm_server(model: str, port: int, max_model_len: int, gpu_util: float) -> None:
     if model in _serving_models(port):
         print(f"vLLM already serving {model} on 127.0.0.1:{port}", flush=True)
         return
 
-    cmd = [
-        sys.executable,
-        "-m",
-        "vllm.entrypoints.openai.api_server",
-        "--model",
-        model,
-        "--host",
-        "127.0.0.1",
-        "--port",
-        str(port),
-        "--max-model-len",
-        str(max_model_len),
-        "--gpu-memory-utilization",
-        str(gpu_util),
-        "--enable-prefix-caching",
-        "--dtype",
-        "auto",
-    ]
-    print(f"Starting vLLM server: {' '.join(cmd)}", flush=True)
-    log_fh = VLLM_LOG.open("ab")
-    subprocess.Popen(
-        cmd,
-        stdout=log_fh,
-        stderr=subprocess.STDOUT,
-        start_new_session=True,
-        close_fds=True,
-    )
+    already_starting = False
+    if VLLM_PID.is_file():
+        try:
+            pid = int(VLLM_PID.read_text(encoding="utf-8").strip())
+            already_starting = _pid_alive(pid)
+        except ValueError:
+            already_starting = False
 
-    deadline = time.monotonic() + 360.0
+    if not already_starting:
+        cmd = [
+            sys.executable,
+            "-m",
+            "vllm.entrypoints.openai.api_server",
+            "--model",
+            model,
+            "--host",
+            "127.0.0.1",
+            "--port",
+            str(port),
+            "--max-model-len",
+            str(max_model_len),
+            "--gpu-memory-utilization",
+            str(gpu_util),
+            "--enable-prefix-caching",
+            "--dtype",
+            "auto",
+        ]
+        print(f"Starting vLLM server: {' '.join(cmd)}", flush=True)
+        log_fh = VLLM_LOG.open("ab")
+        proc = subprocess.Popen(
+            cmd,
+            stdout=log_fh,
+            stderr=subprocess.STDOUT,
+            start_new_session=True,
+            close_fds=True,
+        )
+        VLLM_PID.write_text(str(proc.pid), encoding="utf-8")
+    else:
+        print(f"Waiting for existing vLLM process on 127.0.0.1:{port}", flush=True)
+
+    deadline = time.monotonic() + 420.0
     while time.monotonic() < deadline:
         models = _serving_models(port)
         if model in models:
@@ -99,7 +124,7 @@ def _ensure_vllm_server(model: str, port: int, max_model_len: int, gpu_util: flo
         time.sleep(3.0)
 
     tail = VLLM_LOG.read_text(encoding="utf-8", errors="replace")[-3000:] if VLLM_LOG.is_file() else ""
-    raise RuntimeError(f"vLLM failed to serve {model} within 360s.\nLog tail:\n{tail}")
+    raise RuntimeError(f"vLLM failed to serve {model} within 420s.\nLog tail:\n{tail}")
 
 
 def main() -> int:

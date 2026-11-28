@@ -255,6 +255,13 @@ def run_phase_c(
             "nonempty_salvage_dispatches": nonempty_salvage,
             "cited_lemmas_count": cited_count,
             "warnings": list(run_data.get("warnings") or []),
+            "question_group_id": prob.question_group_id,
+            "confidence": run_data.get("confidence"),
+            "risk_score": run_data.get("risk_score"),
+            "decision": run_data.get("decision"),
+            "cf_summary": run_data.get("cf_summary"),
+            "l1_tier_counts": run_data.get("l1_tier_counts"),
+            "post_error_l2_stats": run_data.get("post_error_l2_stats"),
             "run_json": str(run_file),
         }
 
@@ -772,6 +779,7 @@ def run_budget_matched_sc(
     *,
     base_url: str | None = None,
     model: str | None = None,
+    problem_ids: Sequence[str] | None = None,
     max_rollouts: int = 8,
     max_tokens: int = 8192,
     reasoning_effort: str = "high",
@@ -808,7 +816,16 @@ def run_budget_matched_sc(
     if (urlsplit(resolved_base_url).hostname or "").lower() == "eo.aigcpro.org" or api_key_env == "API_KEY_GUO":
         base_env["API_KEY_GUO"] = api_key
 
-    problems = load_problem_split(devset_dir)
+    all_problems_list = load_problem_split(devset_dir)
+    if problem_ids:
+        prob_by_id = {p.problem_id: p for p in all_problems_list}
+        problems = []
+        for pid in problem_ids:
+            if pid not in prob_by_id:
+                raise KeyError(f"Unknown problem_id in devset: {pid}")
+            problems.append(prob_by_id[pid])
+    else:
+        problems = all_problems_list
     output_dir.mkdir(parents=True, exist_ok=True)
     runs_root = output_dir / "runs"
     runs_root.mkdir(parents=True, exist_ok=True)
@@ -820,6 +837,7 @@ def run_budget_matched_sc(
         warnings_all: list[str] = []
         checkpoints: list[dict[str, Any]] = []
         rollout_tokens: list[int] = []
+        hit_deadline = False
         for r_idx in range(1, max_rollouts + 1):
             run_dir = runs_root / prob.problem_id / f"r{r_idx}"
             run_file = run_dir / "run.json"
@@ -829,6 +847,7 @@ def run_budget_matched_sc(
                     if cum_tokens >= token_limit or (cum_tokens + max(512, avg_tok // 2)) > token_limit:
                         break
                 if deadline is not None and monotonic() >= deadline:
+                    hit_deadline = True
                     break
                 if run_dir.exists():
                     for child in run_dir.iterdir():
@@ -930,6 +949,7 @@ def run_budget_matched_sc(
             "independent_eval_ready_text": format_boxed_answer(final_winner) if final_winner else None,
             "actions": ["sample"] * len(checkpoints),
             "warnings": warnings_all,
+            "deferred": hit_deadline,
             "checkpoints": checkpoints,
         }
 
@@ -1003,6 +1023,7 @@ def run_budget_matched_sc(
         "token_limit": token_limit,
         "max_rollouts": max_rollouts,
         "n_problems": len(rows),
+        "deferred": sum(1 for r in rows if r.get("deferred")),
         "math_correct": correct_cnt,
         "accuracy": correct_cnt / n_probs,
         "mean_rollouts": sum(r["api_calls"] for r in rows) / n_probs,

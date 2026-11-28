@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import threading
@@ -75,6 +76,25 @@ def _resolve_runtime_rev(runtime_dir: Path) -> str:
     return rev
 
 
+def _is_provider_error_run(data: Mapping[str, Any]) -> bool:
+    """Return True only for transport/provider failures eligible for post-batch retry."""
+    if not data:
+        return True
+    ans = data.get("final_answer")
+    if isinstance(ans, str) and ans.strip():
+        return False
+    if data.get("status") != "failed":
+        return False
+    stop_reason = str(data.get("stop_reason") or "")
+    return stop_reason not in {
+        "empty_content_at_output_limit",
+        "empty_content",
+        "token_limit",
+        "request_limit",
+        "cost_limit",
+    }
+
+
 def _classify_run(run_data: Mapping[str, Any], ref_answer: str) -> tuple[str, str | None]:
     final_ans = run_data.get("final_answer")
     status = run_data.get("status")
@@ -116,6 +136,7 @@ def run_phase_c(
     max_workers: int = 4,
     resume: bool = True,
     max_wall_seconds: float | None = None,
+    provider_retry_passes: int = 2,
 ) -> dict[str, Any]:
     """Run matched Track 1 conditions via Challenge-Cup-2026 track1_cli."""
     runtime_dir = runtime_dir.resolve()
@@ -314,6 +335,54 @@ def run_phase_c(
         for rec in ordered_records:
             fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
 
+    # Symmetric, audited post-batch auto-retry for genuine provider_error runs only
+    retry_history: list[dict[str, Any]] = []
+    initial_pe_count = sum(1 for rec in ordered_records if rec["outcome_bucket"] == "provider_error")
+    for pass_idx in range(1, max(0, provider_retry_passes) + 1):
+        retry_keys = [
+            k for k in queue
+            if k in records_by_key and records_by_key[k]["outcome_bucket"] == "provider_error"
+        ]
+        if not retry_keys or (deadline is not None and monotonic() >= deadline):
+            break
+        backup_dir = output_dir / f"pre_provider_retry_pass{pass_idx}"
+        backup_dir.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(records_path, backup_dir / "records.jsonl")
+        for pid, cond in retry_keys:
+            src_run = runs_root / cond / pid
+            if src_run.exists():
+                dst_run = backup_dir / "runs" / cond / pid
+                dst_run.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copytree(src_run, dst_run, dirs_exist_ok=True)
+                shutil.rmtree(src_run)
+        if max_requests is None:
+            effective_max_requests += len(retry_keys) * request_limit
+        retry_workers = max(1, min(2, max_workers // 2 if max_workers > 1 else 1))
+        with ThreadPoolExecutor(max_workers=retry_workers) as pool:
+            futures = [pool.submit(_run_one, pid, cond) for pid, cond in retry_keys]
+            for fut in as_completed(futures):
+                fut.result()
+        ordered_records = [records_by_key[k] for k in queue if k in records_by_key]
+        with records_path.open("w", encoding="utf-8") as fh:
+            for rec in ordered_records:
+                fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
+        after_pe = sum(1 for rec in ordered_records if rec["outcome_bucket"] == "provider_error")
+        retry_history.append({
+            "pass": pass_idx,
+            "attempted": len(retry_keys),
+            "retry_workers": retry_workers,
+            "remaining_provider_errors": after_pe,
+            "backup_dir": str(backup_dir),
+        })
+    final_pe_count = sum(1 for rec in ordered_records if rec["outcome_bucket"] == "provider_error")
+    retry_audit = {
+        "passes_configured": max(0, provider_retry_passes),
+        "passes_executed": len(retry_history),
+        "before_provider_errors": initial_pe_count,
+        "after_provider_errors": final_pe_count,
+        "history": retry_history,
+    }
+
     # Offline curve evaluation + plot across runtime runs (+ optional B1-SC reference)
     eval_dir = output_dir / "eval"
     eval_dir.mkdir(parents=True, exist_ok=True)
@@ -399,6 +468,7 @@ def run_phase_c(
             sum((Decimal(r["estimated_or_reserved_usd"]) for r in ordered_records), Decimal(0))
         ),
         "by_condition": by_condition,
+        "provider_retry_audit": retry_audit,
         "eval_conditions": curves_report["conditions"],
         "eval_outputs": {k: str(v) for k, v in plot_paths.items()},
     }
@@ -423,6 +493,7 @@ def run_b1_sc_runtime(
     max_workers: int = 4,
     resume: bool = True,
     max_wall_seconds: float | None = None,
+    provider_retry_passes: int = 2,
 ) -> dict[str, Any]:
     """Run N independent --screen B1 rollouts via track1_cli and aggregate majority-vote checkpoints."""
     runtime_dir = runtime_dir.resolve()
@@ -532,6 +603,7 @@ def run_b1_sc_runtime(
             "final_answer": ans,
             "extracted_answer": ev["extracted_answer"],
             "correct": ev["status"] == "correct",
+            "provider_error": _is_provider_error_run(data),
             "warnings": list(data.get("warnings") or []),
         }
 
@@ -541,6 +613,47 @@ def run_b1_sc_runtime(
         for fut in as_completed(futs):
             row = fut.result()
             rollout_map[(row["problem_id"], row["rollout_index"])] = row
+
+    prob_by_id = {p.problem_id: p for p in problems}
+    b1_retry_history: list[dict[str, Any]] = []
+    initial_b1_pe = sum(
+        1 for r in rollout_map.values() if r.get("provider_error") and r.get("status") != "deferred"
+    )
+    for pass_idx in range(1, max(0, provider_retry_passes) + 1):
+        retry_tasks = [
+            (prob_by_id[pid], r_idx)
+            for (pid, r_idx), r in rollout_map.items()
+            if r.get("provider_error") and r.get("status") != "deferred"
+        ]
+        if not retry_tasks or (deadline is not None and monotonic() >= deadline):
+            break
+        backup_dir = output_dir / f"pre_provider_retry_pass{pass_idx}"
+        for prob, r_idx in retry_tasks:
+            src_dir = runs_root / prob.problem_id / f"r{r_idx}"
+            if src_dir.exists():
+                dst_dir = backup_dir / "runs" / prob.problem_id / f"r{r_idx}"
+                dst_dir.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copytree(src_dir, dst_dir, dirs_exist_ok=True)
+                shutil.rmtree(src_dir)
+        retry_workers = max(1, min(2, max_workers // 2 if max_workers > 1 else 1))
+        with ThreadPoolExecutor(max_workers=retry_workers) as pool:
+            futs = [pool.submit(_run_rollout, prob, r_idx) for prob, r_idx in retry_tasks]
+            for fut in as_completed(futs):
+                row = fut.result()
+                rollout_map[(row["problem_id"], row["rollout_index"])] = row
+        rem_b1_pe = sum(
+            1 for r in rollout_map.values() if r.get("provider_error") and r.get("status") != "deferred"
+        )
+        b1_retry_history.append({
+            "pass": pass_idx,
+            "attempted": len(retry_tasks),
+            "retry_workers": retry_workers,
+            "remaining_provider_errors": rem_b1_pe,
+            "backup_dir": str(backup_dir),
+        })
+    final_b1_pe = sum(
+        1 for r in rollout_map.values() if r.get("provider_error") and r.get("status") != "deferred"
+    )
 
     unified_rows: list[dict[str, Any]] = []
     pass1_ok = maj_ok = oracle_ok = trunc_cnt = err_cnt = 0
@@ -620,6 +733,13 @@ def run_b1_sc_runtime(
         "failed_rollouts": err_cnt,
         "total_tokens": total_tokens,
         "total_estimated_usd": str(total_usd),
+        "provider_retry_audit": {
+            "passes_configured": max(0, provider_retry_passes),
+            "passes_executed": len(b1_retry_history),
+            "before_provider_errors": initial_b1_pe,
+            "after_provider_errors": final_b1_pe,
+            "history": b1_retry_history,
+        },
         "unified_b1_sc": str(unified_path),
     }
     (output_dir / "summary.json").write_text(
@@ -643,6 +763,7 @@ def run_budget_matched_sc(
     max_workers: int = 4,
     resume: bool = True,
     max_wall_seconds: float | None = None,
+    provider_retry_passes: int = 2,
 ) -> dict[str, Any]:
     """Run dynamic Budget-Matched Self-Consistency (and RISC vote confidence) per problem."""
     runtime_dir = runtime_dir.resolve()
@@ -792,14 +913,61 @@ def run_budget_matched_sc(
             "checkpoints": checkpoints,
         }
 
-    rows: list[dict[str, Any]] = []
+    rows_by_pid: dict[str, dict[str, Any]] = {}
     with ThreadPoolExecutor(max_workers=max(1, max_workers)) as pool:
         futs = [pool.submit(_run_problem_budget_sc, prob) for prob in problems]
         for fut in as_completed(futs):
-            rows.append(fut.result())
-    order = {p.problem_id: i for i, p in enumerate(problems)}
-    rows.sort(key=lambda r: order.get(r["problem_id"], 0))
+            res = fut.result()
+            rows_by_pid[res["problem_id"]] = res
 
+    def _failed_rollout_dirs(pid: str) -> list[Path]:
+        pdir = runs_root / pid
+        if not pdir.is_dir():
+            return []
+        bad: list[Path] = []
+        for rdir in sorted(pdir.glob("r*")):
+            rfile = rdir / "run.json"
+            if not rfile.is_file():
+                bad.append(rdir)
+                continue
+            rdata = json.loads(rfile.read_text(encoding="utf-8"))
+            if _is_provider_error_run(rdata):
+                bad.append(rdir)
+        return bad
+
+    prob_map = {p.problem_id: p for p in problems}
+    bsc_retry_history: list[dict[str, Any]] = []
+    initial_bsc_pe = sum(len(_failed_rollout_dirs(p.problem_id)) for p in problems)
+    for pass_idx in range(1, max(0, provider_retry_passes) + 1):
+        to_retry = [p for p in problems if _failed_rollout_dirs(p.problem_id)]
+        if not to_retry or (deadline is not None and monotonic() >= deadline):
+            break
+        backup_dir = output_dir / f"pre_provider_retry_pass{pass_idx}"
+        attempted_rollouts = 0
+        for p in to_retry:
+            for src_r in _failed_rollout_dirs(p.problem_id):
+                attempted_rollouts += 1
+                dst_r = backup_dir / "runs" / p.problem_id / src_r.name
+                dst_r.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copytree(src_r, dst_r, dirs_exist_ok=True)
+                shutil.rmtree(src_r)
+        retry_workers = max(1, min(2, max_workers // 2 if max_workers > 1 else 1))
+        with ThreadPoolExecutor(max_workers=retry_workers) as pool:
+            futs = [pool.submit(_run_problem_budget_sc, prob_map[p.problem_id]) for p in to_retry]
+            for fut in as_completed(futs):
+                res = fut.result()
+                rows_by_pid[res["problem_id"]] = res
+        rem_pe = sum(len(_failed_rollout_dirs(p.problem_id)) for p in problems)
+        bsc_retry_history.append({
+            "pass": pass_idx,
+            "attempted_rollouts": attempted_rollouts,
+            "retry_workers": retry_workers,
+            "remaining_provider_errors": rem_pe,
+            "backup_dir": str(backup_dir),
+        })
+    final_bsc_pe = sum(len(_failed_rollout_dirs(p.problem_id)) for p in problems)
+
+    rows = [rows_by_pid[p.problem_id] for p in problems if p.problem_id in rows_by_pid]
     unified_path = output_dir / "unified_budget_sc.jsonl"
     with unified_path.open("w", encoding="utf-8") as fh:
         for r in rows:
@@ -819,6 +987,13 @@ def run_budget_matched_sc(
         "accuracy": correct_cnt / n_probs,
         "mean_rollouts": sum(r["api_calls"] for r in rows) / n_probs,
         "total_tokens": sum(r["total_tokens"] for r in rows),
+        "provider_retry_audit": {
+            "passes_configured": max(0, provider_retry_passes),
+            "passes_executed": len(bsc_retry_history),
+            "before_provider_errors": initial_bsc_pe,
+            "after_provider_errors": final_bsc_pe,
+            "history": bsc_retry_history,
+        },
         "unified_budget_sc": str(unified_path),
     }
     (output_dir / "summary.json").write_text(

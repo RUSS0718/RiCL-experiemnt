@@ -190,6 +190,7 @@ def main() -> int:
     )
     pc.add_argument("--max-estimated-usd", type=Decimal, default=Decimal("5.50"))
     pc.add_argument("--max-workers", type=int, default=4)
+    pc.add_argument("--provider-retry-passes", type=int, default=2)
     pc.add_argument("--no-resume", action="store_true")
 
     b1sc = sub.add_parser("phase-c-b1sc", help="Run same-model B1-SC (N=3 no-critic) via track1_cli")
@@ -204,6 +205,7 @@ def main() -> int:
     b1sc.add_argument("--token-limit", type=int, default=49152)
     b1sc.add_argument("--cost-limit-usd", type=str, default="0.25")
     b1sc.add_argument("--max-workers", type=int, default=4)
+    b1sc.add_argument("--provider-retry-passes", type=int, default=2)
     b1sc.add_argument("--no-resume", action="store_true")
 
     tw = sub.add_parser("trustworthy-eval", help="Compute Risk-Coverage, AURC, Silent Error, and LTT/RISC metrics offline")
@@ -222,6 +224,7 @@ def main() -> int:
     bsc.add_argument("--reasoning-effort", type=str, default="high")
     bsc.add_argument("--token-limit", type=int, default=32768)
     bsc.add_argument("--max-workers", type=int, default=4)
+    bsc.add_argument("--provider-retry-passes", type=int, default=2)
     bsc.add_argument("--no-resume", action="store_true")
 
     args = parser.parse_args()
@@ -372,6 +375,7 @@ def main() -> int:
             max_estimated_usd=args.max_estimated_usd,
             max_workers=args.max_workers,
             resume=not args.no_resume,
+            provider_retry_passes=args.provider_retry_passes,
         )
         print(json.dumps(summary, ensure_ascii=False, indent=2))
         return 0
@@ -390,6 +394,7 @@ def main() -> int:
             cost_limit_usd=args.cost_limit_usd,
             max_workers=args.max_workers,
             resume=not args.no_resume,
+            provider_retry_passes=args.provider_retry_passes,
         )
         print(json.dumps(summary, ensure_ascii=False, indent=2))
         return 0
@@ -417,6 +422,7 @@ def main() -> int:
             token_limit=args.token_limit,
             max_workers=args.max_workers,
             resume=not args.no_resume,
+            provider_retry_passes=args.provider_retry_passes,
         )
         print(json.dumps(summary, ensure_ascii=False, indent=2))
         return 0

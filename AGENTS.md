@@ -1,9 +1,9 @@
-# Agent entry points
+# Agent entry points (Unified RiCL v0.3 Repository)
 
-- **Cross-repo method alignment (Source of Truth):** `D:\project\RiCL-home\docs\METHOD_ALIGNMENT_v0.2.md` (ACL 2027 Method v0.2: On-Demand Lemma DAG + Hybrid Verifier + `{Continue, Pruned-Repair, Salvage-Switch}`; original dual-arm CCL is reserved for offline/controlled attribution analysis, not online inference).
+- **Single source of truth (v0.3):** [docs/METHOD_ALIGNMENT_v0.3.md](docs/METHOD_ALIGNMENT_v0.3.md) and [docs/PAPER_STORY_ACL2027.md](docs/PAPER_STORY_ACL2027.md) — all v0.3 solver runtime (`src/ricl_experiment/runtime/`), trustworthy metrics (`evaluation/trustworthy.py`), A5 causal replay (`ccl_replay.py`), Colab vLLM bridges (`scripts/colab_vllm_*.py`), baselines, and archived results live directly in this repository (`RUSS0718/RiCL-experiemnt`). Historical `Challenge-Cup-2026` (`RUSS0718/RiCL`) is preserved read-only for `v0.1`/`v0.2` anchors.
 - Project setup and current status: [README.md](README.md).
 - Research architecture and artifact boundaries: [docs/README.md](docs/README.md) → [architecture.md](docs/architecture.md).
-- Runtime code: `src/ricl_experiment/`; behavior tests: `tests/`.
+- Runtime code: `src/ricl_experiment/runtime/` (integrated v0.3 single-problem kernel) and `src/ricl_experiment/` (experiment orchestration, A5 CCL, trustworthy evaluation); tests: `tests/`.
 - Protocol and acceptance criteria: GitHub Issues #13–#26 (v1.0 Motivation archive) and Track 1 v0.2 issues; record durable additions in `docs/`.
 - Keep local datasets, run artifacts, and credentials out of Git; generated data belongs under ignored `data/` or `artifacts/`.
 

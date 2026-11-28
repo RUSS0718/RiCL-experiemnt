@@ -1,4 +1,4 @@
-"""Phase C runner: matched 5-baseline comparison via merged Challenge-Cup-2026 track1_cli."""
+"""Phase C & Budget-SC runner via bundled ricl_experiment.runtime.track1_cli (or external checkout)."""
 
 from __future__ import annotations
 
@@ -47,6 +47,13 @@ def _read_user_env(name: str, *, required: bool = True) -> str:
     if required and not val:
         raise RuntimeError(f"User or process {name} environment variable is not set")
     return val
+
+
+def _runtime_cli_module(runtime_dir: Path) -> tuple[str, str]:
+    """Return (cli_module, pythonpath_entry) preferring bundled runtime inside RiCL_experiment."""
+    if (runtime_dir / "ricl_runtime").is_dir():
+        return ("ricl_runtime.track1_cli", str(runtime_dir))
+    return ("ricl_experiment.runtime.track1_cli", str(runtime_dir / "src"))
 
 
 def _resolve_runtime_rev(runtime_dir: Path) -> str:
@@ -115,6 +122,7 @@ def run_phase_c(
     output_dir = output_dir.resolve()
     devset_dir = devset_dir.resolve()
     rev = _resolve_runtime_rev(runtime_dir)
+    cli_module, pp_dir = _runtime_cli_module(runtime_dir)
     deadline = (monotonic() + max_wall_seconds) if max_wall_seconds is not None else None
 
     runtime_py = runtime_dir / ".venv" / ("Scripts/python.exe" if sys.platform == "win32" else "bin/python")
@@ -126,7 +134,7 @@ def run_phase_c(
     base_env = dict(os.environ)
     existing_pp = base_env.get("PYTHONPATH", "")
     base_env["PYTHONPATH"] = (
-        f"{runtime_dir}{os.pathsep}{existing_pp}" if existing_pp else str(runtime_dir)
+        f"{pp_dir}{os.pathsep}{existing_pp}" if existing_pp else pp_dir
     )
     base_env["BASE_URL"] = resolved_base_url
     base_env["MODEL"] = resolved_model
@@ -252,7 +260,7 @@ def run_phase_c(
                 [
                     python_exe,
                     "-m",
-                    "ricl_runtime.track1_cli",
+                    cli_module,
                     "--problem-file",
                     str(tmp_problem),
                     "--problem-id",
@@ -421,6 +429,7 @@ def run_b1_sc_runtime(
     devset_dir = devset_dir.resolve()
     output_dir = output_dir.resolve()
     rev = _resolve_runtime_rev(runtime_dir)
+    cli_module, pp_dir = _runtime_cli_module(runtime_dir)
     deadline = (monotonic() + max_wall_seconds) if max_wall_seconds is not None else None
 
     runtime_py = runtime_dir / ".venv" / ("Scripts/python.exe" if sys.platform == "win32" else "bin/python")
@@ -432,7 +441,7 @@ def run_b1_sc_runtime(
     base_env = dict(os.environ)
     existing_pp = base_env.get("PYTHONPATH", "")
     base_env["PYTHONPATH"] = (
-        f"{runtime_dir}{os.pathsep}{existing_pp}" if existing_pp else str(runtime_dir)
+        f"{pp_dir}{os.pathsep}{existing_pp}" if existing_pp else pp_dir
     )
     base_env["BASE_URL"] = resolved_base_url
     base_env["MODEL"] = resolved_model
@@ -477,7 +486,7 @@ def run_b1_sc_runtime(
                     [
                         python_exe,
                         "-m",
-                        "ricl_runtime.track1_cli",
+                        cli_module,
                         "--problem-file",
                         str(tmp_prob),
                         "--problem-id",
@@ -640,6 +649,7 @@ def run_budget_matched_sc(
     devset_dir = devset_dir.resolve()
     output_dir = output_dir.resolve()
     rev = _resolve_runtime_rev(runtime_dir)
+    cli_module, pp_dir = _runtime_cli_module(runtime_dir)
     deadline = (monotonic() + max_wall_seconds) if max_wall_seconds is not None else None
 
     runtime_py = runtime_dir / ".venv" / ("Scripts/python.exe" if sys.platform == "win32" else "bin/python")
@@ -651,7 +661,7 @@ def run_budget_matched_sc(
     base_env = dict(os.environ)
     existing_pp = base_env.get("PYTHONPATH", "")
     base_env["PYTHONPATH"] = (
-        f"{runtime_dir}{os.pathsep}{existing_pp}" if existing_pp else str(runtime_dir)
+        f"{pp_dir}{os.pathsep}{existing_pp}" if existing_pp else pp_dir
     )
     base_env["BASE_URL"] = resolved_base_url
     base_env["MODEL"] = resolved_model
@@ -692,7 +702,7 @@ def run_budget_matched_sc(
                         [
                             python_exe,
                             "-m",
-                            "ricl_runtime.track1_cli",
+                            cli_module,
                             "--problem-file",
                             str(tmp_prob),
                             "--problem-id",

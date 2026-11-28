@@ -1,4 +1,4 @@
-"""Pack Challenge-Cup-2026 + RiCL_experiment + dataset into a clean tarball for Colab GPU."""
+"""Pack self-contained RiCL_experiment (bundled runtime + experiments + dataset) for Colab GPU."""
 
 from __future__ import annotations
 
@@ -20,32 +20,28 @@ def _add_path(tar: tarfile.TarFile, src: Path, arcname: str) -> None:
 
 def pack_bundle(
     *,
-    runtime_dir: Path,
     exp_dir: Path,
     dataset_dir: Path,
     output_tar: Path,
     limit_problems: int | None = None,
 ) -> dict[str, str | int]:
-    """Create a reproducible tarball with pinned runtime SHA and optional problem subset."""
-    runtime_dir = runtime_dir.resolve()
+    """Create a reproducible single-repo tarball with pinned revision SHA and optional subset."""
     exp_dir = exp_dir.resolve()
     dataset_dir = dataset_dir.resolve()
     output_tar = output_tar.resolve()
     output_tar.parent.mkdir(parents=True, exist_ok=True)
 
     rev = subprocess.check_output(
-        ["git", "-C", str(runtime_dir), "rev-parse", "HEAD"], text=True
+        ["git", "-C", str(exp_dir), "rev-parse", "HEAD"], text=True
     ).strip()
 
     with tarfile.open(output_tar, "w:gz") as tar:
-        _add_path(tar, runtime_dir / "ricl_runtime", "Challenge-Cup-2026/ricl_runtime")
-        rev_bytes = (rev + "\n").encode("utf-8")
-        info = tarfile.TarInfo("Challenge-Cup-2026/RUNTIME_REV")
-        info.size = len(rev_bytes)
-        tar.addfile(info, io.BytesIO(rev_bytes))
-
         _add_path(tar, exp_dir / "src", "RiCL_experiment/src")
         _add_path(tar, exp_dir / "scripts", "RiCL_experiment/scripts")
+        rev_bytes = (rev + "\n").encode("utf-8")
+        info = tarfile.TarInfo("RiCL_experiment/RUNTIME_REV")
+        info.size = len(rev_bytes)
+        tar.addfile(info, io.BytesIO(rev_bytes))
 
         probs_file = dataset_dir / "problems.jsonl"
         ak_file = dataset_dir / "answer_key.jsonl"
@@ -78,14 +74,12 @@ def pack_bundle(
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--runtime-dir", type=Path, default=Path(r"D:\project\工程化MathAgent\Challenge-Cup-2026"))
     parser.add_argument("--exp-dir", type=Path, default=Path(r"D:\project\RiCL_experiment"))
     parser.add_argument("--dataset-dir", type=Path, required=True)
-    parser.add_argument("--output-tar", type=Path, default=Path("artifacts/colab_bundle.tar.gz"))
+    parser.add_argument("--output-tar", type=Path, default=Path("artifacts/t5_colab_bundle.tar.gz"))
     parser.add_argument("--limit-problems", type=int, default=None)
     args = parser.parse_args()
     report = pack_bundle(
-        runtime_dir=args.runtime_dir,
         exp_dir=args.exp_dir,
         dataset_dir=args.dataset_dir,
         output_tar=args.output_tar,

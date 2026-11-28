@@ -26,7 +26,7 @@ from .track1 import (
     write_curves_and_plot,
 )
 
-DEFAULT_RUNTIME_DIR = Path(r"D:\project\工程化MathAgent\Challenge-Cup-2026")
+DEFAULT_RUNTIME_DIR = Path(__file__).resolve().parents[2]
 
 A1_PROBLEM_IDS: tuple[str, ...] = (
     "olympiadbench__olympiadbench-753",
@@ -81,11 +81,14 @@ A2_ARMS: tuple[str, ...] = ("switch_no_salvage", "rse_same_verifier", "curated_l
 
 
 def _import_runtime_verification(runtime_dir: Path):
-    """Import #272's L1/JSON verification helpers without modifying the main repo."""
-    rt = str(runtime_dir.resolve())
-    if rt not in sys.path:
-        sys.path.insert(0, rt)
-    from ricl_runtime.track1_verification import CHECK_FORMAT, check_assertion, json_object
+    """Import L1/JSON verification helpers from bundled runtime or external runtime_dir."""
+    if (runtime_dir.resolve() / "ricl_runtime").is_dir():
+        rt = str(runtime_dir.resolve())
+        if rt not in sys.path:
+            sys.path.insert(0, rt)
+        from ricl_runtime.track1_verification import CHECK_FORMAT, check_assertion, json_object
+    else:
+        from .runtime.track1_verification import CHECK_FORMAT, check_assertion, json_object
 
     return CHECK_FORMAT, check_assertion, json_object
 
@@ -131,9 +134,13 @@ def run_phase_a1(
     runs_root = output_dir / "runs"
     runs_root.mkdir(parents=True, exist_ok=True)
 
+    if (runtime_dir / "ricl_runtime").is_dir():
+        cli_module, pp_dir = "ricl_runtime.track1_cli", str(runtime_dir)
+    else:
+        cli_module, pp_dir = "ricl_experiment.runtime.track1_cli", str(runtime_dir / "src")
     env = dict(os.environ)
     existing_pp = env.get("PYTHONPATH", "")
-    env["PYTHONPATH"] = f"{runtime_dir}{os.pathsep}{existing_pp}" if existing_pp else str(runtime_dir)
+    env["PYTHONPATH"] = f"{pp_dir}{os.pathsep}{existing_pp}" if existing_pp else pp_dir
 
     rows: list[dict[str, Any]] = []
     for idx, pid in enumerate(problem_ids, start=1):
@@ -151,7 +158,7 @@ def run_phase_a1(
                     [
                         sys.executable,
                         "-m",
-                        "ricl_runtime.track1_cli",
+                        cli_module,
                         "--problem-file",
                         str(tmp_problem),
                         "--problem-id",
@@ -280,7 +287,7 @@ def run_phase_a1(
         "total_estimated_usd": str(
             sum(
                 (Decimal(str(r.get("estimated_or_reserved_usd") or "0")) for r in rows),
-                Decimal("0"),
+                Decimal(0),
             )
         ),
         "nonempty_salvage_problems": sum(
@@ -339,7 +346,7 @@ def run_phase_a2(
 
     lock = threading.Lock()
     requests_sent = 0
-    total_usd = Decimal("0")
+    total_usd = Decimal(0)
     records: list[dict[str, Any]] = []
 
     def _reserve_call(max_tries: int = 2) -> int | None:
@@ -423,7 +430,7 @@ def run_phase_a2(
         # Arm 2: RSE + Same Verifier (flat L1 + L2 filtering of lemmas & negative lessons, no DAG)
         rse_tokens_in = 0
         rse_tokens_out = 0
-        rse_usd = Decimal("0")
+        rse_usd = Decimal(0)
         rse_warnings: list[str] = []
         rse_attempts = 0
         rse_calls = 0
@@ -688,7 +695,7 @@ def run_phase_a2(
             "total_tokens": sum(toks),
             "mean_total_tokens": round(sum(toks) / len(sub), 1) if sub else 0.0,
             "estimated_usd": str(
-                sum((Decimal(str(r["estimated_usd"])) for r in sub), Decimal("0"))
+                sum((Decimal(str(r["estimated_usd"])) for r in sub), Decimal(0))
             ),
         }
 

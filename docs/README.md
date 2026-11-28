@@ -6,7 +6,11 @@
 
 ## 一、当前论文主线（Active Paper Mainline）
 
-### Stage 2 · Track 2 Frozen-200 双模型确认实验与归因（最新成果）
+### Stage 3 · RiCL v0.3 方法规格与论文蓝图（最新单一主线）
+- **[RiCL Method Alignment v0.3](METHOD_ALIGNMENT_v0.3.md)**：M1（4 档 L1 沙箱与首错后隔离准入）、M2（双轨反事实共识证伪）、M3（干预控制与 `pruned_repair<=1`）、A5 离线 `CCL-Consensus / CCL-Failure`、Hybrid Colab+API 算力分工与 `T0–T9` 门票门槛。
+- **[ACL 2027 论文核心 Story 蓝图](PAPER_STORY_ACL2027.md)**：`Causality-Inspired Reasoning State Intervention` 叙事、顶会 SOTA 对照矩阵、Chart 与 Claim–Evidence 对照表。
+
+### Stage 2 · Track 2 Frozen-200 双模型确认实验与归因（只读基线锚点）
 - **[Track 2 Frozen-200 双模型实验报告](track2-frozen200-report.md)**：`200` 题冻结基准、`DeepSeek-V4.1-Flash` 与 `Qwen/Qwen3-14B` 全预算及 `Accuracy vs. Total Tokens` 曲线、分数据集/成对胜负矩阵与 `provider_error` 清零审计链路（对应 [`results/track2-frozen200/`](../results/track2-frozen200/) 与 `#35` / PR `#40`）。
 - **[Track 2 Frozen-200 深度归因与机制诊断](track2-frozen200-attribution.md)**：200 题逐路径拆解、`RiCL_v0.2` 微负 `B1-SC` / `B2` 逐题败因、`prune_graph()` 首错后独立节点拦截实证、以及针对外部三项核心批评的整改清单。
 

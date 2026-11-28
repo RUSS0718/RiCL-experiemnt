@@ -6,7 +6,6 @@ import hashlib
 import json
 import os
 import random
-import sys
 import threading
 from collections import Counter
 from collections.abc import Sequence
@@ -37,12 +36,10 @@ from .track1_phase_c import _read_user_env, run_budget_matched_sc, run_phase_c
 
 
 def _import_runtime(runtime_dir: Path) -> dict[str, Any]:
-    resolved = str(runtime_dir.resolve())
-    if resolved not in sys.path:
-        sys.path.insert(0, resolved)
-    from ricl_runtime.port import ModelPortFailure
-    from ricl_runtime.providers.track1 import Track1Provider
-    from ricl_runtime.track1 import (
+    del runtime_dir
+    from .runtime.port import ModelPortFailure
+    from .runtime.providers.track1 import Track1Provider
+    from .runtime.track1 import (
         SOLVE_FORMAT,
         _answers_equivalent,
         _isolated_l2_review,
@@ -51,9 +48,9 @@ def _import_runtime(runtime_dir: Path) -> dict[str, Any]:
         _public_answer,
         _strip_thinking,
     )
-    from ricl_runtime.track1_budget import RunStop, SharedBudget
-    from ricl_runtime.track1_scheduler import Track1SharedState
-    from ricl_runtime.track1_verification import (
+    from .runtime.track1_budget import RunStop, SharedBudget
+    from .runtime.track1_scheduler import Track1SharedState
+    from .runtime.track1_verification import (
         CHECK_FORMAT,
         L1_EVIDENCE,
         L1_FALSIFIED,
@@ -472,8 +469,8 @@ def run_ccl_consensus(
                 else:
                     outcome = "c2_supported"
             elif arm == "C3":
-                from ricl_runtime.track1 import RiclConfig, _counterfactual_consensus_check
-                from ricl_runtime.track1_scheduler import RouteState
+                from .runtime.track1 import RiclConfig, _counterfactual_consensus_check
+                from .runtime.track1_scheduler import RouteState
 
                 srs = rt["Track1SharedState"]()
                 r1_cand = type("Cand", (), {"text": ckpt["r1_text"], "answer": ans0, "verdict": "unreviewed", "first_error": 0, "prefix": 0, "steps": tuple(ckpt.get("r1_steps") or ()), "l1": "uncheckable", "error_constraint": ""})()

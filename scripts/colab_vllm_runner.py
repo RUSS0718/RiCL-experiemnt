@@ -1,4 +1,4 @@
-"""Colab GPU runner: point Track 1 / A5 scripts at local vLLM with chunked resume + wall guard."""
+"""Colab GPU runner: point Track 1 / A5 scripts at local vLLM using unified RiCL_experiment repo."""
 
 from __future__ import annotations
 
@@ -11,12 +11,12 @@ from pathlib import Path
 
 WORKSPACE = Path("/content/workspace")
 BUNDLE_TAR = Path("/content/ricl_bundle.tar.gz")
-RUNTIME_DIR = WORKSPACE / "Challenge-Cup-2026"
 EXP_DIR = WORKSPACE / "RiCL_experiment"
+RUNTIME_DIR = EXP_DIR
 
 
 def _ensure_workspace() -> None:
-    if not (RUNTIME_DIR / "ricl_runtime").is_dir() and BUNDLE_TAR.is_file():
+    if not (EXP_DIR / "src" / "ricl_experiment" / "runtime").is_dir() and BUNDLE_TAR.is_file():
         WORKSPACE.mkdir(parents=True, exist_ok=True)
         with tarfile.open(BUNDLE_TAR, "r:gz") as tar:
             tar.extractall(WORKSPACE, filter="data")
@@ -37,21 +37,21 @@ def main() -> int:
     port = int(os.environ.get("VLLM_PORT", "8000"))
     _verify_vllm(model, port)
 
-    rev_file = RUNTIME_DIR / "RUNTIME_REV"
+    rev_file = EXP_DIR / "RUNTIME_REV"
     rev = os.environ.get("RICL_RUNTIME_REV") or (
         rev_file.read_text(encoding="utf-8").strip() if rev_file.is_file() else ""
     )
     os.environ["BASE_URL"] = f"http://127.0.0.1:{port}/v1"
     os.environ["MODEL"] = model
-    # Use a high-entropy local sentinel (chat_completions.py rejects echoed API_KEY substrings).
     os.environ["API_KEY"] = os.environ.get("VLLM_API_KEY", "vllm-local-key-9f8e7d6c")
     os.environ["RICL_RUNTIME_REV"] = rev
 
-    sys.path.insert(0, str(RUNTIME_DIR))
-    sys.path.insert(0, str(EXP_DIR / "src"))
+    src_path = str(EXP_DIR / "src")
+    if src_path not in sys.path:
+        sys.path.insert(0, src_path)
 
     mode = os.environ.get("RUNNER_MODE", "phase_c").strip()
-    dataset_name = os.environ.get("DATASET_NAME", "track1-dev30-v2").strip()
+    dataset_name = os.environ.get("DATASET_NAME", "track3-pilot80").strip()
     dataset_dir = EXP_DIR / "data" / dataset_name
     output_dir = Path(os.environ.get("OUTPUT_DIR", f"/content/runs/{dataset_name}"))
     max_wall_s = float(os.environ.get("MAX_WALL_S", "450"))
@@ -60,7 +60,7 @@ def main() -> int:
     request_limit = int(os.environ.get("REQUEST_LIMIT", "8"))
     max_tokens = int(os.environ.get("MAX_TOKENS", "8192"))
     reasoning_effort = os.environ.get("REASONING_EFFORT", "high").strip()
-    conditions = [c.strip() for c in os.environ.get("CONDITIONS", "B1,RiCL_v0.2").split(",") if c.strip()]
+    conditions = [c.strip() for c in os.environ.get("CONDITIONS", "B1,RiCL_v0.3").split(",") if c.strip()]
 
     if mode == "phase_c":
         from ricl_experiment.track1_phase_c import run_phase_c

@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import json
-import sys
 from pathlib import Path
 from unittest.mock import patch
 
@@ -16,15 +15,14 @@ from ricl_experiment.ccl_replay import (
     run_ccl_failure,
 )
 from ricl_experiment.datasets.manifest import normalize_problem, problem_fingerprint
+from ricl_experiment.runtime.providers.chat_completions import ChatCompletionReply
 from ricl_experiment.track1 import CandidateProblem, load_problem_split
 
-RUNTIME_DIR = Path(r"D:\project\工程化MathAgent\Challenge-Cup-2026")
-if str(RUNTIME_DIR) not in sys.path:
-    sys.path.insert(0, str(RUNTIME_DIR))
+EXP_ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_pilot80_zero_overlap_with_historical_sets_and_beyondaime(tmp_path: Path) -> None:
-    repo_root = Path(r"D:\project\RiCL_experiment")
+    repo_root = EXP_ROOT
     out_dir = tmp_path / "pilot80"
     manifest = build_pilot_dev_split(repo_root, out_dir, omni_quota=50, olympiad_quota=30, e2e_count=30)
     assert manifest["n_problems"] == 80
@@ -47,8 +45,6 @@ def test_pilot80_zero_overlap_with_historical_sets_and_beyondaime(tmp_path: Path
 
 
 def test_ccl_consensus_and_failure_replay_offline(tmp_path: Path) -> None:
-    from ricl_runtime.providers.chat_completions import ChatCompletionReply
-
     ds_dir = tmp_path / "ds"
     ds_dir.mkdir()
     probs = [
@@ -103,10 +99,10 @@ def test_ccl_consensus_and_failure_replay_offline(tmp_path: Path) -> None:
 
     with (
         patch.dict("os.environ", {"API_KEY": "vllm-local-key-9f8e7d6c"}),
-        patch("ricl_runtime.providers.track1.post_chat_completion", side_effect=_mock_post),
+        patch("ricl_experiment.runtime.providers.track1.post_chat_completion", side_effect=_mock_post),
     ):
         csum = run_ccl_consensus(
-            RUNTIME_DIR, ds_dir, cons_path, tmp_path / "ccl_cons_out",
+            EXP_ROOT, ds_dir, cons_path, tmp_path / "ccl_cons_out",
             base_url="http://127.0.0.1:8000/v1", model="Qwen/Qwen3-8B",
             arms=("C0", "C3"), max_workers=1,
         )
@@ -136,10 +132,10 @@ def test_ccl_consensus_and_failure_replay_offline(tmp_path: Path) -> None:
 
     with (
         patch.dict("os.environ", {"API_KEY": "vllm-local-key-9f8e7d6c"}),
-        patch("ricl_runtime.providers.track1.post_chat_completion", side_effect=_mock_fail),
+        patch("ricl_experiment.runtime.providers.track1.post_chat_completion", side_effect=_mock_fail),
     ):
         fsum = run_ccl_failure(
-            RUNTIME_DIR, ds_dir, fail_path, tmp_path / "ccl_fail_out",
+            EXP_ROOT, ds_dir, fail_path, tmp_path / "ccl_fail_out",
             base_url="http://127.0.0.1:8000/v1", model="Qwen/Qwen3-8B",
             arms=("T1", "T2", "T3", "T5"), max_workers=1,
         )

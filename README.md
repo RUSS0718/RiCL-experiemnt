@@ -1,8 +1,8 @@
-# RiCL Experiment
+# RiCL Experiment（v0.3 单仓整合 · 算法 + 实验 + 论文真源）
 
-**RiCL**（`RUSS0718/RiCL-experiemnt`）的独立基准构建、多基线同预算评测、冻结结果归档与归因分析仓库。
+**RiCL**（`RUSS0718/RiCL-experiemnt`）现为 **RiCL v0.3 全部单题推理内核、反事实证伪、Trustworthy 评测、A5 受控因果归因与论文实验的统一单仓**；推送与复现只需围绕本仓进行（`Challenge-Cup-2026` 保留为历史 `v0.1/v0.2` 归档锚点，`RiCL-home` 仅保留顶层导航）。
 
-> 顶层研究故事线与三仓关系见总控仓 [`RiCL-home/README.md`](../RiCL-home/README.md)；完整文档分级索引见 [docs/README.md](docs/README.md)。
+> 方法规格与 `T0–T9` 路线见 [docs/METHOD_ALIGNMENT_v0.3.md](docs/METHOD_ALIGNMENT_v0.3.md)；论文叙事见 [docs/PAPER_STORY_ACL2027.md](docs/PAPER_STORY_ACL2027.md)；完整文档分级索引见 [docs/README.md](docs/README.md)。
 
 ---
 
@@ -10,23 +10,26 @@
 
 ```text
 RiCL_experiment/
-├── src/ricl_experiment/         # 核心实验包：基准准备、Track 1/2 编排、离线曲线评估、答案归一化与历史 MS1–MS3 工具
+├── src/ricl_experiment/
+│   ├── runtime/                 # ✅ RiCL v0.3 通用单题内核（M1 4档L1 AST沙箱/首错后隔离L2 + M2 双轨CF + M3 全局修复控制 + 6项消融 + 本地vLLM桥接）
+│   ├── evaluation/              # ✅ closed-answer-v1 确定性核对 + trustworthy.py（Risk–Coverage / AURC / Silent Error / LTT-RISC / Bootstrap CI）
+│   ├── datasets/                # 固定 revision 快照校验与防泄漏分层抽样
+│   ├── ccl_replay.py            # ✅ A5 同检查点受控因果回放引擎（harvest + CCL-Consensus C0–C3 + CCL-Failure T0–T5 + Pilot-80 构建）
 │   ├── track1.py                # 基准池加载、答案归一化、统一曲线/帕累托评测
 │   ├── track1_phase_a.py        # Track 1 摸底筛选与难度分层
-│   ├── track1_phase_c.py        # 同预算 5 基线（B1-SC / B2 / B3 / B4 / RiCL_v0.2）并发调度与绘图
-│   ├── evaluation/              # 确定性 closed-answer-v1 答案核对与盲审分类
-│   └── datasets/                # 固定 revision 快照校验与防泄漏分层抽样
+│   └── track1_phase_c.py        # 同预算基线对比、Budget-SC、断点恢复与时间分片调度
 ├── scripts/
-│   └── run_track1_exp35.py      # 当前主线 CLI（phase-c-b1sc / phase-c / 曲线重算入口）
+│   ├── run_track1_exp35.py      # 主线评测 CLI（phase-c / phase-c-b1sc / budget-sc / trustworthy-eval / eval-plot）
+│   ├── run_a5_ccl.py            # ✅ A5 离线因果归因 CLI（build-pilot / harvest / ccl-consensus / ccl-failure）
+│   ├── pack_colab_bundle.py     # ✅ 单仓 Colab Tarball 打包脚本
+│   ├── colab_vllm_setup.py      # ✅ Colab GPU 本地 vLLM OpenAI-compatible 服务端启动器
+│   └── colab_vllm_runner.py     # ✅ Colab 分片断点续跑脚本（max_wall_seconds + drivePush）
 ├── results/
-│   └── track2-frozen200/        # ✅ 已归档 Track 2 冻结 200 题基准 + 双模型最终结果、图表与审计快照
-│       ├── dataset/             # 200 题冻结题面、答案键与 SHA-256 manifest
-│       ├── deepseek-v41-flash/  # DeepSeek-V4.1-Flash 最终 summary/records/curves/PNG + pre_provider_retry 快照
-│       └── qwen3-14b/           # Qwen3-14B 最终 summary/records/curves/PNG + pass1/pass2 快照
-├── docs/                        # 按实验阶段组织的文档、报告与历史归档（见 docs/README.md）
-├── tests/                       # 离线单元测试与评测回归（uv run pytest）
-├── data/                        # (gitignored) 原始本地数据集快照与开发集
-└── artifacts/                   # (gitignored) 原始逐题运行轨迹（runs/*/trace.jsonl 等大产物）
+│   └── track2-frozen200/        # ✅ 只读归档：Track 2 冻结 200 题基准 + 双模型最终结果与审计快照
+├── docs/                        # ✅ 含 METHOD_ALIGNMENT_v0.3.md、PAPER_STORY_ACL2027.md、归因报告与历史归档
+├── tests/                       # 离线单元测试（test_runtime_track1.py / test_trustworthy.py / test_ccl_replay.py 等）
+├── data/                        # (gitignored) 本地数据集快照、track3-pilot80 等
+└── artifacts/                   # (gitignored) Colab 打包、逐题运行轨迹与离线分析报告
 ```
 
 ---
@@ -43,8 +46,8 @@ RiCL_experiment/
    - 在隔离 Track 1 的 `200` 题冻结集上完成 `DeepSeek-V4.1-Flash` 与 `Qwen/Qwen3-14B` 全量 `B1-SC / B2 / B3 / B4 / RiCL_v0.2` 对比（`0` Phase C `provider_error`）。
    - 完整数据与结论：[docs/track2-frozen200-report.md](docs/track2-frozen200-report.md)
    - 逐题败因与 `prune_graph()` / `consensus_passed` 深度归因：[docs/track2-frozen200-attribution.md](docs/track2-frozen200-attribution.md)
-4. **Stage 3 · 下一阶段（规划中）**：
-   - 高难非饱和硬题主战集（BeyondAIME / AIME / Omni-MATH ≥ 6）+ 顶会正式收录 SOTA（`StepCo` / `REBASE` / `Thought Rollback` / `FoT`）与原版 `RSE` + 必跑消融 `RiCL w/o Dependency Graph` + 同检查点 CCL 离线因果归因。
+4. **Stage 3 · RiCL v0.3 单仓攻关（进行中 · `T0–T9`）**：
+   - 本仓已整合并实现全部 `M1+M2+M3` 核心内核（[runtime/](src/ricl_experiment/runtime/)）、Trustworthy 指标体系（[trustworthy.py](src/ricl_experiment/evaluation/trustworthy.py)）、A5 同检查点受控因果回放（[ccl_replay.py](src/ricl_experiment/ccl_replay.py)）与 Colab vLLM 桥接脚本；详细规划见 [docs/METHOD_ALIGNMENT_v0.3.md](docs/METHOD_ALIGNMENT_v0.3.md) 与 [docs/PAPER_STORY_ACL2027.md](docs/PAPER_STORY_ACL2027.md)。
 
 ---
 

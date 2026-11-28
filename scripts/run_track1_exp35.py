@@ -7,6 +7,7 @@ import json
 from decimal import Decimal
 from pathlib import Path
 
+from ricl_experiment.evaluation.trustworthy import evaluate_trustworthy_report
 from ricl_experiment.track1 import (
     DEFAULT_TOKEN_CAPS,
     evaluate_curves,
@@ -26,6 +27,7 @@ from ricl_experiment.track1_phase_a import (
 from ricl_experiment.track1_phase_c import (
     PHASE_C_CONDITIONS,
     run_b1_sc_runtime,
+    run_budget_matched_sc,
     run_phase_c,
 )
 
@@ -204,6 +206,24 @@ def main() -> int:
     b1sc.add_argument("--max-workers", type=int, default=4)
     b1sc.add_argument("--no-resume", action="store_true")
 
+    tw = sub.add_parser("trustworthy-eval", help="Compute Risk-Coverage, AURC, Silent Error, and LTT/RISC metrics offline")
+    tw.add_argument("--records", type=Path, nargs="+", required=True)
+    tw.add_argument("--answer-key", type=Path, required=True)
+    tw.add_argument("--output-dir", type=Path, required=True)
+
+    bsc = sub.add_parser("budget-sc", help="Run Budget-matched Self-Consistency via track1_cli")
+    bsc.add_argument("--runtime-dir", type=Path, default=DEFAULT_RUNTIME_DIR)
+    bsc.add_argument("--devset-dir", type=Path, required=True)
+    bsc.add_argument("--output-dir", type=Path, required=True)
+    bsc.add_argument("--base-url", type=str, default=None)
+    bsc.add_argument("--model", type=str, default=None)
+    bsc.add_argument("--max-rollouts", type=int, default=8)
+    bsc.add_argument("--max-tokens", type=int, default=8192)
+    bsc.add_argument("--reasoning-effort", type=str, default="high")
+    bsc.add_argument("--token-limit", type=int, default=32768)
+    bsc.add_argument("--max-workers", type=int, default=4)
+    bsc.add_argument("--no-resume", action="store_true")
+
     args = parser.parse_args()
     repo_root = Path(__file__).resolve().parents[1]
 
@@ -368,6 +388,33 @@ def main() -> int:
             reasoning_effort=args.reasoning_effort,
             token_limit=args.token_limit,
             cost_limit_usd=args.cost_limit_usd,
+            max_workers=args.max_workers,
+            resume=not args.no_resume,
+        )
+        print(json.dumps(summary, ensure_ascii=False, indent=2))
+        return 0
+
+    if args.stage == "trustworthy-eval":
+        all_rows = []
+        for path in args.records:
+            for ln in path.read_text(encoding="utf-8").splitlines():
+                if ln.strip():
+                    all_rows.append(json.loads(ln))
+        report = evaluate_trustworthy_report(all_rows, args.answer_key, args.output_dir)
+        print(json.dumps(report, ensure_ascii=False, indent=2))
+        return 0
+
+    if args.stage == "budget-sc":
+        summary = run_budget_matched_sc(
+            args.runtime_dir,
+            args.devset_dir,
+            args.output_dir,
+            base_url=args.base_url,
+            model=args.model,
+            max_rollouts=args.max_rollouts,
+            max_tokens=args.max_tokens,
+            reasoning_effort=args.reasoning_effort,
+            token_limit=args.token_limit,
             max_workers=args.max_workers,
             resume=not args.no_resume,
         )

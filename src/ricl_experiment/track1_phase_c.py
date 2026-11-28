@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import subprocess
 import sys
 import threading
@@ -13,6 +14,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import UTC, datetime
 from decimal import Decimal
 from pathlib import Path
+from time import monotonic
 from typing import Any
 
 from .track1 import (
@@ -45,6 +47,25 @@ def _read_user_env(name: str, *, required: bool = True) -> str:
     if required and not val:
         raise RuntimeError(f"User or process {name} environment variable is not set")
     return val
+
+
+def _resolve_runtime_rev(runtime_dir: Path) -> str:
+    """Resolve 40-char runtime commit SHA from git or fallback metadata (for Colab tarballs)."""
+    if (runtime_dir / ".git").exists():
+        rev = subprocess.check_output(
+            ["git", "-C", str(runtime_dir), "rev-parse", "HEAD"], text=True
+        ).strip()
+    else:
+        rev_file = runtime_dir / "RUNTIME_REV"
+        rev = (
+            os.environ.get("RICL_RUNTIME_REV", "").strip()
+            or (rev_file.read_text(encoding="utf-8").strip() if rev_file.is_file() else "")
+        )
+    if not re.fullmatch(r"[0-9a-f]{40}", rev):
+        raise RuntimeError(
+            "Unable to resolve 40-char runtime revision; set RICL_RUNTIME_REV or include RUNTIME_REV"
+        )
+    return rev
 
 
 def _classify_run(run_data: Mapping[str, Any], ref_answer: str) -> tuple[str, str | None]:
@@ -87,14 +108,14 @@ def run_phase_c(
     max_estimated_usd: Decimal = Decimal("5.50"),
     max_workers: int = 4,
     resume: bool = True,
+    max_wall_seconds: float | None = None,
 ) -> dict[str, Any]:
-    """Run matched Track 1 conditions on dev30-v2 via Challenge-Cup-2026 track1_cli."""
+    """Run matched Track 1 conditions via Challenge-Cup-2026 track1_cli."""
     runtime_dir = runtime_dir.resolve()
     output_dir = output_dir.resolve()
     devset_dir = devset_dir.resolve()
-    rev = subprocess.check_output(
-        ["git", "-C", str(runtime_dir), "rev-parse", "HEAD"], text=True
-    ).strip()
+    rev = _resolve_runtime_rev(runtime_dir)
+    deadline = (monotonic() + max_wall_seconds) if max_wall_seconds is not None else None
 
     runtime_py = runtime_dir / ".venv" / ("Scripts/python.exe" if sys.platform == "win32" else "bin/python")
     python_exe = str(runtime_py) if runtime_py.is_file() else sys.executable
@@ -131,7 +152,7 @@ def run_phase_c(
 
     lock = threading.Lock()
     requests_used = 0
-    usd_used = Decimal("0")
+    usd_used = Decimal(0)
     records_by_key: dict[tuple[str, str], dict[str, Any]] = {}
 
     def _summarize_run(pid: str, cond: str, run_dir: Path, exit_code: int, stderr: str = "") -> dict[str, Any]:
@@ -208,6 +229,8 @@ def run_phase_c(
     def _run_one(pid: str, cond: str) -> None:
         nonlocal requests_used, usd_used
         with lock:
+            if deadline is not None and monotonic() >= deadline:
+                return
             if requests_used + request_limit > effective_max_requests or usd_used >= max_estimated_usd:
                 return
             per_run_req = request_limit
@@ -336,7 +359,7 @@ def run_phase_c(
             "api_calls": sum(r["api_calls"] for r in sub),
             "known_total_tokens": sum(r["known_total_tokens"] for r in sub),
             "estimated_usd": str(
-                sum((Decimal(r["estimated_or_reserved_usd"]) for r in sub), Decimal("0"))
+                sum((Decimal(r["estimated_or_reserved_usd"]) for r in sub), Decimal(0))
             ),
             "nonempty_salvage_runs": sum(1 for r in sub if r["nonempty_salvage_dispatches"] > 0),
             "total_cited_lemmas": sum(r.get("cited_lemmas_count", 0) for r in sub),
@@ -365,7 +388,7 @@ def run_phase_c(
         "total_api_calls": sum(r["api_calls"] for r in ordered_records),
         "total_known_tokens": sum(r["known_total_tokens"] for r in ordered_records),
         "total_estimated_usd": str(
-            sum((Decimal(r["estimated_or_reserved_usd"]) for r in ordered_records), Decimal("0"))
+            sum((Decimal(r["estimated_or_reserved_usd"]) for r in ordered_records), Decimal(0))
         ),
         "by_condition": by_condition,
         "eval_conditions": curves_report["conditions"],
@@ -391,14 +414,14 @@ def run_b1_sc_runtime(
     cost_limit_usd: str = "0.25",
     max_workers: int = 4,
     resume: bool = True,
+    max_wall_seconds: float | None = None,
 ) -> dict[str, Any]:
     """Run N independent --screen B1 rollouts via track1_cli and aggregate majority-vote checkpoints."""
     runtime_dir = runtime_dir.resolve()
     devset_dir = devset_dir.resolve()
     output_dir = output_dir.resolve()
-    rev = subprocess.check_output(
-        ["git", "-C", str(runtime_dir), "rev-parse", "HEAD"], text=True
-    ).strip()
+    rev = _resolve_runtime_rev(runtime_dir)
+    deadline = (monotonic() + max_wall_seconds) if max_wall_seconds is not None else None
 
     runtime_py = runtime_dir / ".venv" / ("Scripts/python.exe" if sys.platform == "win32" else "bin/python")
     python_exe = str(runtime_py) if runtime_py.is_file() else sys.executable
@@ -428,6 +451,20 @@ def run_b1_sc_runtime(
         run_dir = runs_root / prob.problem_id / f"r{r_idx}"
         run_file = run_dir / "run.json"
         if not (resume and run_file.is_file()):
+            if deadline is not None and monotonic() >= deadline:
+                return {
+                    "problem_id": prob.problem_id,
+                    "rollout_index": r_idx,
+                    "status": "deferred",
+                    "stop_reason": "max_wall_seconds",
+                    "total_tokens": 0,
+                    "wall_time_s": 0.0,
+                    "estimated_usd": "0",
+                    "final_answer": None,
+                    "extracted_answer": None,
+                    "correct": False,
+                    "warnings": [],
+                }
             if run_dir.exists():
                 for child in run_dir.iterdir():
                     child.unlink()
@@ -554,7 +591,7 @@ def run_b1_sc_runtime(
 
     n_probs = max(1, len(problems))
     total_tokens = sum(r["total_tokens"] for r in rollout_map.values())
-    total_usd = sum((Decimal(r["estimated_usd"]) for r in rollout_map.values()), Decimal("0"))
+    total_usd = sum((Decimal(r["estimated_usd"]) for r in rollout_map.values()), Decimal(0))
     summary = {
         "stage": "phase_c_b1sc",
         "created_at_utc": datetime.now(UTC).isoformat(),
@@ -575,6 +612,204 @@ def run_b1_sc_runtime(
         "total_tokens": total_tokens,
         "total_estimated_usd": str(total_usd),
         "unified_b1_sc": str(unified_path),
+    }
+    (output_dir / "summary.json").write_text(
+        json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+    return summary
+
+
+def run_budget_matched_sc(
+    runtime_dir: Path,
+    devset_dir: Path,
+    output_dir: Path,
+    *,
+    base_url: str | None = None,
+    model: str | None = None,
+    max_rollouts: int = 8,
+    max_tokens: int = 8192,
+    reasoning_effort: str = "high",
+    token_limit: int = 32768,
+    cost_limit_usd: str = "0.25",
+    max_workers: int = 4,
+    resume: bool = True,
+    max_wall_seconds: float | None = None,
+) -> dict[str, Any]:
+    """Run dynamic Budget-Matched Self-Consistency (and RISC vote confidence) per problem."""
+    runtime_dir = runtime_dir.resolve()
+    devset_dir = devset_dir.resolve()
+    output_dir = output_dir.resolve()
+    rev = _resolve_runtime_rev(runtime_dir)
+    deadline = (monotonic() + max_wall_seconds) if max_wall_seconds is not None else None
+
+    runtime_py = runtime_dir / ".venv" / ("Scripts/python.exe" if sys.platform == "win32" else "bin/python")
+    python_exe = str(runtime_py) if runtime_py.is_file() else sys.executable
+
+    resolved_base_url = (base_url or _read_user_env("BASE_URL")).strip()
+    resolved_model = (model or _read_user_env("MODEL")).strip()
+    api_key = _read_user_env("API_KEY")
+    base_env = dict(os.environ)
+    existing_pp = base_env.get("PYTHONPATH", "")
+    base_env["PYTHONPATH"] = (
+        f"{runtime_dir}{os.pathsep}{existing_pp}" if existing_pp else str(runtime_dir)
+    )
+    base_env["BASE_URL"] = resolved_base_url
+    base_env["MODEL"] = resolved_model
+    base_env["API_KEY"] = api_key
+
+    problems = load_problem_split(devset_dir)
+    output_dir.mkdir(parents=True, exist_ok=True)
+    runs_root = output_dir / "runs"
+    runs_root.mkdir(parents=True, exist_ok=True)
+
+    def _run_problem_budget_sc(prob: Any) -> dict[str, Any]:
+        cum_tokens = 0
+        cum_wall = 0.0
+        voted: list[str | None] = []
+        warnings_all: list[str] = []
+        checkpoints: list[dict[str, Any]] = []
+        rollout_tokens: list[int] = []
+        for r_idx in range(1, max_rollouts + 1):
+            run_dir = runs_root / prob.problem_id / f"r{r_idx}"
+            run_file = run_dir / "run.json"
+            if not (resume and run_file.is_file()):
+                if r_idx > 1:
+                    avg_tok = (cum_tokens // max(1, len(rollout_tokens))) if rollout_tokens else max_tokens
+                    if cum_tokens >= token_limit or (cum_tokens + max(512, avg_tok // 2)) > token_limit:
+                        break
+                if deadline is not None and monotonic() >= deadline:
+                    break
+                if run_dir.exists():
+                    for child in run_dir.iterdir():
+                        child.unlink()
+                    run_dir.rmdir()
+                run_dir.parent.mkdir(parents=True, exist_ok=True)
+                tmp_prob = output_dir / f"_tmp_bsc_{prob.problem_id}_r{r_idx}.txt"
+                tmp_prob.write_text(prob.problem, encoding="utf-8")
+                try:
+                    per_tok_cap = max(2048, token_limit - cum_tokens) if r_idx > 1 else token_limit
+                    subprocess.run(
+                        [
+                            python_exe,
+                            "-m",
+                            "ricl_runtime.track1_cli",
+                            "--problem-file",
+                            str(tmp_prob),
+                            "--problem-id",
+                            prob.problem_id,
+                            "--condition",
+                            "B1",
+                            "--screen",
+                            "--source-revision",
+                            rev,
+                            "--output-dir",
+                            str(run_dir),
+                            "--token-limit",
+                            str(per_tok_cap),
+                            "--request-limit",
+                            "1",
+                            "--cost-limit-usd",
+                            str(cost_limit_usd),
+                            "--max-tokens",
+                            str(max_tokens),
+                            "--reasoning-effort",
+                            reasoning_effort,
+                        ],
+                        cwd=str(runtime_dir),
+                        env=base_env,
+                        capture_output=True,
+                        text=True,
+                        check=False,
+                    )
+                finally:
+                    if tmp_prob.exists():
+                        tmp_prob.unlink()
+            if not run_file.is_file():
+                break
+            data = json.loads(run_file.read_text(encoding="utf-8"))
+            tok = int(data.get("known_total_tokens") or 0)
+            if r_idx > 1 and cum_tokens + tok > token_limit:
+                break
+            cum_tokens += tok
+            rollout_tokens.append(tok)
+            cum_wall += float(data.get("wall_time_s") or 0.0)
+            ans = data.get("final_answer")
+            ev = (
+                evaluate_output(format_boxed_answer(ans), prob.reference_answer)
+                if isinstance(ans, str) and ans.strip()
+                else {"status": "no_evaluable_output", "extracted_answer": None}
+            )
+            voted.append(ev["extracted_answer"] or ans)
+            warnings_all.extend(list(data.get("warnings") or []))
+            winner = majority_vote_answers(voted)
+            checkpoints.append(
+                {
+                    "step": r_idx,
+                    "total_tokens": cum_tokens,
+                    "final_answer": winner,
+                    "independent_eval_ready_text": format_boxed_answer(winner) if winner else None,
+                    "rollout_extracted_answer": ev["extracted_answer"],
+                }
+            )
+
+        final_winner = checkpoints[-1]["final_answer"] if checkpoints else None
+        nonempty_votes = [v for v in voted if v is not None]
+        top_votes = nonempty_votes.count(final_winner) if final_winner is not None else 0
+        vote_conf = round((top_votes / len(voted)) if voted and final_winner is not None else 0.0, 4)
+        correct = bool(
+            final_winner
+            and evaluate_output(format_boxed_answer(final_winner), prob.reference_answer)["status"] == "correct"
+        )
+        return {
+            "schema_version": "track1-unified-v0.3",
+            "condition": "Budget-SC",
+            "problem_id": prob.problem_id,
+            "question_group_id": prob.question_group_id,
+            "source": prob.source,
+            "total_tokens": cum_tokens,
+            "known_total_tokens": cum_tokens,
+            "api_calls": len(checkpoints),
+            "wall_time_s": round(cum_wall, 3),
+            "final_answer": final_winner,
+            "confidence": vote_conf,
+            "vote_confidence": vote_conf,
+            "risk_score": round(1.0 - vote_conf, 4),
+            "decision": "accepted" if final_winner else "abstained",
+            "outcome_bucket": "math_correct" if correct else ("math_wrong" if final_winner else "no_evaluable_output"),
+            "independent_eval_ready_text": format_boxed_answer(final_winner) if final_winner else None,
+            "actions": ["sample"] * len(checkpoints),
+            "warnings": warnings_all,
+            "checkpoints": checkpoints,
+        }
+
+    rows: list[dict[str, Any]] = []
+    with ThreadPoolExecutor(max_workers=max(1, max_workers)) as pool:
+        futs = [pool.submit(_run_problem_budget_sc, prob) for prob in problems]
+        for fut in as_completed(futs):
+            rows.append(fut.result())
+    order = {p.problem_id: i for i, p in enumerate(problems)}
+    rows.sort(key=lambda r: order.get(r["problem_id"], 0))
+
+    unified_path = output_dir / "unified_budget_sc.jsonl"
+    with unified_path.open("w", encoding="utf-8") as fh:
+        for r in rows:
+            fh.write(json.dumps(r, ensure_ascii=False) + "\n")
+
+    n_probs = max(1, len(rows))
+    correct_cnt = sum(1 for r in rows if r["outcome_bucket"] == "math_correct")
+    summary = {
+        "stage": "budget_matched_sc",
+        "created_at_utc": datetime.now(UTC).isoformat(),
+        "endpoint": resolved_base_url,
+        "model": resolved_model,
+        "token_limit": token_limit,
+        "max_rollouts": max_rollouts,
+        "n_problems": len(rows),
+        "math_correct": correct_cnt,
+        "accuracy": correct_cnt / n_probs,
+        "mean_rollouts": sum(r["api_calls"] for r in rows) / n_probs,
+        "total_tokens": sum(r["total_tokens"] for r in rows),
+        "unified_budget_sc": str(unified_path),
     }
     (output_dir / "summary.json").write_text(
         json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"

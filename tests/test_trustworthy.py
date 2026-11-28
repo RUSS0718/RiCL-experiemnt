@@ -63,6 +63,16 @@ def test_selective_metrics_and_aurc_bounds() -> None:
     assert "0.80" in curve["grid"]
 
 
+def test_constant_confidence_aurc_equals_error_rate_no_label_leak() -> None:
+    items = [
+        TrustworthyItem(f"p{i}", f"g{i}", "C0", True, i < 7, 0.90, 1000)
+        for i in range(10)
+    ]
+    curve = compute_risk_coverage_curve(items)
+    assert abs(float(curve["aurc"]) - 0.30) < 1e-6
+    assert float(curve["oracle_aurc"]) < 0.10
+
+
 def test_ltt_calibration_and_group_isolation() -> None:
     cal = [
         TrustworthyItem(f"c{i}", f"cg{i // 2}", "C", True, i < 36 or i >= 40, 0.90 if i < 36 else 0.30, 1000)

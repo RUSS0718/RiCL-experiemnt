@@ -160,15 +160,15 @@ def compute_selective_metrics(
     }
 
 
-def _aurc_from_sorted_errors(errors: Sequence[int]) -> float:
+def _aurc_from_sorted_errors(errors: Sequence[float]) -> float:
     """Compute discrete Geifman & El-Yaniv AURC over N sorted samples (0=correct, 1=error)."""
     n = len(errors)
     if n == 0:
         return 0.0
-    cum_err = 0
+    cum_err = 0.0
     risks: list[float] = []
     for idx, err in enumerate(errors, start=1):
-        cum_err += err
+        cum_err += float(err)
         risks.append(cum_err / idx)
     return sum(risks) / n
 
@@ -190,13 +190,16 @@ def compute_risk_coverage_curve(
             "grid": {},
         }
 
-    ranked = sorted(
-        items,
-        key=lambda it: (it.has_answer, it.confidence, 1 if it.correct else 0),
-        reverse=True,
-    )
-    sorted_errors = [0 if (it.has_answer and it.correct) else 1 for it in ranked]
-    oracle_errors = sorted(sorted_errors)
+    tie_groups: dict[tuple[bool, float], list[float]] = defaultdict(list)
+    for it in items:
+        err = 0.0 if (it.has_answer and it.correct) else 1.0
+        tie_groups[(it.has_answer, float(it.confidence))].append(err)
+    sorted_errors: list[float] = []
+    for key in sorted(tie_groups.keys(), reverse=True):
+        grp = tie_groups[key]
+        mean_err = sum(grp) / len(grp)
+        sorted_errors.extend([mean_err] * len(grp))
+    oracle_errors = sorted(0.0 if (it.has_answer and it.correct) else 1.0 for it in items)
     aurc = _aurc_from_sorted_errors(sorted_errors)
     oracle_aurc = _aurc_from_sorted_errors(oracle_errors)
     e_aurc = max(0.0, aurc - oracle_aurc)

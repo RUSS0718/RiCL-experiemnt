@@ -207,6 +207,29 @@ def build_pilot_dev_split(
     return manifest
 
 
+def _is_retryable_a5_error(marker: str) -> bool:
+    """Retry cached A5 rows that stopped on transient provider/transport failures."""
+    text = str(marker or "").strip()
+    if text.startswith("error:"):
+        text = text[len("error:"):].strip()
+    if not text:
+        return False
+    if text.startswith("Provider") or text == "RunStop":
+        return True
+    return text.startswith((
+        "RunStop:timeout",
+        "RunStop:unknown_outcome",
+        "RunStop:protocol_failed",
+        "RunStop:unknown_usage",
+        "RunStop:preflight_rejected",
+    ))
+
+
+def _format_a5_exc(exc: Exception) -> str:
+    reason = getattr(exc, "reason", None)
+    return f"{type(exc).__name__}:{reason}" if reason else f"{type(exc).__name__}: {exc}"
+
+
 def _make_provider(rt: dict[str, Any], base_url: str, model: str, max_tokens: int, reasoning_effort: str) -> Any:
     api_key = _resolve_api_key(base_url)
     old_env = {k: os.environ.get(k) for k in ("BASE_URL", "MODEL", "API_KEY", "API_KEY_GUO")}
@@ -252,7 +275,9 @@ def harvest_checkpoints(
     def _harvest_one(prob: CandidateProblem) -> dict[str, Any]:
         ckpt_file = raw_dir / f"{prob.problem_id}.json"
         if resume and ckpt_file.is_file():
-            return json.loads(ckpt_file.read_text(encoding="utf-8"))
+            cached = json.loads(ckpt_file.read_text(encoding="utf-8"))
+            if not _is_retryable_a5_error(cached.get("error", "")):
+                return cached
         if deadline is not None and monotonic() >= deadline:
             return {"problem_id": prob.problem_id, "deferred": True}
 
@@ -320,7 +345,7 @@ def harvest_checkpoints(
                     "prep_tokens_full": budget.tokens,
                 })
         except (rt["RunStop"], rt["ModelPortFailure"], ValueError, KeyError, json.JSONDecodeError) as exc:
-            row["error"] = f"{type(exc).__name__}: {exc}"
+            row["error"] = _format_a5_exc(exc)
         ckpt_file.write_text(json.dumps(row, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         return row
 
@@ -417,7 +442,9 @@ def run_ccl_consensus(
         ans0 = str(ckpt["r1_answer"])
         run_file = runs_dir / arm / f"{pid}__k{rep}.json"
         if resume and run_file.is_file():
-            return json.loads(run_file.read_text(encoding="utf-8"))
+            cached = json.loads(run_file.read_text(encoding="utf-8"))
+            if not _is_retryable_a5_error(cached.get("outcome", "")):
+                return cached
         if deadline is not None and monotonic() >= deadline:
             return {"problem_id": pid, "arm": arm, "rep": rep, "deferred": True}
 
@@ -495,7 +522,7 @@ def run_ccl_consensus(
                     if new_ans:
                         final_ans = new_ans
         except (rt["RunStop"], rt["ModelPortFailure"], ValueError, KeyError, json.JSONDecodeError) as exc:
-            outcome = f"error:{type(exc).__name__}"
+            outcome = f"error:{_format_a5_exc(exc)}"
 
         ev = evaluate_output(format_boxed_answer(final_ans), prob.reference_answer)
         rec = {
@@ -598,7 +625,9 @@ def run_ccl_failure(
         prob = probs[pid]
         run_file = runs_dir / arm / f"{pid}__k{rep}.json"
         if resume and run_file.is_file():
-            return json.loads(run_file.read_text(encoding="utf-8"))
+            cached = json.loads(run_file.read_text(encoding="utf-8"))
+            if not _is_retryable_a5_error(cached.get("error", "")):
+                return cached
         if deadline is not None and monotonic() >= deadline:
             return {"problem_id": pid, "arm": arm, "rep": rep, "deferred": True}
 
@@ -639,7 +668,7 @@ def run_ccl_failure(
             rep_sol = budget.complete("solve", prompt, action=arm)
             ans = None if rep_sol.finish_reason == "length" else rt["_public_answer"](rt["_strip_thinking"](rep_sol.text))
         except (rt["RunStop"], rt["ModelPortFailure"], ValueError, KeyError, json.JSONDecodeError) as exc:
-            err_msg = type(exc).__name__
+            err_msg = _format_a5_exc(exc)
 
         ev = evaluate_output(format_boxed_answer(ans), prob.reference_answer) if ans else {"status": "no_evaluable_output"}
         prep_tok = 0 if arm in ("T0", "T1", "T3") else int(ckpt.get("prep_tokens_full") or 0) - int(ckpt.get("prep_tokens_routes") or 0)

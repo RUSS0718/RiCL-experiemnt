@@ -94,8 +94,8 @@ $$a^*(s,b) = \arg\max_a \left[\hat{P}(Y(a)=1 \mid s,b) - \lambda \hat{C}(a \mid 
 
 | 角色 | 模型底座（跨 3 个实质差异家族） | 部署方式 | 承担任务 |
 | :--- | :--- | :--- | :--- |
-| **开源主力 1（Qwen 家族）** | `Qwen/Qwen3-8B`（`L4/A100`）或 `Qwen/Qwen3-14B`（`A100/H100`） | **Colab GPU + vLLM** | Phase I/II Pilot、**满规格 A5（`K=3` 全组 + Oracle）**、310 题全基线 + **全套 6 项消融**、A6 Finding 2 |
-| **开源主力 2（Llama 家族）** | `deepseek-ai/DeepSeek-R1-Distill-Llama-8B`（Llama-3.1 架构） | **Colab GPU + vLLM** | 310 题全基线 + 核心 3 项消融（`w/o DAG` / `w/o CF` / `w/o Salvage`）+ A5 跨模型复验 |
+| **开源主力 1（Qwen 家族）** | `Qwen/Qwen3-8B` / `Qwen/Qwen3-14B` | **Colab GPU + vLLM**（或备用 **SiliconFlow API** · 用户环境变量 `API_KEY`） | Phase I/II Pilot、**满规格 A5（`K=3` 全组 + Oracle）**、310 题全基线 + **全套 6 项消融**、A6 Finding 2 |
+| **开源主力 2（Llama / R1 家族）** | `deepseek-ai/DeepSeek-R1-Distill-Llama-8B` / `deepseek-ai/DeepSeek-R1-0528-Qwen3-8B` | **Colab GPU + vLLM**（或备用 **SiliconFlow API** · 用户环境变量 `API_KEY`） | 310 题全基线 + 核心 3 项消融（`w/o DAG` / `w/o CF` / `w/o Salvage`）+ A5 跨模型复验 |
 | **强模型泛化（MoE / 前沿 API）** | `deepseek-v4.1flash` / `minimax-m3.1-flash` / `mimo-v2.6-pro`（择一为主并视预算补做对照） | **外部 API（`https://eo.aigcpro.org`，用户环境变量 `API_KEY_GUO`）** | 310 题主表核心 6 线（`Budget-SC` / `StepCo` / `Official-RSE` / `RSE+Verifier` / `RISC` / `RiCL-Full`）+ 关键 2 消融（`w/o DAG`、`w/o CF`） |
 | **独立开源 PRM（基线与对照）** | `Qwen/Qwen2.5-Math-PRM-7B` | **Colab A100/H100** | 驱动真 **`REBASE (ICLR 2025)`**、PRM-backed **`RISC`** 及可选 `L2-Critic vs L2-PRM` 对照 |
 
@@ -104,8 +104,8 @@ $$a^*(s,b) = \arg\max_a \left[\hat{P}(Y(a)=1 \mid s,b) - \lambda \hat{C}(a \mid 
 - 严格遵守**全成本同预算口径**：Colab 免费推理不得放宽 Token 上限，所有模型按同一 `total_tokens` 统计。
 
 **外部 API 工程纪律**：
-- 统一端点 `https://eo.aigcpro.org`（OpenAI-compatible `/v1/chat/completions`），凭据仅从 Windows 用户环境变量 `API_KEY_GUO` 读取（严禁入库/打印）；
-- 候选前沿模型：`deepseek-v4.1flash`、`minimax-m3.1-flash`、`mimo-v2.6-pro`（正式放量前先做 1–3 题 smoke 确认确切模型 ID 与 `thinking`/`reasoning_effort` 参数兼容）；
+- **双外部网关分工**：当 Colab 付费高阶 GPU（`L4/A100/H100`）因平台配额耗尽/冷却受限时，开源小模型主干统一使用 **SiliconFlow API（`https://api.siliconflow.cn/v1`）**，凭据读取 Windows 用户环境变量 `API_KEY`；前沿强模型（`deepseek-v4.1flash`、`minimax-m3.1-flash`、`mimo-v2.6-pro`）统一使用 **`https://eo.aigcpro.org`**，凭据仅从 Windows 用户环境变量 `API_KEY_GUO` 读取（严禁入库/打印）；
+- 候选前沿模型正式放量前先做 1–3 题 smoke 确认确切模型 ID 与 `thinking`/`reasoning_effort` 参数兼容；
 - 外部批跑默认开启批次后自动重跑 `provider_error`（`--provider-retry-passes 2`，低并发重跑并将原始失败记录备份至 `pre_provider_retry_pass{k}/` 保持审计透明）。
 
 ---

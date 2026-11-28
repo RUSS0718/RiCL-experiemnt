@@ -30,6 +30,8 @@ def main() -> int:
     h.add_argument("--output-dir", type=Path, required=True)
     h.add_argument("--base-url", type=str, required=True)
     h.add_argument("--model", type=str, required=True)
+    h.add_argument("--max-tokens", type=int, default=16384)
+    h.add_argument("--reasoning-effort", type=str, default="low")
     h.add_argument("--max-workers", type=int, default=8)
     h.add_argument("--max-wall-seconds", type=float, default=None)
 
@@ -42,6 +44,9 @@ def main() -> int:
     cc.add_argument("--model", type=str, required=True)
     cc.add_argument("--arms", nargs="+", default=["C0", "C1", "C2", "C3"])
     cc.add_argument("--repeats", type=int, default=1)
+    cc.add_argument("--max-tokens", type=int, default=16384)
+    cc.add_argument("--cont-token-limit", type=int, default=32768)
+    cc.add_argument("--reasoning-effort", type=str, default="low")
     cc.add_argument("--max-workers", type=int, default=8)
 
     cf = sub.add_parser("ccl-failure", help="Run offline CCL-Failure T0-T5")
@@ -53,6 +58,9 @@ def main() -> int:
     cf.add_argument("--model", type=str, required=True)
     cf.add_argument("--arms", nargs="+", default=["T1", "T2", "T3", "T5"])
     cf.add_argument("--repeats", type=int, default=1)
+    cf.add_argument("--max-tokens", type=int, default=16384)
+    cf.add_argument("--cont-token-limit", type=int, default=32768)
+    cf.add_argument("--reasoning-effort", type=str, default="low")
     cf.add_argument("--max-workers", type=int, default=8)
 
     args = parser.parse_args()
@@ -66,7 +74,8 @@ def main() -> int:
     if args.stage == "harvest":
         print(json.dumps(harvest_checkpoints(
             args.runtime_dir, args.dataset_dir, args.output_dir,
-            base_url=args.base_url, model=args.model, max_workers=args.max_workers,
+            base_url=args.base_url, model=args.model, max_tokens=args.max_tokens,
+            reasoning_effort=args.reasoning_effort, max_workers=args.max_workers,
             max_wall_seconds=args.max_wall_seconds,
         ), ensure_ascii=False, indent=2))
         return 0
@@ -74,14 +83,18 @@ def main() -> int:
         print(json.dumps(run_ccl_consensus(
             args.runtime_dir, args.dataset_dir, args.checkpoints, args.output_dir,
             base_url=args.base_url, model=args.model, arms=args.arms,
-            repeats=args.repeats, max_workers=args.max_workers,
+            repeats=args.repeats, max_tokens=args.max_tokens,
+            cont_token_limit=args.cont_token_limit, reasoning_effort=args.reasoning_effort,
+            max_workers=args.max_workers,
         ), ensure_ascii=False, indent=2))
         return 0
     if args.stage == "ccl-failure":
         print(json.dumps(run_ccl_failure(
             args.runtime_dir, args.dataset_dir, args.checkpoints, args.output_dir,
             base_url=args.base_url, model=args.model, arms=args.arms,
-            repeats=args.repeats, max_workers=args.max_workers,
+            repeats=args.repeats, max_tokens=args.max_tokens,
+            cont_token_limit=args.cont_token_limit, reasoning_effort=args.reasoning_effort,
+            max_workers=args.max_workers,
         ), ensure_ascii=False, indent=2))
         return 0
     return 1

@@ -40,6 +40,7 @@ from ricl_experiment.runtime.track1_verification import (
     Lemma,
     check_assertion,
     check_assertion_tiered,
+    is_transferable_fact,
     json_object,
     l1_tier_to_legacy,
     lemma_graph,
@@ -946,9 +947,14 @@ class Track1Tests(unittest.TestCase):
                 {"id": "N2", "claim": "n^2 = n", "shared_across_routes": True, "depends_on": [], "impact": "high", "evidence_strength": "low", "global_scope": True, "check": {"step": 1, "lhs": "n**2", "rhs": "n", "variable": "n"}},
             ],
         })
+        cf_verify_hard = json.dumps({
+            "results": [
+                {"id": "N2", "verdict": "hard_contradiction", "doubt_score": 0.95, "reason": "n=2 gives 4 != 2", "counterexample_check": {"step": 1, "lhs": "n**2", "rhs": "n", "variable": "n"}},
+            ]
+        })
         res_switch = "Step 1: Correct derivation.\nFinal answer: 42"
         rev_pass = '{"verdict":"pass","first_error":0,"valid_prefix":1,"lemmas":[]}'
-        replies_hard = [bad_r1, bad_r2, cf_extract_hard, res_switch, rev_pass]
+        replies_hard = [bad_r1, bad_r2, cf_extract_hard, cf_verify_hard, res_switch, rev_pass]
         events_hard: list[dict] = []
         budget_hard = SharedBudget(Track1Provider("fixture"), 49152, 8, Decimal("1.00"), events_hard.append)
         with patch(
@@ -962,7 +968,7 @@ class Track1Tests(unittest.TestCase):
         self.assertEqual(out_hard["final_answer"], "42")
         self.assertEqual(out_hard["cf_summary"]["outcome"], "hard_refutation")
         self.assertIn("salvage_switch", out_hard["action_sequence"])
-        switch_msg = post_hard.call_args_list[3].kwargs["payload"]["messages"][0]["content"]
+        switch_msg = post_hard.call_args_list[4].kwargs["payload"]["messages"][0]["content"]
         self.assertIn("gcd(6, 9) = 3", switch_msg)
         self.assertIn("Refuted consensus assumption", switch_msg)
 
@@ -1036,3 +1042,52 @@ class Track1Tests(unittest.TestCase):
             ):
                 out_c = solve("P", cond, SharedBudget(Track1Provider("fixture"), 32768, 8, Decimal("1.00"), [].append))
             self.assertNotIn(expected_absent, out_c["action_sequence"], msg=cond)
+
+    def test_m1_transferable_fact_filter_inline_l1_and_no_unconditioned_cf_refutation(self):
+        self.assertFalse(is_transferable_fact("Let A = xy and B = 1 - x."))
+        self.assertFalse(is_transferable_fact("Consider the normalized case p=q=r=s=1."))
+        self.assertFalse(is_transferable_fact("Understand the problem conditions."))
+        self.assertTrue(is_transferable_fact("Total edges in K_9 is choose(9, 2) = 36"))
+        self.assertTrue(is_transferable_fact("x^2 + y^2 >= 2*x*y"))
+
+        self.assertEqual(
+            check_assertion_tiered({"step": 1, "lhs": "choose(9, 2)", "rhs": "36"}).tier,
+            L1_PROVED,
+        )
+        # Closed 0-var inline math in prose promotes cleanly; contextual equations stay UNCHECKABLE
+        from ricl_experiment.runtime.track1_verification import _auto_l1_check
+        self.assertEqual(
+            _auto_l1_check("Total edges in $K_9$ is $\\binom{9}{2} = 36$.", 1).tier,
+            L1_PROVED,
+        )
+        self.assertEqual(
+            _auto_l1_check("For valid configurations we have $2^6 = 64$.", 1).tier,
+            L1_PROVED,
+        )
+        self.assertEqual(
+            _auto_l1_check("Here $x + 1 = 5$ in our case.", 1).tier,
+            L1_UNCHECKABLE,
+        )
+
+        # Unconditioned falsified check in cf_extract must NOT hard-refute when isolated cf_verify supports it
+        cf_extract = json.dumps({
+            "routes_structurally_independent": False,
+            "shared_unverified_assumption": False,
+            "nodes": [
+                {"id": "N1", "claim": "p = 3", "shared_across_routes": True, "depends_on": [], "impact": "high", "evidence_strength": "high", "global_scope": True, "check": {"step": 1, "lhs": "p", "rhs": "3", "variable": "p"}},
+            ],
+        })
+        cf_verify_ok = json.dumps({
+            "results": [{"id": "N1", "verdict": "supported", "doubt_score": 0.05, "reason": "Holds under preconditions", "counterexample_check": None}],
+        })
+        replies = ["Step 1: p=3.\nFinal answer: 3", "Step 1: Also p=3.\nFinal answer: 3", cf_extract, cf_verify_ok]
+        with patch(
+            "ricl_experiment.runtime.providers.track1.post_chat_completion",
+            side_effect=lambda *a, **kw: ChatCompletionReply(
+                replies.pop(0), input_tokens=20, output_tokens=20, finish_reason="stop"
+            ),
+        ):
+            out = solve("Find prime p.", "RiCL_v0.3", SharedBudget(Track1Provider("fixture"), 32768, 8, Decimal("1.00"), [].append))
+        self.assertEqual(out["cf_summary"]["outcome"], "corroborated")
+        self.assertEqual(out["final_answer"], "3")
+        self.assertGreaterEqual(out["confidence"], 0.80)

@@ -82,7 +82,7 @@ def test_ccl_consensus_and_failure_replay_offline(tmp_path: Path) -> None:
 
     def _mock_post(url, *, payload, **kwargs):
         txt = payload["messages"][0]["content"]
-        if "Solve x^2=x" in txt and "counterexample" in txt:
+        if "Solve x^2=x" in txt and "disproved by counterexample" in txt:
             return ChatCompletionReply("Step 1: Fixed.\nFinal answer: 2", input_tokens=20, output_tokens=20, finish_reason="stop")
         if "Inspect whether they are genuinely independent" in txt:
             if "Solve x^2=x" in txt:
@@ -95,6 +95,8 @@ def test_ccl_consensus_and_failure_replay_offline(tmp_path: Path) -> None:
                 "nodes": [{"id": "N1", "claim": "Shared unproven guess", "shared_across_routes": True, "depends_on": [], "impact": "high", "evidence_strength": "low", "global_scope": True, "check": None}],
             }), input_tokens=20, output_tokens=20, finish_reason="stop")
         if "Falsification audit in strict isolation" in txt:
+            if "Final answer: 1" in txt or "Solve x^2=x" in txt:
+                return ChatCompletionReply(json.dumps({"results": [{"id": "N1", "verdict": "hard_contradiction", "doubt_score": 0.95, "counterexample_check": {"step": 1, "lhs": "n**2", "rhs": "n", "variable": "n"}}]}), input_tokens=20, output_tokens=20, finish_reason="stop")
             return ChatCompletionReply(json.dumps({"results": [{"id": "N1", "verdict": "soft_doubt", "doubt_score": 0.65}]}), input_tokens=20, output_tokens=20, finish_reason="stop")
         return ChatCompletionReply('{"verdict":"pass","error_reason":""}', input_tokens=20, output_tokens=20, finish_reason="stop")
 

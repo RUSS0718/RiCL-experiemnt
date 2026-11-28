@@ -30,8 +30,16 @@ _MATH_DELIM_RE = re.compile(
     r"\$\$?|\\\[|\\\]|\\\(|\\\)|\\displaystyle|\\left|\\right|\\(?:,|;|!|quad|qquad)|`|\*\*|__"
 )
 _FRAC_NORM_RE = re.compile(r"\\[dt]?frac\s*\{([^{}]+)\}\s*\{([^{}]+)\}")
+_BINOM_NORM_RE = re.compile(r"\\binom\s*\{([^{}]+)\}\s*\{([^{}]+)\}")
 _MATH_TOKEN_RE = re.compile(r"[a-z0-9]+|[=+\-*/<>^]")
 _SQRT_NORM_RE = re.compile(r"\\sqrt\s*\{([^{}]+)\}")
+_INLINE_MATH_RE = re.compile(r"\$([^$]+)\$|\\\((.+?)\\\)", re.DOTALL)
+_SETUP_META_PREFIX_RE = re.compile(
+    r"^(?:[-*•]\s*)?(?:let|set|define|suppose|assume|consider|understand|recognize|"
+    r"notice|observe|note|recall|the problem|we need|we want|to find|to maximize|"
+    r"to minimize|in the worst[- ]case)\b",
+    re.IGNORECASE,
+)
 _AUTO_ALLOWED_FUNCS = frozenset({
     "pi", "E", "sqrt", "abs", "sin", "cos", "tan", "log", "exp",
     "factorial", "choose", "binomial", "gcd", "lcm", "Rational", "root",
@@ -87,6 +95,14 @@ def l1_tier_to_legacy(tier: str) -> str:
     if tier == L1_WEAK_PASS:
         return "weak_pass"
     return "uncheckable"
+
+
+def is_transferable_fact(claim: str) -> bool:
+    """Reject route-local setup/notation/meta prose that cannot transfer standalone."""
+    cleaned = claim.strip()
+    if len(cleaned) < 8:
+        return False
+    return _SETUP_META_PREFIX_RE.match(cleaned) is None
 
 
 def _number(node: ast.AST, bindings: dict[str, int]) -> Fraction:
@@ -935,9 +951,11 @@ def _claim_side_to_py(side: str) -> str:
     for _ in range(2):
         out, n1 = _FRAC_NORM_RE.subn(r"((\1)/(\2))", out)
         out, n2 = _SQRT_NORM_RE.subn(r"sqrt(\1)", out)
-        if n1 == 0 and n2 == 0:
+        out, n3 = _BINOM_NORM_RE.subn(r"choose(\1,\2)", out)
+        if n1 == 0 and n2 == 0 and n3 == 0:
             break
-    out = out.replace("^", "**")
+    out = re.sub(r"\^\{([^{}]+)\}", r"**(\1)", out).replace("^", "**")
+    out = out.replace("{", "(").replace("}", ")")
     out = re.sub(r"(\d)([a-zA-Z(])", r"\1*\2", out)
     return re.sub(r"(\))([a-zA-Z0-9(])", r"\1*\2", out).strip()
 
@@ -1024,23 +1042,34 @@ def _auto_l1_check(claim: str, step: int) -> L1Result:
     # 4. Closed / universal equalities
     if any(tok in stripped for tok in ("<=", ">=", "!=", "<", ">")):
         return L1Result(L1_UNCHECKABLE, "uncheckable")
-    if stripped.count("=") != 1:
-        return L1Result(L1_UNCHECKABLE, "uncheckable")
-    raw_lhs, raw_rhs = stripped.split("=", 1)
-    lhs_py, rhs_py = _claim_side_to_py(raw_lhs), _claim_side_to_py(raw_rhs)
-    vars_found = _extract_py_vars(lhs_py, rhs_py)
-    if vars_found is None:
-        return L1Result(L1_UNCHECKABLE, "uncheckable")
-    check: dict[str, Any] = {"step": step, "lhs": lhs_py, "rhs": rhs_py, "at": None}
-    if len(vars_found) == 1:
-        check["variable"] = vars_found[0]
-    elif vars_found:
-        check["variables"] = vars_found
-    res = check_assertion_tiered(check)
-    # Never auto-refute contextual equations like "x = 5" or "x + 1 = 6".
-    if vars_found and res.tier != L1_PROVED:
-        return L1Result(L1_UNCHECKABLE, "uncheckable")
-    return res
+    if stripped.count("=") == 1:
+        raw_lhs, raw_rhs = stripped.split("=", 1)
+        lhs_py, rhs_py = _claim_side_to_py(raw_lhs), _claim_side_to_py(raw_rhs)
+        vars_found = _extract_py_vars(lhs_py, rhs_py)
+        if vars_found is not None:
+            check: dict[str, Any] = {"step": step, "lhs": lhs_py, "rhs": rhs_py, "at": None}
+            if len(vars_found) == 1:
+                check["variable"] = vars_found[0]
+            elif vars_found:
+                check["variables"] = vars_found
+            res = check_assertion_tiered(check)
+            # Never auto-refute contextual equations like "x = 5" or "x + 1 = 6".
+            if not (vars_found and res.tier != L1_PROVED):
+                return res
+
+    # 5. Inline closed (0-variable) equalities embedded in math prose (e.g. "$\binom{9}{2} = 36$")
+    for m in _INLINE_MATH_RE.finditer(claim):
+        seg = (m.group(1) or m.group(2) or "").strip()
+        if not seg or seg.count("=") != 1 or any(tok in seg for tok in ("<=", ">=", "!=", "<", ">")):
+            continue
+        raw_lhs, raw_rhs = seg.split("=", 1)
+        lhs_py, rhs_py = _claim_side_to_py(raw_lhs), _claim_side_to_py(raw_rhs)
+        vars_found = _extract_py_vars(lhs_py, rhs_py)
+        if vars_found == []:
+            res = check_assertion_tiered({"step": step, "lhs": lhs_py, "rhs": rhs_py, "at": None})
+            if res.tier in (L1_PROVED, L1_FALSIFIED):
+                return res
+    return L1Result(L1_UNCHECKABLE, "uncheckable")
 
 
 def lemma_graph(text: str, steps: tuple[str, ...]) -> GraphExtraction:

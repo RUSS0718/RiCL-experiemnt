@@ -64,6 +64,7 @@ def _import_runtime(runtime_dir: Path) -> dict[str, Any]:
         Lemma,
         _auto_l1_check,
         check_assertion_tiered,
+        is_transferable_fact,
         json_object,
         lemma_graph,
         prune_graph_with_candidates,
@@ -94,6 +95,7 @@ def _import_runtime(runtime_dir: Path) -> dict[str, Any]:
         "_strip_thinking": _strip_thinking,
         "_auto_l1_check": _auto_l1_check,
         "check_assertion_tiered": check_assertion_tiered,
+        "is_transferable_fact": is_transferable_fact,
         "json_object": json_object,
         "lemma_graph": lemma_graph,
         "prune_graph_with_candidates": prune_graph_with_candidates,
@@ -528,6 +530,7 @@ def run_ccl_consensus(
                     rep_fix = budget.complete("solve", prompt)
                     new_ans = None if rep_fix.finish_reason == "length" else rt["_public_answer"](rt["_strip_thinking"](rep_fix.text))
                     if new_ans:
+                        conf = 0.62 if new_ans != ans0 else 0.35
                         final_ans = new_ans
         except (rt["RunStop"], rt["ModelPortFailure"], ValueError, KeyError, json.JSONDecodeError) as exc:
             outcome = f"error:{_format_a5_exc(exc)}"
@@ -643,29 +646,42 @@ def run_ccl_failure(
         prefix_n = int(ckpt.get("r1_valid_prefix") or 0)
         first_err = int(ckpt.get("r1_first_error") or 1)
         err_cons = str(ckpt.get("r1_error_constraint") or "")
-        pool = dict(ckpt.get("r1_salvaged_pool") or {})
+        raw_pool = dict(ckpt.get("r1_salvaged_pool") or {})
+        is_fact = rt["is_transferable_fact"]
+        filtered_pool = {
+            k: (cl, ev) for k, (cl, ev) in raw_pool.items()
+            if ev == rt["L1_EVIDENCE"] or is_fact(str(cl))
+        }
         constraints = list(ckpt.get("r1_failed_constraints") or [])
-        pool_txt = "\n".join(f"[{k}] [{ev}] {cl}" for k, (cl, ev) in pool.items())
+        pool_txt = "\n".join(f"[{k}] [{ev}] {cl}" for k, (cl, ev) in filtered_pool.items())
         cons_txt = "\n".join(f"- {c}" for c in constraints)
+        concise_hint = "Keep intermediate steps concise without long repetitive trial loops, and end cleanly with Final answer: <value>."
 
         if arm == "T0":
             prefix_txt = "\n".join(f"Step {i}: {s}" for i, s in enumerate(steps[:prefix_n], 1))
-            prompt = f"Continue repairing from Step {prefix_n} (Step {first_err} failed: {err_cons}).\n{prefix_txt}\n{rt['SOLVE_FORMAT']}\n\nProblem:\n{prob.problem}"
+            prompt = f"Continue repairing from Step {prefix_n} (Step {first_err} failed: {err_cons}).\n{prefix_txt}\n{concise_hint}\n{rt['SOLVE_FORMAT']}\n\nProblem:\n{prob.problem}"
         elif arm == "T1":
             kept_steps = _matched_random_prune_steps(steps, prefix_n, f"{pid}:{rep}")
-            prompt = f"Re-derive cleanly using only these randomly retained steps ({err_cons}):\n" + "\n".join(kept_steps) + f"\n{rt['SOLVE_FORMAT']}\n\nProblem:\n{prob.problem}"
+            prompt = f"Re-derive cleanly using only these randomly retained steps ({err_cons}):\n" + "\n".join(kept_steps) + f"\n{concise_hint}\n{rt['SOLVE_FORMAT']}\n\nProblem:\n{prob.problem}"
         elif arm == "T2":
             prefix_txt = "\n".join(f"Step {i}: {s}" for i, s in enumerate(steps[:prefix_n], 1))
-            prompt = f"Re-derive locally from verified prefix (Steps 1–{prefix_n}). Error at Step {first_err}: {err_cons}.\n{prefix_txt}\nRetained verified lemmas:\n{pool_txt}\n{rt['SOLVE_FORMAT']}\n\nProblem:\n{prob.problem}"
+            pool_sec = f"\nRetained verified lemmas:\n{pool_txt}" if pool_txt else ""
+            prompt = f"Re-derive locally from verified prefix (Steps 1–{prefix_n}). Error at Step {first_err}: {err_cons}.\n{prefix_txt}{pool_sec}\n{concise_hint}\n{rt['SOLVE_FORMAT']}\n\nProblem:\n{prob.problem}"
         elif arm == "T3":
-            prompt = f"Start a mathematically distinct route from the problem's original assumptions.\n{rt['SOLVE_FORMAT']}\n\nProblem:\n{prob.problem}"
+            prompt = f"Start a mathematically distinct route from the problem's original assumptions.\n{concise_hint}\n{rt['SOLVE_FORMAT']}\n\nProblem:\n{prob.problem}"
         elif arm == "T4":
             # Flat candidate pool without DAG pruning or isolated L2 filtering
             flat = [n["claim"] for n in ckpt.get("r1_graph_nodes") or [] if n.get("global_scope")]
             flat_txt = "\n".join(f"- {c}" for c in flat[:5])
-            prompt = f"Start a fresh route using prior candidate notes:\n{flat_txt}\n{cons_txt}\n{rt['SOLVE_FORMAT']}\n\nProblem:\n{prob.problem}"
+            prompt = f"Start a fresh route using prior candidate notes:\n{flat_txt}\n{cons_txt}\n{concise_hint}\n{rt['SOLVE_FORMAT']}\n\nProblem:\n{prob.problem}"
         elif arm == "T5":
-            prompt = f"Start a mathematically distinct route from the problem's original assumptions.\nReuse verified lemmas:\n{pool_txt}\nFailed-route constraints to avoid:\n{cons_txt}\n{rt['SOLVE_FORMAT']}\n\nProblem:\n{prob.problem}"
+            opt_block = (
+                f"Optional verified facts (use ONLY if helpful for your new approach; do NOT copy Route 1's variable framing):\n{pool_txt}\n"
+                if pool_txt
+                else ""
+            )
+            cons_block = f"Failed-route constraints to avoid:\n{cons_txt}\n" if cons_txt else ""
+            prompt = f"Start a mathematically distinct route from the problem's original assumptions.\n{opt_block}{cons_block}{concise_hint}\n{rt['SOLVE_FORMAT']}\n\nProblem:\n{prob.problem}"
         else:
             raise ValueError(f"Unknown CCL-Failure arm: {arm}")
 

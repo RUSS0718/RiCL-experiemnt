@@ -22,7 +22,7 @@ OFFICIAL_HOST = "api.deepseek.com"
 SILICONFLOW_HOST = "api.siliconflow.cn"
 SILICONFLOW_MODEL = "Qwen/Qwen3-14B"
 AIGCPRO_HOST = "eo.aigcpro.org"
-AIGCPRO_MODEL = "deepseek-v4.1flash"
+AIGCPRO_MODEL = "deepseek-v4.1-flash"
 # Conservative rates for local budget guardrails; exact billing follows platform ledger.
 AIGCPRO_MODELS = {
     "deepseek-v4.1flash": (Decimal("0.80"), Decimal("3.20"), True),

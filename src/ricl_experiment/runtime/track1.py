@@ -21,6 +21,7 @@ from .track1_verification import (
     _auto_l1_check,
     check_assertion,
     check_assertion_tiered,
+    is_transferable_fact,
     json_object,
     lemma_graph,
     prune_graph_with_candidates,
@@ -476,6 +477,14 @@ def _review_and_extract(
             and (node.l1_tier == L1_PROVED or (node.matches_source and node.step <= prefix))
         )
         isolated_candidates = ()
+    retained = tuple(
+        (node, ev) for node, ev in retained
+        if ev == L1_EVIDENCE or node.l1_tier == L1_PROVED or is_transferable_fact(node.claim)
+    )
+    isolated_candidates = tuple(
+        node for node in isolated_candidates
+        if node.l1_tier == L1_PROVED or is_transferable_fact(node.claim)
+    )
     iso_retained: tuple[tuple[Lemma, str], ...] = ()
     if use_dag and enable_isolated_l2 and isolated_candidates:
         retained_claims = {node.id: node.claim for node, _ in retained}
@@ -916,6 +925,8 @@ def _counterfactual_consensus_check(
     extract_prompt = (
         "Two solution routes arrived at the same final answer. Inspect whether they are genuinely "
         "independent and extract 2–6 key intermediate claims/assumptions with dependency edges.\n"
+        "Set shared_unverified_assumption=true ONLY if both routes rely on an unproven/heuristic "
+        "leap or unchecked edge case, NOT merely because both routes apply the same valid theorem.\n"
         'Output compact JSON only: {"routes_structurally_independent":true,'
         '"shared_unverified_assumption":false,"nodes":[{"id":"N1","claim":"...",'
         '"shared_across_routes":true,"depends_on":[],"impact":"high|medium|low",'
@@ -966,8 +977,7 @@ def _counterfactual_consensus_check(
 
     l1_results: dict[str, L1Result] = {}
     proved_premises: list[tuple[str, str]] = []
-    falsified_ids: list[str] = []
-    witnesses: list[str] = []
+    suspect_ids: set[str] = set()
     for node in nodes:
         nid = str(node.get("id") or node.get("claim"))
         claim = str(node["claim"]).strip()
@@ -979,19 +989,10 @@ def _counterfactual_consensus_check(
         l1_tier_counts[res.tier] = l1_tier_counts.get(res.tier, 0) + 1
         if res.tier == L1_PROVED:
             proved_premises.append((nid, claim))
-        elif res.tier == L1_FALSIFIED and node in selected:
-            falsified_ids.append(nid)
-            witnesses.append(f"Refuted consensus assumption '{claim[:160]}' (witness: {res.witness or 'counterexample'})")
-
-    if not falsified_ids:
-        for node in nodes:
-            if node in selected:
-                continue
-            nid = str(node.get("id") or node.get("claim"))
-            res = l1_results[nid]
-            if res.tier == L1_FALSIFIED:
-                falsified_ids.append(nid)
-                witnesses.append(f"Refuted claim '{str(node['claim'])[:160]}' (witness: {res.witness or 'counterexample'})")
+        elif res.tier == L1_FALSIFIED:
+            # Never auto-refute consensus from unconditioned cf_extract checks alone;
+            # prioritize in isolated cf_verify where full problem preconditions are visible.
+            suspect_ids.add(nid)
 
     def _retract_and_salvage(bad_ids: list[str], source_tag: str, extra_witness: list[str]) -> tuple[str, float, float, dict[str, object]]:
         polluted_ids = set(bad_ids)
@@ -1033,20 +1034,26 @@ def _counterfactual_consensus_check(
         budget.emit({"event": "cf_falsification", **cf_sum})
         return ("refuted", 0.15, 0.85, cf_sum)
 
-    if falsified_ids:
-        return _retract_and_salvage(falsified_ids, "l1_sandbox", witnesses)
-
-    selected_needs_verify = [
-        n for n in selected
-        if l1_results.get(str(n.get("id") or n.get("claim")), L1Result(L1_UNCHECKABLE, "uncheckable")).tier != L1_PROVED
-        and (
-            n.get("shared_across_routes") is True
+    suspect_nodes = [n for n in nodes if str(n.get("id") or n.get("claim")) in suspect_ids]
+    selected_needs_verify: list[dict] = []
+    for n in suspect_nodes + list(selected):
+        if n in selected_needs_verify:
+            continue
+        nid = str(n.get("id") or n.get("claim"))
+        if l1_results.get(nid, L1Result(L1_UNCHECKABLE, "uncheckable")).tier == L1_PROVED:
+            continue
+        if (
+            nid in suspect_ids
+            or n.get("shared_across_routes") is True
             or n.get("impact") == "high"
             or not routes_independent
             or shared_unverified
-        )
-    ]
-    max_doubt = 0.25 if (not routes_independent or shared_unverified) else 0.0
+        ):
+            selected_needs_verify.append(n)
+        if len(selected_needs_verify) >= 3:
+            break
+
+    max_doubt = 0.25 if shared_unverified else (0.10 if not routes_independent else 0.0)
     soft_doubts = 0
     if selected_needs_verify and budget.requests + 2 <= budget.request_limit:
         verify_items = [
@@ -1060,13 +1067,18 @@ def _counterfactual_consensus_check(
         prem_lines = [f"- [{nid}] {cl}" for nid, cl in proved_premises]
         prem_block = "\n".join(prem_lines) if prem_lines else "(none)"
         verify_prompt = (
-            "Falsification audit in strict isolation: inspect these key claims using ONLY the original "
-            "problem and L1-proved premises below. Try to construct a concrete counterexample via a "
-            "structured check or <=15-line sympy script if a claim is false.\n"
+            "Falsification audit in strict isolation: inspect these key claims AND the consensus "
+            "final answer using ONLY the original problem and L1-proved premises below. "
+            "For parametrized, combinatorial, or number-theory problems, test a small boundary case "
+            "(e.g. n=1,2,3) via a <=15-line self-contained script in counterexample_check "
+            '({"script": "..."}) that sets RESULT=\'FALSIFIED_COUNTEREXAMPLE\' ONLY when a valid '
+            "instance satisfies ALL problem conditions AND contradicts the claim or consensus answer. "
+            "Set verdict='hard_contradiction' ONLY with a genuine mathematical counterexample.\n"
             'Output compact JSON only: {"results":[{"id":"N1",'
             '"verdict":"supported|soft_doubt|hard_contradiction|unknown","doubt_score":0.0,'
             '"reason":"","counterexample_check":null}]}.\n\n'
             f"Problem:\n{problem}\n\n"
+            f"Consensus Final Answer: {r1.latest.answer}\n\n"
             f"L1-Proved Premises:\n{prem_block}\n\n"
             f"Claims to falsify:\n{json_dumps_compact(verify_items)}"
         )
@@ -1075,6 +1087,7 @@ def _counterfactual_consensus_check(
         v_rows = v_data.get("results") if isinstance(v_data.get("results"), list) else []
         cf_bad: list[str] = []
         cf_wit: list[str] = []
+        node_claims = {str(n.get("id") or n.get("claim")): str(n["claim"]).strip() for n in nodes}
         for entry in v_rows:
             if not isinstance(entry, dict):
                 continue
@@ -1084,16 +1097,17 @@ def _counterfactual_consensus_check(
             if isinstance(doubt, (int, float)) and 0.0 <= float(doubt) <= 1.0:
                 max_doubt = max(max_doubt, float(doubt))
             ce_chk = entry.get("counterexample_check")
-            if isinstance(ce_chk, dict):
+            if verdict == "hard_contradiction" and isinstance(ce_chk, dict):
                 ce_res = check_assertion_tiered(ce_chk)
                 l1_tier_counts[ce_res.tier] = l1_tier_counts.get(ce_res.tier, 0) + 1
                 if ce_res.tier == L1_FALSIFIED:
                     cf_bad.append(eid)
-                    cf_wit.append(f"Counterexample refuted {eid}: {ce_res.witness or entry.get('reason', '')}")
+                    claim_txt = node_claims.get(eid, eid)[:160]
+                    cf_wit.append(f"Refuted consensus assumption '{claim_txt}' (witness: {ce_res.witness or entry.get('reason', 'counterexample')})")
                     continue
             if verdict in ("soft_doubt", "hard_contradiction"):
                 soft_doubts += 1
-                max_doubt = max(max_doubt, 0.55 if verdict == "soft_doubt" else 0.72)
+                max_doubt = max(max_doubt, 0.45 if verdict == "soft_doubt" else 0.70)
 
         if cf_bad:
             return _retract_and_salvage(cf_bad, "cf_verify_l1_confirmed", cf_wit)
@@ -1104,8 +1118,8 @@ def _counterfactual_consensus_check(
         if n.get("shared_across_routes") is True
         and l1_results.get(str(n.get("id") or n.get("claim")), L1Result(L1_UNCHECKABLE, "uncheckable")).tier != L1_PROVED
     )
-    if soft_doubts > 0 or not routes_independent or shared_unverified or max_doubt >= 0.45:
-        risk = min(0.85, max(0.30, 0.25 + 0.35 * max_doubt + (0.15 if not routes_independent else 0.0) + 0.05 * min(3, shared_unver_cnt) - 0.10 * proved_ratio))
+    if soft_doubts > 0 or shared_unverified or max_doubt >= 0.35:
+        risk = min(0.82, max(0.22, 0.18 + 0.45 * max_doubt + (0.10 if shared_unverified else 0.0) + 0.04 * min(3, shared_unver_cnt) - 0.10 * proved_ratio))
         conf = round(1.0 - risk, 4)
         cf_sum = {
             "outcome": "soft_doubt",
@@ -1118,7 +1132,7 @@ def _counterfactual_consensus_check(
         budget.emit({"event": "cf_falsification", **cf_sum})
         return ("soft_doubt", conf, round(risk, 4), cf_sum)
 
-    conf = min(0.98, round(0.84 + 0.10 * proved_ratio + (0.04 if routes_independent else 0.0), 4))
+    conf = min(0.98, max(0.75, round(0.85 + 0.08 * proved_ratio + (0.04 if routes_independent else 0.0) - 0.10 * max_doubt, 4)))
     risk = round(1.0 - conf, 4)
     cf_sum = {
         "outcome": "corroborated",

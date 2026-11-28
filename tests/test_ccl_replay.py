@@ -11,6 +11,7 @@ import pandas as pd
 from ricl_experiment.ccl_replay import (
     _matched_random_prune_steps,
     build_pilot_dev_split,
+    harvest_checkpoints,
     run_ccl_consensus,
     run_ccl_failure,
 )
@@ -141,3 +142,48 @@ def test_ccl_consensus_and_failure_replay_offline(tmp_path: Path) -> None:
         )
     assert fsum["arms"]["T5"]["recovery_rate"] == 1.0
     assert fsum["arms"]["T3"]["recovery_rate"] == 0.0
+
+
+def test_harvest_checkpoints_runs_review_and_extract_on_failure(tmp_path: Path) -> None:
+    ds_dir = tmp_path / "ds_harvest"
+    ds_dir.mkdir()
+    prob = CandidateProblem("p_fail", "omni_math", "diff_7", "g1", "Find x^2+1 when x=2.", "5")
+    (ds_dir / "problems.jsonl").write_text(json.dumps(prob.public_dict()) + "\n", encoding="utf-8")
+    (ds_dir / "answer_key.jsonl").write_text(json.dumps(prob.answer_key_dict()) + "\n", encoding="utf-8")
+
+    def _mock_post(url, *, payload, **kwargs):
+        txt = payload["messages"][0]["content"]
+        if "Audit this solution against the problem" in txt:
+            return ChatCompletionReply(json.dumps({
+                "verdict": "fail",
+                "first_error": 2,
+                "valid_prefix": 1,
+                "error_constraint": "Do not drop the constant 1.",
+                "check": None,
+                "lemmas": [
+                    {
+                        "id": "L1", "step": 1, "claim": "2^2 = 4.",
+                        "source_quote": "We have 2^2 = 4.", "premises": [], "global_scope": True,
+                        "check": {"step": 1, "lhs": "2**2", "rhs": "4", "at": None},
+                    }
+                ],
+            }), input_tokens=30, output_tokens=30, finish_reason="stop")
+        if "different, concise mathematical method" in txt:
+            return ChatCompletionReply("Step 1: Evaluate directly.\nFinal answer: 6", input_tokens=20, output_tokens=20, finish_reason="stop")
+        return ChatCompletionReply("Step 1: We have 2^2 = 4.\nStep 2: Drop constant 1.\nFinal answer: 4", input_tokens=20, output_tokens=20, finish_reason="stop")
+
+    out_dir = tmp_path / "harvest_out"
+    with (
+        patch.dict("os.environ", {"API_KEY": "vllm-local-key-9f8e7d6c"}),
+        patch("ricl_experiment.runtime.providers.track1.post_chat_completion", side_effect=_mock_post),
+    ):
+        hsum = harvest_checkpoints(
+            EXP_ROOT, ds_dir, out_dir,
+            base_url="http://127.0.0.1:8000/v1", model="Qwen/Qwen3-8B",
+            max_workers=1,
+        )
+    assert hsum["completed"] == 1
+    assert hsum["frozen_failure_count"] == 1
+    frozen = [json.loads(l) for l in (out_dir / "frozen_failure.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
+    assert frozen[0]["r1_verdict"] == "fail"
+    assert list(frozen[0]["r1_salvaged_pool"].values()) == [["2^2 = 4.", "L1-Executable-Verified"]]

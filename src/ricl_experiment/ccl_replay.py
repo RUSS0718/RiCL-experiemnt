@@ -47,6 +47,7 @@ def _import_runtime(runtime_dir: Path) -> dict[str, Any]:
         _parse_review_payload,
         _parse_steps,
         _public_answer,
+        _review_and_extract,
         _strip_thinking,
     )
     from .runtime.track1_budget import RunStop, SharedBudget
@@ -89,6 +90,7 @@ def _import_runtime(runtime_dir: Path) -> dict[str, Any]:
         "_parse_review_payload": _parse_review_payload,
         "_parse_steps": _parse_steps,
         "_public_answer": _public_answer,
+        "_review_and_extract": _review_and_extract,
         "_strip_thinking": _strip_thinking,
         "_auto_l1_check": _auto_l1_check,
         "check_assertion_tiered": check_assertion_tiered,
@@ -323,9 +325,13 @@ def harvest_checkpoints(
 
             if not consensus and not c1_ok and steps1:
                 srs = rt["Track1SharedState"]()
+                l1_tier_counts: dict[str, int] = {}
+                post_error_l2_stats = {"candidates": 0, "admitted": 0}
                 cand, ext, l1_cnt, l2_cnt = rt["_review_and_extract"](
                     prob.problem, clean1, rep1.finish_reason == "length", budget, srs, "R1",
                     enable_isolated_l2=True, use_dag=True,
+                    l1_tier_counts=l1_tier_counts,
+                    post_error_l2_stats=post_error_l2_stats,
                 )
                 row.update({
                     "r1_verdict": cand.verdict,
@@ -335,6 +341,8 @@ def harvest_checkpoints(
                     "r1_graph_outcome": ext.outcome,
                     "r1_l1_cnt": l1_cnt,
                     "r1_l2_cnt": l2_cnt,
+                    "r1_l1_tier_counts": l1_tier_counts,
+                    "r1_post_error_l2_stats": post_error_l2_stats,
                     "r1_salvaged_pool": srs.active_pool(),
                     "r1_failed_constraints": list(srs.failed_constraints),
                     "r1_graph_nodes": [

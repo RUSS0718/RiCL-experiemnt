@@ -758,6 +758,31 @@ class Track1Tests(unittest.TestCase):
         }), self.assertRaises(ProviderConfigurationError):
             Track1Provider.from_environment(16384, "none")
 
+    def test_aigcpro_profile_uses_api_key_guo_and_supported_models(self):
+        for model_name in ("deepseek-v4.1flash", "minimax-m3.1-flash", "mimo-v2.6-pro"):
+            with self.subTest(model=model_name):
+                with patch.dict(os.environ, {
+                    "BASE_URL": "https://eo.aigcpro.org/v1",
+                    "MODEL": model_name,
+                    "API_KEY_GUO": "guo-test-credential",
+                    "API_KEY": "stale-other-key",
+                }):
+                    provider = Track1Provider.from_environment(16384, "high")
+                self.assertEqual((provider.host, provider.name), ("eo.aigcpro.org", model_name))
+                self.assertEqual(provider.api_key, "guo-test-credential")
+                with patch("ricl_experiment.runtime.providers.track1.post_chat_completion") as post:
+                    provider.complete("solve", json_mode=False)
+                self.assertEqual(post.call_args.args[0], "https://eo.aigcpro.org/v1/chat/completions")
+                self.assertEqual(post.call_args.kwargs["api_key"], "guo-test-credential")
+                self.assertEqual(post.call_args.kwargs["payload"]["model"], model_name)
+
+        with patch.dict(os.environ, {
+            "BASE_URL": "https://eo.aigcpro.org",
+            "MODEL": "unsupported-model",
+            "API_KEY_GUO": "guo-test-credential",
+        }), self.assertRaises(ProviderConfigurationError):
+            Track1Provider.from_environment(16384, "none")
+
     def test_t1_four_tier_l1_sandbox_ineq_modular_and_global_repair_cap(self):
         self.assertEqual(l1_tier_to_legacy(L1_WEAK_PASS), "weak_pass")
         self.assertNotEqual(l1_tier_to_legacy(L1_WEAK_PASS), "pass")

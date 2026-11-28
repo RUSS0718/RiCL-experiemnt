@@ -21,6 +21,15 @@ OUTPUT_LIMIT = 16384
 OFFICIAL_HOST = "api.deepseek.com"
 SILICONFLOW_HOST = "api.siliconflow.cn"
 SILICONFLOW_MODEL = "Qwen/Qwen3-14B"
+AIGCPRO_HOST = "eo.aigcpro.org"
+AIGCPRO_MODEL = "deepseek-v4.1flash"
+# Conservative rates for local budget guardrails; exact billing follows platform ledger.
+AIGCPRO_MODELS = {
+    "deepseek-v4.1flash": (Decimal("0.80"), Decimal("3.20"), True),
+    "deepseek-v4.1-flash": (Decimal("0.80"), Decimal("3.20"), True),
+    "minimax-m3.1-flash": (Decimal("0.80"), Decimal("3.20"), True),
+    "mimo-v2.6-pro": (Decimal("0.80"), Decimal("3.20"), True),
+}
 SILICONFLOW_MODELS = {
     "Qwen/Qwen3-14B": (Decimal("0.07"), Decimal("0.28"), True),
     "Qwen/Qwen3-30B-A3B-Instruct-2507": (Decimal("0.09"), Decimal("0.30"), False),
@@ -34,11 +43,13 @@ HOST_MODELS = {
     HOST: {MODEL: (INPUT_RATE, OUTPUT_RATE, True)},
     OFFICIAL_HOST: {"deepseek-flash": (Decimal("0.30"), Decimal("1.20"), True)},
     SILICONFLOW_HOST: SILICONFLOW_MODELS,
+    AIGCPRO_HOST: AIGCPRO_MODELS,
 }
 PROFILES = {
     HOST: (MODEL, INPUT_RATE, OUTPUT_RATE),
     OFFICIAL_HOST: ("deepseek-flash", Decimal("0.30"), Decimal("1.20")),
     SILICONFLOW_HOST: (SILICONFLOW_MODEL, Decimal("0.07"), Decimal("0.28")),
+    AIGCPRO_HOST: (AIGCPRO_MODEL, Decimal("0.80"), Decimal("3.20")),
 }
 LOCAL_VLLM_MODELS = {
     "Qwen/Qwen3-8B": (Decimal(0), Decimal(0), True),
@@ -79,18 +90,21 @@ class Track1Provider:
         """Require the local credential to have been selected for this gateway."""
         base_url = os.environ.get("BASE_URL", "")
         model = os.environ.get("MODEL", "")
-        key = os.environ.get("API_KEY", "")
+        host = next((h for h in HOST_MODELS if validate_base_url(base_url, h)), None)
+        if host == AIGCPRO_HOST:
+            key = os.environ.get("API_KEY_GUO") or os.environ.get("API_KEY", "")
+        else:
+            key = os.environ.get("API_KEY", "")
         validate_api_key(key)
         if not 8192 <= max_output_tokens <= 32768:
             raise ProviderConfigurationError("Track 1 max_tokens must be between 8192 and 32768")
 
-        host = next((h for h in HOST_MODELS if validate_base_url(base_url, h)), None)
         if host is not None:
             model_spec = HOST_MODELS[host].get(model)
             if model_spec is None:
                 raise ProviderConfigurationError("MODEL must match the selected Track 1 provider")
             input_rate, output_rate, supports_thinking = model_spec
-            timeout = 300.0 if host == SILICONFLOW_HOST else 180.0
+            timeout = 300.0 if host in {SILICONFLOW_HOST, AIGCPRO_HOST} else 180.0
             return cls(
                 key,
                 max_output_tokens,
@@ -180,7 +194,7 @@ class Track1Provider:
         if json_mode:
             payload["response_format"] = {"type": "json_object"}
         path = "/chat/completions" if self.host == OFFICIAL_HOST else "/v1/chat/completions"
-        max_bytes = 8_388_608 if self.host == SILICONFLOW_HOST else 1_048_576
+        max_bytes = 8_388_608 if self.host in {SILICONFLOW_HOST, AIGCPRO_HOST} else 1_048_576
         return post_chat_completion(
             f"https://{self.host}{path}",
             api_key=self.api_key,

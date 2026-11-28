@@ -17,6 +17,7 @@ from decimal import Decimal
 from pathlib import Path
 from time import monotonic
 from typing import Any
+from urllib.parse import urlsplit
 
 from .track1 import (
     evaluate_curves,
@@ -48,6 +49,16 @@ def _read_user_env(name: str, *, required: bool = True) -> str:
     if required and not val:
         raise RuntimeError(f"User or process {name} environment variable is not set")
     return val
+
+
+def _resolve_api_key(base_url: str, *, api_key_env: str | None = None) -> str:
+    """Select API_KEY_GUO automatically for eo.aigcpro.org unless overridden."""
+    env_name = api_key_env
+    if not env_name:
+        host = (urlsplit(base_url).hostname or "").lower()
+        env_name = "API_KEY_GUO" if host == "eo.aigcpro.org" else "API_KEY"
+    val = os.environ.get(env_name, "").strip()
+    return val if val else _read_user_env(env_name)
 
 
 def _runtime_cli_module(runtime_dir: Path) -> tuple[str, str]:
@@ -137,6 +148,7 @@ def run_phase_c(
     resume: bool = True,
     max_wall_seconds: float | None = None,
     provider_retry_passes: int = 2,
+    api_key_env: str | None = None,
 ) -> dict[str, Any]:
     """Run matched Track 1 conditions via Challenge-Cup-2026 track1_cli."""
     runtime_dir = runtime_dir.resolve()
@@ -151,7 +163,7 @@ def run_phase_c(
 
     resolved_base_url = (base_url or _read_user_env("BASE_URL")).strip()
     resolved_model = (model or _read_user_env("MODEL")).strip()
-    api_key = _read_user_env("API_KEY")
+    api_key = _resolve_api_key(resolved_base_url, api_key_env=api_key_env)
     base_env = dict(os.environ)
     existing_pp = base_env.get("PYTHONPATH", "")
     base_env["PYTHONPATH"] = (
@@ -160,6 +172,8 @@ def run_phase_c(
     base_env["BASE_URL"] = resolved_base_url
     base_env["MODEL"] = resolved_model
     base_env["API_KEY"] = api_key
+    if (urlsplit(resolved_base_url).hostname or "").lower() == "eo.aigcpro.org" or api_key_env == "API_KEY_GUO":
+        base_env["API_KEY_GUO"] = api_key
 
     all_problems = {p.problem_id: p for p in load_problem_split(devset_dir)}
     selected_ids = list(problem_ids) if problem_ids else list(all_problems.keys())
@@ -494,6 +508,7 @@ def run_b1_sc_runtime(
     resume: bool = True,
     max_wall_seconds: float | None = None,
     provider_retry_passes: int = 2,
+    api_key_env: str | None = None,
 ) -> dict[str, Any]:
     """Run N independent --screen B1 rollouts via track1_cli and aggregate majority-vote checkpoints."""
     runtime_dir = runtime_dir.resolve()
@@ -508,7 +523,7 @@ def run_b1_sc_runtime(
 
     resolved_base_url = (base_url or _read_user_env("BASE_URL")).strip()
     resolved_model = (model or _read_user_env("MODEL")).strip()
-    api_key = _read_user_env("API_KEY")
+    api_key = _resolve_api_key(resolved_base_url, api_key_env=api_key_env)
     base_env = dict(os.environ)
     existing_pp = base_env.get("PYTHONPATH", "")
     base_env["PYTHONPATH"] = (
@@ -517,6 +532,8 @@ def run_b1_sc_runtime(
     base_env["BASE_URL"] = resolved_base_url
     base_env["MODEL"] = resolved_model
     base_env["API_KEY"] = api_key
+    if (urlsplit(resolved_base_url).hostname or "").lower() == "eo.aigcpro.org" or api_key_env == "API_KEY_GUO":
+        base_env["API_KEY_GUO"] = api_key
 
     problems = load_problem_split(devset_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
@@ -764,6 +781,7 @@ def run_budget_matched_sc(
     resume: bool = True,
     max_wall_seconds: float | None = None,
     provider_retry_passes: int = 2,
+    api_key_env: str | None = None,
 ) -> dict[str, Any]:
     """Run dynamic Budget-Matched Self-Consistency (and RISC vote confidence) per problem."""
     runtime_dir = runtime_dir.resolve()
@@ -778,7 +796,7 @@ def run_budget_matched_sc(
 
     resolved_base_url = (base_url or _read_user_env("BASE_URL")).strip()
     resolved_model = (model or _read_user_env("MODEL")).strip()
-    api_key = _read_user_env("API_KEY")
+    api_key = _resolve_api_key(resolved_base_url, api_key_env=api_key_env)
     base_env = dict(os.environ)
     existing_pp = base_env.get("PYTHONPATH", "")
     base_env["PYTHONPATH"] = (
@@ -787,6 +805,8 @@ def run_budget_matched_sc(
     base_env["BASE_URL"] = resolved_base_url
     base_env["MODEL"] = resolved_model
     base_env["API_KEY"] = api_key
+    if (urlsplit(resolved_base_url).hostname or "").lower() == "eo.aigcpro.org" or api_key_env == "API_KEY_GUO":
+        base_env["API_KEY_GUO"] = api_key
 
     problems = load_problem_split(devset_dir)
     output_dir.mkdir(parents=True, exist_ok=True)

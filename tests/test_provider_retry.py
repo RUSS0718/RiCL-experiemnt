@@ -7,7 +7,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from ricl_experiment.track1 import CandidateProblem
-from ricl_experiment.track1_phase_c import run_b1_sc_runtime, run_phase_c
+from ricl_experiment.track1_phase_c import _resolve_api_key, run_b1_sc_runtime, run_phase_c
 
 
 def _write_ds(ds_dir: Path, probs: list[CandidateProblem]) -> None:
@@ -133,3 +133,11 @@ def test_b1_sc_retries_provider_error_rollout_after_batch(tmp_path: Path) -> Non
     assert summary["provider_retry_audit"]["before_provider_errors"] == 1
     assert summary["provider_retry_audit"]["after_provider_errors"] == 0
     assert (out_dir / "pre_provider_retry_pass1" / "runs" / "p1" / "r2" / "run.json").is_file()
+
+
+def test_resolve_api_key_prefers_api_key_guo_for_aigcpro() -> None:
+    with patch.dict("os.environ", {"API_KEY": "sk-default", "API_KEY_GUO": "sk-guo"}):
+        assert _resolve_api_key("https://eo.aigcpro.org/v1") == "sk-guo"
+        assert _resolve_api_key("https://eo.aigcpro.org") == "sk-guo"
+        assert _resolve_api_key("https://api.siliconflow.cn/v1") == "sk-default"
+        assert _resolve_api_key("https://eo.aigcpro.org", api_key_env="API_KEY") == "sk-default"

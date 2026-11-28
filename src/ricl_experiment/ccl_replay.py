@@ -14,6 +14,7 @@ from decimal import Decimal
 from pathlib import Path
 from time import monotonic
 from typing import Any
+from urllib.parse import urlsplit
 
 import pandas as pd
 
@@ -32,7 +33,7 @@ from .track1 import (
     load_competition_candidates,
     load_problem_split,
 )
-from .track1_phase_c import _read_user_env, run_budget_matched_sc, run_phase_c
+from .track1_phase_c import _resolve_api_key, run_budget_matched_sc, run_phase_c
 
 
 def _import_runtime(runtime_dir: Path) -> dict[str, Any]:
@@ -207,11 +208,13 @@ def build_pilot_dev_split(
 
 
 def _make_provider(rt: dict[str, Any], base_url: str, model: str, max_tokens: int, reasoning_effort: str) -> Any:
-    api_key = os.environ.get("API_KEY") or _read_user_env("API_KEY")
-    old_env = {k: os.environ.get(k) for k in ("BASE_URL", "MODEL", "API_KEY")}
+    api_key = _resolve_api_key(base_url)
+    old_env = {k: os.environ.get(k) for k in ("BASE_URL", "MODEL", "API_KEY", "API_KEY_GUO")}
     os.environ["BASE_URL"] = base_url
     os.environ["MODEL"] = model
     os.environ["API_KEY"] = api_key
+    if (urlsplit(base_url).hostname or "").lower() == "eo.aigcpro.org":
+        os.environ["API_KEY_GUO"] = api_key
     try:
         return rt["Track1Provider"].from_environment(max_tokens, reasoning_effort)
     finally:

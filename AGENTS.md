@@ -7,10 +7,10 @@
 - Protocol and acceptance criteria: GitHub Issues #13–#26 (v1.0 Motivation archive) and Track 1 v0.2 issues; record durable additions in `docs/`.
 - Keep local datasets, run artifacts, and credentials out of Git; generated data belongs under ignored `data/` or `artifacts/`.
 
-## Two-Track Governance (v0.2)
+## Two-Track Governance (v0.2 → v0.3)
 
 - **Track 1 — Exploration / Dev (ACTIVE):**
-  - Goal: fast empirical signal on 30–50 real hard math problems (`AIME / OlympiadBench / MATH Level 5`, target model pass@1 ~30%–65%) using `BASE_URL=https://cn2.ezaigc.cn` and `max_tokens >= 8192`.
+  - Goal: fast empirical signal on hard math problems (`AIME / OlympiadBench / Omni-MATH / BeyondAIME`, target model pass@1 ~30%–65%) using Colab local vLLM (`BASE_URL=http://127.0.0.1:8000/v1`) for open-source backbones or active external API (`BASE_URL=https://eo.aigcpro.org`, Windows User env `API_KEY_GUO`, candidate models `deepseek-v4.1flash` / `minimax-m3.1-flash` / `mimo-v2.6-pro`, replacing historical v0.2 `cn2.ezaigc.cn`) with `max_tokens >= 8192`.
   - **Inspect freely:** unsealing group effects and error cases on the dev set is required for iteration; do NOT lock results behind an 80% gate during Track 1.
   - **Tolerance for proxy quirks:** minor usage subtotal drift (e.g., `reasoning_tokens` exceeding `completion_tokens` by 1–4 tokens on length truncation) must log a `warning` and continue — do NOT halt the entire run.
   - **Lightweight guardrails:** enforce a clear per-run max-request cap and local estimated cost cap; do NOT build extra audit frameworks, thousand-key exclusion locks, or unrelated unit tests before seeing real `Accuracy vs. Total Tokens` curves.

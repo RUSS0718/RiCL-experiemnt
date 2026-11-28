@@ -64,6 +64,6 @@ uv run ruff check .
 uv run python scripts/run_track1_exp35.py --help
 ```
 
-运行真实 Provider 前需在环境中设置 `API_KEY`（严禁写入仓库），并通过 `--base-url` 与 `--model` 显式指定端点与模型（示例参数与冻结 SHA 见 [docs/track2-frozen200-report.md](docs/track2-frozen200-report.md)）。
+运行外部强模型 API 默认使用 `https://eo.aigcpro.org`，凭据读取 Windows 用户环境变量 `API_KEY_GUO`（严禁写入仓库），候选模型为 `deepseek-v4.1flash`、`minimax-m3.1-flash`、`mimo-v2.6-pro`（批跑默认含 `--provider-retry-passes 2` 批次后 `provider_error` 审计重跑）；Colab 本地 vLLM 使用 `http://127.0.0.1:8000/v1`。历史 `track2-frozen200` 旧端点参数与冻结 SHA 见 [docs/track2-frozen200-report.md](docs/track2-frozen200-report.md)。
 
 *(历史单样例 `ms2` / `ms3` / `prepare` CLI 仍完整保留以支持离线复现，操作说明见 [docs/dataset-manifests.md](docs/dataset-manifests.md) 与 [docs/README.md](docs/README.md)。)*

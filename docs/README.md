@@ -24,7 +24,15 @@
 
 ---
 
-## 二、历史探索与止损归档（Archived · 不直接作为论文主结论）
+## 二、v0.6 – v0.7 最新实验与止损归档（2026-12-05 已核查固化）
+
+- **[RiCL v0.6.1 Stage A–C 审计与 NO-GO 裁决](RICL_V06_1_STAGE_AB_VERDICT.md)**：Stage A 零 API 工程修复（规范化统一、3 值 verdict、等预算严格化、去除人工置信度提升与标签泄漏、`2C` 盲检防放行、`14` 题数学性 Clean-Wrong 与 CARE 负结果保留）、Stage B 受控 `B0–B5`（`N=53`, `B2_summary=49.06% vs B5=41.51%`, Contract-6, GLM-5.3 跨家族盲检 `0/6`）与 Phase 2 锁定裁决。
+- **[RiCL v0.7 预检报告（文献审计 + MS1 + MS2 反事实审计 + N=105 基线对照）](RICL_V07_PRECHECK_VERDICT.md)**：增补 3 篇高危文献碰撞、本地既有全量队列 MS1 普查、基于去偏置盲摘要与首中尾窗口的双模型 `N=105` 对比（`GenSelect / Math_SRC / EL-DGR / CEA_Base` vs `Maj@4`）及 `N=53` 四因子干预审计，执行 **`HOLD-STOP` 预检止损**。
+- **[CARE & v0.6.1 & v0.7 轻量化结果总归档](../results/v06_v07_archive/MANIFEST.json)**：含 `CARE_PAPER_RESULTS.md`、`paper_tables.json`、PDF 论文图、`stage_a_audit.json`、`stage_b_final_verdict_summary.json`、`deepseek/qwen3_8_full_v07_summary.json` 与底层原始 `.jsonl` 轨迹 SHA-256 校验台账。
+
+---
+
+## 三、历史探索与止损归档（Archived · 不直接作为论文主结论）
 
 以下文档记录了 Motivation Study v1.0 及更早 Pilot 阶段的探索尝试、旧端点 `max_tokens=2000` 思考耗尽截断诊断与跨代修复天花板发现。它们支撑了我们转向“同模型 On-Policy 竞赛难题 + `max_tokens >= 8192`”的方法论决策，但**不作为最终论文的主证据引用**：
 

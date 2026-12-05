@@ -1,0 +1,204 @@
+{
+  "archived_at_utc": "2026-12-05T16:22:29Z",
+  "branch": "codex/ricl-v06-experiments",
+  "governance": {
+    "track2_frozen200_readonly": true,
+    "phase2_locked": true,
+    "qwen3_8_collection_paused": "804/1000 cached; 196 remaining paused",
+    "v06_1_verdict": "NO-GO (executable probe stop-loss)",
+    "v07_precheck_verdict": "HOLD-STOP (summary/same-tier self-selection stop-loss; MS2 pathologies confirmed)",
+    "care_status": "RETAINED (censoring-aware test-time calibration & dynamic compute allocation, with negative boundaries preserved)"
+  },
+  "archived_files_count": 26,
+  "archived_total_bytes": 591252,
+  "archived_files": [
+    {
+      "archive_path": "results/v06_v07_archive/care_study/CARE_PAPER_RESULTS.md",
+      "source_path": "artifacts/care_study/CARE_PAPER_RESULTS.md",
+      "bytes": 9444,
+      "sha256": "ab8db73549c2752c9b17e913776d44131f5ff7f658cd48fcf8f866bae79565dc"
+    },
+    {
+      "archive_path": "results/v06_v07_archive/care_study/paper_tables.json",
+      "source_path": "artifacts/care_study/paper_tables.json",
+      "bytes": 61685,
+      "sha256": "540a13afb67fcb80ddc34f6162a515b1f4760612f5c414ee1a7a166fbfb2814b"
+    },
+    {
+      "archive_path": "results/v06_v07_archive/care_study/HISTORICAL_CARE_REPORT.md",
+      "source_path": "artifacts/care_study/tables/HISTORICAL_CARE_REPORT.md",
+      "bytes": 2370,
+      "sha256": "25a20cbad68e04245efe5b1b02315cd1cb559d4a2fbf0ccec6ace196247a3a61"
+    },
+    {
+      "archive_path": "results/v06_v07_archive/care_study/historical_care_summary.json",
+      "source_path": "artifacts/care_study/tables/historical_care_summary.json",
+      "bytes": 24550,
+      "sha256": "4a5655d241e065b91adf19ed376dcd08eb2476af09110b9910f7ef51a235c8b9"
+    },
+    {
+      "archive_path": "results/v06_v07_archive/care_study/PILLAR2_32K_REPORT.md",
+      "source_path": "artifacts/care_study/pillar2/PILLAR2_32K_REPORT.md",
+      "bytes": 936,
+      "sha256": "f5b81036e5a679eed953d0b477c85feef24db4153c9202fade7701fda9aeaf90"
+    },
+    {
+      "archive_path": "results/v06_v07_archive/care_study/pillar2_summary.json",
+      "source_path": "artifacts/care_study/pillar2/pillar2_summary.json",
+      "bytes": 5434,
+      "sha256": "b48d03f04ebc5353b76411dc78694b722a36d9ee13a3048260e0f61166d7f4b5"
+    },
+    {
+      "archive_path": "results/v06_v07_archive/care_study/smoke_summary.json",
+      "source_path": "artifacts/care_study/smoke/smoke_summary.json",
+      "bytes": 1291,
+      "sha256": "9ac48cd5c3da0d6e6caf1024ac1014e76b87afd9225a7ee7f687e51223b6b5fe"
+    },
+    {
+      "archive_path": "results/v06_v07_archive/care_study/figures/fig1_care_calibration.pdf",
+      "source_path": "artifacts/care_study/figures/fig1_care_calibration.pdf",
+      "bytes": 26290,
+      "sha256": "d8317f98f04d50c08b9d9989ee1c6eb19c952a181046419c5e1136e59d4821c1"
+    },
+    {
+      "archive_path": "results/v06_v07_archive/care_study/figures/fig2_care_scale_pareto.pdf",
+      "source_path": "artifacts/care_study/figures/fig2_care_scale_pareto.pdf",
+      "bytes": 26968,
+      "sha256": "9f1ce09613b5a101757b401a8c9d729a7afe4a3325c4d43bd1b34d3a47f7e434"
+    },
+    {
+      "archive_path": "results/v06_v07_archive/care_study/figures/fig3_quintile_budget_flow.pdf",
+      "source_path": "artifacts/care_study/figures/fig3_quintile_budget_flow.pdf",
+      "bytes": 18527,
+      "sha256": "5dc7c6ac8ae8c22cf1baca52acfb2f8253a4abfa192a521a48d504381b0c3a27"
+    },
+    {
+      "archive_path": "results/v06_v07_archive/ricl_v06_phase0/baseline_replay.json",
+      "source_path": "artifacts/ricl-v06-phase0/baseline_replay.json",
+      "bytes": 63177,
+      "sha256": "e6c4ed1c1900834089dce951c78c26d1c3f2f2579ba7932f1a248328eec8bbab"
+    },
+    {
+      "archive_path": "results/v06_v07_archive/ricl_v06_phase0/model_lock.json",
+      "source_path": "artifacts/ricl-v06-phase0/model_lock.json",
+      "bytes": 868,
+      "sha256": "c32e5c9c770c24fec9b25e154aa156cedd7a6d692d7cad098dbe38cb19fcf590"
+    },
+    {
+      "archive_path": "results/v06_v07_archive/ricl_v06_phase0/slice_audit.json",
+      "source_path": "artifacts/ricl-v06-phase0/slice_audit.json",
+      "bytes": 42000,
+      "sha256": "774b44aaedac26f6795c4c02604a45b1bb83301aecffd1eb2032cdb86da0f89a"
+    },
+    {
+      "archive_path": "results/v06_v07_archive/ricl_v06_phase0/canaries_interrupted_summary.json",
+      "source_path": "artifacts/ricl-v06-canaries/interrupted_summary.json",
+      "bytes": 1610,
+      "sha256": "5e9cb98d6286c75ecda36b27810ffaadf34a3a18bd06e96976d5fdedca9364e4"
+    },
+    {
+      "archive_path": "results/v06_v07_archive/ricl_v06_1/phase1_manifest.json",
+      "source_path": "artifacts/ricl_v06/deepseek-v4_1-flash/phase1_manifest.json",
+      "bytes": 3902,
+      "sha256": "68ce8e287fcfbea60656cc7425dae5931462a50277350b2c21eff1381e219793"
+    },
+    {
+      "archive_path": "results/v06_v07_archive/ricl_v06_1/phase1_summary.json",
+      "source_path": "artifacts/ricl_v06/deepseek-v4_1-flash/phase1/phase1_summary.json",
+      "bytes": 8044,
+      "sha256": "ab970b5723a7449f1e070e5a9d3db2cdf16bb7dcbac57da6867f3cc5fe65c863"
+    },
+    {
+      "archive_path": "results/v06_v07_archive/ricl_v06_1/stage_a_audit.json",
+      "source_path": "artifacts/ricl_v06/deepseek-v4_1-flash/stage_a_audit.json",
+      "bytes": 31977,
+      "sha256": "c8f66a7c3b0d9bb022befc2cdc4f7be966633bfefee472a02822dd6a72975207"
+    },
+    {
+      "archive_path": "results/v06_v07_archive/ricl_v06_1/stage_b_contract_test.json",
+      "source_path": "artifacts/ricl_v06/deepseek-v4_1-flash/stage_b/contract_test.json",
+      "bytes": 14107,
+      "sha256": "9bfc6eade09d0e493c50b3acb4026aedb776eab1a07c6e0a88e7b53018107a19"
+    },
+    {
+      "archive_path": "results/v06_v07_archive/ricl_v06_1/stage_b_final_verdict_summary.json",
+      "source_path": "artifacts/ricl_v06/deepseek-v4_1-flash/stage_b/final_verdict_summary.json",
+      "bytes": 75906,
+      "sha256": "82660f05c6c30bef418214e4c7e424e55973130f4ba5800414739544fd3473fd"
+    },
+    {
+      "archive_path": "results/v06_v07_archive/ricl_v06_1/qwen3_8_smoke5_summary.json",
+      "source_path": "artifacts/ricl_v06/qwen3_8-flash/smoke5/smoke_summary.json",
+      "bytes": 952,
+      "sha256": "1773fe053f0afd2d2e91acc9a225816049c7df2902f66c50571329491dc99d31"
+    },
+    {
+      "archive_path": "results/v06_v07_archive/ricl_v07_precheck/deepseek_smoke6_summary.json",
+      "source_path": "artifacts/ricl_v07_precheck/deepseek-v4_1-flash/smoke6/v07_precheck_summary.json",
+      "bytes": 26002,
+      "sha256": "11d20467b89853b5b1d4338471e7dfbb6cbf4dd4acc119b1ea841a87cdbf918e"
+    },
+    {
+      "archive_path": "results/v06_v07_archive/ricl_v07_precheck/deepseek_smoke6_v2_summary.json",
+      "source_path": "artifacts/ricl_v07_precheck/deepseek-v4_1-flash/smoke6_v2/v07_precheck_summary.json",
+      "bytes": 24208,
+      "sha256": "393519df561109ef7a8daaebaa0ab011eb1264c9ffd7379554cc4cfd4b3f15bf"
+    },
+    {
+      "archive_path": "results/v06_v07_archive/ricl_v07_precheck/deepseek_full_v07_summary.json",
+      "source_path": "artifacts/ricl_v07_precheck/deepseek-v4_1-flash/full_v07_precheck/v07_precheck_summary.json",
+      "bytes": 32143,
+      "sha256": "03aed92346522c9b29c020f0293a2841e181fa80a86bcd8feecdc5bf6f7b745e"
+    },
+    {
+      "archive_path": "results/v06_v07_archive/ricl_v07_precheck/qwen3_8_smoke6_summary.json",
+      "source_path": "artifacts/ricl_v07_precheck/qwen3_8-flash/smoke6/v07_precheck_summary.json",
+      "bytes": 28329,
+      "sha256": "0186b439e0cf2f12b9e4ae7cb44f724aba7617f3132a653123990b10a2e2989b"
+    },
+    {
+      "archive_path": "results/v06_v07_archive/ricl_v07_precheck/qwen3_8_smoke6_v2_summary.json",
+      "source_path": "artifacts/ricl_v07_precheck/qwen3_8-flash/smoke6_v2/v07_precheck_summary.json",
+      "bytes": 28403,
+      "sha256": "04d011d88caebcd44e15f28a0d0b3c25bfe5e0bf4924375e7b17d8279a69abbc"
+    },
+    {
+      "archive_path": "results/v06_v07_archive/ricl_v07_precheck/qwen3_8_full_v07_summary.json",
+      "source_path": "artifacts/ricl_v07_precheck/qwen3_8-flash/full_v07_precheck/v07_precheck_summary.json",
+      "bytes": 32129,
+      "sha256": "a4427f50cb0d1fc8baffab19265682ace91ee45a06a9c3e4718495cd98804cc2"
+    }
+  ],
+  "gitignored_raw_pools": [
+    {
+      "gitignored_path": "artifacts/ricl_v06/deepseek-v4_1-flash/traces.jsonl",
+      "rows": 1104,
+      "bytes": 5783253,
+      "sha256": "c46e5fb7e42787d97d9fc57b8b5d6c77b31c407f83dfedd43eb1dac5af235308"
+    },
+    {
+      "gitignored_path": "artifacts/ricl_v06/qwen3_8-flash/traces.jsonl",
+      "rows": 804,
+      "bytes": 2683459,
+      "sha256": "2491b223bcd75af59ccb47b0139d69e9537934a37088fa51f378f2f134342165"
+    },
+    {
+      "gitignored_path": "artifacts/care_study/pools/deepseek-v4_1-flash-1017/traces.jsonl",
+      "rows": 936,
+      "bytes": 1700677,
+      "sha256": "262d4b0bbce8ea9d2b7beabd4b60b6dfcec5a383812fc8fa1d010bdc98c177f8"
+    },
+    {
+      "gitignored_path": "artifacts/care_study/pools/glm-5_3-flash/traces.jsonl",
+      "rows": 180,
+      "bytes": 379135,
+      "sha256": "9c46856ef26a224b45deb248557958d1ff3782badaf5fe491978a4dd55983992"
+    },
+    {
+      "gitignored_path": "artifacts/care_study/pillar2/glm-5_3-flash/pillar2_32k.jsonl",
+      "rows": 30,
+      "bytes": 18782,
+      "sha256": "591d2030ab18a74744a942a2d754613af952d96fad52f7b0f4c280ee66c4652e"
+    }
+  ]
+}

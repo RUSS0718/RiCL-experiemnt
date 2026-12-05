@@ -1,0 +1,44 @@
+{
+  "n": 5,
+  "correct_count": 4,
+  "init_accuracy": 0.8,
+  "accuracy": 0.8,
+  "net_gain_pp": 0.0,
+  "mean_tokens": 96752.0,
+  "median_tokens": 105227.0,
+  "mean_extra_tokens": 1511.8,
+  "ncg_1k": 0.00827,
+  "net_gain_per_1k_extra": 0.0,
+  "aurc": 0.35667,
+  "e_aurc": 0.31667,
+  "auroc": 0.125,
+  "risk_at_80": 0.25,
+  "r_to_w_count": 0,
+  "r_to_w_rate": 0.0,
+  "w_to_r_count": 0,
+  "had_good_route_count": 4,
+  "good_route_lost": 0,
+  "probe_exec_attempts": 3,
+  "probe_exec_successes": 2,
+  "probe_exec_ok_rate": 0.6667,
+  "median_probe_tokens": 2155.0,
+  "mean_probe_tokens": 2519.7,
+  "by_regime": {
+    "2A": {
+      "n": 3,
+      "init_acc": 1.0,
+      "final_acc": 1.0,
+      "r_to_w": 0,
+      "w_to_r": 0,
+      "mean_tokens": 106168.3
+    },
+    "clean": {
+      "n": 2,
+      "init_acc": 0.5,
+      "final_acc": 0.5,
+      "r_to_w": 0,
+      "w_to_r": 0,
+      "mean_tokens": 82627.5
+    }
+  }
+}

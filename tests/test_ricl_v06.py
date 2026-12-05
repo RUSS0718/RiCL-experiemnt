@@ -475,3 +475,101 @@ def test_stage_b_arms_and_ledger() -> None:
     assert b5_rej["blind_checked"] is True and b5_rej["blind_passed"] is False
     assert b5_rej["ledger"]["checker_tokens"] == 180
 
+
+def test_v07_audit_deconfounding_and_cea() -> None:
+    from ricl_experiment.care_study.datasets import CareProblem
+    from ricl_experiment.ricl_v06.v07_audit import (
+        build_2a_problem_pack,
+        extract_frozen_blind_summary,
+        extract_structured_excerpt,
+        render_cea_evidence_block,
+        run_cea_variant_problem,
+        run_genselect_problem,
+        run_math_src_problem,
+        summarize_cea_sensitivity,
+    )
+
+    # 1. Head + highest-math-density middle + tail keeps late proof equations instead of prefix truncation
+    long_text = ("Intro words. " * 140) + " KEY FORMULA: x^2 + y^2 = 25 and z = 5. " + ("Tail check x=3, y=4 \\boxed{12}.")
+    ex, st = extract_structured_excerpt(long_text, max_chars=400)
+    assert st["truncated"] == 1 and "KEY FORMULA" in ex and "\\boxed{12}" in ex
+
+    # 2. Candidate shuffling breaks majority-first (`c0`) ordering confound deterministically
+    prob = CareProblem("p_v07_001", "p_v07_001", "beyondaime", "h", "test", "Find 3*4.", "12")
+    traces = [
+        {**_trace("10", False, tok=1000), "sample_idx": 0, "response_text": "Claim 2*5=10. \\boxed{10}"},
+        {**_trace("10", False, tok=1000), "sample_idx": 1, "response_text": "Same wrong claim 2*5=10. \\boxed{10}"},
+        {**_trace("10", False, tok=1000), "sample_idx": 2, "response_text": "Also 10. \\boxed{10}"},
+        {**_trace("12", True, tok=1500), "sample_idx": 3, "response_text": "Check: 3*4 = 12, boundary n=3 valid. \\boxed{12}"},
+    ]
+    pack = build_2a_problem_pack(prob, traces, k0=4)
+    assert pack is not None and pack.vote_bucket == "3_1" and pack.is_minright is True
+    assert pack.maj_ans == "10" and len(pack.true_cids) == 1
+
+    # 3. Frozen blind summary + length-bounded Placebo vs Evidence mask + vote/order counterfactuals
+    def _mock_handler(role, mode, prompt, idx):
+        if role == "v07_freeze_summary":
+            assert "votes=" not in prompt
+            cdict = {
+                cid: {
+                    "method": f"Method overview text for {cid} solving the competition problem via algebraic framing.",
+                    "pivotal_math": "Exact product 3 * 4 = 12." if cid in pack.true_cids else "Wrong claim 2 * 5 = 10.",
+                    "boundary_check": "Verified integers 3 and 4 directly." if cid in pack.true_cids else "Fails factor check 3*4.",
+                }
+                for cid in pack.blind_cids
+            }
+            return json.dumps({"candidates": cdict, "divergence_point": "Disagreement on 3*4 vs 2*5."}), 120
+        if role.startswith("cea_"):
+            win = pack.true_cids[0]
+            if "votes=" in prompt and f"{pack.maj_cid} | votes=3/4" in prompt:
+                # Simulate bandwagon flip under majority vote bias
+                verdicts = {c: ("VERIFIED" if c == pack.maj_cid else "REFUTED") for c in pack.blind_cids}
+                return f'Follow maj\nRESULT_JSON:{{"verdicts": {json.dumps(verdicts)}, "best_cid": "{pack.maj_cid}", "flaw_cite": "", "reason": "maj"}}', 80
+            verdicts = {c: ("VERIFIED" if c == win else "REFUTED") for c in pack.blind_cids}
+            return f'Math wins\nRESULT_JSON:{{"verdicts": {json.dumps(verdicts)}, "best_cid": "{win}", "flaw_cite": "2*5 != 3*4", "reason": "math"}}', 80
+        if role.startswith("genselect_"):
+            win = pack.true_cids[0]
+            verdicts = {c: ("VERIFIED" if c == win else "REFUTED") for c in pack.blind_cids}
+            return f'RESULT_JSON:{{"verdicts": {json.dumps(verdicts)}, "best_cid": "{win}", "flaw_cite": "wrong prod", "reason": "ok"}}', 150
+        if role == "src_see":
+            return "1. Check arithmetic product. 2. Check integer inputs.", 60
+        if role == "src_compare":
+            win = pack.true_cids[0]
+            return f'RESULT_JSON:{{"winner": "{win}", "loser_refuted": true, "flaw_cite": "2*5!=12", "reason": "sound"}}', 70
+        raise AssertionError(role)
+
+    port = _MockPort(_mock_handler)
+    frozen = extract_frozen_blind_summary(pack, port)
+    assert frozen["parse_ok"] is True
+
+    txt_base, ord_base, vt_base = render_cea_evidence_block(frozen, pack, "CEA_Base")
+    txt_swap, ord_swap, _ = render_cea_evidence_block(frozen, pack, "CEA_OrderSwap")
+    txt_evid, _, _ = render_cea_evidence_block(frozen, pack, "CEA_EvidenceMask")
+    txt_plac, _, _ = render_cea_evidence_block(frozen, pack, "CEA_PlaceboMask")
+    _, _, vt_maj = render_cea_evidence_block(frozen, pack, "CEA_Vote_MajBoost")
+    _, _, vt_alt = render_cea_evidence_block(frozen, pack, "CEA_Vote_AltBoost")
+
+    assert vt_base is None and "votes=" not in txt_base and len(txt_swap) == len(txt_base)
+    assert ord_swap == list(reversed(ord_base))
+    assert vt_maj[pack.maj_cid] == 3 and vt_alt[pack.true_cids[0]] == 3
+    assert len(txt_plac) <= len(txt_evid) < len(txt_base)
+    assert "Exact product 3 * 4 = 12." in txt_plac and "Exact product 3 * 4 = 12." not in txt_evid
+    assert "Disagreement on 3*4 vs 2*5." not in txt_evid
+
+    r_base = run_cea_variant_problem("CEA_Base", pack, frozen, port)
+    r_maj = run_cea_variant_problem("CEA_Vote_MajBoost", pack, frozen, port)
+    assert r_base["w_to_r"] is True and r_maj["final_correct"] is False
+    assert r_base["eldgr_w_to_r"] is True
+    sens = summarize_cea_sensitivity([r_base], [r_maj], name="MajBoost vs Base")
+    assert sens["cid_flips"] == 1 and sens["flip_rate"] == 1.0
+
+    r_gs = run_genselect_problem(pack, port, mode="fast")
+    r_src = run_math_src_problem(pack, frozen, port)
+    assert r_gs["w_to_r"] is True and r_src["w_to_r"] is True
+
+    # 4. Unparseable Math_SRC output must fall back to majority-vote candidate rather than blind_cids[0]
+    bad_src_port = _MockPort(lambda role, *a: ("1. check", 20) if role == "src_see" else ("truncated no json", 40))
+    r_src_bad = run_math_src_problem(pack, frozen, bad_src_port)
+    assert r_src_bad["parse_ok"] is False and r_src_bad["final_answer"] == pack.maj_ans
+
+

@@ -1,0 +1,42 @@
+{
+  "checked_at_local": "2026-12-05 Asia/Shanghai",
+  "qwen3_14b": {
+    "http": 400,
+    "model": "Qwen/Qwen3-14B",
+    "error_code": "MODEL_NOT_AVAILABLE",
+    "catalog_matches": 0,
+    "catalog_statuses": [
+      200,
+      200,
+      200
+    ]
+  },
+  "locked_primary": [
+    {
+      "total_tokens": 9,
+      "http": 200,
+      "model": "deepseek-v4.1-flash",
+      "input_tokens": 7,
+      "output_tokens": 2
+    },
+    {
+      "total_tokens": 29,
+      "http": 200,
+      "model": "qwen3.8-flash",
+      "input_tokens": 28,
+      "output_tokens": 1
+    }
+  ],
+  "robustness": {
+    "total_tokens": 18,
+    "http": 200,
+    "model": "glm-5.3-flash",
+    "input_tokens": 15,
+    "output_tokens": 3
+  },
+  "old_deepseek_alias": {
+    "http": 503,
+    "model": "deepseek-v4.1flash",
+    "error_code": "model_not_found"
+  }
+}

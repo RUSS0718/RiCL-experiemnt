@@ -5,12 +5,18 @@ from __future__ import annotations
 import json
 
 from ricl_experiment.ricl_v06 import (
+    VERDICT_REFUTED,
+    VERDICT_UNKNOWN,
+    VERDICT_VERIFIED,
     V06CallRecord,
     V06Config,
     audit_v06_script,
+    extract_code_from_response,
+    parse_three_valued_verdict,
     run_v06_sandbox,
     sanitize_witness_payload,
     solve_problem_v06,
+    summarize_initial_pool,
 )
 from ricl_experiment.ricl_v06.metrics import evaluate_phase1_gates, evaluate_v06_records
 
@@ -81,7 +87,7 @@ def test_2a_direct_arbitration_and_allfail_escalation() -> None:
             return (
                 "```python\nimport json\n"
                 "exact = 3 * 4\n"
-                "verdicts = {cid: (str(val) == str(exact)) for cid, val in CANDIDATES.items()}\n"
+                "verdicts = {cid: ('VERIFIED' if str(val) == str(exact) else 'REFUTED') for cid, val in CANDIDATES.items()}\n"
                 "print('RESULT_JSON:' + json.dumps({'verdicts': verdicts, 'computed_value': exact, 'witness': {'exact': exact}}))\n"
                 "```",
                 200,
@@ -97,6 +103,7 @@ def test_2a_direct_arbitration_and_allfail_escalation() -> None:
     res = solve_problem_v06("p_2a", "Compute 3 * 4.", "12", traces, port)
     assert res["regime"] == "2A"
     assert res["action"] == "2a_direct_arbitration"
+    assert res["verdict"] == VERDICT_VERIFIED
     assert res["final_answer"] == "12" and res["final_correct"] is True
     assert res["w_to_r"] is True
     assert all(c["role"] != "resolve_32k" for c in port.calls)  # 0 re-solve
@@ -109,7 +116,7 @@ def test_2a_direct_arbitration_and_allfail_escalation() -> None:
             return (
                 "```python\nimport json\n"
                 "exact = sum(range(1, 5))\n"
-                "verdicts = {'c0': False, 'c1': True}\n"
+                "verdicts = {'c0': 'REFUTED', 'c1': 'VERIFIED'}\n"
                 "print('RESULT_JSON:' + json.dumps({'verdicts': verdicts, 'computed_value': exact, 'witness': {'claimed': exact}}))\n"
                 "```",
                 180,
@@ -130,7 +137,7 @@ def test_2a_direct_arbitration_and_allfail_escalation() -> None:
             return (
                 "```python\nimport json\n"
                 "exact = 3 * 4\n"
-                "verdicts = {cid: False for cid in CANDIDATES}\n"
+                "verdicts = {cid: 'REFUTED' for cid in CANDIDATES}\n"
                 "print('RESULT_JSON:' + json.dumps({'verdicts': verdicts, 'witness': {'exact': exact}}))\n"
                 "```",
                 200,
@@ -273,3 +280,198 @@ def test_all_prompts_format_and_ablation_modes(monkeypatch) -> None:
         return ("```python\nimport json\nexact = sum(range(1, 5))\nprint('RESULT_JSON:' + json.dumps({'found': False, 'witness': None}))\n```", 150)
     res_nogate = solve_problem_v06("p_clean", "Find x", "42", clean_traces, _MockPort(h_nogate), config=V06Config(abl_no_gate=True))
     assert res_nogate["action"] == "2b_retain_no_witness" and called == ["probe_2b_search"]
+
+
+def test_stage_a_engineering_and_audit_fixes() -> None:
+    from ricl_experiment.care_study.datasets import CareProblem
+    from ricl_experiment.ricl_v06.baselines import (
+        evaluate_budget_matched_resample,
+        evaluate_care_scale_baselines,
+        evaluate_sc_from_pool,
+    )
+    from ricl_experiment.ricl_v06.prompts import EMPTY_CODE_RETRY_PROMPT
+
+    assert "original_prompt" in EMPTY_CODE_RETRY_PROMPT
+
+    # 1. Unclosed code-block extraction + single empty_code retry
+    unclosed = "```python\nimport math\nx = math.factorial(4)\nprint(x)"
+    assert "math.factorial(4)" in extract_code_from_response(unclosed)
+
+    calls_seen = []
+
+    def handler_empty_retry(role, mode, prompt, idx):
+        calls_seen.append(role)
+        if role == "probe_2a":
+            return "Here is my prose without a code block.", 120
+        if role == "probe_2a_fix":
+            return (
+                "```python\nimport json\n"
+                "val = sum(3 for _ in range(4))\n"
+                "verdicts = {'c0': 'REFUTED', 'c1': 'VERIFIED'}\n"
+                "print('RESULT_JSON:' + json.dumps({'verdicts': verdicts, 'computed_value': val, 'witness': {'exact': val}}))\n"
+                "```",
+                140,
+            )
+        if role == "blind_check_refute":
+            return "```python\nassert WITNESS['exact'] == 3 * 4 and str(CANDIDATE) != '12'\n```", 100
+        raise AssertionError(role)
+
+    traces_2a = [_trace("10", False), _trace("10", False), _trace("12", True)]
+    res_retry = solve_problem_v06("p_retry", "Compute 3*4.", "12", traces_2a, _MockPort(handler_empty_retry))
+    assert calls_seen == ["probe_2a", "probe_2a_fix", "blind_check_refute"]
+    assert res_retry["final_answer"] == "12" and res_retry["w_to_r"] is True
+    # No uncalibrated 0.80 / 0.85 boost (gate care_conf for 2/3 vs 1/3 is 0.5 + 0.5*(1/3) = 0.666667)
+    assert res_retry["final_confidence"] < 0.75
+
+    # 2. Three-valued verdicts: forbid UNKNOWN / booleans / missing / partial keys from passing as VERIFIED
+    assert parse_three_valued_verdict("VERIFIED") == VERDICT_VERIFIED
+    assert parse_three_valued_verdict("REFUTED") == VERDICT_REFUTED
+    for raw_v in (True, False, None, "", "unknown", "unable_to_refute", "error"):
+        assert parse_three_valued_verdict(raw_v) == VERDICT_UNKNOWN
+
+    def handler_unknown(role, mode, prompt, idx):
+        if role == "probe_2a":
+            return (
+                "```python\nimport json\n"
+                "x = sum([1, 1])\n"
+                "print('RESULT_JSON:' + json.dumps({'verdicts': {'c0': 'REFUTED', 'c1': True}, 'witness': {'x': x}}))\n"
+                "```",
+                120,
+            )
+        raise AssertionError(f"Should not call blind checker/resolve on UNKNOWN verdict: {role}")
+
+    res_unk = solve_problem_v06("p_unk", "Compute 3*4.", "12", traces_2a, _MockPort(handler_unknown))
+    assert res_unk["verdict"] == VERDICT_UNKNOWN
+    assert res_unk["action"] == "2a_unknown_retain_maj"
+    assert res_unk["final_answer"] == "10"
+
+    # 3. 2C blind-check failure and missing witness must abstain cleanly (no accepting unverified candidate)
+    traces_2c = [_trace(None, False, trunc=True, tok=32000) for _ in range(4)]
+
+    def handler_2c_reject(role, mode, prompt, idx):
+        if role == "probe_2c_algo":
+            return (
+                "```python\nimport json, math\nx = math.factorial(3)\n"
+                "print('RESULT_JSON:' + json.dumps({'answer': '99', 'witness': {'x': x}}))\n```",
+                150,
+            )
+        if role == "blind_check_confirm":
+            return "```python\nassert WITNESS['x'] == int(CANDIDATE)\n```", 100
+        raise AssertionError(role)
+
+    res_2c_rej = solve_problem_v06("p_2c_rej", "Compute 2+2.", "4", traces_2c, _MockPort(handler_2c_reject))
+    assert res_2c_rej["action"] == "2c_algo_blind_rejected_abstain"
+    assert res_2c_rej["verdict"] == VERDICT_REFUTED
+    assert res_2c_rej["final_answer"] is None and res_2c_rej["final_confidence"] == 0.0 and res_2c_rej["witness_used"] is None
+
+    # 4. Unified answer normalization & clustering across SC and summarize_initial_pool
+    prob = CareProblem("p_norm", "p_norm", "omni_math", "diff_7", "test", "Find x", r"\frac{1}{4}")
+    norm_pool = {
+        "p_norm": [
+            _trace(r"\frac14", False, tok=1000),  # stale False on disk must not corrupt unified grading
+            _trace(r"\displaystyle \frac{2}{8}", True, tok=1000),
+            _trace(r"f(x) = \frac{1}{4}", False, tok=1000),
+            _trace(r"\frac14", False, tok=1000),
+        ]
+    }
+    g_norm = summarize_initial_pool(norm_pool["p_norm"], k0=4, problem_id="p_norm", reference_answer=r"\frac{1}{4}")
+    assert g_norm["regime"] == "clean" and g_norm["majority_correct"] is True
+    sc_norm = evaluate_sc_from_pool([prob], norm_pool, k=4, condition="SC_K4")
+    assert sc_norm[0]["final_correct"] is True
+
+    # 5. Strict equal-budget Resample_Matched (no forced overshoot) + zero label leakage in CARE-Scale
+    prob_b = CareProblem("p_b", "p_b", "beyondaime", "h", "test", "Find x", "42")
+    pool_b = {
+        "p_b": [
+            {**_trace("10", False, tok=2000), "sample_idx": 0},
+            {**_trace("10", False, tok=2000), "sample_idx": 1},
+            {**_trace("10", False, tok=2000), "sample_idx": 2},
+            {**_trace("10", False, tok=2000), "sample_idx": 3},
+            {**_trace("42", True, tok=25000), "sample_idx": 4},
+        ]
+    }
+    # Budget allows only +2000 extra tokens (total 10000); 25000 trace must NOT be force-appended!
+    res_matched = evaluate_budget_matched_resample([prob_b], pool_b, {"p_b": 10000}, k0=4)
+    assert res_matched[0]["total_tokens"] == 8000 and res_matched[0]["n_rollouts_used"] == 4
+
+    care_bl = evaluate_care_scale_baselines([prob_b], pool_b, k0=2, k_max=5)
+    naive_r = care_bl["Naive-EarlyStop"][0]
+    care_r = care_bl["CARE-Scale-Fixed"][0]
+    assert naive_r["final_correct"] is False and naive_r["final_answer"] == "10" and naive_r["final_confidence"] == 1.0
+    assert care_r["final_correct"] is False and care_r["final_answer"] == "10" and care_r["final_confidence"] == 1.0
+
+    # 6. Strict Phase 1 gates reject missing baselines, untriggered canaries, or missing 2C slice
+    rec_base = {
+        "problem_id": "p_2b", "regime": "2B", "w_to_r": True, "r_to_w": False,
+        "final_correct": True, "probe_exec_attempts": 1, "probe_exec_successes": 1,
+        "calls": [{"role": "probe_2b_search", "total_tokens": 1200}], "total_tokens": 5000, "extra_tokens": 1200,
+        "initial_majority_correct": False, "final_confidence": 0.6,
+    }
+    gates_incomplete = evaluate_phase1_gates([rec_base], {"p_2b": "2B-Wrong"})
+    assert gates_incomplete["all_gates_green"] is False
+    assert gates_incomplete["gate2_zero_r_to_w"]["passed"] is False
+    assert gates_incomplete["gate3_2a_arbitration"]["passed"] is False
+    assert gates_incomplete["gate4_2b2c_ncg"]["passed_2c"] is False and gates_incomplete["gate4_2b2c_ncg"]["passed"] is False
+
+
+def test_stage_b_arms_and_ledger() -> None:
+    from ricl_experiment.care_study.datasets import CareProblem
+    from ricl_experiment.ricl_v06.stage_b import run_stage_b_arm_problem
+
+    prob = CareProblem("p_sb", "p_sb", "beyondaime", "h", "test", "Compute 3 * 4.", "12")
+    traces_2a = [
+        {**_trace("10", False, tok=1000), "response_text": "Claim 2*5=10.\\boxed{10}"},
+        {**_trace("12", True, tok=4000), "response_text": "Since 3*4=12.\\boxed{12}"},
+        {**_trace("13", False, tok=4000), "response_text": "Claim 13.\\boxed{13}"},
+        {**_trace(None, False, trunc=True, tok=32000), "response_text": ""},
+    ]
+
+    # B0: zero intervention, zero API calls
+    b0 = run_stage_b_arm_problem("B0", prob, traces_2a, _MockPort(lambda *a: ("", 0)), k0=4)
+    assert b0["extra_tokens"] == 0 and b0["final_answer"] == "10" and b0["final_correct"] is False
+
+    # B1_capped: new CoT breaks majority only when valid; length truncation ignored
+    b1_ok = run_stage_b_arm_problem(
+        "B1_capped", prob, traces_2a,
+        _MockPort(lambda role, *a: ("3*4=12. \\boxed{12}", 250)), k0=4,
+    )
+    assert b1_ok["extra_tokens"] == 350 and b1_ok["w_to_r"] is True
+
+    # B2 & B2_summary: ledger bills extraction_tokens + text critic, 3-valued verdict required
+    def handler_b2(role, mode, prompt, idx):
+        if role == "extract_b5_summary":
+            return "- c0 claims 2*5\n- c1 claims 3*4=12", 180
+        return 'Check 3*4=12.\nRESULT_JSON:{"verdicts": {"c0": "REFUTED", "c1": "VERIFIED"}, "reason": "exact"}', 90
+
+    b2s = run_stage_b_arm_problem("B2_summary", prob, traces_2a, _MockPort(handler_b2), k0=4)
+    assert b2s["w_to_r"] is True and b2s["verdict"] == VERDICT_VERIFIED
+    assert b2s["ledger"]["extraction_tokens"] == 280
+    assert b2s["extra_tokens"] == 280 + 190
+
+    # B5 + blind checker rejection must retain initial majority and account checker_tokens
+    def handler_b5(role, mode, prompt, idx):
+        if role == "extract_b5_summary":
+            return "- c0: 10\n- c1: 12", 150
+        if role == "probe_b5":
+            return (
+                "```python\nimport json\nval = sum(3 for _ in range(4))\n"
+                "verdicts = {'c0': 'REFUTED', 'c1': 'VERIFIED'}\n"
+                "print('RESULT_JSON:' + json.dumps({'verdicts': verdicts, 'computed_value': val, 'witness': {'val': val}}))\n"
+                "```",
+                200,
+            )
+        raise AssertionError(role)
+
+    b5_ok = run_stage_b_arm_problem("B5", prob, traces_2a, _MockPort(handler_b5), k0=4)
+    assert b5_ok["w_to_r"] is True and b5_ok["ledger"]["extraction_tokens"] == 250
+    assert b5_ok["extra_tokens"] == 250 + 300
+
+    b5_rej = run_stage_b_arm_problem(
+        "B5", prob, traces_2a, _MockPort(handler_b5), k0=4,
+        blind_client=_MockPort(lambda *a: ("```python\nx = sum(range(3))\nassert x == 999, 'reject'\n```", 80)),
+    )
+    assert b5_rej["action"] == "b5_2a_blind_rejected_retain_maj"
+    assert b5_rej["final_answer"] == "10" and b5_rej["final_correct"] is False
+    assert b5_rej["blind_checked"] is True and b5_rej["blind_passed"] is False
+    assert b5_rej["ledger"]["checker_tokens"] == 180
+

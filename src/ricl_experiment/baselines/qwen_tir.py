@@ -5,6 +5,7 @@ from __future__ import annotations
 from concurrent.futures import ThreadPoolExecutor
 from typing import Any
 
+from ..motivation_v5.grading import are_equivalent, normalize_answer_format
 from ..track1 import evaluate_output, format_boxed_answer
 from .api_client import BaselineChatClient, UsageLedger
 from .tora import TORA_GUIDELINES, run_repl_rollout
@@ -22,18 +23,20 @@ def build_qwen_tir_prompt(problem: str) -> str:
 
 
 def _cluster_equivalent_answers(answers: list[str | None]) -> tuple[list[str], dict[str, str]]:
-    """Group symbolically equivalent answers using the repo's closed-form math equivalence."""
+    """Group symbolically equivalent answers using one unified normalization & equivalence rule."""
     canon_list: list[str] = []
     mapping: dict[str, str] = {}
     for raw in answers:
         if not isinstance(raw, str) or not raw.strip():
             continue
-        clean = raw.strip()
+        raw_clean = raw.strip()
+        clean = normalize_answer_format(raw_clean) or raw_clean
         if clean in mapping:
+            mapping.setdefault(raw_clean, mapping[clean])
             continue
         matched: str | None = None
         for rep in canon_list:
-            if clean == rep:
+            if clean == rep or are_equivalent(clean, rep):
                 matched = rep
                 break
             try:
@@ -45,8 +48,10 @@ def _cluster_equivalent_answers(answers: list[str | None]) -> tuple[list[str], d
         if matched is None:
             canon_list.append(clean)
             mapping[clean] = clean
+            mapping[raw_clean] = clean
         else:
             mapping[clean] = matched
+            mapping[raw_clean] = matched
     return canon_list, mapping
 
 

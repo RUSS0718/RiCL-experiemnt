@@ -12,8 +12,9 @@ from pathlib import Path
 from typing import Any
 
 from ricl_experiment.care_study.datasets import CareProblem, load_care_splits
-from ricl_experiment.care_study.pool_builder import _load_keyed_jsonl
+from ricl_experiment.care_study.pool_builder import _load_keyed_jsonl, normalize_care_answer
 from ricl_experiment.motivation_v4.client import AllKeysExhaustedError
+from ricl_experiment.motivation_v5.grading import is_answer_correct
 from ricl_experiment.ricl_v06 import V06Config, V06ModelClient, solve_problem_v06, summarize_initial_pool
 from ricl_experiment.ricl_v06.baselines import (
     collect_v06_traces,
@@ -154,7 +155,7 @@ def cmd_freeze_phase1(args: argparse.Namespace) -> None:
         trs = pools.get(p.problem_id, [])
         if len(trs) < args.k0:
             continue
-        g = summarize_initial_pool(trs, k0=args.k0)
+        g = summarize_initial_pool(trs, k0=args.k0, problem_id=p.problem_id, reference_answer=p.reference_answer)
         reg = g["regime"]
         maj_ok = g["majority_correct"]
         if reg == "clean":
@@ -162,8 +163,11 @@ def cmd_freeze_phase1(args: argparse.Namespace) -> None:
         elif maj_ok:
             label = "Control"
         elif reg == "2A":
-            # Check whether pool contains a minority correct answer in k0
-            has_right = any(t.get("correct") and not t.get("is_length_truncated") for t in trs[: args.k0])
+            has_right = any(
+                (not (t.get("is_length_truncated") or t.get("finish_reason") == "length"))
+                and is_answer_correct(p.problem_id, normalize_care_answer(t.get("extracted_answer")), p.reference_answer)
+                for t in trs[: args.k0]
+            )
             label = "2A-Wrong" if has_right else "2B-Wrong"
         elif reg == "2B":
             label = "2B-Wrong"

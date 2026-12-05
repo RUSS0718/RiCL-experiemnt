@@ -33,7 +33,7 @@ def simulate_trace_at_cap(trace: dict[str, Any], budget_cap: int) -> dict[str, A
         if reas_tok < budget_cap and resp and out_tok > reas_tok:
             frac = max(0.0, min(1.0, (budget_cap - reas_tok) / max(1, out_tok - reas_tok)))
             prefix = resp[: max(1, int(len(resp) * frac))]
-            ans = extract_final_answer(prefix)
+            ans = normalize_care_answer(extract_final_answer(prefix))
         pid = str(trace.get("problem_id") or "")
         ref = str(trace.get("reference_answer") or "")
         corr = bool(ans and ref and is_answer_correct(pid, ans, ref)) if ref else bool(

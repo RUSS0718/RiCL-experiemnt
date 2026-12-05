@@ -21,8 +21,8 @@ from ricl_experiment.baselines.risc import RISC_VERIFY_PROMPT, parse_yes
 from ricl_experiment.baselines.tora import _split_first_python_block, compose_cumulative_program
 from ricl_experiment.care_study.care_metrics import compute_care_score
 from ricl_experiment.care_study.care_scale import (
-    _run_problem_care_scale_fixed,
-    _run_problem_naive_early_stop,
+    _select_care_scale_fixed_prefix,
+    _select_naive_early_stop_prefix,
 )
 from ricl_experiment.care_study.datasets import CareProblem
 from ricl_experiment.care_study.pool_builder import _load_keyed_jsonl, normalize_care_answer
@@ -157,16 +157,17 @@ def evaluate_budget_matched_resample(
     k0: int = 4,
     condition: str = "Resample_BudgetMatched",
 ) -> list[dict[str, Any]]:
-    """Draw additional CoT traces beyond `k0` while staying within `RiCL_v0.6`'s token budget (or k0+1 min on triggered)."""
+    """Draw additional CoT traces beyond `k0` strictly within `target_tokens_by_pid` budget (no forced overshoot)."""
     rows: list[dict[str, Any]] = []
     for prob in problems:
         pool = pools.get(prob.problem_id, [])
         sub = list(pool[:k0])
-        tok = sum(int(t.get("total_tokens") or 0) for t in sub)
-        budget = int(target_tokens_by_pid.get(prob.problem_id, tok))
+        tok0 = sum(int(t.get("total_tokens") or 0) for t in sub)
+        tok = tok0
+        budget = int(target_tokens_by_pid.get(prob.problem_id, tok0))
         for tr in pool[k0:]:
             tr_tok = int(tr.get("total_tokens") or 0)
-            if tok + tr_tok <= budget or (len(sub) == k0 and budget > tok):
+            if tok + tr_tok <= budget:
                 sub.append(tr)
                 tok += tr_tok
                 if tok >= budget:
@@ -182,6 +183,8 @@ def evaluate_budget_matched_resample(
             "final_correct": corr,
             "final_confidence": float(cs["naive_score"]),
             "care_confidence": float(cs["care_conf"]),
+            "budget_target": budget,
+            "extra_tokens": tok - tok0,
             "total_tokens": tok,
             "n_rollouts_used": len(sub),
         })
@@ -196,24 +199,36 @@ def evaluate_care_scale_baselines(
     k_max: int = 8,
     tau_stop: float = 0.50,
 ) -> dict[str, list[dict[str, Any]]]:
-    """Evaluate Naive-EarlyStop and CARE-Scale-Fixed over frozen `pools` (0 extra API)."""
+    """Evaluate Naive-EarlyStop and CARE-Scale-Fixed over frozen `pools` without ground-truth confidence leakage."""
     naive_rows: list[dict[str, Any]] = []
     care_rows: list[dict[str, Any]] = []
     for prob in problems:
         pool = pools.get(prob.problem_id, [])
         if not pool:
             continue
-        ok_n, tok_n = _run_problem_naive_early_stop(pool, k_min=k0, k_max=min(k_max, len(pool)))
-        ok_c, tok_c = _run_problem_care_scale_fixed(pool, tau_stop=tau_stop, k_0=k0, k_max=min(k_max, len(pool)))
+        used_n = _select_naive_early_stop_prefix(pool, k_min=k0, k_max=min(k_max, len(pool)))
+        cs_n = compute_care_score(used_n, lam=0.5)
+        ans_n = cs_n["majority_answer"]
+        ok_n = bool(ans_n and is_answer_correct(prob.problem_id, ans_n, prob.reference_answer))
+        tok_n = sum(int(t.get("total_tokens") or 0) for t in used_n)
+
+        used_c = _select_care_scale_fixed_prefix(pool, tau_stop=tau_stop, k_0=k0, k_max=min(k_max, len(pool)))
+        cs_c = compute_care_score(used_c, lam=0.5)
+        ans_c = cs_c["majority_answer"]
+        ok_c = bool(ans_c and is_answer_correct(prob.problem_id, ans_c, prob.reference_answer))
+        tok_c = sum(int(t.get("total_tokens") or 0) for t in used_c)
+
         naive_rows.append({
             "problem_id": prob.problem_id, "question_group_id": prob.question_group_id,
-            "condition": "Naive-EarlyStop", "final_answer": "1" if ok_n else None,
-            "final_correct": ok_n, "final_confidence": 0.85 if ok_n else 0.3, "total_tokens": tok_n,
+            "condition": "Naive-EarlyStop", "final_answer": ans_n,
+            "final_correct": ok_n, "final_confidence": float(cs_n["naive_score"]),
+            "total_tokens": tok_n, "n_rollouts_used": len(used_n),
         })
         care_rows.append({
             "problem_id": prob.problem_id, "question_group_id": prob.question_group_id,
-            "condition": "CARE-Scale-Fixed", "final_answer": "1" if ok_c else None,
-            "final_correct": ok_c, "final_confidence": 0.85 if ok_c else 0.0, "total_tokens": tok_c,
+            "condition": "CARE-Scale-Fixed", "final_answer": ans_c,
+            "final_correct": ok_c, "final_confidence": float(cs_c["care_conf"]),
+            "total_tokens": tok_c, "n_rollouts_used": len(used_c),
         })
     return {"Naive-EarlyStop": naive_rows, "CARE-Scale-Fixed": care_rows}
 

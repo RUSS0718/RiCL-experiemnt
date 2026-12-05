@@ -40,10 +40,11 @@ _COMPUTE_NAMES = frozenset({
 })
 
 _CODE_BLOCK_RE = re.compile(r"```(?:python|py)?\s*\n(.*?)```", re.DOTALL | re.IGNORECASE)
+_UNCLOSED_CODE_BLOCK_RE = re.compile(r"```(?:python|py)?\s*\n(.*)$", re.DOTALL | re.IGNORECASE)
 
 
 def extract_code_from_response(text: str | None) -> str:
-    """Extract Python script from JSON payload (`code` key) or fenced ```python``` block."""
+    """Extract Python script from JSON payload (`code` key), closed fence, or truncated unclosed fence."""
     if not text or not str(text).strip():
         return ""
     raw = str(text).strip()
@@ -53,6 +54,14 @@ def extract_code_from_response(text: str | None) -> str:
     blocks = _CODE_BLOCK_RE.findall(raw)
     if blocks:
         return blocks[-1].strip()
+    # Recover code when output stopped inside an unclosed ```python ... block (e.g. token limit).
+    unclosed_matches = list(re.finditer(r"```(?:python|py)?\s*\n", raw, re.IGNORECASE))
+    if unclosed_matches:
+        tail = raw[unclosed_matches[-1].end() :]
+        m_tail = _UNCLOSED_CODE_BLOCK_RE.search(raw[unclosed_matches[-1].start() :])
+        cand = (m_tail.group(1) if m_tail else tail).strip()
+        if cand:
+            return cand
     if raw.startswith(("import ", "from ", "def ", "assert ", "for ", "x =", "n =")):
         return raw
     return ""

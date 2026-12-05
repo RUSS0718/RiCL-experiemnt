@@ -13,8 +13,12 @@ CANDIDATES is pre-defined in the execution preamble as a Python dict mapping can
 
 Requirements:
 1. Derive/compute exact truth directly from the problem constraints (SymPy exact algebra/solve, DP/recurrence, small-n exhaustive search with N<=8, or modular arithmetic — keep runtime well under 3s). NEVER guess unverified closed-form formulas from memory.
-2. Compare EVERY candidate in `CANDIDATES` against your verified computation (`sympy.parsing.sympy_parser.parse_expr` or clean string/rational normalization; NEVER `eval()`). Set `verdicts[cid] = False` ONLY when strictly falsified by verified computation/counterexample, otherwise `True`. Do NOT fall back to `True` on a failing expression parse while marking another candidate `False` against an unverified heuristic.
-3. Whenever you set `verdicts[cid] = False` for ANY candidate (especially if all candidates fail), populate `"witness"` with a concrete JSON-serializable proof/counterexample (numbers/dicts/lists ONLY, NO prose) sufficient for an independent checker to verify from the problem statement alone.
+2. Compare EVERY candidate in `CANDIDATES` against your verified computation (`sympy.parsing.sympy_parser.parse_expr` or clean string/rational normalization; NEVER `eval()`). Set `verdicts[cid]` to one of THREE exact strings ONLY:
+   - `"VERIFIED"`: your computation directly proved `CANDIDATES[cid]` matches exact problem truth;
+   - `"REFUTED"`: your computation strictly falsified `CANDIDATES[cid]` with exact discrepancy or counterexample;
+   - `"UNKNOWN"`: you could not parse `CANDIDATES[cid]`, timed out, or could not decide rigorously.
+   NEVER mark an unparsed or non-refuted candidate `"VERIFIED"` — any uncertainty MUST be `"UNKNOWN"`.
+3. Whenever you set `verdicts[cid] = "REFUTED"` for ANY candidate (especially if none are verified), populate `"witness"` with a concrete JSON-serializable proof/counterexample (numbers/dicts/lists ONLY, NO prose) sufficient for an independent checker to verify from the problem statement alone.
 4. End the script by printing one single line:
    `print("RESULT_JSON:" + json.dumps({{"verdicts": verdicts, "computed_value": computed_val, "witness": witness}}))`
 
@@ -118,6 +122,15 @@ Execution Error:
 {error}
 
 Output ONLY the fixed ```python ... ``` block."""
+
+
+EMPTY_CODE_RETRY_PROMPT = """Your previous response failed because no executable ```python ... ``` script was extracted (`empty_code`, likely due to prose or truncation).
+Write ONLY one concise, complete, self-contained ```python ... ``` script (<= 55 lines, brief comments only, ZERO prose outside code) using ONLY stdlib (`math`, `fractions`, `itertools`, `collections`, `json`, `re`) or `sympy` (NEVER `eval`, `exec`, `open`, `os`, `sys`, `random`, `numpy`, or `scipy`) that directly satisfies the original request below.
+
+Original Request:
+{original_prompt}
+
+Output ONLY the ```python ... ``` block."""
 
 
 GROUNDED_RESOLVE_PROMPT = """Solve the following math problem step by step and put your exact final answer inside \\boxed{{...}}.

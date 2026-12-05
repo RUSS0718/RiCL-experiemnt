@@ -197,26 +197,42 @@ def evaluate_phase1_gates(
     resample_records: Sequence[Mapping[str, Any]] = (),
     cross_risc_records: Sequence[Mapping[str, Any]] = (),
     canaries: tuple[str, ...] = ("beyondaime__011", "omnimath__test_03687"),
+    require_canary_triggered: bool = True,
 ) -> dict[str, Any]:
-    """Evaluate the 4 Phase 1 Go/No-Go gates from docs/PLAN_RICL_v0.6.md."""
+    """Evaluate strict Phase 1 Go/No-Go gates forbidding missing baselines, untriggered controls/canaries, or mixed 2B/2C."""
     overall = evaluate_v06_records(v06_records)
     by_pid = {str(r["problem_id"]): r for r in v06_records}
 
     ctrl_recs = [r for r in v06_records if slice_buckets.get(str(r["problem_id"])) == "Control"]
     s2a_recs = [r for r in v06_records if slice_buckets.get(str(r["problem_id"])) == "2A-Wrong"]
-    s2b2c_recs = [
-        r for r in v06_records if slice_buckets.get(str(r["problem_id"])) in ("2B-Wrong", "2C-Deadlock")
-    ]
+    s2b_recs = [r for r in v06_records if slice_buckets.get(str(r["problem_id"])) == "2B-Wrong"]
+    s2c_recs = [r for r in v06_records if slice_buckets.get(str(r["problem_id"])) == "2C-Deadlock"]
 
-    exec_ok_rate = overall.get("probe_exec_ok_rate") or 0.0
-    med_probe_tok = overall.get("median_probe_tokens") or 0.0
-    gate1 = (exec_ok_rate >= 0.85) and (med_probe_tok <= 3000.0)
+    exec_attempts = int(overall.get("probe_exec_attempts") or 0)
+    exec_ok_rate = float(overall.get("probe_exec_ok_rate") or 0.0)
+    med_probe_tok = float(overall.get("median_probe_tokens") or 0.0)
+    gate1 = (exec_attempts > 0) and (exec_ok_rate >= 0.85) and (0.0 < med_probe_tok <= 3000.0)
 
+    def _triggered(rec: Mapping[str, Any]) -> bool:
+        return (str(rec.get("regime")) != "clean") and (int(rec.get("probe_exec_attempts") or 0) > 0)
+
+    ctrl_triggered = sum(1 for r in ctrl_recs if _triggered(r))
     ctrl_r2w = sum(1 for r in ctrl_recs if r.get("r_to_w"))
+    canary_present = {cid: (cid in by_pid) for cid in canaries}
+    canary_triggered = {cid: (_triggered(by_pid[cid]) if cid in by_pid else False) for cid in canaries}
     canary_r2w = {
-        cid: bool(by_pid[cid].get("r_to_w")) if cid in by_pid else None for cid in canaries
+        cid: (bool(by_pid[cid].get("r_to_w")) if cid in by_pid else None) for cid in canaries
     }
-    gate2 = (len(ctrl_recs) > 0) and (ctrl_r2w == 0) and not any(v is True for v in canary_r2w.values())
+    canaries_ok = all(canary_present.values()) and (
+        not require_canary_triggered or all(canary_triggered.values())
+    )
+    gate2 = (
+        (len(ctrl_recs) > 0)
+        and (ctrl_triggered == len(ctrl_recs))
+        and (ctrl_r2w == 0)
+        and canaries_ok
+        and not any(v is True for v in canary_r2w.values())
+    )
 
     s2a_ids = {str(r["problem_id"]) for r in s2a_recs}
     res_2a = [r for r in resample_records if str(r["problem_id"]) in s2a_ids]
@@ -224,39 +240,64 @@ def evaluate_phase1_gates(
     vs_res = compare_paired_v06(s2a_recs, res_2a) if res_2a else {"n_shared": 0}
     vs_cr = compare_paired_v06(s2a_recs, cr_2a) if cr_2a else {"n_shared": 0}
     acc_2a = sum(1 for r in s2a_recs if r.get("final_correct")) / max(1, len(s2a_recs))
+    has_full_res = bool(res_2a) and int(vs_res.get("n_shared", 0)) == len(s2a_recs)
+    has_full_cr = bool(cr_2a) and int(vs_cr.get("n_shared", 0)) == len(s2a_recs)
     gate3 = (
         len(s2a_recs) > 0
-        and (not res_2a or float(vs_res.get("diff_pp", 0.0)) > 0.0)
-        and (not cr_2a or float(vs_cr.get("diff_pp", 0.0)) > 0.0)
+        and has_full_res
+        and has_full_cr
+        and float(vs_res.get("diff_pp", 0.0)) > 0.0
+        and float(vs_cr.get("diff_pp", 0.0)) > 0.0
     )
 
-    conv_2b2c = sum(1 for r in s2b2c_recs if r.get("w_to_r")) - sum(1 for r in s2b2c_recs if r.get("r_to_w"))
-    overall_ncg = overall.get("net_gain_per_1k_extra", 0.0)
-    gate4 = (conv_2b2c > 0) and (overall.get("net_gain_pp", 0.0) > 0.0) and (overall_ncg > 0.0)
+    conv_2b = sum(1 for r in s2b_recs if r.get("w_to_r")) - sum(1 for r in s2b_recs if r.get("r_to_w"))
+    conv_2c = sum(1 for r in s2c_recs if r.get("w_to_r")) - sum(1 for r in s2c_recs if r.get("r_to_w"))
+    conv_2b2c = conv_2b + conv_2c
+    overall_ncg = float(overall.get("net_gain_per_1k_extra", 0.0))
+    gate4_2b_ok = len(s2b_recs) > 0 and conv_2b > 0
+    gate4_2c_ok = len(s2c_recs) > 0 and conv_2c > 0
+    gate4 = (
+        gate4_2b_ok
+        and gate4_2c_ok
+        and (float(overall.get("net_gain_pp", 0.0)) > 0.0)
+        and (overall_ncg > 0.0)
+    )
 
     return {
         "all_gates_green": bool(gate1 and gate2 and gate3 and gate4),
         "gate1_probe_exec": {
             "passed": gate1,
+            "exec_attempts": exec_attempts,
             "exec_ok_rate": exec_ok_rate,
             "median_probe_tokens": med_probe_tok,
         },
         "gate2_zero_r_to_w": {
             "passed": gate2,
             "n_controls": len(ctrl_recs),
+            "ctrl_triggered_count": ctrl_triggered,
             "control_r_to_w": ctrl_r2w,
+            "canary_present": canary_present,
+            "canary_triggered": canary_triggered,
             "canary_r_to_w": canary_r2w,
         },
         "gate3_2a_arbitration": {
             "passed": gate3,
             "n_2a_wrong": len(s2a_recs),
+            "has_full_resample_baseline": has_full_res,
+            "has_full_cross_risc_baseline": has_full_cr,
             "acc_2a": round(acc_2a, 4),
             "vs_resample": vs_res,
             "vs_cross_risc": vs_cr,
         },
         "gate4_2b2c_ncg": {
             "passed": gate4,
-            "n_2b_2c": len(s2b2c_recs),
+            "n_2b": len(s2b_recs),
+            "net_conversions_2b": conv_2b,
+            "passed_2b": gate4_2b_ok,
+            "n_2c": len(s2c_recs),
+            "net_conversions_2c": conv_2c,
+            "passed_2c": gate4_2c_ok,
+            "n_2b_2c": len(s2b_recs) + len(s2c_recs),
             "net_conversions_2b2c": conv_2b2c,
             "overall_net_gain_pp": overall.get("net_gain_pp"),
             "overall_net_gain_per_1k_extra": overall_ncg,

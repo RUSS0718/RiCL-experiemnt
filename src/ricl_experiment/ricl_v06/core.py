@@ -18,6 +18,7 @@ from .clients import V06CallRecord
 from .prompts import (
     BLIND_CHECKER_CONFIRM_PROMPT,
     BLIND_CHECKER_REFUTE_PROMPT,
+    EMPTY_CODE_RETRY_PROMPT,
     FIX_TRACEBACK_PROMPT,
     GROUNDED_RESOLVE_PROMPT,
     PROBE_2A_PROMPT,
@@ -28,10 +29,26 @@ from .prompts import (
 )
 from .sandbox import extract_code_from_response, run_v06_sandbox
 
+VERDICT_VERIFIED = "VERIFIED"
+VERDICT_REFUTED = "REFUTED"
+VERDICT_UNKNOWN = "UNKNOWN"
+
 _STRIP_WITNESS_KEYS = frozenset({
     "found", "refuted", "covers_all", "verdict", "is_valid", "pass", "passed",
     "explanation", "reason", "reasoning", "analysis", "message", "summary",
 })
+
+
+def parse_three_valued_verdict(raw: Any) -> str:
+    """Strictly parse 3-valued verdict; missing, invalid, or boolean defaults to UNKNOWN."""
+    if not isinstance(raw, str):
+        return VERDICT_UNKNOWN
+    norm = raw.strip().upper()
+    if norm == VERDICT_VERIFIED:
+        return VERDICT_VERIFIED
+    if norm == VERDICT_REFUTED:
+        return VERDICT_REFUTED
+    return VERDICT_UNKNOWN
 
 
 class CompletionPort(Protocol):
@@ -77,7 +94,14 @@ def sanitize_witness_payload(raw_obj: Any) -> dict[str, Any] | None:
     return cleaned or None
 
 
-def summarize_initial_pool(traces: list[dict[str, Any]], *, k0: int = 4, lam: float = 0.5) -> dict[str, Any]:
+def summarize_initial_pool(
+    traces: list[dict[str, Any]],
+    *,
+    k0: int = 4,
+    lam: float = 0.5,
+    problem_id: str | None = None,
+    reference_answer: str | None = None,
+) -> dict[str, Any]:
     """Compute canonical answer clusters and pure statistical gate features on initial `k0` rollouts."""
     sub = list(traces[:k0])
     k_total = len(sub)
@@ -96,7 +120,13 @@ def summarize_initial_pool(traces: list[dict[str, Any]], *, k0: int = 4, lam: fl
         if isinstance(ans, str) and ans.strip() and not is_trunc:
             can = canon_map.get(ans.strip(), ans.strip())
             canon_votes[can] += 1
-            canon_corr[can] = canon_corr.get(can, False) or bool(t.get("correct"))
+            if can not in canon_corr:
+                if reference_answer is not None:
+                    canon_corr[can] = bool(is_answer_correct(problem_id or "", can, reference_answer))
+                else:
+                    canon_corr[can] = bool(t.get("correct"))
+            elif reference_answer is None:
+                canon_corr[can] = canon_corr[can] or bool(t.get("correct"))
         elif is_trunc:
             m_trunc += 1
         else:
@@ -173,12 +203,16 @@ def _run_script_with_fix(
         preamble=preamble,
     )
     err_str = str(exec_res.get("error") or "")
-    non_fixable = err_str.startswith(("AssertionError", "timeout_", "empty_code"))
-    if not exec_res["exec_ok"] and code and max_fix > 0 and not non_fixable:
-        fix_prompt = FIX_TRACEBACK_PROMPT.format(
-            problem=problem.strip(),
-            code=code,
-            error=exec_res.get("error") or exec_res.get("stderr") or "execution failed",
+    non_fixable = err_str.startswith(("AssertionError", "timeout_"))
+    if not exec_res["exec_ok"] and max_fix > 0 and not non_fixable:
+        fix_prompt = (
+            FIX_TRACEBACK_PROMPT.format(
+                problem=problem.strip(),
+                code=code,
+                error=exec_res.get("error") or exec_res.get("stderr") or "execution failed",
+            )
+            if code
+            else EMPTY_CODE_RETRY_PROMPT.format(original_prompt=prompt.strip())
         )
         fix_text, fix_rec = client.complete(
             [{"role": "user", "content": fix_prompt}],
@@ -269,7 +303,13 @@ def solve_problem_v06(
     config: V06Config = V06Config(),
 ) -> dict[str, Any]:
     """Run complete RiCL-v0.6 gating, asymmetric falsification, blind checking, and 32k re-solve."""
-    gate = summarize_initial_pool(initial_traces, k0=config.k0, lam=config.lam)
+    gate = summarize_initial_pool(
+        initial_traces,
+        k0=config.k0,
+        lam=config.lam,
+        problem_id=problem_id,
+        reference_answer=reference_answer,
+    )
     regime = gate["regime"]
     maj_ans = gate["majority_answer"]
     maj_corr = gate["majority_correct"]
@@ -288,7 +328,9 @@ def solve_problem_v06(
     blind_checked = False
     blind_passed = False
     witness_used: dict[str, Any] | None = None
-    final_conf = gate["care_conf"]
+    final_conf = float(gate["care_conf"])
+    overall_verdict = VERDICT_UNKNOWN
+    cand_verdicts: dict[str, str] = {}
 
     def _log_exec(exec_role: str, res: dict[str, Any], *, is_blind: bool = False) -> None:
         nonlocal probe_exec_attempts, probe_exec_successes
@@ -378,7 +420,7 @@ def solve_problem_v06(
         extra_tokens += tok_res
         if ans_new:
             final_ans = ans_new
-            final_conf = 0.85
+            final_conf = float(gate["care_conf"])
             action = "2b_resolved"
         else:
             action = "2b_resolve_truncated_retain"
@@ -413,21 +455,38 @@ def solve_problem_v06(
         _log_exec("probe_2a", res_2a)
 
         rj = res_2a.get("result_json") or {}
-        verdicts = rj.get("verdicts") if (res_2a.get("exec_ok") and isinstance(rj, dict)) else None
-        if isinstance(verdicts, dict) and all(cid in verdicts for cid in cmap):
-            passing = [cmap[cid] for cid in cmap if bool(verdicts.get(cid))]
-            if 1 <= len(passing) < len(candidates):
-                survivor = max(passing, key=lambda a: (vote_counts.get(a, 0), a == maj_ans))
-                if config.abl_no_blind_checker or maj_ans is None or maj_ans in passing or survivor == maj_ans:
-                    # Majority preserved or blind checker ablated: 0-re-solve arbitration
+        raw_verdicts = rj.get("verdicts") if (res_2a.get("exec_ok") and isinstance(rj, dict)) else None
+        if not (res_2a.get("exec_ok") and isinstance(raw_verdicts, dict)):
+            cand_verdicts = {cid: VERDICT_UNKNOWN for cid in cmap}
+            overall_verdict = VERDICT_UNKNOWN
+            action = "2a_exec_fail_fallback"
+        else:
+            cand_verdicts = {cid: parse_three_valued_verdict(raw_verdicts.get(cid)) for cid in cmap}
+            verdict_by_ans = {cmap[cid]: cand_verdicts[cid] for cid in cmap}
+            verified = [cmap[cid] for cid in cmap if cand_verdicts[cid] == VERDICT_VERIFIED]
+            refuted = [cmap[cid] for cid in cmap if cand_verdicts[cid] == VERDICT_REFUTED]
+
+            if 1 <= len(verified) < len(candidates):
+                survivor = max(verified, key=lambda a: (vote_counts.get(a, 0), a == maj_ans))
+                if maj_ans is None or maj_ans in verified or survivor == maj_ans:
                     final_ans = survivor
                     action = "2a_direct_arbitration"
-                    final_conf = min(0.95, max(gate["care_conf"], 0.80))
+                    final_conf = float(gate["care_conf"])
+                    overall_verdict = VERDICT_VERIFIED
+                elif verdict_by_ans.get(maj_ans) != VERDICT_REFUTED:
+                    # Majority was UNKNOWN rather than explicitly REFUTED: forbid unverified override.
+                    action = "2a_maj_unverified_retain_maj"
+                    overall_verdict = VERDICT_UNKNOWN
+                elif config.abl_no_blind_checker:
+                    final_ans = survivor
+                    action = "2a_direct_arbitration"
+                    final_conf = float(gate["care_conf"])
+                    overall_verdict = VERDICT_VERIFIED
                 else:
-                    # Switching away from maj_ans requires witness verification via Blind Checker (0 re-solve)
                     w2a = sanitize_witness_payload(rj)
                     if w2a is None:
                         action = "2a_no_witness_retain_maj"
+                        overall_verdict = VERDICT_UNKNOWN
                     else:
                         blind_checked = True
                         passed, chk_res, c_chk, tok_chk = _run_blind_checker(
@@ -448,10 +507,13 @@ def solve_problem_v06(
                             witness_used = w2a
                             final_ans = survivor
                             action = "2a_direct_arbitration"
-                            final_conf = min(0.95, max(gate["care_conf"], 0.85))
+                            final_conf = float(gate["care_conf"])
+                            overall_verdict = VERDICT_VERIFIED
                         else:
                             action = "2a_blind_rejected_retain_maj"
-            elif len(passing) == 0:
+                            overall_verdict = VERDICT_UNKNOWN
+            elif len(verified) == 0 and len(refuted) == len(candidates) and candidates:
+                overall_verdict = VERDICT_REFUTED
                 if not config.abl_no_2a_escalation and maj_ans is not None:
                     pre_w = sanitize_witness_payload(rj)
                     _run_2b_breakout(maj_ans, pre_witness=pre_w)
@@ -459,14 +521,18 @@ def solve_problem_v06(
                         action = f"2a_allfail_{action}"
                 else:
                     action = "2a_allfail_fallback"
+            elif len(verified) == 0:
+                # Non-refuted candidates are UNKNOWN; never treat parse failure or UNKNOWN as VERIFIED.
+                overall_verdict = VERDICT_UNKNOWN
+                action = "2a_unknown_retain_maj"
             else:
+                overall_verdict = VERDICT_UNKNOWN
                 action = "2a_indiscriminate_fallback"
-        else:
-            action = "2a_exec_fail_fallback"
 
     elif regime == "2B":
         if maj_ans is not None:
             _run_2b_breakout(maj_ans)
+            overall_verdict = VERDICT_REFUTED if blind_passed else VERDICT_UNKNOWN
         else:
             action = "2b_no_majority"
 
@@ -500,10 +566,16 @@ def solve_problem_v06(
             cand_ans = normalize_care_answer(cand_raw)
             witness_2c = sanitize_witness_payload(rj) if isinstance(rj, dict) else None
             if cand_ans:
-                if config.abl_no_blind_checker or witness_2c is None:
+                if config.abl_no_blind_checker:
                     final_ans = cand_ans
-                    final_conf = 0.70 if witness_2c else 0.55
+                    final_conf = float(gate["care_conf"])
                     action = "2c_algo_unverified"
+                    overall_verdict = VERDICT_UNKNOWN
+                elif witness_2c is None:
+                    final_ans = None
+                    final_conf = 0.0
+                    action = "2c_algo_no_witness_abstain"
+                    overall_verdict = VERDICT_UNKNOWN
                 else:
                     blind_checked = True
                     passed, chk_res, c_chk, tok_chk = _run_blind_checker(
@@ -520,12 +592,23 @@ def solve_problem_v06(
                     extra_tokens += tok_chk
                     _log_exec("blind_check_confirm", chk_res, is_blind=True)
                     blind_passed = passed
-                    witness_used = witness_2c
-                    final_ans = cand_ans
-                    final_conf = 0.85 if passed else 0.50
-                    action = "2c_algo_blind_verified" if passed else "2c_algo_blind_unconfirmed"
+                    if passed:
+                        witness_used = witness_2c
+                        final_ans = cand_ans
+                        final_conf = float(gate["care_conf"])
+                        action = "2c_algo_blind_verified"
+                        overall_verdict = VERDICT_VERIFIED
+                    else:
+                        witness_used = None
+                        final_ans = None
+                        final_conf = 0.0
+                        action = "2c_algo_blind_rejected_abstain"
+                        overall_verdict = VERDICT_REFUTED
             else:
+                final_ans = None
+                final_conf = 0.0
                 action = "2c_algo_failed"
+                overall_verdict = VERDICT_UNKNOWN
 
     final_correct = bool(final_ans and is_answer_correct(problem_id, final_ans, reference_answer))
     r_to_w = bool(maj_corr and not final_correct)
@@ -536,6 +619,8 @@ def solve_problem_v06(
         "problem_id": problem_id,
         "regime": regime,
         "action": action,
+        "verdict": overall_verdict,
+        "cand_verdicts": cand_verdicts,
         "initial_majority_answer": maj_ans,
         "initial_majority_correct": maj_corr,
         "final_answer": final_ans,

@@ -17,13 +17,14 @@ def _run_problem_fixed_sc(pool: list[dict[str, Any]], k: int) -> tuple[bool, int
     return bool(cs["majority_answer"] is not None and cs["majority_correct"]), tok
 
 
-def _run_problem_naive_early_stop(
+def _select_naive_early_stop_prefix(
     pool: list[dict[str, Any]],
     *,
     tau_naive: float = 0.85,
     k_min: int = 2,
     k_max: int = 16,
-) -> tuple[bool, int]:
+) -> list[dict[str, Any]]:
+    """Return stopped trace prefix under Naive Early-Stop policy."""
     used: list[dict[str, Any]] = []
     for idx, tr in enumerate(pool[:k_max], start=1):
         used.append(tr)
@@ -31,6 +32,17 @@ def _run_problem_naive_early_stop(
             cs = compute_care_score(used, lam=0.5)
             if cs["k_valid"] >= 1 and cs["naive_score"] >= tau_naive:
                 break
+    return used
+
+
+def _run_problem_naive_early_stop(
+    pool: list[dict[str, Any]],
+    *,
+    tau_naive: float = 0.85,
+    k_min: int = 2,
+    k_max: int = 16,
+) -> tuple[bool, int]:
+    used = _select_naive_early_stop_prefix(pool, tau_naive=tau_naive, k_min=k_min, k_max=k_max)
     cs = compute_care_score(used, lam=0.5)
     tok = sum(int(t.get("total_tokens", 0)) for t in used)
     return bool(cs["majority_answer"] is not None and cs["majority_correct"]), tok
@@ -87,6 +99,26 @@ def _run_problem_cisc_adaptive(
     return bool(cs["majority_answer"] is not None and cs["majority_correct"]), tok
 
 
+def _select_care_scale_fixed_prefix(
+    pool: list[dict[str, Any]],
+    *,
+    tau_stop: float = 0.5,
+    k_0: int = 2,
+    k_max: int = 16,
+) -> list[dict[str, Any]]:
+    """Return stopped trace prefix under CARE-Scale Gate 1 + Gate 2 policy."""
+    used: list[dict[str, Any]] = []
+    for idx, tr in enumerate(pool[:k_max], start=1):
+        used.append(tr)
+        cs = compute_care_score(used, lam=0.5)
+        if idx >= k_0:
+            if cs["k_valid"] >= 1 and cs["lower_margin"] >= tau_stop:
+                break
+            if idx == k_0 and cs["m_trunc"] == k_0:
+                break
+    return used
+
+
 def _run_problem_care_scale_fixed(
     pool: list[dict[str, Any]],
     *,
@@ -95,17 +127,7 @@ def _run_problem_care_scale_fixed(
     k_max: int = 16,
 ) -> tuple[bool, int]:
     """CARE-Scale (Fixed-Cap): Gate 1 lower-bound safe stop + Gate 2 quagmire escape (stop widening)."""
-    used: list[dict[str, Any]] = []
-    for idx, tr in enumerate(pool[:k_max], start=1):
-        used.append(tr)
-        cs = compute_care_score(used, lam=0.5)
-        if idx >= k_0:
-            # Gate 1: Left-tail safe early stop (worst-case lower bound >= tau_stop)
-            if cs["k_valid"] >= 1 and cs["lower_margin"] >= tau_stop:
-                break
-            # Gate 2: Right-tail quagmire escape (all initial k_0 trajectories hit length truncation)
-            if idx == k_0 and cs["m_trunc"] == k_0:
-                break
+    used = _select_care_scale_fixed_prefix(pool, tau_stop=tau_stop, k_0=k_0, k_max=k_max)
     cs = compute_care_score(used, lam=0.5)
     tok = sum(int(t.get("total_tokens", 0)) for t in used)
     return bool(cs["majority_answer"] is not None and cs["majority_correct"]), tok

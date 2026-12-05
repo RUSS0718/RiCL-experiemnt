@@ -90,7 +90,11 @@ def build_trustworthy_items(
             correct = False
         conf = infer_record_confidence(rec)
         abstained = rec.get("decision") == "abstained" or not has_answer
-        tokens = int(rec.get("known_total_tokens") or rec.get("total_tokens") or 0)
+        raw_tok = rec.get("known_total_tokens")
+        if not isinstance(raw_tok, int) or raw_tok <= 0:
+            cand_tok = rec.get("total_tokens")
+            raw_tok = cand_tok if isinstance(cand_tok, int) else (raw_tok if isinstance(raw_tok, int) else 0)
+        tokens = int(raw_tok)
         cf = rec.get("cf_summary") if isinstance(rec.get("cf_summary"), Mapping) else {}
         items.append(
             TrustworthyItem(
@@ -252,11 +256,15 @@ def calibrate_ltt_threshold(
     target_risk: float,
     *,
     delta: float = 0.10,
+    max_grid_points: int = 20,
 ) -> dict[str, Any]:
     """Select the lowest confidence threshold whose Clopper-Pearson upper risk bound <= target_risk."""
     candidates = sorted({round(it.confidence, 4) for it in cal_items if it.has_answer})
     if not candidates:
         return {"threshold": 1.0, "cal_coverage": 0.0, "cal_ucb": 1.0, "valid_grid_size": 0}
+    if max_grid_points > 0 and len(candidates) > max_grid_points:
+        qs = np.quantile(candidates, np.linspace(0.0, 1.0, max_grid_points))
+        candidates = sorted({round(float(q), 4) for q in qs})
     alpha_per_test = max(1e-6, delta / len(candidates))
     best: dict[str, Any] | None = None
     for thr in candidates:

@@ -31,6 +31,8 @@ def main() -> int:
                         help="stop smoke after a provider response to a nonempty salvage dispatch")
     parser.add_argument("--abstain-threshold", type=float, default=None,
                         help="optional calibrated confidence threshold below which decision=abstained")
+    parser.add_argument("--v04-seed-file", type=Path, default=None,
+                        help="optional v04_seed.json to replay frozen Phase 1 (R1/R2) for CRN ablation")
     args = parser.parse_args()
     try:
         cost_limit = Decimal(args.cost_limit_usd)
@@ -40,19 +42,23 @@ def main() -> int:
         parser.error("cost limit must be a positive finite decimal")
     if args.request_limit <= 0 or args.token_limit <= 0:
         parser.error("request and token limits must be positive")
-    if args.screen and (args.condition != "B1" or args.request_limit != 1):
-        parser.error("pass@1 screening requires B1 with one request")
+    if args.screen and (args.condition != "B1" or args.request_limit not in (1, 2)):
+        parser.error("pass@1 screening requires B1 with 1-2 requests")
     if args.stop_after_salvage_dispatch and args.condition not in ("RiCL_v0.2", "RiCL_v0.3"):
         parser.error("salvage dispatch smoke requires RiCL_v0.2 or RiCL_v0.3")
     if args.abstain_threshold is not None and not 0.0 <= args.abstain_threshold <= 1.0:
         parser.error("abstain-threshold must be between 0.0 and 1.0")
     if not re.fullmatch("[0-9a-f]{40}", args.source_revision):
         parser.error("source revision must be a full Git commit ID")
+    v04_seed = None
+    if args.v04_seed_file is not None:
+        v04_seed = json.loads(args.v04_seed_file.read_text(encoding="utf-8"))
     problem = args.problem_file.read_text(encoding="utf-8-sig").strip()
     if not problem:
         parser.error("problem must be nonempty")
     try:
         provider = Track1Provider.from_environment(args.max_tokens, args.reasoning_effort)
+        critic_provider = Track1Provider.from_critic_environment()
     except ProviderConfigurationError as exc:
         parser.error(str(exc))
     configuration = {
@@ -65,13 +71,21 @@ def main() -> int:
         "source_revision": args.source_revision, "condition": args.condition,
         "problem_id": args.problem_id, "problem_hash": stable_id("problem", problem),
     }
+    if critic_provider is not None:
+        configuration["critic_host"] = critic_provider.host
+        configuration["critic_model"] = critic_provider.name
+        configuration["critic_reasoning_effort"] = critic_provider.reasoning_effort
+        configuration["critic_max_output_tokens"] = critic_provider.max_output_tokens
     if args.abstain_threshold is not None:
         configuration["abstain_threshold"] = args.abstain_threshold
     if args.stop_after_salvage_dispatch:
         configuration["stop_after_salvage_dispatch"] = True
+    if v04_seed is not None:
+        configuration["v04_crn_seeded"] = True
     args.output_dir.mkdir(parents=True, exist_ok=False)
     run_path = args.output_dir / "run.json"
     trace_path = args.output_dir / "trace.jsonl"
+    v04_seed_out: dict | None = {} if (args.condition in ("RiCL_v0.4", "RiCL_v0.5a") and v04_seed is None) else None
     with trace_path.open("x", encoding="utf-8") as trace:
         def emit(event: dict) -> None:
             trace.write(json.dumps(event, ensure_ascii=False) + "\n")
@@ -79,12 +93,25 @@ def main() -> int:
 
         config_hash = stable_id("config", configuration)
         emit({"event": "run_started", "config_hash": config_hash, "configuration": configuration})
-        budget = SharedBudget(provider, args.token_limit, args.request_limit, cost_limit, emit)
+        budget = SharedBudget(
+            provider,
+            args.token_limit,
+            args.request_limit,
+            cost_limit,
+            emit,
+            critic_provider=critic_provider,
+        )
         result = solve(problem, args.condition, budget, screen=args.screen,
                        stop_after_salvage_dispatch=args.stop_after_salvage_dispatch,
-                       abstain_threshold=args.abstain_threshold)
+                       abstain_threshold=args.abstain_threshold,
+                       v04_seed=v04_seed, v04_seed_out=v04_seed_out)
         result.update(configuration=configuration, config_hash=config_hash, problem_id=args.problem_id)
         emit({"event": "run_finished", "status": result["status"], "reason": result["stop_reason"]})
+    if v04_seed_out:
+        seed_path = args.output_dir / "v04_seed.json"
+        seed_tmp = seed_path.with_suffix(".tmp")
+        seed_tmp.write_text(json.dumps(v04_seed_out, ensure_ascii=False) + "\n", encoding="utf-8")
+        seed_tmp.replace(seed_path)
     temporary = run_path.with_suffix(".tmp")
     temporary.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     temporary.replace(run_path)

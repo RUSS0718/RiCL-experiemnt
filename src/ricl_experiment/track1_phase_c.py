@@ -87,31 +87,33 @@ def _resolve_runtime_rev(runtime_dir: Path) -> str:
     return rev
 
 
+_NON_RETRYABLE_FAILED_REASONS = {
+    "empty_content_at_output_limit",
+    "token_limit",
+    "request_limit",
+    "cost_limit",
+    "provider_usage_exceeded_run_budget",
+}
+
+
 def _is_provider_error_run(data: Mapping[str, Any]) -> bool:
-    """Return True only for transport/provider failures eligible for post-batch retry."""
+    """Return True for transport/provider failures eligible for post-batch retry."""
     if not data:
         return True
-    ans = data.get("final_answer")
-    if isinstance(ans, str) and ans.strip():
-        return False
     if data.get("status") != "failed":
         return False
     stop_reason = str(data.get("stop_reason") or "")
-    return stop_reason not in {
-        "empty_content_at_output_limit",
-        "empty_content",
-        "token_limit",
-        "request_limit",
-        "cost_limit",
-    }
+    return stop_reason not in _NON_RETRYABLE_FAILED_REASONS
 
 
 def _classify_run(run_data: Mapping[str, Any], ref_answer: str) -> tuple[str, str | None]:
+    if _is_provider_error_run(run_data):
+        return "provider_error", None
     final_ans = run_data.get("final_answer")
     status = run_data.get("status")
     stop_reason = run_data.get("stop_reason")
     if status == "failed" and not (isinstance(final_ans, str) and final_ans.strip()):
-        if stop_reason in {"empty_content_at_output_limit", "empty_content"}:
+        if stop_reason == "empty_content_at_output_limit":
             return "technical_truncation", None
         return "provider_error", None
     if not isinstance(final_ans, str) or not final_ans.strip():
@@ -148,7 +150,9 @@ def run_phase_c(
     resume: bool = True,
     max_wall_seconds: float | None = None,
     provider_retry_passes: int = 2,
+    retry_missing_answers: bool = False,
     api_key_env: str | None = None,
+    v04_seed_root: Path | None = None,
 ) -> dict[str, Any]:
     """Run matched Track 1 conditions via Challenge-Cup-2026 track1_cli."""
     runtime_dir = runtime_dir.resolve()
@@ -298,32 +302,37 @@ def run_phase_c(
         tmp_problem = output_dir / f"_tmp_{cond}_{pid}.txt"
         tmp_problem.write_text(prob.problem, encoding="utf-8")
         try:
+            cli_cmd = [
+                python_exe,
+                "-m",
+                cli_module,
+                "--problem-file",
+                str(tmp_problem),
+                "--problem-id",
+                pid,
+                "--condition",
+                cond,
+                "--source-revision",
+                rev,
+                "--output-dir",
+                str(run_dir),
+                "--token-limit",
+                str(token_limit),
+                "--request-limit",
+                str(per_run_req),
+                "--cost-limit-usd",
+                str(cost_limit_usd),
+                "--max-tokens",
+                str(max_tokens),
+                "--reasoning-effort",
+                reasoning_effort,
+            ]
+            if v04_seed_root is not None and cond in ("RiCL_v0.4", "RiCL_v0.4_wo_DAG", "RiCL_v0.4_wo_CF", "RiCL_v0.5", "RiCL_v0.5a", "RiCL_v0.5b"):
+                seed_file = v04_seed_root / pid / "v04_seed.json"
+                if seed_file.is_file():
+                    cli_cmd.extend(["--v04-seed-file", str(seed_file)])
             proc = subprocess.run(
-                [
-                    python_exe,
-                    "-m",
-                    cli_module,
-                    "--problem-file",
-                    str(tmp_problem),
-                    "--problem-id",
-                    pid,
-                    "--condition",
-                    cond,
-                    "--source-revision",
-                    rev,
-                    "--output-dir",
-                    str(run_dir),
-                    "--token-limit",
-                    str(token_limit),
-                    "--request-limit",
-                    str(per_run_req),
-                    "--cost-limit-usd",
-                    str(cost_limit_usd),
-                    "--max-tokens",
-                    str(max_tokens),
-                    "--reasoning-effort",
-                    reasoning_effort,
-                ],
+                cli_cmd,
                 cwd=str(runtime_dir),
                 env=base_env,
                 capture_output=True,
@@ -362,7 +371,17 @@ def run_phase_c(
     for pass_idx in range(1, max(0, provider_retry_passes) + 1):
         retry_keys = [
             k for k in queue
-            if k in records_by_key and records_by_key[k]["outcome_bucket"] == "provider_error"
+            if k in records_by_key
+            and (
+                records_by_key[k]["outcome_bucket"] == "provider_error"
+                or (
+                    retry_missing_answers
+                    and not (
+                        isinstance(records_by_key[k].get("final_answer"), str)
+                        and records_by_key[k]["final_answer"].strip()
+                    )
+                )
+            )
         ]
         if not retry_keys or (deadline is not None and monotonic() >= deadline):
             break
@@ -789,7 +808,9 @@ def run_budget_matched_sc(
     resume: bool = True,
     max_wall_seconds: float | None = None,
     provider_retry_passes: int = 2,
+    retry_missing_answers: bool = False,
     api_key_env: str | None = None,
+    rollout_condition: str = "B1",
 ) -> dict[str, Any]:
     """Run dynamic Budget-Matched Self-Consistency (and RISC vote confidence) per problem."""
     runtime_dir = runtime_dir.resolve()
@@ -858,33 +879,34 @@ def run_budget_matched_sc(
                 tmp_prob.write_text(prob.problem, encoding="utf-8")
                 try:
                     per_tok_cap = max(2048, token_limit - cum_tokens) if r_idx > 1 else token_limit
+                    cli_cmd = [
+                        python_exe,
+                        "-m",
+                        cli_module,
+                        "--problem-file",
+                        str(tmp_prob),
+                        "--problem-id",
+                        prob.problem_id,
+                        "--condition",
+                        rollout_condition,
+                        *([] if rollout_condition == "TIR_1" else ["--screen"]),
+                        "--source-revision",
+                        rev,
+                        "--output-dir",
+                        str(run_dir),
+                        "--token-limit",
+                        str(per_tok_cap),
+                        "--request-limit",
+                        "3" if rollout_condition == "TIR_1" else "2",
+                        "--cost-limit-usd",
+                        str(cost_limit_usd),
+                        "--max-tokens",
+                        str(max_tokens),
+                        "--reasoning-effort",
+                        reasoning_effort,
+                    ]
                     subprocess.run(
-                        [
-                            python_exe,
-                            "-m",
-                            cli_module,
-                            "--problem-file",
-                            str(tmp_prob),
-                            "--problem-id",
-                            prob.problem_id,
-                            "--condition",
-                            "B1",
-                            "--screen",
-                            "--source-revision",
-                            rev,
-                            "--output-dir",
-                            str(run_dir),
-                            "--token-limit",
-                            str(per_tok_cap),
-                            "--request-limit",
-                            "1",
-                            "--cost-limit-usd",
-                            str(cost_limit_usd),
-                            "--max-tokens",
-                            str(max_tokens),
-                            "--reasoning-effort",
-                            reasoning_effort,
-                        ],
+                        cli_cmd,
                         cwd=str(runtime_dir),
                         env=base_env,
                         capture_output=True,
@@ -930,9 +952,11 @@ def run_budget_matched_sc(
             final_winner
             and evaluate_output(format_boxed_answer(final_winner), prob.reference_answer)["status"] == "correct"
         )
+        cond_label = "TIR-SC" if rollout_condition == "TIR_1" else "Budget-SC"
+        action_label = "tir_sample" if rollout_condition == "TIR_1" else "sample"
         return {
             "schema_version": "track1-unified-v0.3",
-            "condition": "Budget-SC",
+            "condition": cond_label,
             "problem_id": prob.problem_id,
             "question_group_id": prob.question_group_id,
             "source": prob.source,
@@ -947,7 +971,7 @@ def run_budget_matched_sc(
             "decision": "accepted" if final_winner else "abstained",
             "outcome_bucket": "math_correct" if correct else ("math_wrong" if final_winner else "no_evaluable_output"),
             "independent_eval_ready_text": format_boxed_answer(final_winner) if final_winner else None,
-            "actions": ["sample"] * len(checkpoints),
+            "actions": [action_label] * len(checkpoints),
             "warnings": warnings_all,
             "deferred": hit_deadline,
             "checkpoints": checkpoints,
@@ -964,6 +988,8 @@ def run_budget_matched_sc(
         pdir = runs_root / pid
         if not pdir.is_dir():
             return []
+        row_ans = rows_by_pid.get(pid, {}).get("final_answer")
+        missing_prob_ans = retry_missing_answers and not (isinstance(row_ans, str) and row_ans.strip())
         bad: list[Path] = []
         for rdir in sorted(pdir.glob("r*")):
             rfile = rdir / "run.json"
@@ -971,7 +997,10 @@ def run_budget_matched_sc(
                 bad.append(rdir)
                 continue
             rdata = json.loads(rfile.read_text(encoding="utf-8"))
-            if _is_provider_error_run(rdata):
+            rans = rdata.get("final_answer")
+            if _is_provider_error_run(rdata) or (
+                missing_prob_ans and not (isinstance(rans, str) and rans.strip())
+            ):
                 bad.append(rdir)
         return bad
 
@@ -1016,7 +1045,8 @@ def run_budget_matched_sc(
     n_probs = max(1, len(rows))
     correct_cnt = sum(1 for r in rows if r["outcome_bucket"] == "math_correct")
     summary = {
-        "stage": "budget_matched_sc",
+        "stage": "budget_matched_tir_sc" if rollout_condition == "TIR_1" else "budget_matched_sc",
+        "rollout_condition": rollout_condition,
         "created_at_utc": datetime.now(UTC).isoformat(),
         "endpoint": resolved_base_url,
         "model": resolved_model,

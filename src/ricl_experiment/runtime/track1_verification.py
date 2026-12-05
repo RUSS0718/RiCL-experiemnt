@@ -11,6 +11,7 @@ import re
 import subprocess
 import sys
 import threading
+from collections import deque
 from dataclasses import dataclass
 from fractions import Fraction
 from math import comb, factorial, gcd, lcm
@@ -33,7 +34,15 @@ _FRAC_NORM_RE = re.compile(r"\\[dt]?frac\s*\{([^{}]+)\}\s*\{([^{}]+)\}")
 _BINOM_NORM_RE = re.compile(r"\\binom\s*\{([^{}]+)\}\s*\{([^{}]+)\}")
 _MATH_TOKEN_RE = re.compile(r"[a-z0-9]+|[=+\-*/<>^]")
 _SQRT_NORM_RE = re.compile(r"\\sqrt\s*\{([^{}]+)\}")
-_INLINE_MATH_RE = re.compile(r"\$([^$]+)\$|\\\((.+?)\\\)", re.DOTALL)
+_INLINE_MATH_RE = re.compile(
+    r"\$\$(.+?)\$\$|\$([^$]+)\$|\\\[(.+?)\\\]|\\\((.+?)\\\)",
+    re.DOTALL,
+)
+_CHAIN_SPLIT_RE = re.compile(r"\\implies|\\Rightarrow|\\iff|\\Leftrightarrow|\\quad|\\qquad|\\\\|[,;]")
+_APPROX_OR_REL_RE = re.compile(
+    r"\\approx|\\sim|\\simeq|\\equiv|\\pmod|\\bmod|<=|>=|!=|\\le(?![a-z])|\\ge(?![a-z])|\\neq|\\pm|\\mp|[<>]",
+    re.IGNORECASE,
+)
 _SETUP_META_PREFIX_RE = re.compile(
     r"^(?:[-*•]\s*)?(?:let|set|define|suppose|assume|consider|understand|recognize|"
     r"notice|observe|note|recall|the problem|we need|we want|to find|to maximize|"
@@ -53,7 +62,10 @@ L1_PROVED = "PROVED_SYMBOLIC"
 L1_FALSIFIED = "FALSIFIED_COUNTEREXAMPLE"
 L1_WEAK_PASS = "WEAK_EMPIRICAL_PASS"
 L1_UNCHECKABLE = "UNCHECKABLE"
-_SANDBOX_ALLOWED_IMPORTS = frozenset({"sympy", "math", "fractions", "itertools"})
+_SANDBOX_ALLOWED_IMPORTS = frozenset({
+    "sympy", "math", "fractions", "itertools", "collections", "functools",
+    "random", "decimal", "cmath", "statistics", "bisect", "heapq",
+})
 _SANDBOX_FORBIDDEN_NAMES = frozenset({
     "open", "exec", "eval", "compile", "__import__", "getattr", "setattr", "delattr",
     "globals", "locals", "vars", "dir", "input", "breakpoint", "exit", "quit", "help",
@@ -68,8 +80,8 @@ _SANDBOX_TIMEOUT_S = 2.0
 CHECK_FORMAT = (
     'A check is {"step": 1, "lhs": "choose(10, 2)", "rhs": "45", "at": null} '
     '(or include "op": "<="|">="|"<"|">"|"!="|"mod"|"divides", optional "domain": '
-    '"integer"|"positive_int"|"real"|"positive_real", "modulus": int, or bounded <=15-line '
-    '"script" using sympy/math/fractions/itertools assigning RESULT). '
+    '"integer"|"positive_int"|"real"|"positive_real", "modulus": int, or bounded <=30-line '
+    '"script" using sympy/math/fractions/itertools/collections/functools assigning RESULT). '
     "Use exact arithmetic, %, ** (-12 to 12), abs, sqrt, factorial, pi, sin, cos, choose, gcd, lcm. "
     'For universal claims use "variable":"x" or "variables":["x","y"]; "at":{"x":3} can disprove. '
     "Keep the original claim, including any erroneous side. Use null when uncheckable."
@@ -97,12 +109,24 @@ def l1_tier_to_legacy(tier: str) -> str:
     return "uncheckable"
 
 
+_VAGUE_META_CLAUSE_RE = re.compile(
+    r"\b(?:is related to|can be solved (?:by|using)|we (?:apply|use) (?:the )?(?:method|theorem|formula)|"
+    r"this problem (?:asks|requires|involves))\b",
+    re.IGNORECASE,
+)
+
+
 def is_transferable_fact(claim: str) -> bool:
     """Reject route-local setup/notation/meta prose that cannot transfer standalone."""
     cleaned = claim.strip()
     if len(cleaned) < 8:
         return False
-    return _SETUP_META_PREFIX_RE.match(cleaned) is None
+    if _SETUP_META_PREFIX_RE.match(cleaned) is not None:
+        return False
+    return not (
+        _VAGUE_META_CLAUSE_RE.search(cleaned)
+        and not any(op in cleaned for op in ("=", "<", ">", "\\equiv", "\\mid"))
+    )
 
 
 def _number(node: ast.AST, bindings: dict[str, int]) -> Fraction:
@@ -110,6 +134,8 @@ def _number(node: ast.AST, bindings: dict[str, int]) -> Fraction:
     match node:
         case ast.Constant(value=value) if type(value) is int and value.bit_length() <= 128:
             result = Fraction(value)
+        case ast.Constant(value=value) if type(value) is float and math.isfinite(value) and len(str(value)) <= 32:
+            result = Fraction(str(value))
         case ast.Name(id=name) if name in bindings:
             result = Fraction(bindings[name])
         case ast.UnaryOp(op=ast.UAdd() | ast.USub(), operand=operand):
@@ -148,6 +174,8 @@ def _sympy_expr(node: ast.AST, bindings: dict[str, int], free_vars: set[str], sp
     match node:
         case ast.Constant(value=value) if type(value) is int and value.bit_length() <= 128:
             return sp.Integer(value)
+        case ast.Constant(value=value) if type(value) is float and math.isfinite(value) and len(str(value)) <= 32:
+            return sp.Rational(str(value))
         case ast.Name(id=name):
             if name in bindings:
                 return sp.Integer(bindings[name])
@@ -231,12 +259,17 @@ def _sympy_expr(node: ast.AST, bindings: dict[str, int], free_vars: set[str], sp
 def _sandbox_worker_source() -> str:
     """Return isolated worker main loop executed inside python -I subprocess."""
     return """
-import io, json, math, itertools, contextlib
+import io, json, math, itertools, collections, functools, contextlib
+import random, decimal, cmath, statistics, bisect, heapq
 from fractions import Fraction
 import sympy as sp
 
-ALLOWED = {"sympy", "math", "fractions", "itertools"}
+ALLOWED = {
+    "sympy", "math", "fractions", "itertools", "collections", "functools",
+    "random", "decimal", "cmath", "statistics", "bisect", "heapq",
+}
 REAL_IMPORT = __import__
+REAL_PRINT = print
 
 def safe_import(name, globals=None, locals=None, fromlist=(), level=0):
     top = name.split(".")[0]
@@ -245,13 +278,20 @@ def safe_import(name, globals=None, locals=None, fromlist=(), level=0):
     return REAL_IMPORT(name, globals, locals, fromlist, level)
 
 SAFE_BUILTINS = {
-    "abs": abs, "all": all, "any": any, "bool": bool, "dict": dict,
-    "divmod": divmod, "enumerate": enumerate, "filter": filter, "float": float,
-    "frozenset": frozenset, "int": int, "isinstance": isinstance, "len": len,
-    "list": list, "map": map, "max": max, "min": min, "pow": pow, "range": range,
+    "abs": abs, "all": all, "any": any, "bin": bin, "bool": bool, "chr": chr,
+    "dict": dict, "divmod": divmod, "enumerate": enumerate, "filter": filter,
+    "float": float, "frozenset": frozenset, "hex": hex, "int": int,
+    "isinstance": isinstance, "len": len, "list": list, "map": map,
+    "max": max, "min": min, "ord": ord, "pow": pow, "range": range,
     "reversed": reversed, "round": round, "set": set, "sorted": sorted,
     "str": str, "sum": sum, "tuple": tuple, "zip": zip, "print": lambda *a, **k: None,
     "__import__": safe_import,
+}
+
+PROBE_EXCEPTION_BUILTINS = {
+    "complex": complex, "repr": repr, "iter": iter, "next": next, "slice": slice,
+    "Exception": Exception, "ValueError": ValueError, "ZeroDivisionError": ZeroDivisionError,
+    "IndexError": IndexError, "KeyError": KeyError, "TypeError": TypeError,
 }
 
 import sys
@@ -261,34 +301,61 @@ for raw in sys.stdin:
         continue
     try:
         req = json.loads(raw)
-        ns = {
-            "__builtins__": SAFE_BUILTINS,
-            "sp": sp, "sympy": sp, "math": math, "Fraction": Fraction,
-            "itertools": itertools, "comb": math.comb, "gcd": math.gcd,
-            "lcm": math.lcm, "factorial": math.factorial,
-            "EXHAUSTIVE_DOMAIN": False, "DOMAIN_SIZE": None, "RESULT": None,
-        }
+        mode = req.get("mode", "l1")
         buf = io.StringIO()
-        with contextlib.redirect_stdout(buf), contextlib.redirect_stderr(buf):
-            exec(compile(req["script"], "<l1_sandbox>", "exec"), ns, ns)
-        res = ns.get("RESULT")
-        exhaustive = ns.get("EXHAUSTIVE_DOMAIN") is True
-        dom_size = ns.get("DOMAIN_SIZE")
-        if isinstance(res, (tuple, list)) and len(res) >= 1:
-            tier = str(res[0])
-            detail = str(res[1]) if len(res) > 1 and res[1] is not None else ""
-        elif isinstance(res, str):
-            tier, detail = res, ""
+        if mode == "probe":
+            random.seed(0)
+            def probe_print(*args, **kwargs):
+                kwargs.setdefault("file", buf)
+                REAL_PRINT(*args, **kwargs)
+            probe_builtins = {**SAFE_BUILTINS, **PROBE_EXCEPTION_BUILTINS, "print": probe_print}
+            ns = {
+                "__builtins__": probe_builtins,
+                "sp": sp, "sympy": sp, "math": math, "Fraction": Fraction,
+                "itertools": itertools, "collections": collections, "functools": functools,
+                "random": random, "decimal": decimal, "cmath": cmath,
+                "statistics": statistics, "bisect": bisect, "heapq": heapq,
+                "comb": math.comb, "gcd": math.gcd, "lcm": math.lcm, "factorial": math.factorial,
+            }
+            with contextlib.redirect_stdout(buf), contextlib.redirect_stderr(buf):
+                exec(compile(req["script"], "<probe_sandbox>", "exec"), ns, ns)
+            out = {"ok": True, "stdout": buf.getvalue()[:2500], "error": "", "timed_out": False}
         else:
-            tier, detail = "UNCHECKABLE", "missing_result"
-        out = {
-            "ok": True,
-            "tier": tier,
-            "detail": detail[:240],
-            "exhaustive": exhaustive and type(dom_size) is int and 1 <= dom_size <= 1024,
-        }
+            ns = {
+                "__builtins__": SAFE_BUILTINS,
+                "sp": sp, "sympy": sp, "math": math, "Fraction": Fraction,
+                "itertools": itertools, "collections": collections, "functools": functools,
+                "comb": math.comb, "gcd": math.gcd, "lcm": math.lcm, "factorial": math.factorial,
+                "EXHAUSTIVE_DOMAIN": False, "DOMAIN_SIZE": None, "RESULT": None,
+            }
+            with contextlib.redirect_stdout(buf), contextlib.redirect_stderr(buf):
+                exec(compile(req["script"], "<l1_sandbox>", "exec"), ns, ns)
+            res = ns.get("RESULT")
+            exhaustive = ns.get("EXHAUSTIVE_DOMAIN") is True
+            dom_size = ns.get("DOMAIN_SIZE")
+            if isinstance(res, (tuple, list)) and len(res) >= 1:
+                tier = str(res[0])
+                detail = str(res[1]) if len(res) > 1 and res[1] is not None else ""
+            elif isinstance(res, str):
+                tier, detail = res, ""
+            else:
+                tier, detail = "UNCHECKABLE", "missing_result"
+            out = {
+                "ok": True,
+                "tier": tier,
+                "detail": detail[:240],
+                "exhaustive": exhaustive and type(dom_size) is int and 1 <= dom_size <= 1024,
+            }
     except Exception as exc:
-        out = {"ok": False, "tier": "UNCHECKABLE", "detail": type(exc).__name__, "exhaustive": False}
+        if req.get("mode") == "probe":
+            out = {
+                "ok": False,
+                "stdout": buf.getvalue()[:1200] if "buf" in locals() else "",
+                "error": f"{type(exc).__name__}: {exc}"[:300],
+                "timed_out": False,
+            }
+        else:
+            out = {"ok": False, "tier": "UNCHECKABLE", "detail": type(exc).__name__, "exhaustive": False}
     sys.__stdout__.write(json.dumps(out) + "\\n")
     sys.__stdout__.flush()
 """.strip()
@@ -331,18 +398,18 @@ class _SandboxWorker:
                 except OSError:
                     pass
 
-    def run(self, script: str, timeout_s: float = _SANDBOX_TIMEOUT_S) -> dict[str, Any]:
+    def run(self, script: str, timeout_s: float = _SANDBOX_TIMEOUT_S, *, mode: str = "l1") -> dict[str, Any]:
         with self._lock:
             if self._proc is None or self._proc.poll() is not None:
                 self._proc = self._spawn()
             proc = self._proc
             assert proc.stdin is not None and proc.stdout is not None
             try:
-                proc.stdin.write(json.dumps({"script": script}) + "\n")
+                proc.stdin.write(json.dumps({"script": script, "mode": mode}) + "\n")
                 proc.stdin.flush()
             except OSError:
                 self.close()
-                return {"ok": False, "tier": L1_UNCHECKABLE, "detail": "worker_write_failed"}
+                return {"ok": False, "tier": L1_UNCHECKABLE, "detail": "worker_write_failed", "stdout": "", "error": "worker_write_failed", "timed_out": False}
 
             q: queue.Queue[str] = queue.Queue(maxsize=1)
 
@@ -359,27 +426,29 @@ class _SandboxWorker:
                 line = q.get(timeout=timeout_s)
             except queue.Empty:
                 self.close()
-                return {"ok": False, "tier": L1_UNCHECKABLE, "detail": "sandbox_timeout"}
+                return {"ok": False, "tier": L1_UNCHECKABLE, "detail": "sandbox_timeout", "stdout": "", "error": "sandbox_timeout", "timed_out": True}
             if not line:
                 self.close()
-                return {"ok": False, "tier": L1_UNCHECKABLE, "detail": "worker_eof"}
+                return {"ok": False, "tier": L1_UNCHECKABLE, "detail": "worker_eof", "stdout": "", "error": "worker_eof", "timed_out": False}
             try:
                 data = json.loads(line)
-                return data if isinstance(data, dict) else {"ok": False, "tier": L1_UNCHECKABLE}
+                return data if isinstance(data, dict) else {"ok": False, "tier": L1_UNCHECKABLE, "stdout": "", "error": "bad_worker_json", "timed_out": False}
             except json.JSONDecodeError:
                 self.close()
-                return {"ok": False, "tier": L1_UNCHECKABLE, "detail": "bad_worker_json"}
+                return {"ok": False, "tier": L1_UNCHECKABLE, "detail": "bad_worker_json", "stdout": "", "error": "bad_worker_json", "timed_out": False}
 
 
 _SANDBOX = _SandboxWorker()
 
 
-def _validate_sandbox_ast(script: str) -> tuple[bool, bool, bool, str]:
+def _check_ast_safety(
+    script: str, *, max_chars: int, max_lines: int, require_condition_for_falsified: bool,
+) -> tuple[bool, bool, bool, str]:
     """Audit AST safety before execution; returns (valid, has_loop, uses_symbolic_proof, reason)."""
-    if not isinstance(script, str) or len(script) > 1200:
+    if not isinstance(script, str) or len(script) > max_chars:
         return False, False, False, "script_too_long"
     nonempty = [ln for ln in script.splitlines() if ln.strip() and not ln.strip().startswith("#")]
-    if not 1 <= len(nonempty) <= 15:
+    if not 1 <= len(nonempty) <= max_lines:
         return False, False, False, "line_count_exceeded"
     try:
         tree = ast.parse(script, mode="exec")
@@ -388,6 +457,8 @@ def _validate_sandbox_ast(script: str) -> tuple[bool, bool, bool, str]:
 
     has_loop = False
     uses_symbolic = False
+    has_condition = False
+    mentions_falsified = False
     for node in ast.walk(tree):
         if isinstance(node, (ast.Global, ast.Nonlocal, ast.AsyncFunctionDef, ast.Await,
                              ast.Yield, ast.YieldFrom, ast.ClassDef, ast.With, ast.AsyncWith)):
@@ -414,7 +485,44 @@ def _validate_sandbox_ast(script: str) -> tuple[bool, bool, bool, str]:
                 uses_symbolic = True
         elif isinstance(node, (ast.For, ast.While, ast.ListComp, ast.SetComp, ast.DictComp, ast.GeneratorExp)):
             has_loop = True
+        elif isinstance(node, (ast.If, ast.IfExp, ast.Compare, ast.Assert)):
+            has_condition = True
+        elif isinstance(node, ast.Constant) and node.value == "FALSIFIED_COUNTEREXAMPLE":
+            mentions_falsified = True
+    if require_condition_for_falsified and mentions_falsified and not has_condition:
+        return False, has_loop, uses_symbolic, "unconditional_falsification"
     return True, has_loop, uses_symbolic, "ok"
+
+
+def _validate_sandbox_ast(script: str) -> tuple[bool, bool, bool, str]:
+    """Audit AST safety before L1 execution."""
+    return _check_ast_safety(
+        script, max_chars=2400, max_lines=30, require_condition_for_falsified=True,
+    )
+
+
+def _validate_probe_ast(script: str, *, max_chars: int = 4500, max_lines: int = 60) -> tuple[bool, str]:
+    """Audit AST safety before interactive probe execution."""
+    valid, _, _, reason = _check_ast_safety(
+        script, max_chars=max_chars, max_lines=max_lines, require_condition_for_falsified=False,
+    )
+    return valid, reason
+
+
+def run_sandbox_probe(
+    script: str, timeout_s: float = 5.0, *, max_chars: int = 4500, max_lines: int = 60,
+) -> dict[str, Any]:
+    """Execute one bounded computational probe script in isolated mode and capture stdout."""
+    valid, reason = _validate_probe_ast(script, max_chars=max_chars, max_lines=max_lines)
+    if not valid:
+        return {"ok": False, "stdout": "", "error": f"ast_rejected:{reason}", "timed_out": False}
+    res = _SANDBOX.run(script, timeout_s=timeout_s, mode="probe")
+    return {
+        "ok": res.get("ok") is True,
+        "stdout": str(res.get("stdout") or ""),
+        "error": str(res.get("error") or ""),
+        "timed_out": res.get("timed_out") is True,
+    }
 
 
 def _run_l1_script(script: str) -> L1Result:
@@ -842,7 +950,7 @@ def _degree(node: ast.AST, variable: str) -> int:
 
 def json_object(text: str) -> dict:
     """Read one object from an isolated review or extraction reply."""
-    text = text.strip()
+    text = re.sub(r"<think>.*?</think>", "", text, flags=re.DOTALL).strip()
     if text.startswith("```") and text.endswith("```") and "\n" in text:
         text = text.split("\n", 1)[1][:-3].strip()
     try:
@@ -1057,19 +1165,85 @@ def _auto_l1_check(claim: str, step: int) -> L1Result:
             if not (vars_found and res.tier != L1_PROVED):
                 return res
 
-    # 5. Inline closed (0-variable) equalities embedded in math prose (e.g. "$\binom{9}{2} = 36$")
+    # 5. Inline math equalities (single or chained) embedded in math prose:
+    #    - 0-variable closed equalities (including chained exact arithmetic) can promote or refute;
+    #    - 1..3-variable universal identities can safely promote to PROVED_SYMBOLIC (never auto-refute!).
     for m in _INLINE_MATH_RE.finditer(claim):
-        seg = (m.group(1) or m.group(2) or "").strip()
-        if not seg or seg.count("=") != 1 or any(tok in seg for tok in ("<=", ">=", "!=", "<", ">")):
+        block = next((g for g in m.groups() if g), "").strip()
+        if not block:
             continue
-        raw_lhs, raw_rhs = seg.split("=", 1)
-        lhs_py, rhs_py = _claim_side_to_py(raw_lhs), _claim_side_to_py(raw_rhs)
-        vars_found = _extract_py_vars(lhs_py, rhs_py)
-        if vars_found == []:
-            res = check_assertion_tiered({"step": step, "lhs": lhs_py, "rhs": rhs_py, "at": None})
-            if res.tier in (L1_PROVED, L1_FALSIFIED):
-                return res
+        for seg in _CHAIN_SPLIT_RE.split(block):
+            seg = seg.strip()
+            if not seg or "=" not in seg or _APPROX_OR_REL_RE.search(seg):
+                continue
+            parts = [p.strip() for p in seg.split("=")]
+            if len(parts) < 2 or any(not p for p in parts):
+                continue
+            if len(parts) == 2:
+                lhs_py, rhs_py = _claim_side_to_py(parts[0]), _claim_side_to_py(parts[1])
+                vars_found = _extract_py_vars(lhs_py, rhs_py)
+                if vars_found == []:
+                    res = check_assertion_tiered({"step": step, "lhs": lhs_py, "rhs": rhs_py, "at": None})
+                    if res.tier in (L1_PROVED, L1_FALSIFIED):
+                        return res
+                elif vars_found is not None and 1 <= len(vars_found) <= 3:
+                    chk_id: dict[str, Any] = {"step": step, "lhs": lhs_py, "rhs": rhs_py, "at": None}
+                    if len(vars_found) == 1:
+                        chk_id["variable"] = vars_found[0]
+                    else:
+                        chk_id["variables"] = vars_found
+                    res = check_assertion_tiered(chk_id)
+                    if res.tier == L1_PROVED:
+                        return res
+            else:
+                closed_segs: list[tuple[str, str]] = []
+                for raw_part in parts:
+                    py_part = _claim_side_to_py(raw_part)
+                    if _extract_py_vars(py_part, "0") == []:
+                        try:
+                            _number(ast.parse(py_part, mode="eval").body, {})
+                            closed_segs.append((raw_part, py_part))
+                        except (ValueError, SyntaxError, ArithmeticError):
+                            pass
+                if len(closed_segs) >= 2:
+                    raw_a, py_a = closed_segs[0]
+                    for raw_b, py_b in closed_segs[1:]:
+                        res = check_assertion_tiered({"step": step, "lhs": py_a, "rhs": py_b, "at": None})
+                        if res.tier == L1_FALSIFIED:
+                            return L1Result(L1_FALSIFIED, "fail", witness=f"{raw_a} != {raw_b}")
     return L1Result(L1_UNCHECKABLE, "uncheckable")
+
+
+def scan_steps_closed_l1_error(steps: tuple[str, ...]) -> tuple[int, str] | None:
+    """Scan numbered solution steps for exact 0-variable closed rational arithmetic errors."""
+    for step_idx, step_text in enumerate(steps, 1):
+        for m in _INLINE_MATH_RE.finditer(step_text):
+            block = next((g for g in m.groups() if g), "").strip()
+            if not block:
+                continue
+            for seg in _CHAIN_SPLIT_RE.split(block):
+                seg = seg.strip()
+                if not seg or "=" not in seg or _APPROX_OR_REL_RE.search(seg):
+                    continue
+                parts = [p.strip() for p in seg.split("=")]
+                if len(parts) < 2 or any(not p for p in parts):
+                    continue
+                closed_segs: list[tuple[str, str]] = []
+                for raw_part in parts:
+                    py_part = _claim_side_to_py(raw_part)
+                    if _extract_py_vars(py_part, "0") == []:
+                        try:
+                            _number(ast.parse(py_part, mode="eval").body, {})
+                            closed_segs.append((raw_part, py_part))
+                        except (ValueError, SyntaxError, ArithmeticError):
+                            pass
+                if len(closed_segs) >= 2:
+                    raw_a, py_a = closed_segs[0]
+                    for raw_b, py_b in closed_segs[1:]:
+                        res = check_assertion_tiered({"step": step_idx, "lhs": py_a, "rhs": py_b, "at": None})
+                        if res.tier == L1_FALSIFIED:
+                            return (step_idx, f"{raw_a} != {raw_b}")
+    return None
 
 
 def lemma_graph(text: str, steps: tuple[str, ...]) -> GraphExtraction:
@@ -1177,3 +1351,193 @@ def prune_graph(
     """Propagate invalidation and admit independent global lemmas with strict 4-tier evidence."""
     invalid, retained, _ = prune_graph_with_candidates(graph, first_error, reviewed_prefix)
     return invalid, retained
+
+
+_PROBE_SOLVER_NAMES = frozenset({
+    "solve", "nsolve", "simplify", "factor", "expand", "Matrix", "det",
+    "integrate", "limit", "summation", "Rational", "Symbol", "symbols", "Eq",
+    "product", "permutations", "combinations", "dp", "dfs", "bfs", "Counter",
+})
+_HIGH_RISK_PROB_RE = re.compile(
+    r"(?:how many|number of (?:ways|ordered|pairs|triples|subsets|tuples|solutions|integers|configurations)|"
+    r"find the (?:minimum|maximum|least|largest|greatest|smallest|min|max)|"
+    r"\b(?:minimum|maximum|minimal|maximal|largest|smallest|least|greatest)\b|"
+    r"\b(?:at least|at most|for all|there exists|probability|expected|expectation)\b|"
+    r"\b(?:triangle|circle|polygon|grid|board|chessboard|tetrahedron|sequence|recursion|subset|graph|vertex|vertices)\b|"
+    r"\\lfloor|\\rfloor|\\lceil|\\rceil|"
+    r"\b(?:19\d{2}|20[0-3]\d)\b|"
+    r"\bn\s*(?:>=|>|\\ge|\\geq)\s*\d)",
+    re.IGNORECASE,
+)
+
+
+def audit_probe_guardrails(script: str, *, max_chars: int = 4500, max_lines: int = 60) -> dict[str, Any]:
+    """Run 0-LLM AST and structural sanity guardrails on a candidate probe script."""
+    if not script or not script.strip():
+        return {
+            "ast_valid": False,
+            "ast_reason": "missing_script",
+            "uses_random": False,
+            "is_trivial_echo": True,
+            "has_raw_float_eq": False,
+            "has_loop": False,
+            "uses_solver": False,
+            "can_flip": False,
+        }
+
+    ast_valid, ast_reason = _validate_probe_ast(script, max_chars=max_chars, max_lines=max_lines)
+    uses_random = False
+    has_loop = False
+    uses_solver = False
+    has_cond = False
+    has_raw_float_eq = False
+
+    try:
+        tree = ast.parse(script, mode="exec")
+    except SyntaxError:
+        return {
+            "ast_valid": False,
+            "ast_reason": "syntax_error",
+            "uses_random": False,
+            "is_trivial_echo": True,
+            "has_raw_float_eq": False,
+            "has_loop": False,
+            "uses_solver": False,
+            "can_flip": False,
+        }
+
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            for alias in node.names:
+                if alias.name.split(".")[0] == "random":
+                    uses_random = True
+        elif isinstance(node, ast.ImportFrom):
+            if (node.module or "").split(".")[0] == "random":
+                uses_random = True
+        elif isinstance(node, ast.Name):
+            if node.id in {"random", "randint", "randrange", "uniform", "gauss", "shuffle"}:
+                uses_random = True
+            if node.id in _PROBE_SOLVER_NAMES:
+                uses_solver = True
+        elif isinstance(node, ast.Attribute):
+            if isinstance(node.value, ast.Name) and node.value.id == "random":
+                uses_random = True
+            if node.attr in _PROBE_SOLVER_NAMES:
+                uses_solver = True
+        elif isinstance(node, (ast.For, ast.While, ast.ListComp, ast.SetComp, ast.DictComp, ast.GeneratorExp)):
+            has_loop = True
+        elif isinstance(node, (ast.If, ast.IfExp, ast.Assert)):
+            has_cond = True
+        elif isinstance(node, ast.Compare) and any(isinstance(op, (ast.Eq, ast.NotEq)) for op in node.ops):
+            vals = [node.left, *node.comparators]
+            if any(isinstance(v, ast.Constant) and isinstance(v.value, float) for v in vals):
+                has_raw_float_eq = True
+
+    is_trivial_echo = (not has_loop) and (not uses_solver) and (not has_cond)
+    can_flip = ast_valid and (not uses_random) and (not is_trivial_echo)
+    return {
+        "ast_valid": ast_valid,
+        "ast_reason": ast_reason,
+        "uses_random": uses_random,
+        "is_trivial_echo": is_trivial_echo,
+        "has_raw_float_eq": has_raw_float_eq,
+        "has_loop": has_loop,
+        "uses_solver": uses_solver,
+        "can_flip": can_flip,
+    }
+
+
+_RISK_GATE_STOPWORDS = frozenset({
+    "the", "a", "an", "is", "are", "was", "were", "be", "been", "of", "to", "in", "for", "and", "or",
+    "on", "at", "by", "with", "from", "as", "it", "this", "that", "these", "those", "we", "us", "our",
+    "let", "so", "thus", "hence", "therefore", "then", "if", "when", "where", "which", "who", "what",
+    "have", "has", "had", "can", "will", "get", "find", "step", "final", "answer", "since", "because",
+    "using", "given", "problem", "solution", "note", "also", "all", "any", "each",
+})
+
+
+def evaluate_consensus_risk_gate(
+    problem: str,
+    r1_text: str,
+    r2_text: str,
+    r1_steps: tuple[str, ...] = (),
+    r2_steps: tuple[str, ...] = (),
+    *,
+    r2_sandbox_ok: bool = False,
+    strict_cbw_gate: bool = False,
+) -> dict[str, Any]:
+    """Compute 0-LLM Risk-Gate decision on whether a consensus pair needs M2 probe."""
+    r1_toks = {
+        tok
+        for tok in re.findall(r"[a-zA-Z0-9_]+", (r1_text or "").lower())
+        if tok not in _RISK_GATE_STOPWORDS
+    }
+    r2_toks = {
+        tok
+        for tok in re.findall(r"[a-zA-Z0-9_]+", (r2_text or "").lower())
+        if tok not in _RISK_GATE_STOPWORDS
+    }
+    union_n = len(r1_toks | r2_toks)
+    jaccard = (len(r1_toks & r2_toks) / union_n) if union_n else 1.0
+    cue_match = bool(_HIGH_RISK_PROB_RE.search(problem))
+    shallow = len(r1_steps) < 3 or (bool(r2_text.strip()) and len(r2_steps) < 3) or not r2_text.strip()
+    similar = (min(len(r1_toks), len(r2_toks)) >= 25) and (jaccard >= 0.65)
+    r2_sandbox_verified = bool(r2_sandbox_ok and bool(r2_text.strip()) and not shallow)
+    enter_m2 = (
+        bool(cue_match or similar or shallow)
+        if strict_cbw_gate
+        else (False if r2_sandbox_verified else (cue_match or similar or shallow))
+    )
+    return {
+        "enter_m2": enter_m2,
+        "problem_cue": cue_match,
+        "route_jaccard_ge_055": similar,
+        "route_jaccard_high": similar,
+        "jaccard": round(jaccard, 4),
+        "shallow_steps": shallow,
+        "r2_sandbox_verified": r2_sandbox_verified,
+    }
+
+
+def dag_causal_prune_dicts(
+    nodes: list[dict[str, Any]],
+    first_error_step: int,
+) -> tuple[list[str], list[str], list[str]]:
+    """Compute causal failure propagation closure over coarse dict DAG nodes."""
+    if not nodes or first_error_step <= 0:
+        ids = [str(n.get("id")) for n in nodes if isinstance(n, dict) and n.get("id")]
+        return [], ids, []
+    by_id = {str(n.get("id")): n for n in nodes if isinstance(n, dict) and n.get("id")}
+    children: dict[str, list[str]] = {nid: [] for nid in by_id}
+    for nid, node in by_id.items():
+        for prem in (node.get("premises") or []):
+            ps = str(prem)
+            if ps in children:
+                children[ps].append(nid)
+    polluted: set[str] = set()
+    queue_ids: deque[str] = deque()
+    for nid, node in by_id.items():
+        step = node.get("step")
+        if (
+            isinstance(step, int)
+            and step >= first_error_step
+            and (step == first_error_step or not bool(node.get("global_scope", False)))
+        ):
+            polluted.add(nid)
+            queue_ids.append(nid)
+    while queue_ids:
+        cur = queue_ids.popleft()
+        for ch in children.get(cur, ()):
+            if ch not in polluted:
+                polluted.add(ch)
+                queue_ids.append(ch)
+    retained_ids = [nid for nid in by_id if nid not in polluted]
+    independent_claims = [
+        str(by_id[nid].get("claim") or "")
+        for nid in retained_ids
+        if isinstance(by_id[nid].get("step"), int)
+        and by_id[nid]["step"] > first_error_step
+        and bool(by_id[nid].get("global_scope", False))
+        and by_id[nid].get("claim")
+    ]
+    return sorted(polluted), retained_ids, independent_claims

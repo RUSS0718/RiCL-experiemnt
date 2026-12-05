@@ -9,7 +9,7 @@ from .aprs import Candidate as AprsCandidate
 from .aprs import VerifierEvidence, evaluate_fixed_candidates
 from .identity import stable_id
 from .reasoning_state import SharedReasoningState
-from .track1_verification import L1_EVIDENCE, Lemma
+from .track1_verification import L1_EVIDENCE, L2_ISOLATED_EVIDENCE, Lemma
 
 
 class Track1SharedState:
@@ -93,11 +93,20 @@ class Track1SharedState:
             if self.srs.is_valid(eid)
         }
 
-    def format_pool(self) -> str:
-        """Render active shared lemmas for prompt injection."""
+    def format_pool(self, max_items: int | None = None) -> str:
+        """Render active shared lemmas for prompt injection, optionally keeping top-K high-evidence items."""
+        active = list(self.active_pool().items())
+        if max_items is not None and len(active) > max_items:
+            priority = {L1_EVIDENCE: 0, L2_ISOLATED_EVIDENCE: 1, "L2-Reviewed": 2}
+            ranked = sorted(
+                enumerate(active),
+                key=lambda item: (priority.get(item[1][1][1], 3), -item[0]),
+            )
+            chosen_indices = sorted(idx for idx, _ in ranked[:max_items])
+            active = [active[i] for i in chosen_indices]
         return "\n".join(
             f"[{key}] [{evidence}] {claim}"
-            for key, (claim, evidence) in self.active_pool().items()
+            for key, (claim, evidence) in active
         )
 
     def snapshot(self) -> dict[str, object]:

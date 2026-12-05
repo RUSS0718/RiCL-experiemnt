@@ -243,7 +243,7 @@ def _read_sse_chat_completion(
 ) -> ChatCompletionReply:
     """Assemble one bounded SSE chat completion while discarding private reasoning deltas."""
     started = monotonic()
-    socket_timeout = min(timeout, 60.0)
+    socket_timeout = min(timeout, 150.0)
     total_bytes = 0
     content_parts: list[str] = []
     request_id = "unknown"
@@ -251,6 +251,7 @@ def _read_sse_chat_completion(
     finish_reason = "unknown"
     usage: dict[str, Any] = {}
     saw_choice = False
+    saw_done = False
     try:
         opener = _opener_for_url(request.full_url)
         with opener.open(request, timeout=socket_timeout) as response:
@@ -269,6 +270,7 @@ def _read_sse_chat_completion(
                     continue
                 payload_str = line[5:].strip()
                 if payload_str == "[DONE]":
+                    saw_done = True
                     break
                 chunk = _decode_response(payload_str.encode("utf-8"))
                 request_id = _nonempty_string(chunk.get("id")) or request_id
@@ -320,6 +322,14 @@ def _read_sse_chat_completion(
     if not saw_choice:
         raise ProviderProtocolError(
             "provider response did not contain a chat choice", reply=metadata
+        )
+    if not saw_done and finish_reason == "unknown" and not _has_usage(usage):
+        raise ProviderOutcomeUnknownError(
+            "provider SSE stream terminated before completion"
+        )
+    if finish_reason == "unknown" and not text.strip() and metadata.output_tokens in (0, "unknown"):
+        raise ProviderOutcomeUnknownError(
+            "provider SSE stream returned empty response with unknown finish_reason"
         )
     return replace(metadata, text=text)
 

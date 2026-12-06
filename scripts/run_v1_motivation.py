@@ -31,6 +31,7 @@ from ricl_v1.evolution import (
 )
 from ricl_v1.guards import run_ms4_study
 from ricl_v1.providers import TOKENRHYTHM_BASE_URL, BudgetGuard, LLMClient
+from ricl_v1.scope_evolution import run_stage_c0_smoke
 from ricl_v1.skill_bank import Skill, SkillBank
 from ricl_v1.sql_sandbox import execute_sql_readonly
 from ricl_v1.stats_and_report import (
@@ -42,6 +43,7 @@ from ricl_v1.stats_and_report import (
     build_final_decision_report,
     generate_figures,
     run_stage_a_audit,
+    run_stage_c0_audit,
 )
 
 DEFAULT_MODELS = ("glm-5.3-flash", "qwen3.8-flash")
@@ -655,6 +657,62 @@ def _cmd_run_stage_b(args: argparse.Namespace) -> None:
     print(json.dumps({"stage_b": stage_b_rep, "budget": budget.summary()}, indent=2))
 
 
+def _cmd_run_stage_c0(args: argparse.Namespace) -> None:
+    split_dir = Path(args.split_dir)
+    art_dir = Path(args.artifacts_dir)
+    tasks = load_public_stream(split_dir)
+    tasks_by_id = {t.task_id: t for t in tasks}
+    gold = load_gold_records(split_dir)
+
+    probe_items: list[dict[str, Any]] = []
+    for m in args.models:
+        probe_items.extend(_gather_ms3_items(tasks_by_id, gold, art_dir / "ms1", art_dir / "ms2", m))
+    c0_audit = run_stage_c0_audit(
+        artifacts_dir=art_dir,
+        tasks=tasks,
+        gold_by_id=gold,
+        model_v1_items=probe_items,
+    )
+    print(
+        json.dumps(
+            {
+                "stage_c0_audit": {k: v for k, v in c0_audit.items() if k != "checkable_task_ids"},
+                "audit_md": str(art_dir / "stage_c0" / "STAGE_C0_AUDIT.md"),
+            },
+            indent=2,
+        )
+    )
+
+    if args.run_smoke:
+        c0_dir = art_dir / "stage_c0"
+        chk_ids = list(c0_audit.get("checkable_task_ids") or [])
+        smoke_tasks = [tasks_by_id[tid] for tid in chk_ids[: max(1, args.smoke_tasks - 2)]]
+        for t in tasks:
+            if t.task_id not in chk_ids and len(smoke_tasks) < args.smoke_tasks:
+                smoke_tasks.append(t)
+        model = args.models[0]
+        cands = _extract_candidate_skills(art_dir / "ms1", _model_slug(model), max_skills=6)
+        budget = BudgetGuard(
+            max_requests=args.max_requests,
+            max_cost_usd=args.max_cost_usd,
+            ledger_path=art_dir / args.ledger_file,
+        )
+        client = LLMClient(
+            model=model,
+            base_url=args.base_url,
+            budget=budget,
+            default_reasoning_effort=args.reasoning_effort,
+        )
+        smoke_res = run_stage_c0_smoke(
+            client=client,
+            tasks=smoke_tasks[: args.smoke_tasks],
+            gold_by_id=gold,
+            skills=cands,
+            out_dir=c0_dir,
+        )
+        print(json.dumps({"stage_c0_smoke": smoke_res, "budget": budget.summary()}, indent=2))
+
+
 def _cmd_analyze(args: argparse.Namespace) -> None:
     split_dir = Path(args.split_dir)
     art_dir = Path(args.artifacts_dir)
@@ -766,6 +824,12 @@ def main(argv: list[str] | None = None) -> None:
     p_stage_b.add_argument("--n-tasks", type=int, default=30)
     p_stage_b.add_argument("--rounds", type=int, default=2)
 
+    p_stage_c0 = sub.add_parser(
+        "run-stage-c0", parents=[common], help="Run Stage C0 zero-LLM coverage audit and optional 10-task wiring smoke"
+    )
+    p_stage_c0.add_argument("--run-smoke", action="store_true")
+    p_stage_c0.add_argument("--smoke-tasks", type=int, default=10)
+
     sub.add_parser("analyze", parents=[common], help="Offline Stage A audit, figures, and FINAL_V1_MOTIVATION_DECISION.md")
 
     args = parser.parse_args(argv)
@@ -783,6 +847,8 @@ def main(argv: list[str] | None = None) -> None:
         _cmd_run_ms4(args)
     elif args.command == "run-stage-b":
         _cmd_run_stage_b(args)
+    elif args.command == "run-stage-c0":
+        _cmd_run_stage_c0(args)
     elif args.command == "analyze":
         _cmd_analyze(args)
 

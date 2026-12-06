@@ -19,6 +19,8 @@ import matplotlib.pyplot as plt
 
 from .benchmarks import GoldRecord, PublicTask
 from .metamorphic_probes import MemoryDBCache, run_metamorphic_probes
+from .relation_checker import RichSchemaDBCache, run_relation_checks
+from .sql_sandbox import execute_sql_readonly
 
 
 def paired_bootstrap_ci(
@@ -1195,6 +1197,119 @@ def run_stage_a_audit(
         ]
     )
     (artifacts_dir / "STAGE_A_FORENSIC_AUDIT.md").write_text("\n".join(md) + "\n", encoding="utf-8")
+    return audit
+
+
+def run_stage_c0_audit(
+    *,
+    artifacts_dir: Path,
+    tasks: list[PublicTask],
+    gold_by_id: dict[str, GoldRecord],
+    model_v1_items: list[dict[str, Any]],
+) -> dict[str, Any]:
+    """Run zero-LLM Stage C0 feasibility audit across Gold SQLs and historical V=1 model SQLs."""
+    c0_dir = artifacts_dir / "stage_c0"
+    c0_dir.mkdir(parents=True, exist_ok=True)
+    cache = RichSchemaDBCache()
+
+    gold_status: Counter[str] = Counter()
+    gold_per_rel: Counter[str] = Counter()
+    gold_unknown_reasons: Counter[str] = Counter()
+    gold_false_viols: list[dict[str, Any]] = []
+    checkable_task_ids: list[str] = []
+
+    tp_status: Counter[str] = Counter()
+    err_status: Counter[str] = Counter()
+    per_rel_err_viol: Counter[str] = Counter()
+    per_rel_tp_viol: Counter[str] = Counter()
+    caught_items: list[dict[str, Any]] = []
+
+    try:
+        for t in tasks:
+            gsql = gold_by_id[t.task_id].gold_sql
+            res = execute_sql_readonly(Path(t.db_path), gsql)
+            rep = run_relation_checks(Path(t.db_path), task=t, sql=gsql, orig_res=res, schema_cache=cache)
+            gold_status[rep.status] += 1
+            if rep.status in {"consistent", "violated"}:
+                checkable_task_ids.append(t.task_id)
+            for it in rep.items:
+                gold_per_rel[f"{it.relation_id}:{it.status}"] += 1
+                if it.status == "unknown":
+                    gold_unknown_reasons[f"{it.relation_id}:{it.reason}"] += 1
+                elif it.status == "violated":
+                    gold_false_viols.append(
+                        {"task_id": t.task_id, "db_id": t.db_id, "relation_id": it.relation_id, "reason": it.reason, "delta": it.observed_delta}
+                    )
+
+        for it in model_v1_items:
+            t = it["task"]
+            rep = run_relation_checks(Path(t.db_path), task=t, sql=it["sql"], orig_res=it["exec_res"], schema_cache=cache)
+            if int(it["y_true"]) == 1:
+                tp_status[rep.status] += 1
+                for r in rep.items:
+                    if r.status == "violated":
+                        per_rel_tp_viol[r.relation_id] += 1
+            else:
+                err_status[rep.status] += 1
+                for r in rep.items:
+                    if r.status == "violated":
+                        per_rel_err_viol[r.relation_id] += 1
+                        caught_items.append(
+                            {
+                                "model": it.get("model_tag", ""),
+                                "task_id": t.task_id,
+                                "relation_id": r.relation_id,
+                                "reason": r.reason,
+                                "delta": r.observed_delta,
+                            }
+                        )
+    finally:
+        cache.close()
+
+    n_gold = len(tasks)
+    n_tp = sum(tp_status.values())
+    n_err = sum(err_status.values())
+    audit = {
+        "n_gold_tasks": n_gold,
+        "gold_checkable_tasks": len(checkable_task_ids),
+        "gold_checkable_rate": round(len(checkable_task_ids) / max(1, n_gold), 4),
+        "gold_unknown_rate": round(gold_status.get("unknown", 0) / max(1, n_gold), 4),
+        "gold_false_violations_count": len(gold_false_viols),
+        "gold_false_violations": gold_false_viols,
+        "gold_per_relation_counts": dict(sorted(gold_per_rel.items())),
+        "gold_top_unknown_reasons": dict(gold_unknown_reasons.most_common(12)),
+        "historical_v1_pool": {
+            "n_total": len(model_v1_items),
+            "n_true_positives": n_tp,
+            "n_silent_errors": n_err,
+            "tp_status": dict(tp_status),
+            "err_status": dict(err_status),
+            "tp_false_kill_rate": round(tp_status.get("violated", 0) / max(1, n_tp), 4),
+            "err_recall": round(err_status.get("violated", 0) / max(1, n_err), 4),
+            "err_violated_by_relation": dict(per_rel_err_viol),
+            "tp_violated_by_relation": dict(per_rel_tp_viol),
+            "caught_examples": caught_items[:20],
+        },
+        "checkable_task_ids": checkable_task_ids,
+    }
+    (c0_dir / "stage_c0_audit.json").write_text(json.dumps(audit, indent=2), encoding="utf-8")
+
+    md = [
+        "# Stage C0 Zero-LLM Relation Coverage & Soundness Audit",
+        "",
+        f"- **Gold Tasks Evaluated:** `{n_gold}`",
+        f"- **Checkable Tasks (`consistent` or `violated`):** `{len(checkable_task_ids)} / {n_gold}` (`{audit['gold_checkable_rate']:.1%}`)",
+        f"- **Unknown Ratio:** `{gold_status.get('unknown', 0)} / {n_gold}` (`{audit['gold_unknown_rate']:.1%}`)",
+        f"- **Gold False Violations (Soundness Errors):** `{len(gold_false_viols)} / {n_gold}`",
+        f"- **Historical `V=1` True Positives (`N={n_tp}`):** `violated={tp_status.get('violated', 0)}` (false-kill rate `{audit['historical_v1_pool']['tp_false_kill_rate']:.2%}`)",
+        f"- **Historical `V=1` Silent Errors (`N={n_err}`):** `violated={err_status.get('violated', 0)}` (recall `{audit['historical_v1_pool']['err_recall']:.2%}`; `consistent={err_status.get('consistent', 0)}`, `unknown={err_status.get('unknown', 0)}`)",
+        "",
+        "## Gold Per-Relation Status",
+        "```json",
+        json.dumps(audit["gold_per_relation_counts"], indent=2),
+        "```",
+    ]
+    (c0_dir / "STAGE_C0_AUDIT.md").write_text("\n".join(md) + "\n", encoding="utf-8")
     return audit
 
 

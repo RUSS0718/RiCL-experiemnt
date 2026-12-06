@@ -22,7 +22,14 @@ _FORBIDDEN_WRITE_RE = re.compile(
 
 @dataclass(frozen=True)
 class SqlExecResult:
-    """Result of running a SQL query inside the read-only SQLite sandbox."""
+    """Result of running a SQL query inside the read-only SQLite sandbox.
+
+    Note: ``ok`` captures execution success (no syntax/runtime/timeout error), while
+    ``non_empty`` captures whether ``len(columns) > 0 and len(rows) > 0``.
+    ``v_exec`` is the strict composite signal ``int(ok and non_empty)`` used as
+    single-sided proxy execution feedback; empty-set queries can therefore yield
+    ``ok=True, v_exec=0, Y_true=1`` when gold also expects an empty set.
+    """
 
     sql: str
     ok: bool
@@ -33,6 +40,7 @@ class SqlExecResult:
     row_count: int
     error: str = ""
     elapsed_ms: float = 0.0
+    non_empty: bool = False
 
     def result_signature(self) -> str:
         """Deterministic unordered multiset hash of the normalized result rows."""
@@ -183,6 +191,7 @@ def execute_sql_readonly(
             row_count=len(rows) if not truncated else max_rows + 1,
             error=err_msg,
             elapsed_ms=dt_ms,
+            non_empty=non_empty,
         )
     except sqlite3.Error as exc:
         dt_ms = round((monotonic() - t0) * 1000.0, 2)
@@ -258,6 +267,7 @@ def execute_sql_on_connection(
             row_count=len(rows),
             error="" if non_empty else "query returned 0 rows",
             elapsed_ms=dt_ms,
+            non_empty=non_empty,
         )
     except sqlite3.Error as exc:
         dt_ms = round((monotonic() - t0) * 1000.0, 2)

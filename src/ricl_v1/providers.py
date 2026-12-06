@@ -134,6 +134,9 @@ class LedgerEntry:
     latency_s: float
     finish_reason: str
     error: str = ""
+    base_url: str = ""
+    temperature: float | None = None
+    reasoning_effort: str = ""
 
 
 def read_env_with_windows_fallback(name: str) -> str:
@@ -704,6 +707,9 @@ class LLMClient:
                         estimated_cost_usd=reply_with_key.estimated_cost_usd,
                         latency_s=reply_with_key.latency_s,
                         finish_reason=reply_with_key.finish_reason,
+                        base_url=self.base_url,
+                        temperature=temperature,
+                        reasoning_effort=eff,
                     )
                 )
                 return reply_with_key
@@ -729,6 +735,9 @@ class LLMClient:
                         latency_s=dt,
                         finish_reason="error",
                         error=last_error,
+                        base_url=self.base_url,
+                        temperature=temperature,
+                        reasoning_effort=eff,
                     )
                 )
                 if err.status_code in _EXHAUSTED_HTTP_CODES:
@@ -770,6 +779,9 @@ class LLMClient:
                         latency_s=dt,
                         finish_reason="error",
                         error=last_error,
+                        base_url=self.base_url,
+                        temperature=temperature,
+                        reasoning_effort=eff,
                     )
                 )
                 if transient_tries < self.max_retries:

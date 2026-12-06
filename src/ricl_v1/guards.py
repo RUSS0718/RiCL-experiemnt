@@ -217,6 +217,7 @@ def run_ms4_study(
     out_dir: Path,
     resume: bool = True,
     max_workers: int = 3,
+    guard_regime: str = "oracle_labelled_guard",  # "oracle_labelled_guard" | "no_gold_guard"
 ) -> dict[str, Any]:
     """Run controlled A/B/C comparison (Raw Skill vs BASM Soft-Prose vs Pre-Prompt Executable Guard)."""
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -342,6 +343,9 @@ def run_ms4_study(
 
         rec = {
             "pair_type": pair_type,
+            "guard_regime": guard_regime,
+            "model": client.model,
+            "base_url": getattr(client, "base_url", ""),
             "task_id": tid,
             "db_id": task.db_id,
             "skill_id": sid,
@@ -349,10 +353,16 @@ def run_ms4_study(
             "guard_allow": guard_allow,
             "zs_y": zs_y,
             "zs_v": zs_exec.v_exec,
+            "zs_exec_ok": int(zs_exec.ok),
+            "zs_non_empty": int(zs_exec.non_empty),
             "arm_a_y": arm_a_y,
             "arm_a_v": arm_a_exec.v_exec,
+            "arm_a_exec_ok": int(arm_a_exec.ok),
+            "arm_a_non_empty": int(arm_a_exec.non_empty),
             "arm_b_y": arm_b_y,
             "arm_b_v": arm_b_exec.v_exec,
+            "arm_b_exec_ok": int(arm_b_exec.ok),
+            "arm_b_non_empty": int(arm_b_exec.non_empty),
             "arm_c_y": arm_c_y,
             "arm_c_v": arm_c_v,
             "arm_a_prompt_tokens": arm_a_reply.input_tokens,

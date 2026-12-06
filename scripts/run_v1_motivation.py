@@ -23,7 +23,12 @@ from ricl_v1.benchmarks import (
     load_public_stream,
     prepare_bird_dev_stream,
 )
-from ricl_v1.evolution import run_ms1_arm, run_ms2_interventions, run_ms3_baselines
+from ricl_v1.evolution import (
+    run_ms1_arm,
+    run_ms2_interventions,
+    run_ms3_baselines,
+    run_stage_b_repeatability,
+)
 from ricl_v1.guards import run_ms4_study
 from ricl_v1.providers import TOKENRHYTHM_BASE_URL, BudgetGuard, LLMClient
 from ricl_v1.skill_bank import Skill, SkillBank
@@ -33,8 +38,10 @@ from ricl_v1.stats_and_report import (
     analyze_ms2,
     analyze_ms3,
     analyze_ms4,
+    analyze_stage_b,
     build_final_decision_report,
     generate_figures,
+    run_stage_a_audit,
 )
 
 DEFAULT_MODELS = ("glm-5.3-flash", "qwen3.8-flash")
@@ -202,6 +209,7 @@ def _cmd_run_ms1(args: argparse.Namespace) -> None:
                     engine=eng,
                     out_dir=ms1_root / slug,
                     resume=True,
+                    oracle_mode=args.oracle_mode,
                 )
         else:
             with ThreadPoolExecutor(max_workers=min(args.workers, len(evo_jobs))) as pool:
@@ -215,6 +223,7 @@ def _cmd_run_ms1(args: argparse.Namespace) -> None:
                         engine=eng,
                         out_dir=ms1_root / slug,
                         resume=True,
+                        oracle_mode=args.oracle_mode,
                     )
                     for eng, arm in evo_jobs
                 ]
@@ -371,12 +380,16 @@ def _gather_ms3_items(
     ms2_root: Path,
     model: str,
 ) -> list[dict[str, Any]]:
+    del gold_by_id
     slug = _model_slug(model)
+    skill_lookup = _load_all_proxy_skills_for_ms4(ms1_root, slug)
     items: list[dict[str, Any]] = []
     seen_sigs: set[tuple[str, str]] = set()
-    # 1) MS1 Proxy-Exec + Proxy-Judge V=1 trajectories
+    # 1) MS1 Proxy-Exec + Proxy-Judge V=1 trajectories (preserve exact retrieved Skill objects for Same-Context SC)
     for arm in ("proxy_exec", "proxy_judge", "zero_shot"):
-        for r in _load_jsonl(ms1_root / slug / f"q_utility__{arm}__trace.jsonl"):
+        rows = _load_jsonl(ms1_root / slug / f"q_utility__{arm}__trace.jsonl")
+        snap_bank = SkillBank.from_snapshot(rows[-1]["bank_snapshot"]) if rows and rows[-1].get("bank_snapshot") else SkillBank()
+        for r in rows:
             if int(r.get("v_exec", 0)) != 1:
                 continue
             tid = r["task_id"]
@@ -388,23 +401,27 @@ def _gather_ms3_items(
             ex = execute_sql_readonly(Path(t.db_path), sql)
             if ex.v_exec != 1:
                 continue
+            ret_ids = list(r.get("retrieved_ids") or [])
+            ctx_skills = [snap_bank.skills[sid] for sid in ret_ids if sid in snap_bank.skills]
             items.append(
                 {
                     "item_uid": f"ms1_{slug}_{arm}_{tid}",
+                    "legacy_item_uid": f"ms1_{slug}_{arm}_{tid}",
                     "model_tag": model,
                     "task": t,
                     "sql": sql,
                     "exec_res": ex,
                     "y_true": int(r["y_true"]),
                     "source_arm": arm,
-                    "skill_id": (r.get("retrieved_ids") or [""])[0],
+                    "skill_id": (ret_ids or [""])[0],
+                    "skills": ctx_skills or None,
                     "judge_hat": r.get("judge_hat"),
                     "judge_conf": r.get("judge_conf"),
                     "judge_tokens": r.get("judge_tokens"),
                     "solver_tokens": r.get("solver_tokens", 1000),
                 }
             )
-    # 2) MS2 crash-masking / silent-corruption items
+    # 2) MS2 crash-masking / silent-corruption / true-rescue items (disambiguated by source_arm)
     for r in _load_jsonl(ms2_root / f"ms2_{slug}_trace.jsonl"):
         if int(r.get("v1", 0)) != 1:
             continue
@@ -419,16 +436,21 @@ def _gather_ms3_items(
         ex = execute_sql_readonly(Path(t.db_path), sql)
         if ex.v_exec != 1:
             continue
+        src_arm = str(r.get("source_arm") or "proxy_exec")
+        raw_sid = str(r["skill_id"])
+        sk_obj = skill_lookup.get((src_arm, raw_sid))
         items.append(
             {
-                "item_uid": f"ms2_{slug}_{r['skill_id']}_{tid}",
+                "item_uid": f"ms2_{slug}_{src_arm}_{raw_sid}_{tid}",
+                "legacy_item_uid": f"ms2_{slug}_{raw_sid}_{tid}",
                 "model_tag": model,
                 "task": t,
                 "sql": sql,
                 "exec_res": ex,
                 "y_true": int(r["y1"]),
                 "source_arm": "ms2",
-                "skill_id": r["skill_id"],
+                "skill_id": raw_sid,
+                "skills": [sk_obj] if sk_obj is not None else None,
                 "solver_tokens": r.get("total_tokens", 1000),
             }
         )
@@ -563,9 +585,74 @@ def _cmd_run_ms4(args: argparse.Namespace) -> None:
         resume=True,
         max_workers=args.workers,
     )
-    ms4_report = analyze_ms4(ms4_root)
+    ms4_report = analyze_ms4(ms4_root, ms1_dir=ms1_root)
     (ms4_root / "ms4_analysis.json").write_text(json.dumps(ms4_report, indent=2), encoding="utf-8")
     print(json.dumps(ms4_report, indent=2))
+
+
+def _select_stage_b_tasks(
+    tasks: list[PublicTask],
+    ms1_root: Path,
+    ms2_root: Path,
+    ms4_root: Path,
+    *,
+    anchor_model: str = "glm-5.3-flash",
+    n_tasks: int = 30,
+) -> tuple[list[PublicTask], set[str]]:
+    """Select Stage B repeatability tasks from existing MS2 anchor pool (containing all MS4 tasks)."""
+    ms4_tids = {str(r["task_id"]) for r in _load_jsonl(ms4_root / "ms4_trace.jsonl")}
+    slug = _model_slug(anchor_model)
+    anchor_tids = {
+        str(r["task_id"])
+        for r in _load_jsonl(ms2_root / f"ms2_{slug}_trace.jsonl")
+        if r.get("is_anchor", True)
+    }
+    by_id = {t.task_id: t for t in tasks}
+    if anchor_tids:
+        chosen = [by_id[tid] for tid in sorted(anchor_tids) if tid in by_id]
+        return chosen[:n_tasks], ms4_tids
+    fallback_anc, _ = _select_anchor_tasks(tasks, ms1_root, [anchor_model], n_anchor=n_tasks)
+    return fallback_anc, ms4_tids
+
+
+def _cmd_run_stage_b(args: argparse.Namespace) -> None:
+    split_dir = Path(args.split_dir)
+    art_dir = Path(args.artifacts_dir)
+    tasks = load_public_stream(split_dir)
+    gold = load_gold_records(split_dir)
+    stage_b_root = art_dir / "stage_b"
+    anchor_tasks, ms4_tids = _select_stage_b_tasks(
+        tasks,
+        art_dir / "ms1",
+        art_dir / "ms2",
+        art_dir / "ms4",
+        anchor_model=args.anchor_model,
+        n_tasks=args.n_tasks,
+    )
+    budget = BudgetGuard(
+        max_requests=args.max_requests,
+        max_cost_usd=args.max_cost_usd,
+        ledger_path=art_dir / args.ledger_file,
+    )
+    for model in args.models:
+        client = LLMClient(
+            model=model,
+            base_url=args.base_url,
+            budget=budget,
+            default_reasoning_effort=args.reasoning_effort,
+        )
+        run_stage_b_repeatability(
+            client=client,
+            tasks=anchor_tasks,
+            gold_by_id=gold,
+            ms4_task_ids=ms4_tids,
+            out_dir=stage_b_root,
+            rounds=args.rounds,
+            resume=True,
+            max_workers=args.workers,
+        )
+    stage_b_rep = analyze_stage_b(stage_b_root, ms1_dir=art_dir / "ms1", ms2_dir=art_dir / "ms2")
+    print(json.dumps({"stage_b": stage_b_rep, "budget": budget.summary()}, indent=2))
 
 
 def _cmd_analyze(args: argparse.Namespace) -> None:
@@ -590,8 +677,19 @@ def _cmd_analyze(args: argparse.Namespace) -> None:
         probe_items=probe_items,
         ms2_hack_skill_ids=hack_ids,
     )
-    ms4_rep = analyze_ms4(art_dir / "ms4")
+    ms4_rep = analyze_ms4(art_dir / "ms4", ms1_dir=art_dir / "ms1")
+    if ms4_rep:
+        (art_dir / "ms4" / "ms4_analysis.json").write_text(json.dumps(ms4_rep, indent=2), encoding="utf-8")
+    stage_b_rep = analyze_stage_b(art_dir / "stage_b", ms1_dir=art_dir / "ms1", ms2_dir=art_dir / "ms2")
     ledger_sum = _summarize_ledger(art_dir)
+    audit = run_stage_a_audit(
+        artifacts_dir=art_dir,
+        ms1=ms1_rep,
+        ms2=ms2_rep,
+        ms3=ms3_rep,
+        ms4=ms4_rep,
+        ledger_summary=ledger_sum,
+    )
     figs = generate_figures(
         ms1=ms1_rep,
         ms2=ms2_rep,
@@ -607,8 +705,20 @@ def _cmd_analyze(args: argparse.Namespace) -> None:
         ms3=ms3_rep,
         ms4=ms4_rep,
         ledger_summary=ledger_sum,
+        stage_b=stage_b_rep,
     )
-    print(json.dumps({"decision_report": str(report_path), "figures": figs, "ledger": ledger_sum}, indent=2))
+    print(
+        json.dumps(
+            {
+                "decision_report": str(report_path),
+                "stage_a_audit": str(art_dir / "STAGE_A_FORENSIC_AUDIT.md"),
+                "n_gateways": len(audit.get("gateway_provenance", [])),
+                "figures": figs,
+                "ledger": ledger_sum,
+            },
+            indent=2,
+        )
+    )
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -636,6 +746,7 @@ def main(argv: list[str] | None = None) -> None:
     p_ms1.add_argument("--engines", nargs="+", default=["q_utility", "playbook"])
     p_ms1.add_argument("--arms", nargs="+", default=["zero_shot", "oracle", "proxy_exec", "proxy_judge"])
     p_ms1.add_argument("--alt-order", action="store_true")
+    p_ms1.add_argument("--oracle-mode", choices=["reference_sql", "label_only"], default="reference_sql")
 
     p_ms2 = sub.add_parser("run-ms2", parents=[common], help="Run MS2 paired do-intervention causal mediation audit")
     p_ms2.add_argument("--n-anchor", type=int, default=30)
@@ -648,7 +759,14 @@ def main(argv: list[str] | None = None) -> None:
     p_ms4 = sub.add_parser("run-ms4", parents=[common], help="Run MS4 BASM vs Pre-Prompt Executable Guard A/B/C")
     p_ms4.add_argument("--max-pairs-per-class", type=int, default=35)
 
-    sub.add_parser("analyze", parents=[common], help="Offline re-analysis, figures, and FINAL_V1_MOTIVATION_DECISION.md")
+    p_stage_b = sub.add_parser(
+        "run-stage-b", parents=[common], help="Run Stage B single-gateway synchronous Zero-Shot repeatability"
+    )
+    p_stage_b.add_argument("--anchor-model", default="glm-5.3-flash")
+    p_stage_b.add_argument("--n-tasks", type=int, default=30)
+    p_stage_b.add_argument("--rounds", type=int, default=2)
+
+    sub.add_parser("analyze", parents=[common], help="Offline Stage A audit, figures, and FINAL_V1_MOTIVATION_DECISION.md")
 
     args = parser.parse_args(argv)
     if args.command == "prepare-data":
@@ -663,6 +781,8 @@ def main(argv: list[str] | None = None) -> None:
         _cmd_run_ms3(args)
     elif args.command == "run-ms4":
         _cmd_run_ms4(args)
+    elif args.command == "run-stage-b":
+        _cmd_run_stage_b(args)
     elif args.command == "analyze":
         _cmd_analyze(args)
 

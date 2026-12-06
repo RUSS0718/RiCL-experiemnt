@@ -7,7 +7,7 @@ import sqlite3
 from pathlib import Path
 
 from ricl_v1.benchmarks import GoldRecord, PublicTask
-from ricl_v1.evolution import run_ms1_arm
+from ricl_v1.evolution import run_ms1_arm, run_ms3_baselines
 from ricl_v1.providers import ChatReply
 from ricl_v1.skill_bank import PlaybookBank, Skill, SkillBank
 
@@ -116,3 +116,82 @@ def test_proxy_arms_never_see_gold_sql(tmp_path: Path) -> None:
     # Verify ZERO prompts sent to model ever contained gold_secret!
     for role, prompt in client.prompts:
         assert "SECRET_GOLD_MARKER" not in prompt, f"Oracle leaked into {role} prompt!"
+
+
+def test_label_only_oracle_never_leaks_gold_sql(tmp_path: Path) -> None:
+    db = tmp_path / "mini2.sqlite"
+    conn = sqlite3.connect(db)
+    conn.execute("CREATE TABLE t (id INTEGER PRIMARY KEY, val INTEGER)")
+    conn.executemany("INSERT INTO t VALUES (?, ?)", [(1, 10), (2, 20)])
+    conn.commit()
+    conn.close()
+
+    tasks = [
+        PublicTask(
+            task_id="t1",
+            question_id=1,
+            db_id="mini2",
+            question="Count rows with val > 5",
+            evidence="",
+            difficulty="moderate",
+            db_path=str(db),
+            schema_prompt="Table t (id, val)",
+        ),
+    ]
+    gold = {"t1": GoldRecord(task_id="t1", question_id=1, db_id="mini2", gold_sql="SELECT COUNT(*) /* SECRET_GOLD */ FROM t WHERE val > 5", difficulty="moderate")}
+
+    # Model produces wrong but V=1 SQL ("SELECT id FROM t" -> V=1, Y=0)
+    client = _FakeClient(["```sql\nSELECT id FROM t\n```", json.dumps({"title": "Check filter", "instruction": "Count all rows matching filter.", "repaired_sql": "SELECT COUNT(*) FROM t WHERE val > 5"})])
+    summary = run_ms1_arm(
+        client=client,
+        tasks=tasks,
+        gold_by_id=gold,
+        arm="oracle",
+        engine="q_utility",
+        out_dir=tmp_path / "ms1_label_only",
+        resume=False,
+        oracle_mode="label_only",
+    )
+    assert summary["oracle_mode"] == "label_only"
+    for role, prompt in client.prompts:
+        assert "SECRET_GOLD" not in prompt, f"label_only leaked gold SQL to {role}!"
+
+
+def test_ms3_baselines_preserves_sc_context_mode(tmp_path: Path) -> None:
+    db = tmp_path / "mini3.sqlite"
+    conn = sqlite3.connect(db)
+    conn.execute("CREATE TABLE t (id INTEGER PRIMARY KEY, val INTEGER)")
+    conn.execute("INSERT INTO t VALUES (1, 10)")
+    conn.commit()
+    conn.close()
+
+    from ricl_v1.sql_sandbox import execute_sql_readonly
+
+    task = PublicTask("t1", 1, "mini3", "Count rows", "", "simple", str(db), "Table t (id, val)")
+    ex = execute_sql_readonly(db, "SELECT COUNT(*) FROM t")
+    sk = Skill("sk_1", "Distinct rule", "general", "Count", "CUSTOM_SKILL_MARKER_123")
+    client = _FakeClient(["```sql\nSELECT COUNT(*) FROM t\n```", "```sql\nSELECT COUNT(*) FROM t\n```"])
+    out_path = run_ms3_baselines(
+        client=client,
+        items=[
+            {
+                "item_uid": "u_with_skill",
+                "task": task,
+                "sql": "SELECT COUNT(*) FROM t",
+                "exec_res": ex,
+                "y_true": 1,
+                "source_arm": "proxy_exec",
+                "skill_id": "sk_1",
+                "skills": [sk],
+                "judge_hat": 1,
+                "judge_conf": 5,
+            }
+        ],
+        out_dir=tmp_path / "ms3",
+        resume=False,
+        max_workers=1,
+    )
+    row = json.loads(out_path.read_text(encoding="utf-8").strip())
+    assert row["sc_context_mode"] == "same_context_with_skills"
+    assert row["skill_ids_context"] == ["sk_1"]
+    assert any("CUSTOM_SKILL_MARKER_123" in p for role, p in client.prompts if role.startswith("sc_sample"))

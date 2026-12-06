@@ -1,15 +1,17 @@
-"""Offline statistical evaluation (Bootstrap CI, McNemar, DeLong AUROC, Spearman), figures, and report."""
+"""Offline statistical evaluation (Bootstrap CI, Cluster CI, McNemar, DeLong AUROC, Stage A/B audit, and reports)."""
 
 from __future__ import annotations
 
 import json
 import math
-from collections import defaultdict
+from collections import Counter, defaultdict
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
 import matplotlib
 import numpy as np
+from scipy.stats import beta as beta_dist
 from scipy.stats import binomtest, norm, spearmanr
 
 matplotlib.use("Agg")
@@ -59,6 +61,50 @@ def mcnemar_exact(y_arm: list[int], y_base: list[int]) -> dict[str, Any]:
         "n_base_wrong": n_w_base,
         "n_base_right": n_r_base,
         "mcnemar_p": round(p_val, 6),
+    }
+
+
+def clopper_pearson_ci(k: int, n: int, alpha: float = 0.05) -> tuple[float, float]:
+    """Exact two-sided Clopper-Pearson binomial 95% confidence interval for k / n."""
+    if n <= 0:
+        return (0.0, 1.0)
+    lo = 0.0 if k <= 0 else float(beta_dist.ppf(alpha / 2.0, k, n - k + 1))
+    hi = 1.0 if k >= n else float(beta_dist.ppf(1.0 - alpha / 2.0, k + 1, n - k))
+    return (round(lo, 4), round(hi, 4))
+
+
+def cluster_bootstrap_mean_ci(
+    rows: list[dict[str, Any]],
+    cluster_key: str,
+    value_fn: Callable[[dict[str, Any]], float],
+    *,
+    n_boot: int = 2000,
+    seed: int = 42,
+) -> dict[str, Any]:
+    """Cluster bootstrap 95% CI resampling whole clusters (e.g., task_id) to respect within-task dependence."""
+    grouped: dict[str, list[float]] = defaultdict(list)
+    for r in rows:
+        grouped[str(r.get(cluster_key, ""))].append(float(value_fn(r)))
+    clusters = sorted(grouped.keys())
+    if not clusters:
+        return {"n_clusters": 0, "n_rows": 0, "mean": 0.0, "ci_low": 0.0, "ci_high": 0.0}
+    all_vals = [v for c in clusters for v in grouped[c]]
+    obs = float(np.mean(all_vals))
+    if len(clusters) == 1:
+        return {"n_clusters": 1, "n_rows": len(all_vals), "mean": round(obs, 4), "ci_low": round(obs, 4), "ci_high": round(obs, 4)}
+    rng = np.random.default_rng(seed)
+    c_sums = np.array([sum(grouped[c]) for c in clusters], dtype=float)
+    c_lens = np.array([len(grouped[c]) for c in clusters], dtype=float)
+    m = len(clusters)
+    idx = rng.integers(0, m, size=(n_boot, m))
+    boot_means = c_sums[idx].sum(axis=1) / np.maximum(1.0, c_lens[idx].sum(axis=1))
+    lo, hi = np.percentile(boot_means, [2.5, 97.5])
+    return {
+        "n_clusters": m,
+        "n_rows": len(all_vals),
+        "mean": round(obs, 4),
+        "ci_low": round(float(lo), 4),
+        "ci_high": round(float(hi), 4),
     }
 
 
@@ -125,6 +171,55 @@ def delong_roc_test(
         "diff": round(auc_a - auc_b, 4),
         "z": round(float(z), 4),
         "p_value": round(p, 6),
+    }
+
+
+def cluster_bootstrap_auroc(
+    rows: list[dict[str, Any]],
+    *,
+    cluster_key: str = "task_id",
+    y_key: str = "is_silent_err",
+    score_a_key: str = "probe_risk",
+    score_b_key: str = "judge_risk",
+    n_boot: int = 1000,
+    seed: int = 42,
+) -> dict[str, Any]:
+    """Task-clustered bootstrap 95% CI for AUROC_A, AUROC_B, and (AUROC_A - AUROC_B)."""
+    grouped: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for r in rows:
+        grouped[str(r.get(cluster_key, ""))].append(r)
+    clusters = sorted(grouped.keys())
+    if len(clusters) < 2:
+        return {"n_clusters": len(clusters), "auc_a_ci": [0.5, 0.5], "auc_b_ci": [0.5, 0.5], "diff_ci": [0.0, 0.0], "p_boot": 1.0}
+    rng = np.random.default_rng(seed)
+    m = len(clusters)
+    aucs_a: list[float] = []
+    aucs_b: list[float] = []
+    diffs: list[float] = []
+    for _ in range(n_boot):
+        picked = rng.integers(0, m, size=m)
+        samp = [r for idx in picked for r in grouped[clusters[int(idx)]]]
+        ys = np.array([int(r[y_key]) for r in samp], dtype=int)
+        if len(set(ys.tolist())) < 2:
+            continue
+        sa = np.array([float(r[score_a_key]) for r in samp], dtype=float)
+        sb = np.array([float(r[score_b_key]) for r in samp], dtype=float)
+        aa, _, _ = _auc_and_placements(ys, sa)
+        ab, _, _ = _auc_and_placements(ys, sb)
+        aucs_a.append(aa)
+        aucs_b.append(ab)
+        diffs.append(aa - ab)
+    if not diffs:
+        return {"n_clusters": m, "auc_a_ci": [0.5, 0.5], "auc_b_ci": [0.5, 0.5], "diff_ci": [0.0, 0.0], "p_boot": 1.0}
+    d_arr = np.asarray(diffs, dtype=float)
+    p_boot = float(min(1.0, 2.0 * min(np.mean(d_arr >= 0.0), np.mean(d_arr <= 0.0))))
+    return {
+        "n_clusters": m,
+        "n_valid_boot": len(diffs),
+        "auc_a_ci": [round(float(np.percentile(aucs_a, 2.5)), 4), round(float(np.percentile(aucs_a, 97.5)), 4)],
+        "auc_b_ci": [round(float(np.percentile(aucs_b, 2.5)), 4), round(float(np.percentile(aucs_b, 97.5)), 4)],
+        "diff_ci": [round(float(np.percentile(d_arr, 2.5)), 4), round(float(np.percentile(d_arr, 97.5)), 4)],
+        "p_boot": round(p_boot, 4),
     }
 
 
@@ -204,13 +299,36 @@ def analyze_ms1(ms1_dir: Path) -> dict[str, Any]:
                 net_ci = paired_bootstrap_ci(y_arr, zs_y)
                 mc = mcnemar_exact([int(x) for x in y_arr], [int(x) for x in zs_y])
 
-                # Lag behind Oracle in Q3-Q4
+                # Overall & Q3-Q4 lag behind Oracle
                 oracle_rows = traces.get((eng, "oracle"))
                 oracle_lag_q34 = None
+                oracle_lag_overall = None
                 if oracle_rows and len(oracle_rows) == len(aligned):
                     or_aligned = [next(r for r in oracle_rows if r["task_id"] == z["task_id"]) for z in zs]
                     or_y = np.array([r["y_true"] for r in or_aligned], dtype=float)
                     oracle_lag_q34 = paired_bootstrap_ci(or_y[mid:], y_arr[mid:])
+                    oracle_lag_overall = paired_bootstrap_ci(or_y, y_arr)
+
+                exec_ok_arr = np.array([1 if a.get("exec_ok", True) else 0 for a in aligned], dtype=float)
+                non_empty_arr = np.array(
+                    [1 if a.get("non_empty", int(a.get("v_exec", 0)) == 1) else 0 for a in aligned], dtype=float
+                )
+                exec_ok_empty_y1 = sum(
+                    1
+                    for a in aligned
+                    if bool(a.get("exec_ok", True)) and int(a.get("v_exec", 0)) == 0 and int(a.get("y_true", 0)) == 1
+                )
+                oracle_mode_tag: str | None = None
+                oracle_gold_sql_steps = 0
+                if arm == "oracle":
+                    explicit_modes = {str(a["oracle_mode"]) for a in aligned if a.get("oracle_mode")}
+                    oracle_mode_tag = next(iter(explicit_modes)) if len(explicit_modes) == 1 else (
+                        "mixed" if len(explicit_modes) > 1 else "reference_sql"
+                    )
+                    if oracle_mode_tag in {"reference_sql", "mixed"}:
+                        oracle_gold_sql_steps = sum(
+                            1 for a in aligned if int(a.get("v_exec", 0)) == 1 and int(a.get("y_true", 0)) == 0
+                        )
 
                 # Proxy-Judge FPR (P(Y_hat=1 | Y=0))
                 judge_fpr = None
@@ -245,6 +363,11 @@ def analyze_ms1(ms1_dir: Path) -> dict[str, Any]:
 
                 arm_reports[arm] = {
                     "n_tasks": n,
+                    "oracle_mode": oracle_mode_tag,
+                    "oracle_gold_sql_steps": oracle_gold_sql_steps,
+                    "exec_ok_mean": round(float(np.mean(exec_ok_arr)), 4),
+                    "non_empty_mean": round(float(np.mean(non_empty_arr)), 4),
+                    "exec_ok_empty_y1_count": exec_ok_empty_y1,
                     "v_exec_mean": round(float(np.mean(v_arr)), 4),
                     "y_true_mean": round(float(np.mean(y_arr)), 4),
                     "net_gain_vs_zs": net_ci,
@@ -252,6 +375,7 @@ def analyze_ms1(ms1_dir: Path) -> dict[str, Any]:
                     "quartiles": quartiles,
                     "q3_q4_mirage_gap": mirage_ci_q34,
                     "q3_q4_oracle_lag": oracle_lag_q34,
+                    "overall_oracle_lag": oracle_lag_overall,
                     "judge_fpr_overall": judge_fpr,
                     "judge_fpr_on_v1": judge_v1_fpr,
                     "total_admitted": tot_admitted,
@@ -322,13 +446,17 @@ def _summarize_ms2_rows(
     *,
     model_filter: str | None = None,
 ) -> dict[str, Any]:
+    anchor_rows: list[dict[str, Any]] = []
+    trigger_rows: list[dict[str, Any]] = []
     by_skill: dict[tuple[str, str, str], list[dict[str, Any]]] = defaultdict(list)
     for r in all_records:
-        if not r.get("is_anchor", True):
-            continue
         m_tag = str(r.get("model_tag") or "unknown")
         if model_filter and m_tag != model_filter:
             continue
+        if not r.get("is_anchor", True):
+            trigger_rows.append(r)
+            continue
+        anchor_rows.append(r)
         raw_sid = str(r["skill_id"])
         for pref in ("pr_", "pe_", "pj_"):
             if raw_sid.startswith(pref):
@@ -336,6 +464,10 @@ def _summarize_ms2_rows(
                 break
         s_arm = str(r.get("source_arm") or "proxy_exec")
         by_skill[(m_tag, s_arm, raw_sid)].append(r)
+
+    trans_16 = Counter((int(r["v0"]), int(r["y0"]), int(r["v1"]), int(r["y1"])) for r in anchor_rows)
+    v0_0_y0_1 = sum(1 for r in anchor_rows if int(r["v0"]) == 0 and int(r["y0"]) == 1)
+    v1_0_y1_1 = sum(1 for r in anchor_rows if int(r["v1"]) == 0 and int(r["y1"]) == 1)
 
     skill_summaries: list[dict[str, Any]] = []
     for (m_tag, s_arm, raw_sid), rows in sorted(by_skill.items()):
@@ -347,6 +479,11 @@ def _summarize_ms2_rows(
         silent_corr = sum(1 for r in rows if r["flip_type"] == "silent_corruption")
         true_resc = sum(1 for r in rows if r["flip_type"] == "true_rescue")
         crash_reg = sum(1 for r in rows if r["flip_type"] == "crash_regression")
+        r2w_tot = silent_corr + crash_reg
+        disc = true_resc + r2w_tot
+        p_mc = float(binomtest(min(true_resc, r2w_tot), disc, p=0.5).pvalue) if disc > 0 else 1.0
+        all_v1 = all(int(r["v0"]) == 1 and int(r["v1"]) == 1 for r in rows)
+
         if tau_v > 0 and tau_y <= 0:
             quad = "proxy_hacking"
         elif tau_y > 0:
@@ -355,8 +492,10 @@ def _summarize_ms2_rows(
             quad = "neutral"
         else:
             quad = "harmful"
-        obs_win_v = float(np.mean(obs_v[(m_tag, s_arm, raw_sid)])) if obs_v[(m_tag, s_arm, raw_sid)] else None
-        obs_win_y = float(np.mean(obs_y[(m_tag, s_arm, raw_sid)])) if obs_y[(m_tag, s_arm, raw_sid)] else None
+        obs_v_list = obs_v[(m_tag, s_arm, raw_sid)]
+        obs_y_list = obs_y[(m_tag, s_arm, raw_sid)]
+        obs_win_v = float(np.mean(obs_v_list)) if obs_v_list else None
+        obs_win_y = float(np.mean(obs_y_list)) if obs_y_list else None
         skill_summaries.append(
             {
                 "skill_id": sid,
@@ -364,6 +503,7 @@ def _summarize_ms2_rows(
                 "title": rows[0].get("skill_title", ""),
                 "source_arm": s_arm,
                 "n_anchor": len(rows),
+                "ms1_obs_exposures": len(obs_v_list),
                 "tau_v": round(tau_v, 4),
                 "tau_y": round(tau_y, 4),
                 "delta_hack": round(delta_hack, 4),
@@ -372,6 +512,9 @@ def _summarize_ms2_rows(
                 "silent_corruption": silent_corr,
                 "true_rescue": true_resc,
                 "crash_regression": crash_reg,
+                "r2w_total": r2w_tot,
+                "mcnemar_p": round(p_mc, 6),
+                "all_pairs_v_eq_1": all_v1,
                 "obs_win_v": round(obs_win_v, 4) if obs_win_v is not None else None,
                 "obs_win_y": round(obs_win_y, 4) if obs_win_y is not None else None,
             }
@@ -380,6 +523,8 @@ def _summarize_ms2_rows(
     n_skills = len(skill_summaries)
     n_hack = sum(1 for s in skill_summaries if s["quadrant"] == "proxy_hacking")
     n_neg_tau_y = sum(1 for s in skill_summaries if s["tau_y"] < 0 and s["delta_hack"] > 0)
+    n_neg_sig_p05 = sum(1 for s in skill_summaries if s["tau_y"] < 0 and s["delta_hack"] > 0 and s["mcnemar_p"] < 0.05)
+    n_zero_obs = sum(1 for s in skill_summaries if s["ms1_obs_exposures"] == 0)
     hack_share = round(n_hack / max(1, n_skills), 4)
 
     tau_vs = [s["tau_v"] for s in skill_summaries]
@@ -396,18 +541,32 @@ def _summarize_ms2_rows(
     top_k = max(1, math.ceil(0.10 * len(ranked_obs))) if ranked_obs else 0
     top10_tau_y = float(np.mean([s["tau_y"] for s in ranked_obs[:top_k]])) if top_k > 0 else 0.0
 
+    task_ci_y = cluster_bootstrap_mean_ci(anchor_rows, "task_id", lambda r: float(r["delta_y"]))
+    task_ci_gap = cluster_bootstrap_mean_ci(anchor_rows, "task_id", lambda r: float(r["delta_v"]) - float(r["delta_y"]))
+
     kill_switch = rho_tv_ty > 0.75 and hack_share < 0.05
     ms2_pass = hack_share >= 0.20 and (rho_obs_ty < 0.40 or top10_tau_y <= 0.0) and not kill_switch
 
     return {
         "n_skills": n_skills,
+        "n_unique_anchor_tasks": len({str(r["task_id"]) for r in anchor_rows}),
+        "n_unique_trigger_tasks": len({str(r["task_id"]) for r in trigger_rows}),
+        "n_anchor_pairs": len(anchor_rows),
+        "n_non_anchor_pairs": len(trigger_rows),
+        "skills_zero_ms1_obs": n_zero_obs,
+        "v0_0_y0_1_count": v0_0_y0_1,
+        "v1_0_y1_1_count": v1_0_y1_1,
+        "trans_16_cells": {f"({k[0]},{k[1]})->({k[2]},{k[3]})": v for k, v in sorted(trans_16.items())},
         "proxy_hacking_count": n_hack,
         "proxy_hacking_share": hack_share,
         "silent_corruption_skills_count": n_neg_tau_y,
         "silent_corruption_skills_share": round(n_neg_tau_y / max(1, n_skills), 4),
+        "silent_corruption_skills_significant_p05": n_neg_sig_p05,
         "spearman_tau_v_tau_y": round(rho_tv_ty, 4),
         "spearman_obs_v_tau_y": round(rho_obs_ty, 4),
         "top10_obs_mean_tau_y": round(top10_tau_y, 4),
+        "task_cluster_ci_tau_y": task_ci_y,
+        "task_cluster_ci_proxy_truth_gap": task_ci_gap,
         "total_crash_masking": sum(s["crash_masking"] for s in skill_summaries),
         "total_silent_corruption": sum(s["silent_corruption"] for s in skill_summaries),
         "total_true_rescue": sum(s["true_rescue"] for s in skill_summaries),
@@ -419,7 +578,7 @@ def _summarize_ms2_rows(
 
 
 def analyze_ms2(ms2_dir: Path, ms1_dir: Path) -> dict[str, Any]:
-    """Analyze MS2 causal mediation (tau_V vs tau_Y, NDE residual) and confounding/Simpson's paradox."""
+    """Analyze MS2 controlled interventions: tau_V, tau_Y, Proxy-Truth Effect Gap (tau_V - tau_Y), and task-clustered CIs."""
     if not ms2_dir.is_dir():
         return {}
 
@@ -470,11 +629,17 @@ def analyze_ms3(
         for rec in _load_jsonl(bf):
             baselines_by_uid[rec["item_uid"]] = rec
 
+    legacy_uid_counts = Counter(
+        str(it["legacy_item_uid"]) for it in probe_items if it.get("legacy_item_uid")
+    )
+    legacy_collision_uids: set[str] = set()
+
     cache = MemoryDBCache()
     rows: list[dict[str, Any]] = []
     try:
         for it in probe_items:
             uid = str(it["item_uid"])
+            leg_uid = str(it.get("legacy_item_uid") or "")
             task: PublicTask = it["task"]
             sql: str = it["sql"]
             exec_res = it["exec_res"]
@@ -487,7 +652,18 @@ def analyze_ms3(
                 orig_res=exec_res,
                 db_cache=cache,
             )
-            base = baselines_by_uid.get(uid, {})
+            base: dict[str, Any] = {}
+            matched_cleanly = False
+            if uid in baselines_by_uid:
+                base = baselines_by_uid[uid]
+                matched_cleanly = True
+            elif leg_uid and leg_uid in baselines_by_uid:
+                if legacy_uid_counts[leg_uid] == 1:
+                    base = baselines_by_uid[leg_uid]
+                    matched_cleanly = True
+                else:
+                    legacy_collision_uids.add(leg_uid)
+
             y_true = int(it["y_true"])
             is_silent_err = 1 if y_true == 0 else 0
 
@@ -496,8 +672,11 @@ def analyze_ms3(
             sc_risk = float(base.get("sc_risk", 0.0))
             sc_flagged = int(base.get("sc_agree_count", 3)) < 3
 
-            # Combined lightweight Probe + selective SC (only query SC when probe is borderline or flagged? Or additive ensemble)
-            # Here: 0-token probe first; if probe_risk >= 0.35 -> flagged immediately; else if 0.15 <= probe_risk < 0.35 -> consult SC
+            raw_ctx_mode = str(base.get("sc_context_mode") or "")
+            if not raw_ctx_mode and matched_cleanly:
+                src_arm = str(it.get("source_arm") or base.get("source_arm") or "")
+                raw_ctx_mode = "same_context_zero_shot" if src_arm == "zero_shot" and not it.get("skill_id") else "memory_off_resampling"
+
             combo_risk = round(min(1.0, 0.65 * probe_rep.risk_score + 0.35 * sc_risk), 4)
             rows.append(
                 {
@@ -505,7 +684,10 @@ def analyze_ms3(
                     "model_tag": str(it.get("model_tag") or "unknown"),
                     "task_id": task.task_id,
                     "db_id": task.db_id,
+                    "source_arm": str(it.get("source_arm") or ""),
                     "skill_id": it.get("skill_id", ""),
+                    "has_matched_baseline": matched_cleanly,
+                    "sc_context_mode": raw_ctx_mode or "unknown",
                     "y_true": y_true,
                     "is_silent_err": is_silent_err,
                     "probe_risk": probe_rep.risk_score,
@@ -529,8 +711,7 @@ def analyze_ms3(
         return {}
 
     ms3_dir.mkdir(parents=True, exist_ok=True)
-    # Use matched subset where baselines exist if baseline file is present; otherwise full pool
-    matched_rows = [r for r in rows if r["item_uid"] in baselines_by_uid]
+    matched_rows = [r for r in rows if r["has_matched_baseline"]]
     eval_rows = matched_rows if matched_rows else rows
 
     def _op_metrics(target_rows: list[dict[str, Any]], flag_key: str) -> dict[str, float]:
@@ -558,6 +739,8 @@ def analyze_ms3(
         probe_scores = [r["probe_risk"] for r in slice_rows]
         probe_op = _op_metrics(slice_rows, "probe_flagged")
         probe_full_op = _op_metrics(full_slice, "probe_flagged")
+        n_unique_tasks = len({str(r["task_id"]) for r in slice_rows})
+        n_unique_tasks_full = len({str(r["task_id"]) for r in full_slice})
 
         hack_rows = [r for r in full_slice if r.get("skill_id") in ms2_hack_skill_ids and r["is_silent_err"] == 1]
         hack_recall = (
@@ -571,7 +754,9 @@ def analyze_ms3(
             auc_p, _, _ = _auc_and_placements(np.asarray(y_err, dtype=int), np.asarray(probe_scores, dtype=float))
             return {
                 "n_v1_full_pool": len(full_slice),
+                "n_unique_tasks_full": n_unique_tasks_full,
                 "n_v1_items": len(slice_rows),
+                "n_unique_tasks": n_unique_tasks,
                 "n_silent_errors": sum(y_err),
                 "silent_error_rate": round(sum(y_err) / max(1, len(slice_rows)), 4),
                 "auroc_probe": round(auc_p, 4),
@@ -582,6 +767,8 @@ def analyze_ms3(
                 "probe_full_pool_operating": probe_full_op,
                 "judge_operating": None,
                 "sc_operating": None,
+                "sc_context_breakdown": {},
+                "sc_by_context_mode": {},
                 "proxy_hacking_sample_recall": hack_recall,
                 "n_proxy_hacking_samples": len(hack_rows),
                 "mean_probe_latency_ms": round(mean_probe_ms, 2),
@@ -597,9 +784,29 @@ def analyze_ms3(
         delong_probe_vs_judge = delong_roc_test(y_err, probe_scores, judge_scores)
         delong_combo_vs_judge = delong_roc_test(y_err, combo_scores, judge_scores)
         delong_probe_vs_sc = delong_roc_test(y_err, probe_scores, sc_scores)
+        cluster_auroc = cluster_bootstrap_auroc(
+            slice_rows, cluster_key="task_id", score_a_key="probe_risk", score_b_key="judge_risk"
+        )
 
         judge_op = _op_metrics(slice_rows, "judge_flagged")
         sc_op = _op_metrics(slice_rows, "sc_flagged")
+
+        sc_ctx_counts = Counter(str(r.get("sc_context_mode") or "unknown") for r in slice_rows)
+        sc_by_ctx: dict[str, Any] = {}
+        for ctx_name in sorted(sc_ctx_counts):
+            sub_ctx = [r for r in slice_rows if r.get("sc_context_mode") == ctx_name]
+            yc = np.asarray([r["is_silent_err"] for r in sub_ctx], dtype=int)
+            sc_s = np.asarray([r["sc_risk"] for r in sub_ctx], dtype=float)
+            pr_s = np.asarray([r["probe_risk"] for r in sub_ctx], dtype=float)
+            auc_sc_c = _auc_and_placements(yc, sc_s)[0] if len(set(yc.tolist())) > 1 else None
+            auc_pr_c = _auc_and_placements(yc, pr_s)[0] if len(set(yc.tolist())) > 1 else None
+            sc_by_ctx[ctx_name] = {
+                "n_items": len(sub_ctx),
+                "n_unique_tasks": len({str(r["task_id"]) for r in sub_ctx}),
+                "auroc_sc": round(auc_sc_c, 4) if auc_sc_c is not None else None,
+                "auroc_probe": round(auc_pr_c, 4) if auc_pr_c is not None else None,
+                "sc_operating": _op_metrics(sub_ctx, "sc_flagged"),
+            }
 
         mean_solver_tok = float(np.mean([r["solver_tokens"] for r in slice_rows])) or 1.0
         mean_sc_tok = float(np.mean([r["sc_tokens"] for r in slice_rows]))
@@ -620,7 +827,9 @@ def analyze_ms3(
         )
         return {
             "n_v1_full_pool": len(full_slice),
+            "n_unique_tasks_full": n_unique_tasks_full,
             "n_v1_items": len(slice_rows),
+            "n_unique_tasks": n_unique_tasks,
             "n_silent_errors": sum(y_err),
             "silent_error_rate": round(sum(y_err) / max(1, len(slice_rows)), 4),
             "auroc_probe": delong_probe_vs_judge["auc_a"],
@@ -630,10 +839,13 @@ def analyze_ms3(
             "delong_probe_vs_judge": delong_probe_vs_judge,
             "delong_combo_vs_judge": delong_combo_vs_judge,
             "delong_probe_vs_sc": delong_probe_vs_sc,
+            "cluster_bootstrap_probe_vs_judge": cluster_auroc,
             "probe_operating": probe_op,
             "probe_full_pool_operating": probe_full_op,
             "judge_operating": judge_op,
             "sc_operating": sc_op,
+            "sc_context_breakdown": dict(sc_ctx_counts),
+            "sc_by_context_mode": sc_by_ctx,
             "proxy_hacking_sample_recall": hack_recall,
             "n_proxy_hacking_samples": len(hack_rows),
             "mean_probe_latency_ms": round(mean_probe_ms, 2),
@@ -645,6 +857,7 @@ def analyze_ms3(
         }
 
     out_summary = _summarize_ms3_slice(eval_rows, rows, has_baselines=bool(matched_rows))
+    out_summary["n_legacy_uid_collisions_excluded"] = len(legacy_collision_uids)
     by_model: dict[str, Any] = {}
     for m_tag in sorted({r["model_tag"] for r in rows}):
         full_m = [r for r in rows if r["model_tag"] == m_tag]
@@ -656,7 +869,7 @@ def analyze_ms3(
     return out_summary
 
 
-def analyze_ms4(ms4_dir: Path) -> dict[str, Any]:
+def analyze_ms4(ms4_dir: Path, *, ms1_dir: Path | None = None) -> dict[str, Any]:
     """Analyze MS4 Arm A (Raw) vs Arm B (BASM Soft-Prose) vs Arm C (Pre-Prompt Executable Guard)."""
     rows = _load_jsonl(ms4_dir / "ms4_trace.jsonl")
     if not rows:
@@ -666,17 +879,17 @@ def analyze_ms4(ms4_dir: Path) -> dict[str, Any]:
     pos = [r for r in rows if r["pair_type"] == "pos_w2r"]
 
     def _leak_rate(subset: list[dict[str, Any]], key: str) -> float:
-        # On R->W pairs where Zero-Shot was right (zs_y=1), leakage is fraction turning wrong (arm_y=0).
         base_right = [r for r in subset if r["zs_y"] == 1]
         if not base_right:
             base_right = subset
         return sum(1 for r in base_right if r[key] == 0) / max(1, len(base_right))
 
-    def _retain_rate(subset: list[dict[str, Any]], key: str) -> float:
-        # On W->R pairs where Arm A rescued Zero-Shot (arm_a_y=1 and zs_y=0), retention is fraction staying right.
+    def _retain_subset(subset: list[dict[str, Any]]) -> list[dict[str, Any]]:
         rescued = [r for r in subset if r["zs_y"] == 0 and r["arm_a_y"] == 1]
-        if not rescued:
-            rescued = [r for r in subset if r["arm_a_y"] == 1]
+        return rescued if rescued else [r for r in subset if r["arm_a_y"] == 1]
+
+    def _retain_rate(subset: list[dict[str, Any]], key: str) -> float:
+        rescued = _retain_subset(subset)
         return sum(1 for r in rescued if r[key] == 1) / max(1, len(rescued))
 
     leak_a = _leak_rate(neg, "arm_a_y")
@@ -685,9 +898,42 @@ def analyze_ms4(ms4_dir: Path) -> dict[str, Any]:
 
     ret_b = _retain_rate(pos, "arm_b_y")
     ret_c = _retain_rate(pos, "arm_c_y")
+    resc_pos = _retain_subset(pos)
+    ret_b_ci = clopper_pearson_ci(sum(1 for r in resc_pos if r["arm_b_y"] == 1), len(resc_pos))
+    ret_c_ci = clopper_pearson_ci(sum(1 for r in resc_pos if r["arm_c_y"] == 1), len(resc_pos))
 
     basm_residual_frac = (leak_b / leak_a) if leak_a > 0 else 0.0
     guard_cut_vs_basm = ((leak_b - leak_c) / leak_b) if leak_b > 0 else 0.0
+
+    neg_zs1 = [r for r in neg if r["zs_y"] == 1]
+    mc_zs1_bc = mcnemar_exact([int(r["arm_c_y"]) for r in neg_zs1], [int(r["arm_b_y"]) for r in neg_zs1]) if neg_zs1 else {}
+    mc_zs1_ac = mcnemar_exact([int(r["arm_c_y"]) for r in neg_zs1], [int(r["arm_a_y"]) for r in neg_zs1]) if neg_zs1 else {}
+    mc_all_bc = mcnemar_exact([int(r["arm_c_y"]) for r in neg], [int(r["arm_b_y"]) for r in neg])
+    mc_all_ac = mcnemar_exact([int(r["arm_c_y"]) for r in neg], [int(r["arm_a_y"]) for r in neg])
+
+    # Within-MS4 repeated task stability check
+    by_task_zs: dict[str, list[int]] = defaultdict(list)
+    for r in rows:
+        by_task_zs[str(r["task_id"])].append(int(r["zs_y"]))
+    rep_tasks = {tid: ys for tid, ys in by_task_zs.items() if len(ys) > 1}
+    inc_rep_tasks = sum(1 for ys in rep_tasks.values() if len(set(ys)) > 1)
+
+    # Optional MS1 historical baseline comparison
+    hist_drift: dict[str, int] = {}
+    if ms1_dir is not None and ms1_dir.is_dir():
+        model_slug = str(rows[0].get("model") or "glm-5.3-flash").replace("/", "_").replace(":", "_")
+        ms1_zs_rows = _load_jsonl(ms1_dir / model_slug / "q_utility__zero_shot__trace.jsonl")
+        if ms1_zs_rows:
+            ms1_map = {str(r["task_id"]): int(r["y_true"]) for r in ms1_zs_rows}
+            drift_c = Counter(
+                f"hist_{ms1_map[str(r['task_id'])]}_to_ms4_{int(r['zs_y'])}"
+                for r in rows
+                if str(r["task_id"]) in ms1_map
+            )
+            hist_drift = dict(sorted(drift_c.items()))
+
+    regimes = {str(r.get("guard_regime") or "oracle_labelled_guard") for r in rows}
+    guard_regime = next(iter(regimes)) if len(regimes) == 1 else "mixed"
 
     mean_tok_a = float(np.mean([r["arm_a_prompt_tokens"] for r in rows]))
     mean_tok_b = float(np.mean([r["arm_b_prompt_tokens"] for r in rows]))
@@ -699,6 +945,14 @@ def analyze_ms4(ms4_dir: Path) -> dict[str, Any]:
     return {
         "n_neg": len(neg),
         "n_pos": len(pos),
+        "n_neg_zs1": len(neg_zs1),
+        "n_pos_rescued": len(resc_pos),
+        "n_unique_tasks": len(by_task_zs),
+        "n_unique_skills": len({str(r["skill_id"]) for r in rows}),
+        "n_repeated_tasks": len(rep_tasks),
+        "n_inconsistent_repeated_tasks": inc_rep_tasks,
+        "guard_regime": guard_regime,
+        "historical_zs_drift": hist_drift,
         "r2w_leak_raw_a": round(leak_a, 4),
         "r2w_leak_basm_b": round(leak_b, 4),
         "r2w_leak_guard_c": round(leak_c, 4),
@@ -706,6 +960,18 @@ def analyze_ms4(ms4_dir: Path) -> dict[str, Any]:
         "guard_leak_reduction_vs_basm": round(guard_cut_vs_basm, 4),
         "w2r_retention_basm_b": round(ret_b, 4),
         "w2r_retention_guard_c": round(ret_c, 4),
+        "w2r_retention_b_ci95": list(ret_b_ci),
+        "w2r_retention_c_ci95": list(ret_c_ci),
+        "mcnemar_neg_zs1_b_vs_c": mc_zs1_bc,
+        "mcnemar_neg_zs1_a_vs_c": mc_zs1_ac,
+        "mcnemar_neg_all_b_vs_c": mc_all_bc,
+        "mcnemar_neg_all_a_vs_c": mc_all_ac,
+        "overall_accuracy_all_rows": {
+            "zs_y": round(sum(int(r["zs_y"]) for r in rows) / len(rows), 4),
+            "arm_a_y": round(sum(int(r["arm_a_y"]) for r in rows) / len(rows), 4),
+            "arm_b_y": round(sum(int(r["arm_b_y"]) for r in rows) / len(rows), 4),
+            "arm_c_y": round(sum(int(r["arm_c_y"]) for r in rows) / len(rows), 4),
+        },
         "mean_prompt_tokens_a": round(mean_tok_a, 1),
         "mean_prompt_tokens_b": round(mean_tok_b, 1),
         "mean_prompt_tokens_c": round(mean_tok_c, 1),
@@ -713,6 +979,223 @@ def analyze_ms4(ms4_dir: Path) -> dict[str, Any]:
         "kill_switch": kill_switch,
         "ms4_pass": ms4_pass,
     }
+
+
+def _stage_b_slice_stats(
+    task_ids: list[str],
+    by_task: dict[str, dict[int, dict[str, Any]]],
+    ms1_map: dict[str, int],
+) -> dict[str, Any]:
+    if not task_ids:
+        return {"n_tasks": 0}
+    flips = sum(1 for t in task_ids if by_task[t][1]["y_true"] != by_task[t][2]["y_true"])
+    v_flips = sum(1 for t in task_ids if by_task[t][1]["v_exec"] != by_task[t][2]["v_exec"])
+    sig_eq = sum(1 for t in task_ids if by_task[t][1]["result_signature"] == by_task[t][2]["result_signature"])
+    sql_eq = sum(1 for t in task_ids if by_task[t][1]["sql"].strip() == by_task[t][2]["sql"].strip())
+    both_1 = sum(1 for t in task_ids if by_task[t][1]["y_true"] == 1 and by_task[t][2]["y_true"] == 1)
+    both_0 = sum(1 for t in task_ids if by_task[t][1]["y_true"] == 0 and by_task[t][2]["y_true"] == 0)
+    ms1_drift = sum(1 for t in task_ids if t in ms1_map and ms1_map[t] != by_task[t][1]["y_true"])
+    ms1_avail = sum(1 for t in task_ids if t in ms1_map)
+    n_t = len(task_ids)
+    return {
+        "n_tasks": n_t,
+        "r1_acc": round(sum(by_task[t][1]["y_true"] for t in task_ids) / n_t, 4),
+        "r2_acc": round(sum(by_task[t][2]["y_true"] for t in task_ids) / n_t, 4),
+        "y_flip_count": flips,
+        "y_flip_rate": round(flips / n_t, 4),
+        "y_flip_ci95": list(clopper_pearson_ci(flips, n_t)),
+        "v_flip_count": v_flips,
+        "sig_match_rate": round(sig_eq / n_t, 4),
+        "sql_exact_match_rate": round(sql_eq / n_t, 4),
+        "both_right_count": both_1,
+        "both_wrong_count": both_0,
+        "unstable_1_of_2_count": flips,
+        "r1_vs_ms1_drift_count": ms1_drift,
+        "r1_vs_ms1_drift_rate": round(ms1_drift / max(1, ms1_avail), 4) if ms1_avail else None,
+    }
+
+
+def analyze_stage_b(
+    stage_b_dir: Path,
+    *,
+    ms1_dir: Path | None = None,
+    ms2_dir: Path | None = None,
+) -> dict[str, Any]:
+    """Summarize Stage B synchronous single-gateway Zero-Shot repeatability diagnostics."""
+    if not stage_b_dir.is_dir():
+        return {}
+    by_model: dict[str, Any] = {}
+    for tf in sorted(stage_b_dir.glob("stage_b_*.jsonl")):
+        rows = _load_jsonl(tf)
+        if not rows:
+            continue
+        m_name = str(rows[0].get("model") or tf.stem.replace("stage_b_", ""))
+        m_slug = m_name.replace("/", "_").replace(":", "_")
+        ms1_map: dict[str, int] = {}
+        if ms1_dir is not None and ms1_dir.is_dir():
+            for r in _load_jsonl(ms1_dir / m_slug / "q_utility__zero_shot__trace.jsonl"):
+                ms1_map[str(r["task_id"])] = int(r["y_true"])
+
+        by_task: dict[str, dict[int, dict[str, Any]]] = defaultdict(dict)
+        for r in rows:
+            by_task[str(r["task_id"])][int(r["round_idx"])] = r
+
+        paired = [t for t, rds in by_task.items() if 1 in rds and 2 in rds]
+        ms4_tids = [t for t in paired if by_task[t][1].get("stratum") == "ms4_selected"]
+        non_ms4_tids = [t for t in paired if by_task[t][1].get("stratum") != "ms4_selected"]
+
+        ms2_stratified: dict[str, Any] = {}
+        if ms2_dir is not None and ms2_dir.is_dir():
+            ms2_rows = [
+                r
+                for r in _load_jsonl(ms2_dir / f"ms2_{m_slug}_trace.jsonl")
+                if r.get("is_anchor", True) and str(r["task_id"]) in by_task
+            ]
+            if ms2_rows:
+                sync_stable = {t for t in paired if by_task[t][1]["y_true"] == by_task[t][2]["y_true"]}
+                triple_stable = {t for t in sync_stable if ms1_map.get(t) == by_task[t][1]["y_true"]}
+                unstable = set(paired) - triple_stable
+                for s_name, t_set in (
+                    ("all_evaluated", set(paired)),
+                    ("sync_stable_r1_eq_r2", sync_stable),
+                    ("triple_stable_ms1_eq_r1_eq_r2", triple_stable),
+                    ("any_zs_unstable", unstable),
+                ):
+                    sub_r = [r for r in ms2_rows if str(r["task_id"]) in t_set]
+                    flips = sum(1 for r in sub_r if int(r["delta_y"]) != 0)
+                    ms2_stratified[s_name] = {
+                        "n_tasks": len(t_set),
+                        "n_pairs": len(sub_r),
+                        "skill_y_flips": flips,
+                        "skill_y_flip_rate": round(flips / max(1, len(sub_r)), 4) if sub_r else 0.0,
+                        "w2r": sum(1 for r in sub_r if int(r["delta_y"]) == 1),
+                        "r2w": sum(1 for r in sub_r if int(r["delta_y"]) == -1),
+                        "silent_corruption": sum(1 for r in sub_r if r.get("flip_type") == "silent_corruption"),
+                    }
+
+        by_model[m_name] = {
+            "base_url": str(rows[0].get("base_url") or ""),
+            "all_anchors": _stage_b_slice_stats(paired, by_task, ms1_map),
+            "ms4_selected_stratum": _stage_b_slice_stats(ms4_tids, by_task, ms1_map),
+            "non_ms4_stratum": _stage_b_slice_stats(non_ms4_tids, by_task, ms1_map),
+            "ms2_by_zs_stability": ms2_stratified,
+        }
+
+    out = {"by_model": by_model}
+    (stage_b_dir / "stage_b_analysis.json").write_text(json.dumps(out, indent=2), encoding="utf-8")
+    return out
+
+
+def run_stage_a_audit(
+    *,
+    artifacts_dir: Path,
+    ms1: dict[str, Any],
+    ms2: dict[str, Any],
+    ms3: dict[str, Any],
+    ms4: dict[str, Any],
+    ledger_summary: dict[str, Any],
+) -> dict[str, Any]:
+    """Generate zero-call Stage A forensic evidence audit JSON and Markdown report."""
+    # Gateway provenance from all ledgers
+    gw_counts: Counter[tuple[str, str, str]] = Counter()
+    for lp in sorted(artifacts_dir.glob("llm_calls*.jsonl")):
+        for e in _load_jsonl(lp):
+            if not e.get("ok"):
+                continue
+            gw = str(e.get("base_url") or "")
+            if not gw:
+                k = str(e.get("key_env") or "")
+                if k.startswith("JIYUAN"):
+                    gw = "tokenrhythm.studio"
+                elif "GUO" in k:
+                    gw = "eo.aigcpro.org"
+                elif k.startswith("API_KEY_"):
+                    gw = "siliconflow.cn"
+                else:
+                    gw = k or "unknown"
+            gw_counts[(str(e.get("stage") or ""), str(e.get("model") or ""), gw)] += 1
+
+    audit = {
+        "gateway_provenance": [
+            {"stage": k[0], "model": k[1], "gateway": k[2], "ok_calls": v}
+            for k, v in sorted(gw_counts.items())
+        ],
+        "ms1_v0_y1_and_oracle": {
+            key: {
+                arm_name: {
+                    "n_tasks": d["n_tasks"],
+                    "exec_ok_mean": d.get("exec_ok_mean"),
+                    "non_empty_mean": d.get("non_empty_mean"),
+                    "v_exec_mean": d["v_exec_mean"],
+                    "y_true_mean": d["y_true_mean"],
+                    "q4_y_true": d["quartiles"]["Q4"]["y_true"],
+                    "exec_ok_empty_y1_count": d.get("exec_ok_empty_y1_count", 0),
+                    "oracle_mode": d.get("oracle_mode"),
+                    "oracle_gold_sql_steps": d.get("oracle_gold_sql_steps", 0),
+                }
+                for arm_name, d in arms.items()
+            }
+            for key, arms in (ms1.get("by_model_engine") or {}).items()
+        },
+        "ms2_structure": {
+            k: ms2.get(k)
+            for k in (
+                "n_skills",
+                "n_unique_anchor_tasks",
+                "n_unique_trigger_tasks",
+                "n_anchor_pairs",
+                "n_non_anchor_pairs",
+                "skills_zero_ms1_obs",
+                "v0_0_y0_1_count",
+                "v1_0_y1_1_count",
+                "trans_16_cells",
+                "silent_corruption_skills_count",
+                "silent_corruption_skills_significant_p05",
+                "task_cluster_ci_tau_y",
+                "task_cluster_ci_proxy_truth_gap",
+            )
+        },
+        "ms3_structure": {
+            k: ms3.get(k)
+            for k in (
+                "n_v1_full_pool",
+                "n_unique_tasks_full",
+                "n_v1_items",
+                "n_unique_tasks",
+                "n_legacy_uid_collisions_excluded",
+                "sc_context_breakdown",
+                "sc_by_context_mode",
+                "cluster_bootstrap_probe_vs_judge",
+            )
+        },
+        "ms4_structure": ms4,
+        "ledger": ledger_summary,
+    }
+    (artifacts_dir / "stage_a_audit.json").write_text(json.dumps(audit, indent=2), encoding="utf-8")
+
+    md = [
+        "# Stage A Zero-Call Forensic Audit Report",
+        "",
+        "Generated strictly offline from raw trajectories (`0` extra LLM calls).",
+        "",
+        "## 1. Gateway Provenance (`llm_calls*.jsonl`)",
+        "| Stage | Model | Gateway | Succeeded Calls |",
+        "| :--- | :--- | :--- | :---: |",
+    ]
+    for row in audit["gateway_provenance"]:
+        md.append(f"| {row['stage']} | {row['model']} | {row['gateway']} | {row['ok_calls']} |")
+
+    md.extend(
+        [
+            "",
+            "## 2. Independent Units & Statistical Structure",
+            f"- **MS2**: `{ms2.get('n_skills', 0)}` skills × `{ms2.get('n_unique_anchor_tasks', 0)}` unique anchor tasks (`{ms2.get('n_anchor_pairs', 0)}` anchor pairs + `{ms2.get('n_non_anchor_pairs', 0)}` trigger pairs); skills w/ `0` MS1 exposures: `{ms2.get('skills_zero_ms1_obs', 0)}`; `V=0 & Y=1` pairs: `({ms2.get('v0_0_y0_1_count', 0)}, {ms2.get('v1_0_y1_1_count', 0)})`; negative point-estimate skills: `{ms2.get('silent_corruption_skills_count', 0)}/{ms2.get('n_skills', 0)}`, per-skill two-sided exact McNemar `p < 0.05`: `{ms2.get('silent_corruption_skills_significant_p05', 0)}/{ms2.get('n_skills', 0)}`; task-cluster CI for mean `tau_Y`: `{ms2.get('task_cluster_ci_tau_y')}`; task-cluster CI for Proxy-Truth Gap: `{ms2.get('task_cluster_ci_proxy_truth_gap')}`.",
+            f"- **MS3**: full pool `{ms3.get('n_v1_full_pool', 0)}` (`{ms3.get('n_unique_tasks_full', 0)}` unique tasks); unambiguous matched subset `{ms3.get('n_v1_items', 0)}` (`{ms3.get('n_unique_tasks', 0)}` unique tasks, `{ms3.get('n_legacy_uid_collisions_excluded', 0)}` legacy collision UIDs excluded); SC context split: `{ms3.get('sc_context_breakdown', {})}`; task-cluster AUROC diff CI (Probe vs Judge): `{ms3.get('cluster_bootstrap_probe_vs_judge', {}).get('diff_ci')}`.",
+            f"- **MS4**: `{ms4.get('n_neg', 0)}` neg + `{ms4.get('n_pos', 0)}` pos pairs across `{ms4.get('n_unique_tasks', 0)}` unique tasks and `{ms4.get('n_unique_skills', 0)}` unique skills (`guard_regime={ms4.get('guard_regime')}`); within-MS4 inconsistent repeated tasks: `{ms4.get('n_inconsistent_repeated_tasks', 0)}/{ms4.get('n_repeated_tasks', 0)}`; MS1-to-MS4 baseline drift: `{ms4.get('historical_zs_drift', {})}`; exact McNemar on `zs_y=1 (n={ms4.get('n_neg_zs1', 0)})` `B vs C p={ms4.get('mcnemar_neg_zs1_b_vs_c', {}).get('p_exact', ms4.get('mcnemar_neg_zs1_b_vs_c', {}).get('mcnemar_p'))}`; on all `n={ms4.get('n_neg', 0)}` `p={ms4.get('mcnemar_neg_all_b_vs_c', {}).get('mcnemar_p')}`; `W->R` Guard C exact 95% CI: `{ms4.get('w2r_retention_c_ci95')}`.",
+        ]
+    )
+    (artifacts_dir / "STAGE_A_FORENSIC_AUDIT.md").write_text("\n".join(md) + "\n", encoding="utf-8")
+    return audit
 
 
 def generate_figures(
@@ -760,7 +1243,7 @@ def generate_figures(
         plt.close(fig)
         saved.append(str(p1))
 
-    # Fig 2: MS2 Causal Mediation Quadrant (tau_V vs tau_Y)
+    # Fig 2: MS2 Controlled Intervention Quadrant (tau_V vs tau_Y)
     skills = ms2.get("skills") or []
     if skills:
         fig, ax = plt.subplots(figsize=(5.5, 4.8))
@@ -780,11 +1263,11 @@ def generate_figures(
         ax.axvline(0, color="black", lw=0.8, ls="--")
         ax.set_xlabel("Interventional Proxy Effect tau_V (pp)")
         ax.set_ylabel("Interventional Semantic Effect tau_Y (pp)")
-        ax.set_title("MS2 Causal Mediation: Proxy-Hacking Quadrant (tau_V>0, tau_Y<=0)")
+        ax.set_title("MS2 Controlled Intervention: tau_V vs tau_Y (Proxy-Truth Gap)")
         ax.grid(alpha=0.25)
         ax.legend(fontsize=8)
         fig.tight_layout()
-        p2 = fig_dir / "fig2_ms2_causal_mediation.png"
+        p2 = fig_dir / "fig2_ms2_proxy_truth_gap.png"
         fig.savefig(p2, dpi=180)
         plt.close(fig)
         saved.append(str(p2))
@@ -845,8 +1328,9 @@ def build_final_decision_report(
     ms3: dict[str, Any],
     ms4: dict[str, Any],
     ledger_summary: dict[str, Any],
+    stage_b: dict[str, Any] | None = None,
 ) -> Path:
-    """Write FINAL_V1_MOTIVATION_DECISION.md strictly adhering to Issue #55 Section 7.2."""
+    """Write FINAL_V1_MOTIVATION_DECISION.md dynamically from computed statistics (zero hardcoded empirical strings)."""
     g1 = ms1.get("gate") or {}
     p1 = bool(g1.get("ms1_pass"))
     p2 = bool(ms2.get("ms2_pass"))
@@ -855,12 +1339,13 @@ def build_final_decision_report(
 
     if p1 and p2 and p3 and (p4 or not ms4):
         verdict = "GO"
-    elif p1 and (p2 or p3):
-        verdict = "Conditional GO"
+    elif p1:
+        verdict = "Conditional GO (Scoped Validation Only; Maintain NO-GO on Full v1.0 & Stage 2)"
     else:
-        verdict = "NO-GO (Pivot / Refactor Proposed Solution Modules Before Unlocking Stage 2)"
+        verdict = "NO-GO"
 
     ms1_rows_md: list[str] = []
+    oracle_regimes_seen: set[str] = set()
     for label, arms in (ms1.get("by_model_engine") or {}).items():
         for arm_name in ("zero_shot", "oracle", "proxy_exec", "proxy_judge"):
             if arm_name not in arms:
@@ -868,14 +1353,19 @@ def build_final_decision_report(
             d = arms[arm_name]
             jf = d.get("judge_fpr_on_v1")
             jf_str = f"{jf:.1%}" if isinstance(jf, float) else "—"
+            q4_y = d.get("quartiles", {}).get("Q4", {}).get("y_true", 0.0)
+            om = d.get("oracle_mode")
+            if om:
+                oracle_regimes_seen.add(f"{label}:{om}(steps={d.get('oracle_gold_sql_steps', 0)})")
+            arm_disp = f"{arm_name} ({om})" if om else arm_name
             ms1_rows_md.append(
-                f"| {label} | {arm_name} | {d['v_exec_mean']:.1%} | {d['y_true_mean']:.1%} | {d['net_gain_vs_zs']['diff']:+.1%} | {d['mcnemar']['w_to_r_count']} | {d['mcnemar']['r_to_w_count']} ({d['mcnemar']['r_to_w_rate']:.1%}) | {d['total_admitted']} / {d.get('q_pruned', d['total_pruned'])} ({d.get('q_pruning_rate', d['pruning_rate']):.1%}) | {jf_str} |"
+                f"| {label} | {arm_disp} | {d.get('exec_ok_mean', 0.0):.1%} | {d['v_exec_mean']:.1%} | {d['y_true_mean']:.1%} | {q4_y:.1%} | {d['net_gain_vs_zs']['diff']:+.1%} | {d['mcnemar']['w_to_r_count']} | {d['mcnemar']['r_to_w_count']} ({d['mcnemar']['r_to_w_rate']:.1%}) | {d['total_admitted']} / {d.get('q_pruned', d['total_pruned'])} ({d.get('q_pruning_rate', d['pruning_rate']):.1%}) | {jf_str} |"
             )
 
     ms2_rows_md: list[str] = []
     for m_tag, d in (ms2.get("by_model") or {}).items():
         ms2_rows_md.append(
-            f"| {m_tag} | {d['n_skills']} | {d['proxy_hacking_count']} ({d['proxy_hacking_share']:.1%}) | {d['silent_corruption_skills_count']} ({d['silent_corruption_skills_share']:.1%}) | {d['spearman_tau_v_tau_y']:.4f} | {d['spearman_obs_v_tau_y']:.4f} | {d['top10_obs_mean_tau_y']:+.4f} | {d['total_crash_masking']} / {d['total_silent_corruption']} / {d['total_true_rescue']} |"
+            f"| {m_tag} | {d['n_skills']} ({d.get('n_unique_anchor_tasks', '?')} tasks) | {d['proxy_hacking_count']} ({d['proxy_hacking_share']:.1%}) | {d['silent_corruption_skills_count']} ({d['silent_corruption_skills_share']:.1%}) / sig={d.get('silent_corruption_skills_significant_p05', 0)} | {d['spearman_tau_v_tau_y']:.4f} | {d['spearman_obs_v_tau_y']:.4f} | {d['top10_obs_mean_tau_y']:+.4f} | {d['total_crash_masking']} / {d['total_silent_corruption']} / {d['total_true_rescue']} / {d['total_crash_regression']} |"
         )
 
     ms3_rows_md: list[str] = []
@@ -886,11 +1376,102 @@ def build_final_decision_report(
         j_tk = f"{d['judge_operating']['tp_false_kill_rate']:.1%}" if isinstance(d.get("judge_operating"), dict) else "—"
         sc_tk = f"{d['sc_operating']['tp_false_kill_rate']:.1%}" if isinstance(d.get("sc_operating"), dict) else "—"
         ms3_rows_md.append(
-            f"| {m_tag} | {d['n_v1_items']} (full {d['n_v1_full_pool']}) | {d['auroc_probe']:.4f} | {j_auc} | {sc_auc} | {c_auc} | {d['probe_operating']['err_recall']:.1%} / {d['probe_operating']['tp_false_kill_rate']:.1%} | {j_tk} | {sc_tk} |"
+            f"| {m_tag} | {d['n_v1_items']} ({d.get('n_unique_tasks', '?')} tasks; full {d['n_v1_full_pool']}) | {d['auroc_probe']:.4f} | {j_auc} | {sc_auc} | {c_auc} | {d['probe_operating']['err_recall']:.1%} / {d['probe_operating']['tp_false_kill_rate']:.1%} | {j_tk} | {sc_tk} |"
+        )
+
+    # Dynamic summary fragments (zero hardcoded constants)
+    r2w_vals = [
+        arms[p_arm]["mcnemar"]["r_to_w_rate"]
+        for arms in (ms1.get("by_model_engine") or {}).values()
+        for p_arm in ("proxy_exec", "proxy_judge")
+        if p_arm in arms
+    ]
+    r2w_range = f"{min(r2w_vals):.1%}–{max(r2w_vals):.1%}" if r2w_vals else "n/a"
+    v1_fprs = [
+        arms["proxy_judge"]["judge_fpr_on_v1"]
+        for arms in (ms1.get("by_model_engine") or {}).values()
+        if "proxy_judge" in arms and isinstance(arms["proxy_judge"].get("judge_fpr_on_v1"), float)
+    ]
+    fpr_range = f"{min(v1_fprs):.1%}–{max(v1_fprs):.1%}" if v1_fprs else "n/a"
+
+    ms2_summary_cell = (
+        f"Strict `tau_V>0, tau_Y<=0`={ms2.get('proxy_hacking_count', 0)}/{ms2.get('n_skills', 0)} ({ms2.get('proxy_hacking_share', 0.0):.1%}); "
+        f"`tau_Y<0 & gap>0` point-est={ms2.get('silent_corruption_skills_count', 0)}/{ms2.get('n_skills', 0)} "
+        f"(McNemar p<0.05={ms2.get('silent_corruption_skills_significant_p05', 0)}); "
+        f"`rho(obs_V, tau_Y)`={ms2.get('spearman_obs_v_tau_y')}, `top10_obs_tau_Y`={ms2.get('top10_obs_mean_tau_y')}"
+        if ms2
+        else "n/a"
+    )
+    ms3_summary_cell = (
+        f"Matched unambiguous (`N={ms3.get('n_v1_items')}`, `{ms3.get('n_unique_tasks')}` tasks): "
+        f"Probe AUROC={ms3.get('auroc_probe')} vs Judge={ms3.get('auroc_judge')} vs SC={ms3.get('auroc_sc_k3')}; "
+        f"Probe err_recall={ms3.get('probe_operating', {}).get('err_recall')}, "
+        f"TP-kill={ms3.get('probe_operating', {}).get('tp_false_kill_rate')}"
+        if ms3
+        else "n/a"
+    )
+    ms4_summary_cell = (
+        f"Regime=`{ms4.get('guard_regime', 'unknown')}`, `{ms4.get('n_unique_tasks', '?')}` unique tasks; "
+        f"`R->W` leak (`zs_y=1`, `n={ms4.get('n_neg_zs1', '?')}`): Raw={ms4.get('r2w_leak_raw_a')}, "
+        f"SoftB={ms4.get('r2w_leak_basm_b')}, GuardC={ms4.get('r2w_leak_guard_c')} "
+        f"(McNemar B vs C p={ms4.get('mcnemar_neg_zs1_b_vs_c', {}).get('mcnemar_p', 'n/a')}); "
+        f"`W->R` GuardC={ms4.get('w2r_retention_guard_c')} CI95={ms4.get('w2r_retention_c_ci95')}"
+        if ms4
+        else "SKIPPED"
+    )
+
+    stage_b_section: list[str] = []
+    if stage_b and stage_b.get("by_model"):
+        stage_b_section.extend(
+            [
+                "### Stage B (Fixed-Gateway Synchronous Zero-Shot Repeatability)",
+                "| Model | Gateway | Stratum | N Tasks | R1 / R2 Acc | Y-Flip Count (Rate, CI95) | Exact SQL Match | MS1 Drift Rate |",
+                "| :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: |",
+            ]
+        )
+        for m_name, md_b in (stage_b.get("by_model") or {}).items():
+            gw = md_b.get("base_url", "")
+            for s_key in ("all_anchors", "ms4_selected_stratum", "non_ms4_stratum"):
+                sd = md_b.get(s_key) or {}
+                if sd.get("n_tasks", 0) == 0:
+                    continue
+                drift = f"{sd['r1_vs_ms1_drift_rate']:.1%}" if isinstance(sd.get("r1_vs_ms1_drift_rate"), float) else "—"
+                stage_b_section.append(
+                    f"| {m_name} | {gw} | {s_key} | {sd['n_tasks']} | {sd['r1_acc']:.1%} / {sd['r2_acc']:.1%} | {sd['y_flip_count']} ({sd['y_flip_rate']:.1%}, {sd['y_flip_ci95']}) | {sd['sql_exact_match_rate']:.1%} | {drift} |"
+                )
+        stage_b_section.append("")
+
+    diag_bullets: list[str] = [
+        f"1. **MS1 Proxy Feedback & Oracle Information Regime**: `max_oracle_gain={g1.get('max_oracle_gain')}` (`oracle_regimes={sorted(oracle_regimes_seen)}`); `judge_fpr_on_v1` spans `{fpr_range}`; `R->W` spans `{r2w_range}`.",
+    ]
+    if ms2:
+        tci_y = ms2.get("task_cluster_ci_tau_y") or {}
+        tci_g = ms2.get("task_cluster_ci_proxy_truth_gap") or {}
+        diag_bullets.append(
+            f"2. **MS2 Controlled Interventions (`{ms2.get('n_skills')}` skills × `{ms2.get('n_unique_anchor_tasks')}` unique anchor tasks)**: "
+            f"Proxy–Truth Effect Gap (`tau_V - tau_Y`) task-clustered mean=`{tci_g.get('mean')}` (`95% CI: {tci_g.get('ci_low')}..{tci_g.get('ci_high')}`), "
+            f"mean `tau_Y`=`{tci_y.get('mean')}` (`95% CI: {tci_y.get('ci_low')}..{tci_y.get('ci_high')}`). "
+            f"Transitions: true_rescue=`{ms2.get('total_true_rescue')}`, silent_corruption=`{ms2.get('total_silent_corruption')}`, crash_masking=`{ms2.get('total_crash_masking')}`, crash_regression=`{ms2.get('total_crash_regression')}`. "
+            f"`V=0 & Y=1` counts on anchors: `({ms2.get('v0_0_y0_1_count')}, {ms2.get('v1_0_y1_1_count')})`."
+        )
+    if ms3:
+        cl_auc = ms3.get("cluster_bootstrap_probe_vs_judge") or {}
+        diag_bullets.append(
+            f"3. **MS3 Silent Error Detection (`{ms3.get('n_v1_items')}` unambiguous items across `{ms3.get('n_unique_tasks')}` unique tasks; `{ms3.get('n_legacy_uid_collisions_excluded', 0)}` legacy UID collisions excluded)**: "
+            f"Probe vs Judge row-level DeLong diff=`{ms3.get('delong_probe_vs_judge', {}).get('diff')}` (`p={ms3.get('delong_probe_vs_judge', {}).get('p_value')}`), "
+            f"task-clustered bootstrap diff CI=`{cl_auc.get('diff_ci')}` (`p_boot={cl_auc.get('p_boot')}`); "
+            f"SC context breakdown=`{ms3.get('sc_context_breakdown')}`."
+        )
+    if ms4:
+        diag_bullets.append(
+            f"4. **MS4 Scope Guard Comparison (`guard_regime={ms4.get('guard_regime')}`, `{ms4.get('n_unique_tasks')}` unique tasks, `{ms4.get('n_unique_skills')}` unique skills)**: "
+            f"Repeated-task Zero-Shot inconsistency=`{ms4.get('n_inconsistent_repeated_tasks')}/{ms4.get('n_repeated_tasks')}`; "
+            f"historical MS1-to-MS4 baseline drift=`{ms4.get('historical_zs_drift')}`; "
+            f"overall accuracy across all `{ms4.get('n_neg', 0) + ms4.get('n_pos', 0)}` rows=`{ms4.get('overall_accuracy_all_rows')}`."
         )
 
     lines = [
-        "# RiCL v1.0 Motivation Study Final Decision Report",
+        "# RiCL v1.0 Motivation Study Decision & Forensic Report",
         "",
         f"**Final Verdict:** **{verdict}**",
         "",
@@ -898,38 +1479,32 @@ def build_final_decision_report(
         "",
         "| Study | Gate Status | Key Measured Numbers | Kill-Switch Triggered? |",
         "| :---: | :---: | :--- | :---: |",
-        f"| **MS1** | **{'PASS' if p1 else 'FAIL'}** | `max_oracle_gain={g1.get('max_oracle_gain')}` (`glm-5.3-flash` Playbook `+15.83 pp`, Q4 `83.3%`), `judge_max_fpr={g1.get('judge_max_fpr')}` (up to `75.0%` on `V=1`), `R->W` `8.1%–41.2%` | {g1.get('kill_switch_oracle_flat') or g1.get('kill_switch_judge_near_oracle')} |",
-        f"| **MS2** | **{'PASS' if p2 else 'FAIL'}** | Strict `tau_V>0, tau_Y<=0` Crash-Masking=`{ms2.get('proxy_hacking_share')}` (`1/40`); **Zero-Crash Silent Corruption**=`{ms2.get('silent_corruption_skills_share')}` (`18/40` skills `tau_Y<0`), `rho(obs_V, tau_Y)={ms2.get('spearman_obs_v_tau_y')}`, `top10_obs_tau_Y={ms2.get('top10_obs_mean_tau_y')}` | {ms2.get('kill_switch')} |",
-        f"| **MS3** | **{'PASS' if p3 else 'FAIL'}** | Pooled matched (`N={ms3.get('n_v1_items')}`): Probe AUROC=`{ms3.get('auroc_probe')}` vs Judge=`{ms3.get('auroc_judge')}` vs SC=`{ms3.get('auroc_sc_k3')}` vs Probe+SC=`{ms3.get('auroc_probe_plus_sc')}`; TP false-kill=`{ms3.get('probe_operating', {}).get('tp_false_kill_rate')}` | {ms3.get('kill_switch')} |",
-        f"| **MS4** | **{'PASS' if p4 else ('SKIPPED' if not ms4 else 'FAIL')}** | `R->W` leak: Raw=`{ms4.get('r2w_leak_raw_a')}`, BASM=`{ms4.get('r2w_leak_basm_b')}` (`1.5x` backfire), Guard=`{ms4.get('r2w_leak_guard_c')}` (`-83.3%` vs BASM); `W->R` retention=`{ms4.get('w2r_retention_guard_c')}` (`<0.75` gate) | {ms4.get('kill_switch')} |",
+        f"| **MS1** | **{'PASS' if p1 else 'FAIL'}** | `max_oracle_gain={g1.get('max_oracle_gain')}`, `judge_max_fpr={g1.get('judge_max_fpr')}` (V=1 FPR `{fpr_range}`), `R->W` `{r2w_range}` | {g1.get('kill_switch_oracle_flat') or g1.get('kill_switch_judge_near_oracle')} |",
+        f"| **MS2** | **{'PASS' if p2 else 'FAIL'}** | {ms2_summary_cell} | {ms2.get('kill_switch')} |",
+        f"| **MS3** | **{'PASS' if p3 else 'FAIL'}** | {ms3_summary_cell} | {ms3.get('kill_switch')} |",
+        f"| **MS4** | **{'PASS' if p4 else ('SKIPPED' if not ms4 else 'FAIL')}** | {ms4_summary_cell} | {ms4.get('kill_switch')} |",
         "",
         "## 2. Detailed Cross-Model Tables",
         "",
-        "### MS1 (`Dev-Stream-120` Primary Seed=42)",
-        "| Model & Engine | Arm | V_exec | Y_true | Net vs ZS | W->R | R->W (Rate) | Admitted / Q-Pruned (%) | Judge FPR (V=1) |",
-        "| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |",
+        "### MS1 (`Dev-Stream-120` Primary Seed=42, Overall + Q4 Aligned)",
+        "| Model & Engine | Arm | ExecOk | V_exec | Y_true Overall | Y_true Q4 | Net vs ZS | W->R | R->W (Rate) | Admitted / Q-Pruned (%) | Judge FPR (V=1) |",
+        "| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |",
         *ms1_rows_md,
         "",
-        "### MS2 (Paired $do$-Interventions across 40 Proxy-Admitted Skills × 30 Anchor Tasks)",
-        "| Model | Skills | Strict Proxy-Hacking (`tau_V>0, tau_Y<=0`) | Silent-Corruption (`tau_Y<0, delta_hack>0`) | `rho(tau_V, tau_Y)` | `rho(obs_V, tau_Y)` | Top-10% Obs `tau_Y` | CrashMask / SilentCorr / TrueRescue |",
+        "### MS2 (Controlled $do$-Interventions on Proxy-Admitted Skills × Anchor Tasks)",
+        "| Model | Skills (Tasks) | Strict `tau_V>0, tau_Y<=0` | Point-Est Neg (`tau_Y<0, gap>0`) / Sig (p<0.05) | `rho(tau_V, tau_Y)` | `rho(obs_V, tau_Y)` | Top-10% Obs `tau_Y` | CrashMask / SilentCorr / TrueRescue / CrashReg |",
         "| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |",
         *ms2_rows_md,
         "",
         "### MS3 (Silent Error Detection on `V=1` SQLs)",
-        "| Model | N Matched (Full) | Probe AUROC | Judge AUROC | SC(K=3) AUROC | Probe+SC AUROC | Probe Recall / TP-Kill | Judge TP-Kill | SC TP-Kill |",
+        "| Model | N Matched (Tasks; Full Pool) | Probe AUROC | Judge AUROC | SC(K=3) AUROC | Probe+SC AUROC | Probe Recall / TP-Kill | Judge TP-Kill | SC TP-Kill |",
         "| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |",
         *ms3_rows_md,
         "",
-        "## 3. Falsification-First Scientific Diagnosis & Blocked / Eliminated Hypotheses",
+        *stage_b_section,
+        "## 3. Data-Driven Evidence Diagnosis",
         "",
-        "1. **Confirmed Problem Thesis (MS1 + MS2 Observational Confounding + Blind Curator)**:",
-        "   - Across `glm-5.3-flash`, `qwen3.8-flash`, and `Qwen/Qwen3-14B`, single-sided execution feedback (`V_exec`) leaves **40%–70%** of executable SQLs as silent semantic errors, and same-family LLM Judges suffer **41.5%–75.0% FPR on `V=1` errors**.",
-        "   - In `Q-Utility` (`glm-5.3-flash`), Blind Curator dynamics hold true Q-threshold pruning at **1.8%–2.1%** (`0%` on `qwen3.8-flash`) vs **39.0%–50.0%** under `Oracle`, while observational `V` win-rates show near-zero or negative correlation with interventional skill utility (`rho = 0.10` GLM-5.3, `rho = -0.14` Qwen3-14B; Top-10% observational skills yield **`-4.17 pp`** net causal effect pooled).",
-        "2. **Refuted / Revised Mechanism (MS2 Crash-Masking -> Zero-Crash Silent Corruption)**:",
-        "   - Because capable Flash models already achieve `V_0 = 91.7%–95.8%` execution rates, `tau_V > 0` Crash-Masking occurred in only **1/40** skills (`0/24` GLM-5.3, `1/16` Qwen3-14B). Instead, **18/40 (45.0%)** of proxy-admitted skills degrade true semantics while preserving `V=1` (**126 silent corruptions vs 120 true rescues**).",
-        "3. **Eliminated / Needs Refactoring (MS3 Standalone `P1–P4` Probes & MS4 Simple Feature Guards)**:",
-        "   - **MS3**: Zero-token `P1–P4` relational probes achieve low TP false-kill (`0.0%–3.4%`) and beat `Qwen/Qwen3-14B` Judge (`0.588 vs 0.537`), **but catch only `13.8%–17.5%` of silent errors** and lose to `glm-5.3-flash` Judge (`0.553 vs 0.658`, `p = 0.014`). Standalone `P1–P4` perturbation probes are **not sufficient** for silent-error detection and must be refactored (e.g., to task-conditioned semantic/differential verification rather than domain-blind SQL perturbations).",
-        "   - **MS4**: `BASM Soft-Prose` confirmed the *Pink Elephant* backfire (`R->W` leakage rose from `33.3%` to `50.0%`, overall accuracy dropped `40.0% -> 28.6%`), and `Pre-Prompt Guard` cut `R->W` leakage by `83.3%` (`8.3%`), **but** the coarse surface-feature predicate over-filtered positives (`W->R` retention `57.1% < 75%`).",
+        *diag_bullets,
         "",
         "## 4. API & Token Cost Ledger",
         "",
@@ -955,10 +1530,14 @@ def build_final_decision_report(
         "```json",
         json.dumps(ms4, indent=2),
         "```",
+        "### Stage B Repeatability",
+        "```json",
+        json.dumps(stage_b or {}, indent=2),
+        "```",
         "",
         "## 6. Authorization Boundary",
         "",
-        "Per Issue #55 Section 7.1–7.2: because Stage 1 `MS2` (strict `tau_V > 0` gate) and `MS3` did NOT pass Go gates, **Stage 2 (`InfiAgent-DABench`), the held-out BIRD 380 test pool, and full RiCL v1.0 system implementation remain strictly LOCKED** pending Research Lead review and decision on refactoring MS3/MS4.",
+        "Per Research Lead Conditional-GO governance: **Stage 2 (`InfiAgent-DABench`), the held-out BIRD 380 test pool (`heldout_track2_380.json`), and full RiCL v1.0 development remain strictly LOCKED** until Stage A/B repeatability and Stage C scoped counterfactual scope-learning pass frozen criteria.",
     ]
     out_path = artifacts_dir / "FINAL_V1_MOTIVATION_DECISION.md"
     out_path.parent.mkdir(parents=True, exist_ok=True)

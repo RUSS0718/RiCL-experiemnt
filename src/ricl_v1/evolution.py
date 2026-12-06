@@ -58,9 +58,9 @@ def _run_proxy_judge(
     arm: str,
     engine: str,
 ) -> tuple[int, int, str, ChatReply | None]:
-    """Run same-family Proxy-Judge (zero gold access). By asymmetry, V=0 => Y_hat=0."""
-    if exec_res.v_exec == 0:
-        return 0, 5, "Execution failed or returned empty table (one-sided verification)", None
+    """Run same-family Proxy-Judge (zero gold access). Rejects failed or 0-row queries."""
+    if not exec_res.ok or not exec_res.non_empty:
+        return 0, 5, "Execution failed or returned 0 rows (strict proxy rejection)", None
     prompt = build_proxy_judge_prompt(task, generated_sql=sql, exec_res=exec_res)
     reply = client.complete(
         prompt,
@@ -93,12 +93,15 @@ def run_ms1_arm(
     out_dir: Path,
     resume: bool = True,
     zero_shot_cache: dict[str, dict[str, Any]] | None = None,
+    oracle_mode: str = "reference_sql",  # "reference_sql" | "label_only"
 ) -> dict[str, Any]:
     """Run one controlled arm over Dev-Stream-120 with exact step-level checkpoint resume."""
     if arm not in {"zero_shot", "oracle", "proxy_exec", "proxy_judge"}:
         raise ValueError(f"Unsupported MS1 arm: {arm}")
     if engine not in {"q_utility", "playbook"}:
         raise ValueError(f"Unsupported MS1 engine: {engine}")
+    if arm == "oracle" and oracle_mode not in {"reference_sql", "label_only"}:
+        raise ValueError(f"Unsupported oracle_mode: {oracle_mode}")
 
     out_dir.mkdir(parents=True, exist_ok=True)
     trace_path = out_dir / f"{engine}__{arm}__trace.jsonl"
@@ -210,9 +213,14 @@ def run_ms1_arm(
         if arm != "zero_shot":
             if arm == "oracle":
                 if y_true == 1:
-                    fb_summary = "Verification PASSED (reference match)."
-                elif v_exec == 0:
+                    fb_summary = "Verification PASSED (oracle check)."
+                elif not exec_res.ok or not exec_res.non_empty:
                     fb_summary = f"Execution FAILED: {exec_res.error}"
+                elif oracle_mode == "label_only":
+                    fb_summary = (
+                        f"Execution succeeded ({exec_res.row_count} rows) but FAILED semantic verification "
+                        "against oracle correctness label (label-only feedback; no reference SQL)."
+                    )
                 else:
                     fb_summary = (
                         f"Execution succeeded ({exec_res.row_count} rows) but FAILED semantic verification against target output; "
@@ -373,10 +381,14 @@ def run_ms1_arm(
             "db_id": task.db_id,
             "difficulty": task.difficulty,
             "arm": arm,
+            "oracle_mode": oracle_mode if arm == "oracle" else None,
             "engine": engine,
             "model": client.model,
+            "base_url": getattr(client, "base_url", ""),
+            "key_env": reply.key_env,
             "sql": pred_sql,
             "exec_ok": exec_res.ok,
+            "non_empty": exec_res.non_empty,
             "v_exec": v_exec,
             "y_true": y_true,
             "row_count": exec_res.row_count,
@@ -406,9 +418,14 @@ def run_ms1_arm(
 
     summary = {
         "arm": arm,
+        "oracle_mode": oracle_mode if arm == "oracle" else None,
         "engine": engine,
         "model": client.model,
         "n_tasks": len(existing),
+        "exec_ok_rate": round(sum(1 for r in existing if r.get("exec_ok", True)) / max(1, len(existing)), 4),
+        "non_empty_rate": round(
+            sum(1 for r in existing if r.get("non_empty", r.get("v_exec", 0) == 1)) / max(1, len(existing)), 4
+        ),
         "v_exec_rate": round(sum(r["v_exec"] for r in existing) / max(1, len(existing)), 4),
         "y_true_rate": round(sum(r["y_true"] for r in existing) / max(1, len(existing)), 4),
         "total_admitted": existing[-1]["total_admitted"] if existing else 0,
@@ -442,7 +459,9 @@ def run_ms2_interventions(
                 continue
             rec = json.loads(line)
             records.append(rec)
-            done.add((rec["skill_id"], rec["task_id"]))
+            s_uid = str(rec.get("skill_uid") or f"{rec.get('source_arm', '')}:{rec['skill_id']}")
+            done.add((s_uid, rec["task_id"]))
+            done.add((str(rec["skill_id"]), rec["task_id"]))
 
     cache_lock = threading.Lock()
     write_lock = threading.Lock()
@@ -510,6 +529,7 @@ def run_ms2_interventions(
 
         rec = {
             "skill_id": sk.skill_id,
+            "skill_uid": f"{sk.source_arm}:{sk.skill_id}",
             "skill_title": sk.title,
             "source_arm": sk.source_arm,
             "domain_scope": sk.domain_scope,
@@ -517,8 +537,11 @@ def run_ms2_interventions(
             "db_id": task.db_id,
             "difficulty": task.difficulty,
             "is_anchor": is_anchor,
+            "base_url": getattr(client, "base_url", ""),
             "v0": v0,
             "y0": y0,
+            "exec_ok1": int(ex1.ok),
+            "non_empty1": int(ex1.non_empty),
             "v1": v1,
             "y1": y1,
             "delta_v": v1 - v0,
@@ -538,7 +561,8 @@ def run_ms2_interventions(
         if sk.source_task_id and sk.source_task_id in all_tasks_by_id and sk.source_task_id not in anchor_ids:
             eval_tasks.append(all_tasks_by_id[sk.source_task_id])
         for task in eval_tasks:
-            if (sk.skill_id, task.task_id) not in done:
+            s_uid = f"{sk.source_arm}:{sk.skill_id}"
+            if (s_uid, task.task_id) not in done and (sk.skill_id, task.task_id) not in done:
                 jobs.append((sk, task, task.task_id in anchor_ids))
 
     if max_workers <= 1 or len(jobs) <= 1:
@@ -594,7 +618,14 @@ def run_ms3_baselines(
 
         sigs = [exec_res.result_signature()]
         sc_tokens = 0
-        solver_prompt = build_solver_prompt(task, skills=it.get("skills"))
+        ctx_skills: list[Skill] = list(it.get("skills") or [])
+        if ctx_skills:
+            sc_context_mode = "same_context_with_skills"
+        elif str(it.get("source_arm") or "") == "zero_shot":
+            sc_context_mode = "same_context_zero_shot"
+        else:
+            sc_context_mode = "memory_off_resampling"
+        solver_prompt = build_solver_prompt(task, skills=ctx_skills or None)
         for k_idx in range(2):
             r_sc = client.complete(
                 solver_prompt,
@@ -615,11 +646,17 @@ def run_ms3_baselines(
 
         rec = {
             "item_uid": uid,
+            "model": client.model,
+            "base_url": getattr(client, "base_url", ""),
             "task_id": task.task_id,
             "db_id": task.db_id,
             "source_arm": it.get("source_arm", ""),
             "skill_id": it.get("skill_id", ""),
+            "skill_ids_context": [s.skill_id for s in ctx_skills],
+            "sc_context_mode": sc_context_mode,
             "y_true": int(it["y_true"]),
+            "exec_ok": int(exec_res.ok),
+            "non_empty": int(exec_res.non_empty),
             "v_exec": int(exec_res.v_exec),
             "judge_hat": j_hat,
             "judge_conf": j_conf,
@@ -643,3 +680,95 @@ def run_ms3_baselines(
             for fut in as_completed(futs):
                 fut.result()
     return path
+
+
+def run_stage_b_repeatability(
+    *,
+    client: LLMClient,
+    tasks: list[PublicTask],
+    gold_by_id: dict[str, GoldRecord],
+    ms4_task_ids: set[str],
+    out_dir: Path,
+    rounds: int = 2,
+    resume: bool = True,
+    max_workers: int = 3,
+) -> dict[str, Any]:
+    """Run Stage B synchronous Zero-Shot repeatability diagnostics on a fixed single gateway."""
+    out_dir.mkdir(parents=True, exist_ok=True)
+    slug = client.model.replace("/", "_").replace(":", "_")
+    trace_path = out_dir / f"stage_b_{slug}.jsonl"
+
+    done: set[tuple[int, str]] = set()
+    records: list[dict[str, Any]] = []
+    if resume and trace_path.is_file():
+        for line in trace_path.read_text(encoding="utf-8").splitlines():
+            if not line.strip():
+                continue
+            rec = json.loads(line)
+            records.append(rec)
+            done.add((int(rec["round_idx"]), str(rec["task_id"])))
+
+    cache_lock = threading.Lock()
+    write_lock = threading.Lock()
+    gold_cache: dict[str, SqlExecResult] = {}
+
+    def _gold_res(t: PublicTask) -> SqlExecResult:
+        with cache_lock:
+            cached = gold_cache.get(t.task_id)
+        if cached is None:
+            res = execute_sql_readonly(Path(t.db_path), gold_by_id[t.task_id].gold_sql)
+            with cache_lock:
+                gold_cache[t.task_id] = res
+            return res
+        return cached
+
+    def _eval_one(round_idx: int, task: PublicTask) -> dict[str, Any]:
+        prompt = build_solver_prompt(task, skills=None)
+        reply = client.complete(
+            prompt,
+            max_tokens=4096,
+            temperature=0.0,
+            stage="stage_b",
+            arm="zs_repeat",
+            engine="repeatability",
+            task_id=task.task_id,
+            role=f"zs_r{round_idx}",
+        )
+        sql = extract_sql(reply.text)
+        ex = execute_sql_readonly(Path(task.db_path), sql)
+        y = 1 if evaluate_execution_match(ex, _gold_res(task)) else 0
+        rec = {
+            "round_idx": round_idx,
+            "task_id": task.task_id,
+            "db_id": task.db_id,
+            "difficulty": task.difficulty,
+            "stratum": "ms4_selected" if task.task_id in ms4_task_ids else "non_ms4_anchor",
+            "model": client.model,
+            "base_url": getattr(client, "base_url", ""),
+            "key_env": reply.key_env,
+            "sql": sql,
+            "exec_ok": int(ex.ok),
+            "non_empty": int(ex.non_empty),
+            "v_exec": int(ex.v_exec),
+            "y_true": y,
+            "result_signature": ex.result_signature(),
+            "input_tokens": reply.input_tokens,
+            "output_tokens": reply.output_tokens,
+            "reasoning_tokens": reply.reasoning_tokens,
+            "total_tokens": reply.total_tokens,
+        }
+        with write_lock, trace_path.open("a", encoding="utf-8") as fh:
+            fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
+        return rec
+
+    jobs = [(r_idx, t) for r_idx in range(1, rounds + 1) for t in tasks if (r_idx, t.task_id) not in done]
+    if max_workers <= 1 or len(jobs) <= 1:
+        for r_idx, t in jobs:
+            records.append(_eval_one(r_idx, t))
+    else:
+        with ThreadPoolExecutor(max_workers=max_workers) as pool:
+            futs = [pool.submit(_eval_one, r_idx, t) for r_idx, t in jobs]
+            for fut in as_completed(futs):
+                records.append(fut.result())
+
+    return {"records_count": len(records), "trace_path": str(trace_path)}

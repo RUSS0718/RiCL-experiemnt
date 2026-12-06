@@ -50,10 +50,12 @@ def test_execute_and_unordered_match(tmp_path: Path) -> None:
     assert r_gold.ok and r_gold.v_exec == 1
     assert evaluate_execution_match(r_perm, r_gold)
 
-    # Empty result -> ok=True, v_exec=0
+    # Empty result -> ok=True, non_empty=False, v_exec=0 (decoupled from crash)
     r_empty = execute_sql_readonly(db, "SELECT name FROM users WHERE score > 999")
-    assert r_empty.ok and r_empty.v_exec == 0
+    r_empty_gold = execute_sql_readonly(db, "SELECT name FROM users WHERE id = -1")
+    assert r_empty.ok and not r_empty.non_empty and r_empty.v_exec == 0
     assert not evaluate_execution_match(r_empty, r_gold)
+    assert evaluate_execution_match(r_empty, r_empty_gold)
 
     # Duplicate row inflation caught by multiset match
     r_dup = execute_sql_readonly(db, "SELECT u1.name, u1.score FROM users u1 JOIN users u2")

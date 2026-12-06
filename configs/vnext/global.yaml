@@ -1,0 +1,42 @@
+schema_version: ricl-vnext-global-v1
+seeds: [42, 2026]
+model:
+  name: glm-5.3-flash
+  gateway: tokenrhythm.studio
+  temperature: 0.3
+  top_p: 0.95
+  max_tokens: 4096
+  reasoning_effort: low
+  timeout_s: 240.0
+  socket_timeout_s: 120.0
+  max_retries: 4
+concurrency:
+  max_workers: 9
+budgets:
+  G0:
+    max_llm_calls: 100
+    max_usd: 0.50
+  A_explore:
+    max_llm_calls: 1200
+    max_usd: 4.00
+  B_explore:
+    max_llm_calls: 1600
+    max_usd: 5.00
+  C_explore:
+    max_llm_calls: 1600
+    max_usd: 5.00
+  D_explore:
+    max_llm_calls: 1600
+    max_usd: 5.00
+  MSx3_per_direction:
+    max_llm_calls: 1600
+    max_usd: 5.00
+  global_total:
+    max_llm_calls: 8000
+    max_usd: 25.00
+paths:
+  artifacts_root: artifacts/vnext
+  reports_root: reports/vnext
+  manifests_root: manifests/vnext
+  public_data_root: data/vnext/public_tasks
+  hidden_eval_root: data/vnext/hidden_eval

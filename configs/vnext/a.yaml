@@ -1,0 +1,31 @@
+direction: A
+title: Provenance-Aware Selective Sharing
+environment: math
+model: glm-5.3-flash
+max_tokens: 4096
+temperature: 0.4
+msa1:
+  split: pilot_dev
+  n_tasks_initial: 24
+  n_tasks_expanded: 48
+  n_repeats_core: 8
+  k_recipients: 3
+  n_donors: 3
+  donor_max_tokens: 900
+  recipient_max_tokens: 4096
+  gate_same_wrong_diff_pp: 5.0
+  min_discordant_tasks: 10
+  min_coverage: 0.90
+msa2:
+  split: pilot_dev
+  n_tasks: 24
+  allow_python_tool: true
+  max_tool_calls_per_agent: 1
+  gate_acc_gain_pp: 5.0
+  gate_same_wrong_drop_pp: 5.0
+  max_acc_drop_pp: 3.0
+  max_cost_ratio: 1.15
+msa3:
+  split: dev_recheck
+  n_tasks: 28
+  allow_python_tool: true

@@ -1,0 +1,32 @@
+direction: D
+title: Self-Evolving Intervention Policies
+environment: pyworkspace
+model: glm-5.3-flash
+max_tokens: 3072
+temperature: 0.2
+lambda_tok: 0.15
+lambda_tool: 0.05
+msd1:
+  split: D_pilot_dev
+  n_tasks_collect: 45
+  target_checkpoints: 26
+  n_repeats_per_action: 2
+  prefix_max_llm_calls: 5
+  prefix_max_tool_calls: 10
+  recovery_max_llm_calls: 4
+  recovery_max_tool_calls: 8
+  gate_min_checkpoints: 15
+  gate_gain_pp: 5.0
+  gate_utility_gain_pct: 10.0
+msd2:
+  feedback_rates: [1.0, 0.5, 0.2]
+  feedback_delay: 2
+  orders: [42, 2026, 777]
+  gate_gain_pp: 5.0
+  gate_utility_gain_pct: 10.0
+msd3:
+  split: D_dev_recheck
+  n_tasks: 32
+  orders: [42, 2026]
+msd4:
+  enabled_after_d3_pass: true

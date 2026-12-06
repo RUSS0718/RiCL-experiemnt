@@ -1,0 +1,27 @@
+direction: C
+title: Hypothesis-Discriminative Active Exploration
+environment: pyworkspace
+model: glm-5.3-flash
+max_tokens: 3072
+temperature: 0.2
+msc1:
+  split: C_pilot_dev
+  n_tasks_collect: 40
+  target_checkpoints: 24
+  n_repeats_core: 8
+  prefix_max_llm_calls: 5
+  prefix_max_tool_calls: 10
+  commit_max_llm_calls: 4
+  commit_max_tool_calls: 6
+  gate_min_valid_states: 10
+  gate_valid_rate: 0.30
+  gate_diff_pp: 5.0
+  gate_invalid_cost_drop_pct: 15.0
+msc2:
+  commit_max_llm_calls: 4
+  commit_max_tool_calls: 6
+  gate_gain_pp: 5.0
+  gate_cost_drop_pct: 15.0
+msc3:
+  split: C_dev_recheck
+  n_tasks: 28

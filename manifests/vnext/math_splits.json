@@ -1,0 +1,1419 @@
+{
+  "schema_version": "ricl-vnext-math-manifest-v1",
+  "seeds": [
+    42,
+    2026
+  ],
+  "historical_blacklist_counts": {
+    "qgids": 663,
+    "pids": 663,
+    "norm_hashes": 663
+  },
+  "total_candidates_after_filter": 2532,
+  "excluded_counts": {
+    "math500_level_out_of_band": 238,
+    "historical_overlap": 411,
+    "omni_difficulty_out_of_band": 1637,
+    "unsuitable_answer": 110
+  },
+  "splits": {
+    "smoke": [
+      {
+        "task_id": "omni_test_00644",
+        "source": "omni_math",
+        "task_family": "omni:Algorithms",
+        "difficulty": 5.0,
+        "problem_sha256": "3498e6d07b417c0e72257386e38897ffa2783e7b0e2758523ec171b3c258f5b7"
+      },
+      {
+        "task_id": "omni_test_01552",
+        "source": "omni_math",
+        "task_family": "omni:Vectors",
+        "difficulty": 5.0,
+        "problem_sha256": "c03ca1970512a598697aeb638c2e4cabb2c8596002e117187296df438ee3b531"
+      },
+      {
+        "task_id": "m500_test_algebra_529",
+        "source": "math500",
+        "task_family": "math500:Algebra",
+        "difficulty": 4.0,
+        "problem_sha256": "23b4cf0703b2bddb111aa4abb26ff1a8135e3d06b81f64d67108df7faf5230b7"
+      },
+      {
+        "task_id": "omni_test_02193",
+        "source": "omni_math",
+        "task_family": "omni:Integers",
+        "difficulty": 4.0,
+        "problem_sha256": "7080b675dcbfe6ed3a6922bf7aded90a39b53c03cde4f3d406789169647cce62"
+      }
+    ],
+    "pilot_dev": [
+      {
+        "task_id": "omni_test_01650",
+        "source": "omni_math",
+        "task_family": "omni:Ordinary Differential Equations (ODEs)",
+        "difficulty": 5.5,
+        "problem_sha256": "f8d487e4c521895cd04960f62e87f4703f0d64891f7e5d9322c4124cd1d14131"
+      },
+      {
+        "task_id": "omni_test_01989",
+        "source": "omni_math",
+        "task_family": "omni:Linear Transformations",
+        "difficulty": 5.0,
+        "problem_sha256": "a6858f25e88f1a21fe073862be3c27cac9959d4076362b21a6d4cab1d6425752"
+      },
+      {
+        "task_id": "omni_test_02626",
+        "source": "omni_math",
+        "task_family": "omni:Algorithms",
+        "difficulty": 5.0,
+        "problem_sha256": "3586cfe1211be3fcc745e67f64580d16d67ff67795a29f4252734844639076bc"
+      },
+      {
+        "task_id": "omni_test_01075",
+        "source": "omni_math",
+        "task_family": "omni:Algorithms",
+        "difficulty": 4.5,
+        "problem_sha256": "91dfc8be110bf0eee1e743f6f8abed66099a2532d5c5b1c6c7e2a143e41c2cd6"
+      },
+      {
+        "task_id": "omni_test_02170",
+        "source": "omni_math",
+        "task_family": "omni:Algorithms",
+        "difficulty": 5.0,
+        "problem_sha256": "1294aa62e432913f8fcfb55287f5e5bf78c0d93a11d4cbf667dfb6e81bd5deb8"
+      },
+      {
+        "task_id": "omni_test_02130",
+        "source": "omni_math",
+        "task_family": "omni:Algorithms",
+        "difficulty": 5.5,
+        "problem_sha256": "d11896993927041c0dffa158141e7e2796e7ac0b319e7e9efd6a4308ef4d84fb"
+      },
+      {
+        "task_id": "omni_test_00454",
+        "source": "omni_math",
+        "task_family": "omni:Algorithms",
+        "difficulty": 5.0,
+        "problem_sha256": "5e742429fc1aec8a7bed851d227fbea298629ce5ddbcecd14de3f2a19c087a9c"
+      },
+      {
+        "task_id": "omni_test_04292",
+        "source": "omni_math",
+        "task_family": "omni:Algorithms",
+        "difficulty": 6.0,
+        "problem_sha256": "2feb30984aa78631992d172908cc6e31b5913267e5ad7fdfb35be666504690ff"
+      },
+      {
+        "task_id": "omni_test_00624",
+        "source": "omni_math",
+        "task_family": "omni:Vectors",
+        "difficulty": 5.25,
+        "problem_sha256": "f16d7062c94a4f6f2cc9d0946f95640eaa0208e98830b0bc550d3cd7d12cad2a"
+      },
+      {
+        "task_id": "omni_test_03349",
+        "source": "omni_math",
+        "task_family": "omni:Vectors",
+        "difficulty": 5.0,
+        "problem_sha256": "c16411a826c2e166d2aced6c6ac7c15d02410dc7eb7438a7708a757eb3ac3396"
+      },
+      {
+        "task_id": "m500_test_algebra_2391",
+        "source": "math500",
+        "task_family": "math500:Algebra",
+        "difficulty": 4.0,
+        "problem_sha256": "3ba8367dd51626ea6d2eb74c695ae18c592c388b32db3310343c3667879228dc"
+      },
+      {
+        "task_id": "m500_test_algebra_791",
+        "source": "math500",
+        "task_family": "math500:Algebra",
+        "difficulty": 4.0,
+        "problem_sha256": "66eeef3829947e3fac168fc66ff307da8a20a8af2836a3478febb4a73f03c956"
+      },
+      {
+        "task_id": "m500_test_algebra_824",
+        "source": "math500",
+        "task_family": "math500:Algebra",
+        "difficulty": 4.0,
+        "problem_sha256": "430b7b2c3c13c224a7da3d426186f25d6650d3fd3a3351f869cebcc44d190d09"
+      },
+      {
+        "task_id": "m500_test_algebra_776",
+        "source": "math500",
+        "task_family": "math500:Algebra",
+        "difficulty": 5.0,
+        "problem_sha256": "0ec203933bcb82759fd1b619901d744b805b6d5de79a5f81a879d7f428ef45f2"
+      },
+      {
+        "task_id": "m500_test_algebra_2193",
+        "source": "math500",
+        "task_family": "math500:Algebra",
+        "difficulty": 5.0,
+        "problem_sha256": "c502808b593109e26abad0f9026c918c0059b20aa6206884884464a0b2fe291c"
+      },
+      {
+        "task_id": "m500_test_algebra_2780",
+        "source": "math500",
+        "task_family": "math500:Algebra",
+        "difficulty": 5.0,
+        "problem_sha256": "5023364b2cb6ebf4ed9a2aaec2c38cabed64ab8fe98e1db99d70fde85c9cba9f"
+      },
+      {
+        "task_id": "omni_test_01312",
+        "source": "omni_math",
+        "task_family": "omni:Integers",
+        "difficulty": 4.0,
+        "problem_sha256": "99f7c438bca1b77c011cd61b576e38baf7b7a2a9d6e185df7f5b8e0bcd16e7f4"
+      },
+      {
+        "task_id": "omni_test_03016",
+        "source": "omni_math",
+        "task_family": "omni:Integers",
+        "difficulty": 5.0,
+        "problem_sha256": "9262dc1bb7a98fbd9a50a076e6f35e3b41f9d5c64a3558cac1bb80737e681375"
+      },
+      {
+        "task_id": "omni_test_02570",
+        "source": "omni_math",
+        "task_family": "omni:Integers",
+        "difficulty": 5.0,
+        "problem_sha256": "1373d7898e8e8abe6aa834f8839304441d861fdfb31ca1aa5cc27408e168280e"
+      },
+      {
+        "task_id": "omni_test_00985",
+        "source": "omni_math",
+        "task_family": "omni:Integers",
+        "difficulty": 5.0,
+        "problem_sha256": "4af0be71e756f15f90174171cd1e40de5cdcb0c778af33beeb7d175326570901"
+      },
+      {
+        "task_id": "omni_test_00702",
+        "source": "omni_math",
+        "task_family": "omni:Integers",
+        "difficulty": 4.5,
+        "problem_sha256": "91cb7be281658d855e463040fa4ed1b165190bbe5d1ed8c682148f359b5b0b64"
+      },
+      {
+        "task_id": "omni_test_00322",
+        "source": "omni_math",
+        "task_family": "omni:Integers",
+        "difficulty": 4.0,
+        "problem_sha256": "3425bb34768e3dec0d9362a80f1398f7cd844b716353e173da3fa2d66cd6f44e"
+      },
+      {
+        "task_id": "omni_test_01216",
+        "source": "omni_math",
+        "task_family": "omni:Least Common Multiples (LCM)",
+        "difficulty": 4.0,
+        "problem_sha256": "4645f4ad42e0798733b74f764874bbf646a37309cd9e766d65aa4746c97b611c"
+      },
+      {
+        "task_id": "omni_test_03712",
+        "source": "omni_math",
+        "task_family": "omni:Least Common Multiples (LCM)",
+        "difficulty": 5.0,
+        "problem_sha256": "76a2fd1c8a3e3d56d4210def44b287744a1194dd3c1ee62680ebe74cf7fb1e5d"
+      },
+      {
+        "task_id": "omni_test_04404",
+        "source": "omni_math",
+        "task_family": "omni:Least Common Multiples (LCM)",
+        "difficulty": 6.5,
+        "problem_sha256": "bad867b08bc7560a95d43051708560db00ec1c15f78d8d4b9c860c8befcd6182"
+      },
+      {
+        "task_id": "omni_test_03674",
+        "source": "omni_math",
+        "task_family": "omni:Least Common Multiples (LCM)",
+        "difficulty": 5.5,
+        "problem_sha256": "024080b844c1bbd9240d03fe121562eb1cd308e985a27a0f268b1a0bca99cbf7"
+      },
+      {
+        "task_id": "omni_test_02028",
+        "source": "omni_math",
+        "task_family": "omni:Least Common Multiples (LCM)",
+        "difficulty": 5.0,
+        "problem_sha256": "6db48e1c4b30362c7dca4fa63394474f1a330958f8d614ee2041f0d167b60db8"
+      },
+      {
+        "task_id": "omni_test_00978",
+        "source": "omni_math",
+        "task_family": "omni:Math Word Problems",
+        "difficulty": 5.0,
+        "problem_sha256": "1eb7a27221f27365ed90c9a6abac0c234dc8429f5a87b0882ffc12eec6c1ea98"
+      },
+      {
+        "task_id": "omni_test_00683",
+        "source": "omni_math",
+        "task_family": "omni:Math Word Problems",
+        "difficulty": 5.0,
+        "problem_sha256": "a369e76648dc0299ae11d014f27e5dd4c54d5fd1bfb424483d44b5b75d46c0b9"
+      },
+      {
+        "task_id": "omni_test_01068",
+        "source": "omni_math",
+        "task_family": "omni:Math Word Problems",
+        "difficulty": 5.25,
+        "problem_sha256": "726589c30630e6916a4244244139738992cf3681fab166531351e35a90d04368"
+      },
+      {
+        "task_id": "omni_test_03371",
+        "source": "omni_math",
+        "task_family": "omni:Math Word Problems",
+        "difficulty": 4.0,
+        "problem_sha256": "9dc4ed83f0134a0a181040aeddb520d258adb57a75567d878afeb6027ef5dfd6"
+      },
+      {
+        "task_id": "omni_test_02330",
+        "source": "omni_math",
+        "task_family": "omni:Math Word Problems",
+        "difficulty": 4.0,
+        "problem_sha256": "5ca2b7fdf2a3d0873cb01fe5071d548758672840c43fa40e38e9d22bb88af038"
+      },
+      {
+        "task_id": "omni_test_01797",
+        "source": "omni_math",
+        "task_family": "omni:Math Word Problems",
+        "difficulty": 5.0,
+        "problem_sha256": "f8c3250848d4585860e82c4f84c9f01614ff000f23dd7ff86fab0a1d928c5724"
+      },
+      {
+        "task_id": "omni_test_02304",
+        "source": "omni_math",
+        "task_family": "omni:Polynomial Operations",
+        "difficulty": 5.0,
+        "problem_sha256": "6b3a41d9c4a2ecea98b532258c4bfe4be2b7de359524074c399cd21ff8989fe3"
+      },
+      {
+        "task_id": "omni_test_01485",
+        "source": "omni_math",
+        "task_family": "omni:Polynomial Operations",
+        "difficulty": 4.0,
+        "problem_sha256": "1f7d0b31e7c82c9008046fa40443e43e667dc2d2e78f3cb860757f88087e2657"
+      },
+      {
+        "task_id": "omni_test_01348",
+        "source": "omni_math",
+        "task_family": "omni:Polynomial Operations",
+        "difficulty": 5.0,
+        "problem_sha256": "abf96d039c76949967e4b8191171488143dbc2850264635cd178738317e3b426"
+      },
+      {
+        "task_id": "omni_test_00740",
+        "source": "omni_math",
+        "task_family": "omni:Polynomial Operations",
+        "difficulty": 4.5,
+        "problem_sha256": "05bd9576db8b0bf7c5f6a83aec0f0cf265ce704269135425f8f3d429be870ccf"
+      },
+      {
+        "task_id": "omni_test_00271",
+        "source": "omni_math",
+        "task_family": "omni:Polynomial Operations",
+        "difficulty": 5.0,
+        "problem_sha256": "c3ea5613c118f81f064c52df18d6912c9345d4c18436bace2dc25e084a83dd14"
+      },
+      {
+        "task_id": "omni_test_01058",
+        "source": "omni_math",
+        "task_family": "omni:Polynomial Operations",
+        "difficulty": 5.0,
+        "problem_sha256": "b3809e5d65ed795c67061081fe903dba4aed6352f6040160c8ea8c67ce61c762"
+      },
+      {
+        "task_id": "omni_test_01502",
+        "source": "omni_math",
+        "task_family": "omni:Ring Theory",
+        "difficulty": 5.5,
+        "problem_sha256": "79811248ef1a32b81020dc53093ec4640130ddec9229d89c0a5b50ec4ce078b9"
+      },
+      {
+        "task_id": "omni_test_00715",
+        "source": "omni_math",
+        "task_family": "omni:Simple Equations",
+        "difficulty": 5.0,
+        "problem_sha256": "ebb50cdad8222a022f70212af5c78a283c2dab84f464ce5c80822feec9370c8a"
+      },
+      {
+        "task_id": "omni_test_00647",
+        "source": "omni_math",
+        "task_family": "omni:Simple Equations",
+        "difficulty": 4.5,
+        "problem_sha256": "c88d88fb7110744c156fbfbb3398f577e9d5ea20205775e7998b79da6988a342"
+      },
+      {
+        "task_id": "omni_test_02007",
+        "source": "omni_math",
+        "task_family": "omni:Simple Equations",
+        "difficulty": 4.0,
+        "problem_sha256": "ef74faa67698e7a5447f030e060e2362030ce03ef0793f18b2c6934d35fa2e6f"
+      },
+      {
+        "task_id": "omni_test_02498",
+        "source": "omni_math",
+        "task_family": "omni:Simple Equations",
+        "difficulty": 5.25,
+        "problem_sha256": "f85372c551ea889dc27ca9baeb31bb03713b5311c506111cb4d9c7cf2f7ba0d3"
+      },
+      {
+        "task_id": "omni_test_01512",
+        "source": "omni_math",
+        "task_family": "omni:Simple Equations",
+        "difficulty": 4.5,
+        "problem_sha256": "9a84f0a561f97bccde93fd6a9432856adb4e8fec0ba4105e87f3dcea73775919"
+      },
+      {
+        "task_id": "omni_test_01409",
+        "source": "omni_math",
+        "task_family": "omni:Simple Equations",
+        "difficulty": 5.0,
+        "problem_sha256": "9f2b1dc50dc77306079f0d55a45bf42d2c03bf68b2997819c9510fd46ca35ba4"
+      },
+      {
+        "task_id": "omni_test_00432",
+        "source": "omni_math",
+        "task_family": "omni:Graph Theory",
+        "difficulty": 4.0,
+        "problem_sha256": "4c034359b599c52db042fdec6d857a3eda566fcc2ce9ec6224bf85eef75cfe2d"
+      },
+      {
+        "task_id": "omni_test_03626",
+        "source": "omni_math",
+        "task_family": "omni:Graph Theory",
+        "difficulty": 6.0,
+        "problem_sha256": "382679bbe012819425b3dff58643dd7fcc9b68595d32c449e7050cde4ada8ba7"
+      }
+    ],
+    "dev_recheck": [
+      {
+        "task_id": "omni_test_02147",
+        "source": "omni_math",
+        "task_family": "omni:Congruences",
+        "difficulty": 4.0,
+        "problem_sha256": "dad90f9b5c47af91e55f6245adcf87695d24e44cb115129462febfd3063c2a8f"
+      },
+      {
+        "task_id": "omni_test_01256",
+        "source": "omni_math",
+        "task_family": "omni:Congruences",
+        "difficulty": 5.0,
+        "problem_sha256": "40a38fa014a0a38e31497ee3e2ac9b65166ea4a49e2e83acf2c235815c0aea2e"
+      },
+      {
+        "task_id": "omni_test_01221",
+        "source": "omni_math",
+        "task_family": "omni:Congruences",
+        "difficulty": 4.5,
+        "problem_sha256": "339ce5a1d4a7dc456311eb36f38fd7467734d257c35aa353b49a5637cbf6d2cd"
+      },
+      {
+        "task_id": "omni_test_00850",
+        "source": "omni_math",
+        "task_family": "omni:Congruences",
+        "difficulty": 5.25,
+        "problem_sha256": "723d5cacb2e7e20fbd6ca3bd7220f8d9020e6d3db5c911d985dc6c6ffea29a24"
+      },
+      {
+        "task_id": "omni_test_01459",
+        "source": "omni_math",
+        "task_family": "omni:Congruences",
+        "difficulty": 4.0,
+        "problem_sha256": "aa0df2561ec44905a120259e53cc1a67631550b21fe335ddb44d7dfc4ce360d6"
+      },
+      {
+        "task_id": "omni_test_00195",
+        "source": "omni_math",
+        "task_family": "omni:Prime Numbers",
+        "difficulty": 5.5,
+        "problem_sha256": "d9a17fb553bae09c741b9b2e1042e5e99e47e59e10cb35f18de4e1eec470d765"
+      },
+      {
+        "task_id": "omni_test_03657",
+        "source": "omni_math",
+        "task_family": "omni:Prime Numbers",
+        "difficulty": 6.5,
+        "problem_sha256": "5d7050a3a55cacf810430732fc96638ae12d184473310e88e6eca2b4007d0e29"
+      },
+      {
+        "task_id": "omni_test_00558",
+        "source": "omni_math",
+        "task_family": "omni:Prime Numbers",
+        "difficulty": 5.25,
+        "problem_sha256": "cace69c2995125bc50306594b0698eed84d98678184d86aa09bcbcf65900b2c5"
+      },
+      {
+        "task_id": "omni_test_03603",
+        "source": "omni_math",
+        "task_family": "omni:Prime Numbers",
+        "difficulty": 5.0,
+        "problem_sha256": "773974d1761c0dacc458c1a329dc51f1f400db64febb80aa16013939f408ce7b"
+      },
+      {
+        "task_id": "omni_test_01004",
+        "source": "omni_math",
+        "task_family": "omni:Prime Numbers",
+        "difficulty": 4.0,
+        "problem_sha256": "55216afc776547a0dea830f1c80b2635dbf3916768e68a5c0c21d9c2e638bd69"
+      },
+      {
+        "task_id": "m500_test_number_theory_1055",
+        "source": "math500",
+        "task_family": "math500:Number Theory",
+        "difficulty": 5.0,
+        "problem_sha256": "41d83a2143065278fb340dda169593cb28bf1a8b619843ff9688594e7c1aae36"
+      },
+      {
+        "task_id": "m500_test_number_theory_1257",
+        "source": "math500",
+        "task_family": "math500:Number Theory",
+        "difficulty": 4.0,
+        "problem_sha256": "1d182911b31514e13c30d594e2ab8011f64259218e6b550db512899efa6675ee"
+      },
+      {
+        "task_id": "m500_test_number_theory_1000",
+        "source": "math500",
+        "task_family": "math500:Number Theory",
+        "difficulty": 5.0,
+        "problem_sha256": "34e38b4efab01c521698c6ed633770ad5c368e1eaf925515809a8828dc838ce9"
+      },
+      {
+        "task_id": "m500_test_number_theory_1172",
+        "source": "math500",
+        "task_family": "math500:Number Theory",
+        "difficulty": 4.0,
+        "problem_sha256": "b12b0ae22dab962e7b9f69b775fe411249bea35174cdbe8bf4d9b79a81a7f041"
+      },
+      {
+        "task_id": "m500_test_number_theory_516",
+        "source": "math500",
+        "task_family": "math500:Number Theory",
+        "difficulty": 4.0,
+        "problem_sha256": "27936cd1dd5aa511d777aa284f99e2e956c51a4d28f1bd880956681bd0f5f92e"
+      },
+      {
+        "task_id": "omni_test_02081",
+        "source": "omni_math",
+        "task_family": "omni:Functions",
+        "difficulty": 5.0,
+        "problem_sha256": "0d1c617c7b0ece9d77e99722a287bc9ca20647f15e7cb285955d1812f7028b11"
+      },
+      {
+        "task_id": "omni_test_00837",
+        "source": "omni_math",
+        "task_family": "omni:Functions",
+        "difficulty": 4.0,
+        "problem_sha256": "73eaca1a3563ccd39f2f019d1e2d873e3613bad7bd8cc1d03386c60710176a45"
+      },
+      {
+        "task_id": "omni_test_03791",
+        "source": "omni_math",
+        "task_family": "omni:Functions",
+        "difficulty": 6.0,
+        "problem_sha256": "c08f8a69726fc972b4ee24c2ca30062f5bbbf928c591139085883ebfe75c4a9d"
+      },
+      {
+        "task_id": "omni_test_00421",
+        "source": "omni_math",
+        "task_family": "omni:Functions",
+        "difficulty": 5.0,
+        "problem_sha256": "57900d34e137b0e33fbe2b19bd77f135ee29d528d712a2f445eea9f5a98632e3"
+      },
+      {
+        "task_id": "omni_test_02635",
+        "source": "omni_math",
+        "task_family": "omni:Functions",
+        "difficulty": 5.25,
+        "problem_sha256": "da24d9a10e3477eefae7dbda447c62fd4d1b54d51621f8a3791889256af38b8d"
+      },
+      {
+        "task_id": "omni_test_00936",
+        "source": "omni_math",
+        "task_family": "omni:Volume",
+        "difficulty": 4.5,
+        "problem_sha256": "6be422afa5fa9fc2f3311beea145f6d44653e84bad9dce204f141f19a7882797"
+      },
+      {
+        "task_id": "omni_test_00811",
+        "source": "omni_math",
+        "task_family": "omni:Volume",
+        "difficulty": 4.5,
+        "problem_sha256": "561ce9fd6ca7a7fac7cc1c8cf10db9427ae4b51353ab8e9867489befb4c29449"
+      },
+      {
+        "task_id": "omni_test_02344",
+        "source": "omni_math",
+        "task_family": "omni:Volume",
+        "difficulty": 4.0,
+        "problem_sha256": "1bb57028d5a72ce27827b630c3ff7a0498aec5092ff61cfcf95049d7a439e437"
+      },
+      {
+        "task_id": "omni_test_01822",
+        "source": "omni_math",
+        "task_family": "omni:Volume",
+        "difficulty": 4.5,
+        "problem_sha256": "51e6728d45dca75b29ab4b3737ff082e5de1baedb1254b45d0836c22e957f990"
+      },
+      {
+        "task_id": "m500_test_counting_and_probability_1014",
+        "source": "math500",
+        "task_family": "math500:Counting & Probability",
+        "difficulty": 4.0,
+        "problem_sha256": "9c704144bb25e880ba9a1a6d570069b5fa105134b62ec5bd4908a6d181ded04d"
+      },
+      {
+        "task_id": "m500_test_counting_and_probability_803",
+        "source": "math500",
+        "task_family": "math500:Counting & Probability",
+        "difficulty": 4.0,
+        "problem_sha256": "52385b4abc866aa5f476e32b6f52e9d2ea61517b582588ed21370af0f15c1b20"
+      },
+      {
+        "task_id": "m500_test_counting_and_probability_181",
+        "source": "math500",
+        "task_family": "math500:Counting & Probability",
+        "difficulty": 5.0,
+        "problem_sha256": "0d1f490aa174b7f897625dce4125602b4d48ab32079b399d8976068b704f5f5f"
+      },
+      {
+        "task_id": "m500_test_counting_and_probability_339",
+        "source": "math500",
+        "task_family": "math500:Counting & Probability",
+        "difficulty": 4.0,
+        "problem_sha256": "4e269a0dbdc32658ee6b165dd5d20a13657b97e3e30f27d59f87199c2c7456b3"
+      },
+      {
+        "task_id": "m500_test_counting_and_probability_10",
+        "source": "math500",
+        "task_family": "math500:Counting & Probability",
+        "difficulty": 4.0,
+        "problem_sha256": "ee65baf2fea3b675af149b547e273363f161871e30ce7ff76a67db4aff0bf36f"
+      },
+      {
+        "task_id": "omni_test_00374",
+        "source": "omni_math",
+        "task_family": "omni:3D Shapes",
+        "difficulty": 6.5,
+        "problem_sha256": "f0a9d9285a0b813e22f023c81ea4810f9bcca8c6a273cfabf9c1e00645dc7002"
+      },
+      {
+        "task_id": "omni_test_01557",
+        "source": "omni_math",
+        "task_family": "omni:3D Shapes",
+        "difficulty": 5.0,
+        "problem_sha256": "cddac17d33f79908e00598688cd88c52c73646ca14cc2da77c8395dd3999e721"
+      },
+      {
+        "task_id": "omni_test_00583",
+        "source": "omni_math",
+        "task_family": "omni:3D Shapes",
+        "difficulty": 5.0,
+        "problem_sha256": "fba74e043e933fb87a2c5c7fe540932aa261fc4ef72087c6afbb50ba502f76dc"
+      }
+    ]
+  },
+  "holdout_count": 2448,
+  "holdout_ids_sha256": [
+    {
+      "task_id": "omni_test_01846",
+      "problem_sha256": "7c42941e73759998fa4a0666fe40adc5f5faf02ac955b8b59d9edf03d886b8a0"
+    },
+    {
+      "task_id": "omni_test_03995",
+      "problem_sha256": "7739ac2f2a7ecbca75fc71826efe8ed3cda1f71846a3cbc6d1dadc1b2bb76821"
+    },
+    {
+      "task_id": "omni_test_04001",
+      "problem_sha256": "4de8074b3752080a519075c9d1bd0af94271dadd311c7458617437e7db440faa"
+    },
+    {
+      "task_id": "omni_test_00922",
+      "problem_sha256": "bec939a40aa0dc754732dc506017f463f2345bc96bb7f0d4983088961169899f"
+    },
+    {
+      "task_id": "omni_test_02513",
+      "problem_sha256": "1081bf139dcfe1f6e9e6b7263760ae616213b1c81678bb8e6b6dfbebe758668a"
+    },
+    {
+      "task_id": "omni_test_03963",
+      "problem_sha256": "f5bbc67c0042b2660a3e85c8b7252d9296776dc2872586187a3ab326d6b24543"
+    },
+    {
+      "task_id": "omni_test_04358",
+      "problem_sha256": "41e5fcb3d1fde593668d223676f43eb4c49aff13da87fb24a8e0897bbf84e3da"
+    },
+    {
+      "task_id": "omni_test_03798",
+      "problem_sha256": "78d3d583fa05c014a04391a86850089c988bc2ed37dcd170cd02ccd2e2d0bdf8"
+    },
+    {
+      "task_id": "omni_test_04224",
+      "problem_sha256": "8d89dc328192b01be998146b19809f25796906d5a8421b8dcf6811ee1eeba6a5"
+    },
+    {
+      "task_id": "omni_test_03838",
+      "problem_sha256": "46d4a1956d5ae40bb7e2be422172f58f73cf06b9cee269c1c57e56a86c541bb1"
+    },
+    {
+      "task_id": "omni_test_01916",
+      "problem_sha256": "48c5384f133b0b508d7f0f170fc4b6cffae5aa236159f04213e6d00a69fb3f53"
+    },
+    {
+      "task_id": "omni_test_02597",
+      "problem_sha256": "fbe4f56cdb05fe4de678a505f930d739f2cd67f8e28efefcfcc4bb08dbef5496"
+    },
+    {
+      "task_id": "omni_test_02173",
+      "problem_sha256": "b76bc59c2ee63d02edb27d8b6929246287f53476288f5955f1d9a27915fb12f4"
+    },
+    {
+      "task_id": "omni_test_00925",
+      "problem_sha256": "7c616403f0fe67c546c488b8c9a9a2cea8fedb9f8c91da1258332074f1756db3"
+    },
+    {
+      "task_id": "omni_test_03768",
+      "problem_sha256": "16364c33aedb2e638dad9b95889a8d9710f2e5a85b1d2a8d9bd85f517e95c346"
+    },
+    {
+      "task_id": "omni_test_03750",
+      "problem_sha256": "cfc770c41b376e345ed58b70e5866ce4aab01f21a2315a194ffbb98a0318636b"
+    },
+    {
+      "task_id": "omni_test_00023",
+      "problem_sha256": "bf65b356291102912cb12ceada25d5e547b2d4fbeaba14170f99cfdeb37dbfc0"
+    },
+    {
+      "task_id": "m500_test_algebra_1082",
+      "problem_sha256": "3d2ee5fec58bba8ae44ff552ce5c699aa784a930f422573b46ca32b9d05bd289"
+    },
+    {
+      "task_id": "m500_test_algebra_1343",
+      "problem_sha256": "36f84edcbde645f27ddeeb503bdc56d839d7a25341cd47eb71e1457ea5d30578"
+    },
+    {
+      "task_id": "m500_test_algebra_621",
+      "problem_sha256": "f1b22cfe601f72489df10d072359001b19adc3443b98fd6fb81056a2802c76ad"
+    },
+    {
+      "task_id": "m500_test_algebra_2517",
+      "problem_sha256": "788e44c9fdaf7900cae1c00642844f0881c0f45b150bf0458b207212a03970a1"
+    },
+    {
+      "task_id": "m500_test_algebra_1338",
+      "problem_sha256": "79d74c08cdde8df54b522e02129c1dbad261b5dadb0c41d31a91abc15dd8056c"
+    },
+    {
+      "task_id": "m500_test_algebra_305",
+      "problem_sha256": "b3a0a9bbeb3cd793795a2df3691c36b1e45101696b826b18896363ee9d8c34f0"
+    },
+    {
+      "task_id": "m500_test_algebra_187",
+      "problem_sha256": "53032cb216a0b881ed6b0284a32eed9e16cf3fd0bd79f55773a2a80fc6ded19c"
+    },
+    {
+      "task_id": "m500_test_algebra_907",
+      "problem_sha256": "f0de16242bab9029826017d29738eec339313ae058e87c9b96cd5cb4866ca4cd"
+    },
+    {
+      "task_id": "m500_test_algebra_858",
+      "problem_sha256": "ec82774414d53cae0077e70ded2d52ea4c90e18033bdb8a66e653cafaa3ad947"
+    },
+    {
+      "task_id": "m500_test_algebra_2626",
+      "problem_sha256": "00b031d40c39c990367f356db9478bd4c926769b8082b0af7bda05df9ee5827f"
+    },
+    {
+      "task_id": "m500_test_algebra_509",
+      "problem_sha256": "e25a3f6bfe9d34632affaae8e812d8b6f579d2154244ab75c9ff852e78884616"
+    },
+    {
+      "task_id": "m500_test_algebra_972",
+      "problem_sha256": "f854828556cc54d5f7d29bb3ea855b86da9b18933139193987d213f0deceaddf"
+    },
+    {
+      "task_id": "m500_test_algebra_1578",
+      "problem_sha256": "0b718af4ba6d3f66c2830155ad6d3ba67272dbd7afc5e6824fe03197ae1ff7e2"
+    },
+    {
+      "task_id": "m500_test_algebra_246",
+      "problem_sha256": "1e6776f61a0ddc977722b19dd5a9664097b68eb9a09569b6c17b0b6a54702005"
+    },
+    {
+      "task_id": "m500_test_algebra_1934",
+      "problem_sha256": "d89d08f56110f98c1ac8fc98ea568b2e533da76a913edefa9dbb3c611aecd07a"
+    },
+    {
+      "task_id": "m500_test_algebra_2232",
+      "problem_sha256": "539d443ca21b3d402a9d10094d4f78b583d0d8a0d40bc97f5f897620dbe1474c"
+    },
+    {
+      "task_id": "m500_test_algebra_1199",
+      "problem_sha256": "a8bb561734e94a7001cabc353b1c713315d5f24dedd33a50366cf2d50c5c43a4"
+    },
+    {
+      "task_id": "m500_test_algebra_2779",
+      "problem_sha256": "8a4edade99800a6b367fa6a0ecedbe3950fc0fb3753791654a6e1b88dce72701"
+    },
+    {
+      "task_id": "m500_test_algebra_893",
+      "problem_sha256": "d6bccf7cdabfacfc8ad2c9d09f7be8a378a710574a6d422c839b31fcbea866bb"
+    },
+    {
+      "task_id": "m500_test_algebra_1837",
+      "problem_sha256": "674001ea3534fc061af26de7334e2d2e3483fe463d1da4b49e62bb1610d9e268"
+    },
+    {
+      "task_id": "m500_test_algebra_2253",
+      "problem_sha256": "8c9d4e7fad09f0b277a30e781f7ab2d7e89debbf0ec4c126005ad09d1c02fa68"
+    },
+    {
+      "task_id": "m500_test_algebra_101",
+      "problem_sha256": "c3489101f100a42fa5383ff1111f1183c989b6e7036fd9fae18c1b1bd0c871c5"
+    },
+    {
+      "task_id": "m500_test_algebra_1796",
+      "problem_sha256": "a4a279f219031d925533380ae70110c480b92617a22a42e33a89797ec9b35fb9"
+    },
+    {
+      "task_id": "m500_test_algebra_2257",
+      "problem_sha256": "de84df2a0ca25f82c219fe252581c938ecd21528a70478c64873629f45b8b0a4"
+    },
+    {
+      "task_id": "m500_test_algebra_2427",
+      "problem_sha256": "80a32497c38cd499a76219417b5fbe6ddd1fe21164384f90c665887b11b62a87"
+    },
+    {
+      "task_id": "m500_test_algebra_873",
+      "problem_sha256": "0e2cd031ce491ca3e42259cac1651ae137ba5c99c2a2fc963b844671faad3438"
+    },
+    {
+      "task_id": "m500_test_algebra_668",
+      "problem_sha256": "2105ddbc1495ad402eb3b32352441c4db157abf329b0339f20c5de6ab5dbc6b0"
+    },
+    {
+      "task_id": "m500_test_algebra_224",
+      "problem_sha256": "d3ed9b0caf0f13854691c90e0e7c1b56240d0b3cdaf3d3c8cc4cc6bd09e29983"
+    },
+    {
+      "task_id": "m500_test_algebra_2043",
+      "problem_sha256": "26de27dd2a329868499b0da2ffc7f7e86ee275ea20781ae8c3d77d74a29f2e47"
+    },
+    {
+      "task_id": "m500_test_algebra_1072",
+      "problem_sha256": "b9ead5f09c9214245c5ccac442731609ff8dfa0ba133f62afbc90be761f7fe3c"
+    },
+    {
+      "task_id": "m500_test_algebra_1184",
+      "problem_sha256": "441cd024b303a8ce234b678682913782fffecd79cdbd920b511d0f4967ff633f"
+    },
+    {
+      "task_id": "m500_test_algebra_2570",
+      "problem_sha256": "0b3f8767fa91d72d63f381cf23b34580ba0a1a5c42d1eb6ba9fe78bd1a3919e8"
+    },
+    {
+      "task_id": "m500_test_algebra_1960",
+      "problem_sha256": "794427b6b40d154af1bd77dbe6f128881f2f4fda82016e876eae0c2b5b4db7fb"
+    },
+    {
+      "task_id": "m500_test_algebra_291",
+      "problem_sha256": "e8a072add8d661f2811b326cda3ab1608032e5b8610ba1c10f439c75b49a3617"
+    },
+    {
+      "task_id": "m500_test_algebra_2058",
+      "problem_sha256": "5288ae6e677162235ed7c812b7e5c50e663d7b3b53f83e72a7e7b07dce81497e"
+    },
+    {
+      "task_id": "m500_test_algebra_2264",
+      "problem_sha256": "f328f86b0214d6d301fe8cb166418eb1cd01501c3db04f5b24e9d2febb7e21f8"
+    },
+    {
+      "task_id": "m500_test_algebra_2430",
+      "problem_sha256": "2bc07e75c7ed7d00748088b1ded33f2f6f732a2e56eaf3e14c484388ff2d86f5"
+    },
+    {
+      "task_id": "m500_test_algebra_2176",
+      "problem_sha256": "323836ab23e7683a4d795590e21c764fb7d0e1d1e2acdbb21cc072c3dc07f58d"
+    },
+    {
+      "task_id": "m500_test_algebra_2486",
+      "problem_sha256": "c76da7d10c2f422a4c94eb4abd0dda14a0efa013710f017b9ea982cdeb43aad8"
+    },
+    {
+      "task_id": "m500_test_algebra_1078",
+      "problem_sha256": "10bd93471785eff51e5882f059a96c81673edf88c832c11171273fd80cce01f7"
+    },
+    {
+      "task_id": "omni_test_00348",
+      "problem_sha256": "aece90de0d8740a1e2ac25a4991060724a918359af06d1457a04c91e786d23ff"
+    },
+    {
+      "task_id": "omni_test_00874",
+      "problem_sha256": "9c0b86eed7f6e89c880d24cd6ec618d661896d4894d037bcdde541ce9f120933"
+    },
+    {
+      "task_id": "omni_test_01990",
+      "problem_sha256": "4bcd0cf4f51f835e1b0bf0a3a8fa80f9a287ce6ec31c8f3a4662180255867f6b"
+    },
+    {
+      "task_id": "omni_test_00761",
+      "problem_sha256": "cc89eace2b90356c82e63a2e9ca2395f9a5105a00651ab8578715ed892a9d18f"
+    },
+    {
+      "task_id": "omni_test_01982",
+      "problem_sha256": "31a3bf8e86cdd9dcaf20385a4abea52f9f35223bea12f42a68e9eea8d2404466"
+    },
+    {
+      "task_id": "omni_test_01486",
+      "problem_sha256": "7750f1ca882d856811146d89449de5c998c861c74e57c9a4ec90aa922f430340"
+    },
+    {
+      "task_id": "omni_test_03766",
+      "problem_sha256": "136695dc3cd10eeba0c0295213ea30574ad7692ea821525f0772ecc37be36d4d"
+    },
+    {
+      "task_id": "omni_test_02322",
+      "problem_sha256": "97b96c6d29f7ee9100379046bdf69e929cae7ab8e2f2bdf9201bf07ad3a84bb1"
+    },
+    {
+      "task_id": "omni_test_02192",
+      "problem_sha256": "7fa973cafed9de9a48b21897ebcb19cec97b577d0b423bfeede95ac04684907c"
+    },
+    {
+      "task_id": "omni_test_02040",
+      "problem_sha256": "b16a5198a2276b56bc3eb99207c017e7b7c3b1067d71fce208d8731d434f2366"
+    },
+    {
+      "task_id": "omni_test_02291",
+      "problem_sha256": "abebb63fd8344c7ad5b4b85a7592da2de1328f5abc4feb08c7675aaa2b7f2975"
+    },
+    {
+      "task_id": "omni_test_01220",
+      "problem_sha256": "e865e47ab19c4a77cb213c8e468bdf5f410cd70c2b0bb9e6de54a1e6cc264f3b"
+    },
+    {
+      "task_id": "omni_test_03585",
+      "problem_sha256": "bb53e64090bd725a0974d653b92e2be148973ebf1565826194dbc2b75d63e56a"
+    },
+    {
+      "task_id": "omni_test_00339",
+      "problem_sha256": "27fca1e1f0a9143939f6015c4913073776e65a3db8fbf2985e99ed64c9737ad3"
+    },
+    {
+      "task_id": "omni_test_00455",
+      "problem_sha256": "765c30e1dc4e8b34c85aea20f1d0f4ccddfc8380cde3c25a30afcf798ab5622a"
+    },
+    {
+      "task_id": "omni_test_02056",
+      "problem_sha256": "bfd2f88220b306a0303c33611cc91e57b39485502fa2c7b582ead846f0a968f0"
+    },
+    {
+      "task_id": "omni_test_01176",
+      "problem_sha256": "502d73f266700fb1cd915680e16b2eeee2fda5cd5bd9bdaa14adaedecc725ef9"
+    },
+    {
+      "task_id": "omni_test_03323",
+      "problem_sha256": "eed9e2044cb26c4a3db7f79cf9c9b2998df5a02cba25698a36afd9799dc9720a"
+    },
+    {
+      "task_id": "omni_test_01960",
+      "problem_sha256": "fc809d59eb70c443fa45743145806de278dd89251c2322eb13b222f64a1259d5"
+    },
+    {
+      "task_id": "omni_test_02537",
+      "problem_sha256": "0fbbcafeb527e1e99e08222c8db27cb03b1af83ecbc9d9f1073f4587684d73bd"
+    },
+    {
+      "task_id": "omni_test_02528",
+      "problem_sha256": "2fe7cd8f6bdb34db2b1e4ce995936893f69584cf81ddaf17752745a6a179cf49"
+    },
+    {
+      "task_id": "omni_test_02267",
+      "problem_sha256": "4b782937340e6e2dddd65844e445a1a1b5b286db37f828bff90424d7529f7b6e"
+    },
+    {
+      "task_id": "omni_test_02124",
+      "problem_sha256": "b04e36238ba81e1076e50d24804c43ca1af4ec490b4d5c51290eb0f3dc90256c"
+    },
+    {
+      "task_id": "omni_test_02247",
+      "problem_sha256": "b31cf80e17633d4a4fa21f34fa00fdb658389691cec0f4d9855eb488bcd47f67"
+    },
+    {
+      "task_id": "omni_test_01315",
+      "problem_sha256": "5abfa98f9faec5d230498e3cafb57eef597bd3bcadbb2b99e54c9b83fb3d4a7b"
+    },
+    {
+      "task_id": "omni_test_01308",
+      "problem_sha256": "8593dff27ebfcfdbffffa4d1f0e1ff741f9d50ee9731927116c82fb39208adf9"
+    },
+    {
+      "task_id": "omni_test_00471",
+      "problem_sha256": "3a12ee8296923e0861b13027105a308e92ecf2c7df00935977f80124c2ce4217"
+    },
+    {
+      "task_id": "omni_test_02195",
+      "problem_sha256": "deb5fb1f40acaa1b36b1cb119c2412446fedbdb5acb2b023dbec16ce9cd34e16"
+    },
+    {
+      "task_id": "omni_test_02241",
+      "problem_sha256": "bd454da2049860673004938d7e9ea1e449bf6452450a8174db0b4cfc29e66aaf"
+    },
+    {
+      "task_id": "omni_test_01622",
+      "problem_sha256": "a65d1263b88a934f6ae87df86fe2879cf80f4bc5880d85726dd2a2011d436d06"
+    },
+    {
+      "task_id": "omni_test_01093",
+      "problem_sha256": "127a98641ab420244ae8c2072ec7c73c1c89f85fc5c060c92248768f5b0c97ea"
+    },
+    {
+      "task_id": "omni_test_04290",
+      "problem_sha256": "15c35948a70fdb32e3a533634a83288404c7ae17e5c639b1cf845c0ed1b4cb73"
+    },
+    {
+      "task_id": "omni_test_01208",
+      "problem_sha256": "ad9ea96b71b33e01c94b6249de5f75b9aa9ee6254c658b3e452cbe216659b2f1"
+    },
+    {
+      "task_id": "omni_test_00502",
+      "problem_sha256": "3c128076d6e03ade5a6c07e7826195d3b0bb9fd0181d36f4aa608f835254c18a"
+    },
+    {
+      "task_id": "omni_test_00396",
+      "problem_sha256": "acbbc95877bda7dd93975eb60aacfce37adf39f09e2c486f2706bee05ebb0da9"
+    },
+    {
+      "task_id": "omni_test_00700",
+      "problem_sha256": "1e9a2dfa95f16a66d3b8f05f47fbd762369b6d7e2e3f4abe0ae97ddadfebe8d2"
+    },
+    {
+      "task_id": "omni_test_00733",
+      "problem_sha256": "a35c0ca2a891d6e98038bb8548fed9d7f15f964380c2cb0af114fa80ef4271d6"
+    },
+    {
+      "task_id": "omni_test_04402",
+      "problem_sha256": "0a9db32ba7d1fc1c414e19426966e601c4b1a7c1b260f538c676cc8d0d1cc330"
+    },
+    {
+      "task_id": "omni_test_03722",
+      "problem_sha256": "a8fcfcb83e5034e97354c04f3661b3396b37ed7b9c417c3a6b7f9f537a8c4905"
+    },
+    {
+      "task_id": "omni_test_00867",
+      "problem_sha256": "cca0369289584ba63bbb968e844ae63e2f1f59024bb07275b27d0e25edd4bfdf"
+    },
+    {
+      "task_id": "omni_test_00484",
+      "problem_sha256": "95b8935825176a38b93cb3c09f88563fd45ecf9c0dbcea3f3e6485af27af633a"
+    },
+    {
+      "task_id": "omni_test_02058",
+      "problem_sha256": "9780ff2318803a962068cb9f962a9dee5f70badbcb36d16edfe1230b55538a1b"
+    },
+    {
+      "task_id": "omni_test_01430",
+      "problem_sha256": "9c638e37627fbc5a4e4726ec1e7514456e7ceb0d604facb138794b9334fe529c"
+    },
+    {
+      "task_id": "omni_test_02607",
+      "problem_sha256": "5b02a49cbc5d381538377ae0c9b3c778f760e4ae47b1cd0af37dab9415130be2"
+    },
+    {
+      "task_id": "omni_test_02077",
+      "problem_sha256": "4e6e768fc9f8a9f4c13426ee02c45c523a382faa4fd40f6ccc55814eef39825d"
+    },
+    {
+      "task_id": "omni_test_01723",
+      "problem_sha256": "8d200bcbe48f80908b3617a86cb60b1048000b8c8c07bc8dbe46e70890111cbc"
+    },
+    {
+      "task_id": "omni_test_00856",
+      "problem_sha256": "eb552e79a089b880eb6e99d00cc693e88a8e2d4e03daacaaccfe825c19e3cabf"
+    },
+    {
+      "task_id": "omni_test_02110",
+      "problem_sha256": "637619c1ca6bbbda2244caabac7ea3df5efcf7903e56b9027308e9e73ed0a009"
+    },
+    {
+      "task_id": "omni_test_02194",
+      "problem_sha256": "35ada9104712e9aa93589e1dc4ade5e621daeeeb987de59e2cfc01fce906e966"
+    },
+    {
+      "task_id": "omni_test_01359",
+      "problem_sha256": "6d3fd967b082930760bbd142ad3ac1ec6b3a7e6ff8348619c8fda5c4d51b9d32"
+    },
+    {
+      "task_id": "omni_test_01160",
+      "problem_sha256": "3a8fdc0389f31ac726fb00fdab00d643dfcf6f5cc89a7473868e95ecca7da5d1"
+    },
+    {
+      "task_id": "omni_test_01750",
+      "problem_sha256": "c6b6a92057ab087780464257a4a2cd617fbe4434ddfdf55ff92c8a2e0f6decf0"
+    },
+    {
+      "task_id": "omni_test_02567",
+      "problem_sha256": "63757fb1dce9e5834d4aa2c998568e9b949b693abf309bb17f6bd5ad12d7c180"
+    },
+    {
+      "task_id": "omni_test_01385",
+      "problem_sha256": "b39b5f79e1db87e9cb3f70abd08fcb4f9f6f3752a1a5d24bbe7080da3b257142"
+    },
+    {
+      "task_id": "omni_test_02647",
+      "problem_sha256": "6ab17143e29feedca1192632bdaa83679391d4129fe2b935fb7884eb50ee8a94"
+    },
+    {
+      "task_id": "omni_test_02312",
+      "problem_sha256": "90644ceb785e510a35b555503450f21bdaaeddfcbc07199eef5bbe2b960a620e"
+    },
+    {
+      "task_id": "omni_test_00758",
+      "problem_sha256": "8572cb188cc6df08037d3efd85d13f2870dc2fb3730f3e4a9666ea1cbab90848"
+    },
+    {
+      "task_id": "omni_test_02623",
+      "problem_sha256": "2c005b3ff780a4ef693c7b8d3d51f104aa2dac15472ba26ac03db70fd458248e"
+    },
+    {
+      "task_id": "omni_test_01693",
+      "problem_sha256": "2564502c5290442140eb45e1e2a86b3e3b4d3ce2ab33fa119453f3e32c5de46f"
+    },
+    {
+      "task_id": "omni_test_01346",
+      "problem_sha256": "811f65cca87fcd130cc0aa273ab254daf26c2f7ff7fb56a0643d7c598b870298"
+    },
+    {
+      "task_id": "omni_test_02333",
+      "problem_sha256": "b0c986ef5861acce90cd46fe8af6604fc57abe0338c91ac0f4194c50fdf90073"
+    },
+    {
+      "task_id": "omni_test_01091",
+      "problem_sha256": "5574ed2c1496e9390c7dc3d1c06363a8f3a1e9d4af270281243dcafed9a9dbac"
+    },
+    {
+      "task_id": "omni_test_02421",
+      "problem_sha256": "6fbfef2c424dedf754293b8dbb34c5bb78d6f7460ae97fc0a5ab8ff0dfacc5aa"
+    },
+    {
+      "task_id": "omni_test_00519",
+      "problem_sha256": "a40565c362ee4be9a639915ef7ccc1fe1568474ba75e91a46aa02a4f4e10298f"
+    },
+    {
+      "task_id": "omni_test_02100",
+      "problem_sha256": "324c5270c3f5a3f1b94cc409265701a36cd8392ce89d6a9489c115ccaa141db0"
+    },
+    {
+      "task_id": "omni_test_01260",
+      "problem_sha256": "5db12cca751948ba565a499735a601345954e130f56861098c85fe964c2883ac"
+    },
+    {
+      "task_id": "omni_test_04418",
+      "problem_sha256": "7561bae3dd7519e3de89e371d7273cab39c52ae66488ab220b9ac46753dd5fd9"
+    },
+    {
+      "task_id": "omni_test_01452",
+      "problem_sha256": "1378eeeb91b4d3f271bede31242bf47000bcf547feff62efd1c048c027cc12a1"
+    },
+    {
+      "task_id": "omni_test_03346",
+      "problem_sha256": "de08679c722a02b4fad6c2171179c2cc26499074b774ac5738dc267cf34a1560"
+    },
+    {
+      "task_id": "omni_test_01691",
+      "problem_sha256": "d40aef610c7527b31ce1d983cbf02b1da7444f6be95ab177bcb1738488cc292d"
+    },
+    {
+      "task_id": "omni_test_03337",
+      "problem_sha256": "a6f67838d8f57c2d3ddcd57a121fa91e63a33f97d4362db4fde7a43ead187cc3"
+    },
+    {
+      "task_id": "omni_test_02351",
+      "problem_sha256": "5a377162d373223bee8d7a1b40b88310023ff30cb74a7017fe8f7155f79fa538"
+    },
+    {
+      "task_id": "omni_test_00831",
+      "problem_sha256": "01d9bcf4b06f010c8396c1dee7c912540f404dbf0eeeefbde8541fa9d6a233e1"
+    },
+    {
+      "task_id": "omni_test_01417",
+      "problem_sha256": "294c27cdc55972b30c8d0ed285dd97a9cff6c6d87b23d584eee3160f24e9f565"
+    },
+    {
+      "task_id": "omni_test_03809",
+      "problem_sha256": "ebbf40b0ecc99bba20da8638f60edeca95ad260c3ba943ec0383d6d20b66abbd"
+    },
+    {
+      "task_id": "omni_test_01422",
+      "problem_sha256": "e7b6bb6eb1111e7245cd21b6136c3620df964dfeadde858737a36fe5bb7f303c"
+    },
+    {
+      "task_id": "omni_test_01351",
+      "problem_sha256": "164a92fde5465d7bd1e281ec9f011a6682cd67647743301d1866bde7bdf1425a"
+    },
+    {
+      "task_id": "omni_test_03377",
+      "problem_sha256": "bbf3ead334b67acc5d38b0034430e9e7d849f9ce8faa16fc9bff050e7c34b0b8"
+    },
+    {
+      "task_id": "omni_test_00737",
+      "problem_sha256": "ea1817e6c74bda37de8dc3cebcc78bfbddc5661c7ceeea7a99ab2848e6919ce7"
+    },
+    {
+      "task_id": "omni_test_02338",
+      "problem_sha256": "69cc99f8d00e4312046e7b23fb22e7bb3aca008b86909147736c620b00bda808"
+    },
+    {
+      "task_id": "omni_test_01688",
+      "problem_sha256": "5584ce7e6155d40eef072508c96757fad88802f1dc99097216fc8b5e50ee890f"
+    },
+    {
+      "task_id": "omni_test_01178",
+      "problem_sha256": "42800a58876951bb322f6aba03ba4c01d80a824d884287e1d072e2b01eb0421f"
+    },
+    {
+      "task_id": "omni_test_01318",
+      "problem_sha256": "b496cf7a9cc33b1fdbb75bb1299b8a0055ddc8c256837e23ef8c0c34d6846a21"
+    },
+    {
+      "task_id": "omni_test_01259",
+      "problem_sha256": "3422e71b7bfd823ea3293a75f554729003a053d39ac547ba37bce173074ef7c9"
+    },
+    {
+      "task_id": "omni_test_02447",
+      "problem_sha256": "9ec6a48d7bde5a05faac2827739f16716544e4a4cf419259b65a302dc4b5e2c2"
+    },
+    {
+      "task_id": "omni_test_01229",
+      "problem_sha256": "e03374f02edd93d282c58b386b16d9acb120c2962b9174aaf09dc27e7fd0a8fd"
+    },
+    {
+      "task_id": "omni_test_01609",
+      "problem_sha256": "4286fd1e15c2b4c66a09e8b162752f9e99635ba87f161a783b2ccf6f4ea4140c"
+    },
+    {
+      "task_id": "omni_test_01197",
+      "problem_sha256": "f30eb925e35dee3e8058b0f2068510d3e1e53703701057a53addd0afbfba1b41"
+    },
+    {
+      "task_id": "omni_test_01063",
+      "problem_sha256": "df2291fa0cd20731ba48d7ee52b4437bf1157e3c24743ba6d640df6559d60bcd"
+    },
+    {
+      "task_id": "omni_test_00622",
+      "problem_sha256": "5c538c4e71e2c4eed49e1852cf8a4f27a7b1e846e4a253a9ac3c77ab68c3d249"
+    },
+    {
+      "task_id": "omni_test_00924",
+      "problem_sha256": "123ea851848304fc63f771ab221bd96e33299bc6873e619c1ea34fffa54274e1"
+    },
+    {
+      "task_id": "omni_test_01715",
+      "problem_sha256": "53bd81c7c996aef726570f813051a54bd1bfb1d789f6789e738b25efc6351971"
+    },
+    {
+      "task_id": "omni_test_03835",
+      "problem_sha256": "bb86bf797eba376a638cc59eb3aab4fc54b0bf704d661f7d0538796845b9e37f"
+    },
+    {
+      "task_id": "omni_test_00524",
+      "problem_sha256": "58337a4d2931286a709527b0b4b2c107556dbf4476f24e04055150da3ee5d968"
+    },
+    {
+      "task_id": "omni_test_00075",
+      "problem_sha256": "0ed3926ffb128b4092ffe240ddcc870bdc9140eb872f00bbbf3bc066f4768803"
+    },
+    {
+      "task_id": "omni_test_00266",
+      "problem_sha256": "ccad9ccaf7fa5dd5e074cf4694e735b3d6665de7b422cf1a4fb101cf39bc94ef"
+    },
+    {
+      "task_id": "omni_test_00035",
+      "problem_sha256": "6ba4193d8cbb6875328973a898733724cb7194cbbda54b462d13b63df4a41e97"
+    },
+    {
+      "task_id": "omni_test_02045",
+      "problem_sha256": "b05df09f76c3fad6c35b534bca2dc600f18246ba7178f1e8e4922bd9209bd5fd"
+    },
+    {
+      "task_id": "omni_test_00710",
+      "problem_sha256": "a5b0f114b7f7a681a1a6e2b8a0b7e1e505e6986c4d134faa6eecfb84751df5b3"
+    },
+    {
+      "task_id": "omni_test_00601",
+      "problem_sha256": "33a0bb6e3744c3bc015763d311bc41c02da01e32354c9cc2afa536e55a85fabe"
+    },
+    {
+      "task_id": "omni_test_00726",
+      "problem_sha256": "d6a512205b4698e7a9052f36c3d4f1864fb6c1ab8b101eddd00bda8d384dbc41"
+    },
+    {
+      "task_id": "omni_test_03997",
+      "problem_sha256": "240ca593b7da9fdaad9d4277b8d4b632db6a17305aa3ab8156c21286421c991e"
+    },
+    {
+      "task_id": "omni_test_02165",
+      "problem_sha256": "5295bd6bd6a04960a4c6137b39d7c77b6317090cf72711f2d99c3f1566510306"
+    },
+    {
+      "task_id": "omni_test_03322",
+      "problem_sha256": "a416474aebdcf85caf85bbd7bdaea648d7df999ca02fc9568da6166a905293a3"
+    },
+    {
+      "task_id": "omni_test_00995",
+      "problem_sha256": "d4b91b2e61775b4392de53d2e3d568d0b8bf7995398d4a515e5048744e51ed67"
+    },
+    {
+      "task_id": "omni_test_01994",
+      "problem_sha256": "72ef0aea493b60fe8ca6a7560bc3fbf3c618c067c808fd98e6998a68a05bd617"
+    },
+    {
+      "task_id": "omni_test_01414",
+      "problem_sha256": "49ceb0f3d2441fc6d28f298c559ed716eb9e6eb2fa02e21574cc5d2c1b03618b"
+    },
+    {
+      "task_id": "omni_test_02168",
+      "problem_sha256": "af82be8778054d96f7950761d21a444e9515fe984585a2554637d269513fd53c"
+    },
+    {
+      "task_id": "omni_test_01784",
+      "problem_sha256": "be664c625d5ac83c4cacdd5d89e908189e1237eb55dc0876c70a6512537eff9a"
+    },
+    {
+      "task_id": "omni_test_01373",
+      "problem_sha256": "06d0dc257b58afed6f253b6a5fad188df100d9bd60aba6140d32743ae913412a"
+    },
+    {
+      "task_id": "omni_test_00933",
+      "problem_sha256": "e73e8bd396db9498186013aa8eb61535551d9a8718184928cf36de01c295feae"
+    },
+    {
+      "task_id": "omni_test_01335",
+      "problem_sha256": "6914b4ef93b7762ae5c699af29f2e7fd9249a8b9dfb4d477fa416af48cd16b8e"
+    },
+    {
+      "task_id": "omni_test_02417",
+      "problem_sha256": "1d30a33814c147e83f14b8176249b508cc98545b499ca76696cc02779a0f5d23"
+    },
+    {
+      "task_id": "omni_test_04056",
+      "problem_sha256": "4bc7351c92167f1c872c41fb4cda89c8293a94a0d3f7b6422aff5c4fff9737a3"
+    },
+    {
+      "task_id": "omni_test_00346",
+      "problem_sha256": "8f1c7806a56e7bbbae615275e0b0caea4ea1e8b84861091608de30c138bf6b3a"
+    },
+    {
+      "task_id": "omni_test_02387",
+      "problem_sha256": "6894adb3dac7569e4423f733993b006c2eab29d3431a7c38dd3d3903dff5c9c5"
+    },
+    {
+      "task_id": "omni_test_01355",
+      "problem_sha256": "d77bade1eaf58a1d5c81b77cd353981cf49234ecaf88fd89f2112115f6ad9120"
+    },
+    {
+      "task_id": "omni_test_02229",
+      "problem_sha256": "8fc9cfb074416ff1eaddf86ca70a1f7276d7b8f03134d513925a5940b0e715a3"
+    },
+    {
+      "task_id": "omni_test_02215",
+      "problem_sha256": "e89db1084de32603c9e090dfbe47522ce664473c2f8b94603bfd901c59a69054"
+    },
+    {
+      "task_id": "omni_test_00215",
+      "problem_sha256": "328b4281579bf9876ebf572b146af51e063d1e53adb13afa9971d9c80e5c2db2"
+    },
+    {
+      "task_id": "omni_test_00449",
+      "problem_sha256": "bc07d4ff56541a7757effd219095fedfb8c20f38651680a1a4f569f1e4fb6c96"
+    },
+    {
+      "task_id": "omni_test_01670",
+      "problem_sha256": "3f196c296a8c69d1f89e021bce3387bda62b88297b958161340a481c895be67b"
+    },
+    {
+      "task_id": "omni_test_02216",
+      "problem_sha256": "dff55a857ebb5957c9d49cbf3b9d515ec04f2bf6187dead336dff4cd8021e427"
+    },
+    {
+      "task_id": "omni_test_00664",
+      "problem_sha256": "7a4e00ec85c8861bac9e9eb5ea18f322c3fabf062844a2984542685c3d9e67de"
+    },
+    {
+      "task_id": "omni_test_00958",
+      "problem_sha256": "0d39f05483f63e80fdf21562765f56c631c921f65c98114bc3a559ed15912540"
+    },
+    {
+      "task_id": "omni_test_02205",
+      "problem_sha256": "b7404bb150e787cadd6836975c4122c1b274e31d8d9830cbf5c45d9ecde5d8cb"
+    },
+    {
+      "task_id": "omni_test_04073",
+      "problem_sha256": "662e6bef30875b1fb564c7310e5d74555ade0efa5eeab18a4bfd1350df9c7283"
+    },
+    {
+      "task_id": "omni_test_01367",
+      "problem_sha256": "a7f4c6ade9b70e723be9b072a46fd169647323bf44ba6a559388171165544469"
+    },
+    {
+      "task_id": "omni_test_00390",
+      "problem_sha256": "a4271d4ae1265690899579f8ebb41b8372518fce43faf6ab7d4355eb89786840"
+    },
+    {
+      "task_id": "omni_test_02132",
+      "problem_sha256": "82b003cf0f41a7e06f9bb73670c279486eae7f2c38d8b645f53d3a73fa7318ac"
+    },
+    {
+      "task_id": "omni_test_00772",
+      "problem_sha256": "96317cf50555753d8d23bee6455ab15463e266df917d3c0bbf447825bc1e885e"
+    },
+    {
+      "task_id": "omni_test_00686",
+      "problem_sha256": "8b93c2b4e5f719f5af114b0cbe55b215dec47d28f67f7e261e020e4751c1321a"
+    },
+    {
+      "task_id": "omni_test_03586",
+      "problem_sha256": "9d217cf7e61adf4cd040c786eb6177349a5bb7d41d5c0681a7fcca65a73dfddb"
+    },
+    {
+      "task_id": "omni_test_02268",
+      "problem_sha256": "0810746d174978b33c314e61d81621e3105e4d15dcf2771f27eafbb431e8569a"
+    },
+    {
+      "task_id": "omni_test_03958",
+      "problem_sha256": "4182fbefb345c07fc1a28b1191695d5479bb647a95fb6ce4b254f0bc19475f65"
+    },
+    {
+      "task_id": "omni_test_01421",
+      "problem_sha256": "2404db4ae44f6120e75a76f7150b37be6fd84e547c68ac2cd00a3eb44c24a95a"
+    },
+    {
+      "task_id": "omni_test_02364",
+      "problem_sha256": "33866755c9b70857f4883dbebad1811102ae534fa718040e9364b316ab502033"
+    },
+    {
+      "task_id": "omni_test_01386",
+      "problem_sha256": "11faa984c9e08d0942c50506ed173b054953af567a8412a3b8a4ad683a8cce7c"
+    },
+    {
+      "task_id": "omni_test_01671",
+      "problem_sha256": "439997c441197a6069f334b6de8853b120cfc472daaf931a3153a0165adafcc8"
+    },
+    {
+      "task_id": "omni_test_01992",
+      "problem_sha256": "c8f50e69201abe28f41b2fb530b7f16ebdd665a610a920a16a5b53c867367b62"
+    },
+    {
+      "task_id": "omni_test_01249",
+      "problem_sha256": "2fe5e8237fd8a6d53ac6b20ba1818235c9a59d5b79bc581e4ab5012203caedf1"
+    },
+    {
+      "task_id": "omni_test_01381",
+      "problem_sha256": "d0424383d6f4f470e96cea18ae7a8011484c14286f8a7c850c4fa45ee4d1be48"
+    },
+    {
+      "task_id": "omni_test_00134",
+      "problem_sha256": "0b558155573d1c439858b100e05dc1c5a07af93de936c8144e3d8ac1cc05a601"
+    }
+  ],
+  "manifest_hash": "20eb5df6f2a7ce93aef689bda95d978ca3459692e67b257862e6f229c381314a"
+}

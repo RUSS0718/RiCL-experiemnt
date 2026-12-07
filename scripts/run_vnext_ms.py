@@ -33,6 +33,7 @@ from ricl_vnext.directions.meta_control.metrics import compute_meta_control_metr
 from ricl_vnext.directions.meta_control.protocol import run_meta_control_study
 from ricl_vnext.directions.recovery.metrics import compute_recovery_metrics
 from ricl_vnext.directions.recovery.policies import run_recovery_study
+from ricl_vnext.directions.sharing.audit import audit_direction_a_runs, render_ms_audit_markdown
 from ricl_vnext.directions.sharing.metrics import compute_sharing_metrics
 from ricl_vnext.directions.sharing.policies import run_sharing_study
 from ricl_vnext.envs.math_adapter import MathPoolEnv
@@ -594,6 +595,33 @@ def cmd_decide(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_audit_a(args: argparse.Namespace) -> int:
+    audit_data = audit_direction_a_runs(repo_root=REPO_ROOT)
+    md = render_ms_audit_markdown(audit_data)
+
+    out_report = REPO_ROOT / args.out_report
+    out_report.parent.mkdir(parents=True, exist_ok=True)
+    out_report.write_text(md, encoding="utf-8")
+
+    out_json = REPO_ROOT / args.out_json
+    out_json.parent.mkdir(parents=True, exist_ok=True)
+    out_json.write_text(json.dumps(audit_data, indent=2, ensure_ascii=False), encoding="utf-8")
+
+    print(
+        json.dumps(
+            {
+                "report_path": str(out_report),
+                "json_path": str(out_json),
+                "verdict": audit_data["verdict"],
+                "cumulative_budget": audit_data["cumulative_budget"],
+            },
+            indent=2,
+            ensure_ascii=False,
+        )
+    )
+    return 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="RiCL vNext Motivation Study Runner")
     sub = parser.add_subparsers(dest="cmd", required=True)
@@ -621,6 +649,11 @@ def main() -> int:
     p_dec.add_argument("--all", action="store_true")
     p_dec.add_argument("--offline", action="store_true")
 
+    p_aud = sub.add_parser("audit-a")
+    p_aud.add_argument("--offline", action="store_true")
+    p_aud.add_argument("--out-report", default="reports/vnext/MS_AUDIT_REPORT.md")
+    p_aud.add_argument("--out-json", default="artifacts/vnext/MS_AUDIT_direction_a/audit_summary.json")
+
     args = parser.parse_args()
     if args.cmd == "preflight":
         return cmd_preflight(args)
@@ -632,6 +665,8 @@ def main() -> int:
         return cmd_analyze(args)
     if args.cmd == "decide":
         return cmd_decide(args)
+    if args.cmd == "audit-a":
+        return cmd_audit_a(args)
     return 1
 
 

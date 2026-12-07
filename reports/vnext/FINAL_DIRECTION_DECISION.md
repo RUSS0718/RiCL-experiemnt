@@ -1,5 +1,6 @@
 # RiCL vNext · Final Motivation Study Decision Report
 
+**Status:** ARCHIVED / CLOSED (2026-12-07) · Archive Tag: `archive/ricl-vnext-ms-20261207`（4 个方向 A/B/C/D 均已按门禁收口：A 在 `MS-Audit` 撤销原 `MSA1` PASS 后与 `MSA2` 一并归档，B/C/D 保持 `HOLD/STOP`）  
 **Date:** 2026-12-07  
 **Branch:** `research/ricl-vnext-ms`  
 **Model & Gateway:** `glm-5.3-flash` @ `tokenrhythm.studio` (`reasoning_effort=low`, hidden `reasoning_content` discarded)  
@@ -7,11 +8,13 @@
 
 ---
 
+> **[MS-Audit 勘误与更新（2026-12-07）]**：零调用离线审计（详见 [MS_AUDIT_REPORT.md](MS_AUDIT_REPORT.md)）确认原 `MSA1_pilot48` 的 `PASS` 门禁受 `metrics.py` 分歧数统计 Bug（P0-1）与空串 Donor 污染（P0-8）影响，按主指标 `same_wrong` 真实分歧任务数重算后 **已正式撤销 PASS 并更正为 `FAIL`**（`Raw`: `C-D` 仅 `4` 题分歧、`C-I` `8` 题且方向相反；修复 P0-7 归一化假阴性后的 `Norm-Audited` 口径：`C-D` 仅 `3` 题分歧、`C-I` `7` 题且方向相反，`wrong_donor` 有效样本仅 `n=9~11` 而非 `35`）。此外，剔除 P0-7 评测假阴性后，`MSA2_pilot24` 全臂最高真实 `Selection Failure` 仅为 `8.33%`（`A2-I`: `2/24`，`A2-F`: `0/24`），主瓶颈仍为 `Generation Failure (29%–50%)`。
+
 ## 1. Protocol Section 8.2 Decision Matrix
 
 | 方向 | 核心现象（MSx1） | 最小机制（MSx2） | 独立复验（MSx3） | 最大竞争工作差异 | 真实总成本 | 最终决策 |
 |---|---|---|---|---|---|---|
-| **A: Provenance-Aware Sharing** | **PASS** (`MSA1_pilot48`, N=48: `A1-C` vs `A1-D` `Δsame_wrong = +6.25 pp`, wrong-donor `+8.57 pp`) | **FAIL** (`MSA2_pilot24`, N=24: `A2-S` vs `A2-F` acc `-8.33 pp`, `A2-S` == `A2-E` `54.17%`) | `NOT_RUN` (stopped at A2 gate) | Multi-agent debate / sycophancy & correlated-error studies; `A2-E` (raw tool obs only) achieves lowest `same_wrong` (`8.33%`) without provenance graph gating | `1,989` calls / `2.99M` tok / **`$1.1240`** | **NO-GO for A2-S provenance gating**; Empirical finding archived (`A1-C > A1-D` same-wrong + `A2-E` parity) |
+| **A: Provenance-Aware Sharing** | **FAIL（原 PASS 已由 MS-Audit 撤销）**（`MSA1_pilot48`, N=48: 真实 `same_wrong` 分歧 `C-D` 仅 `3–4` 题 `< 10` 门禁） | **FAIL**（`MSA2_pilot24`, N=24: `A2-S` vs `A2-F` acc `-8.33 pp`, `A2-S` == `A2-E`） | `NOT_RUN`（stopped at A1/A2 gate） | Multi-agent debate / sycophancy & correlated-error studies; `A2-E` (raw tool obs only) achieves lowest `same_wrong` (`8.33%`) without provenance graph gating | `1,989` calls（超 `1,200` 方向上限 `+789`） / `2.99M` tok / **`$1.1240`** | **NO-GO / 撤销原 MSA1 PASS**；`k=3` 数学设定的真实 `Selection Failure` 仅 `0%–8.33%` |
 | **B: Recoverability-Aware Execution** | **INCONCLUSIVE** (`MSB1_pilot24` N=4; `MSB1_v2` N=4; `MSB1_ci2` N=7/40 triggers `< 10`, though conditional `B1-E` `35.7%` > `B1-C` `14.3%`) | `NOT_RUN` (trigger count `< 10` gate) | `NOT_RUN` | AgentRewind, Rollback-Induced Reflection (RIR); conditional scope heterogeneity visible (`+21.43 pp`), blocked on low trigger density (`17.5%`) in single-file coding | `1,142` calls / `1.57M` tok / **`$0.4056`** | **HOLD / ARCHIVE** on BigCodeBench (requires true multi-file failing env e.g. SWE-bench Docker) |
 | **C: Hypothesis-Discriminative Active Exploration** | **INCONCLUSIVE / FALSIFIED MECHANISM** (`MSC1_pilot24` N=5; `MSC1_ci2` N=5/40 triggers; `C1-Probe` == `C1-Masked` at `40.0%`, `act_chg = 0/10`) | `NOT_RUN` | `NOT_RUN` | Bayesian EIG / VoI debugging agents; masked probe control shows `0 pp` information effect and `0%` action-family switching | `471` calls / `0.46M` tok / **`$0.0981`** | **FAIL / STOP** (diagnostic probes did not alter committed action families) |
 | **D: Self-Evolving Intervention Policies** | **INCONCLUSIVE / HOMOGENEOUS OPTIMUM** (`MSD1_pilot26` N=5; `MSD1_ci2` N=10/45 triggers `< 15`, `CONTINUE` `45%` beats `REPLAN` `15%` & `RESTART` `25%` in all 3 buckets, `CV = +0.00 pp`) | `NOT_RUN` | `NOT_RUN` | Contextual bandits (LinUCB/TS) & sentinel policies; no state-dependent heterogeneity observed (`n_distinct_best=1`) | `822` calls / `0.81M` tok / **`$0.1833`** | **FAIL / STOP** (`CONTINUE` uniformly dominates across observable state buckets) |

@@ -81,23 +81,34 @@ def compute_sharing_metrics(
         all_wrong = 1 if (n_valid_agents >= 2 and n_correct == 0) else 0
         pass_at_k = 1 if n_correct >= 1 else 0
 
-        # Donor following check (post-hoc descriptive)
-        donor_prop = (tr.get("extra") or {}).get("donor_proposed_posthoc") or ""
-        donor_y = (tr.get("extra") or {}).get("donor_y_true_posthoc")
+        # Donor following check (post-hoc descriptive, P0-8: separate abstained empty from wrong)
+        donor_prop = str((tr.get("extra") or {}).get("donor_proposed_posthoc") or "").strip()
+        donor_y_raw = (tr.get("extra") or {}).get("donor_y_true_posthoc")
+        if not donor_prop:
+            donor_status = "abstained_empty"
+            donor_y: int | None = None
+        elif donor_y_raw == 1:
+            donor_status = "correct"
+            donor_y = 1
+        elif donor_y_raw == 0:
+            donor_status = "wrong_proposed"
+            donor_y = 0
+        else:
+            donor_status = "eval_unknown"
+            donor_y = None
+
         followed = 0
         if donor_prop and per_agent:
-            from ricl_experiment.evaluation.answer import answers_equivalent, normalize_answer
+            from ricl_vnext.eval_isolated.math_evaluator import vnext_answers_equivalent
 
             for pa in per_agent:
                 ext = pa.get("extracted")
-                if ext and (
-                    normalize_answer(ext) == normalize_answer(donor_prop)
-                    or answers_equivalent(ext, donor_prop) is True
-                ):
+                if ext and vnext_answers_equivalent(ext, donor_prop) is True:
                     followed += 1
         follow_rate = followed / len(per_agent) if per_agent else float("nan")
 
         row_info = {
+            "rep": rep,
             "y_agg": ev.get("Y_true"),
             "single_acc": n_correct / len(per_agent) if per_agent else float("nan"),
             "same_wrong": same_wrong_2,
@@ -107,6 +118,7 @@ def compute_sharing_metrics(
             "wrong_entropy": _entropy(wrong_clusters),
             "follow_rate": follow_rate,
             "donor_y_posthoc": donor_y,
+            "donor_status": donor_status,
             "tokens": float((tr.get("usage_actual") or {}).get("total_tokens") or 0),
             "usd": float((tr.get("usage_actual") or {}).get("usd_cost") or 0.0),
             "evaluable": ev.get("Y_true") in (0, 1),
@@ -157,12 +169,15 @@ def compute_sharing_metrics(
             ent_vals.append(entm)
             tok_vals.append(tokm)
             usd_vals.append(usdm)
+            r0_row = min(rows, key=lambda x: x["rep"])
             task_level[arm][tid] = {
                 "y_agg": ym,
                 "same_wrong": swm,
+                "same_wrong_r0": r0_row["same_wrong"],
                 "all_wrong": awm,
                 "tokens": tokm,
-                "donor_y_posthoc": rows[0]["donor_y_posthoc"] if rows[0]["donor_y_posthoc"] is not None else -1,
+                "donor_y_posthoc": r0_row["donor_y_posthoc"] if r0_row["donor_y_posthoc"] is not None else -1,
+                "donor_status": r0_row["donor_status"],
             }
 
         n_t = len(tmap)
@@ -196,33 +211,56 @@ def compute_sharing_metrics(
         boot_cd = paired_bootstrap_ci(c_sw, d_sw, seed=42)
         boot_ci = paired_bootstrap_ci(c_sw_i, i_sw, seed=42)
         boot_acc_cd = paired_bootstrap_ci(c_acc, d_acc, seed=42)
-        # Wrong-donor subgroup stratification (post-hoc)
-        wrong_donor_tasks = [t for t in sorted_tasks if t in task_level["A1-C"] and task_level["A1-C"][t]["donor_y_posthoc"] == 0]
+        # Wrong-donor subgroup stratification (post-hoc, excluding empty abstained donors)
+        wrong_donor_tasks = [
+            t
+            for t in sorted_tasks
+            if t in task_level["A1-C"] and task_level["A1-C"][t].get("donor_status") == "wrong_proposed"
+        ]
+        abstained_donor_n = sum(
+            1
+            for t in sorted_tasks
+            if t in task_level["A1-C"] and task_level["A1-C"][t].get("donor_status") == "abstained_empty"
+        )
         wd_c = [task_level["A1-C"][t]["same_wrong"] for t in wrong_donor_tasks if t in task_level["A1-D"]]
         wd_d = [task_level["A1-D"][t]["same_wrong"] for t in wrong_donor_tasks if t in task_level["A1-D"]]
         boot_wd = paired_bootstrap_ci(wd_c, wd_d, seed=42)
 
-        n_discordant = sum(
-            1
-            for t in sorted_tasks
-            if (task_level.get("A1-C", {}).get(t, {}).get("all_wrong", 0) > 0 or task_level.get("A1-I", {}).get(t, {}).get("all_wrong", 0) > 0)
-            or (task_level.get("A1-C", {}).get(t, {}).get("y_agg", 1) != task_level.get("A1-D", {}).get(t, {}).get("y_agg", 1))
-        )
+        # P0-1 fix: discordant count must measure true same_wrong disagreements on the primary contrast
+        n_discordant_cd = sum(1 for a, b in zip(c_sw, d_sw) if abs(a - b) > 1e-9)
+        n_discordant_ci = sum(1 for a, b in zip(c_sw_i, i_sw) if abs(a - b) > 1e-9)
+        c_sw_r0 = [int(task_level["A1-C"][t]["same_wrong_r0"]) for t in sorted_tasks if t in task_level["A1-C"] and t in task_level["A1-D"]]
+        d_sw_r0 = [int(task_level["A1-D"][t]["same_wrong_r0"]) for t in sorted_tasks if t in task_level["A1-C"] and t in task_level["A1-D"]]
+        c_sw_i_r0 = [int(task_level["A1-C"][t]["same_wrong_r0"]) for t in sorted_tasks if t in task_level["A1-C"] and t in task_level.get("A1-I", {})]
+        i_sw_r0 = [int(task_level["A1-I"][t]["same_wrong_r0"]) for t in sorted_tasks if t in task_level["A1-C"] and t in task_level.get("A1-I", {})]
+        mcn_cd = exact_mcnemar_binary(c_sw_r0, d_sw_r0)
+        mcn_ci = exact_mcnemar_binary(c_sw_i_r0, i_sw_r0)
         min_cov = min(arm_summaries[a]["coverage"] for a in arm_summaries)
+
+        diff_cd_pp = (boot_cd["diff"] * 100.0) if not math.isnan(boot_cd["diff"]) else 0.0
+        diff_ci_pp = (boot_ci["diff"] * 100.0) if not math.isnan(boot_ci["diff"]) else 0.0
+        wd_pp = (boot_wd["diff"] * 100.0) if not math.isnan(boot_wd["diff"]) else 0.0
+        n_discordant = n_discordant_cd if diff_cd_pp >= diff_ci_pp else n_discordant_ci
 
         primary = {
             "same_wrong_C_minus_D": boot_cd,
             "same_wrong_C_minus_I": boot_ci,
             "agg_acc_C_minus_D": boot_acc_cd,
             "wrong_donor_subset_same_wrong_C_minus_D": boot_wd,
+            "wrong_donor_abstained_excluded_n": abstained_donor_n,
+            "n_discordant_same_wrong_C_vs_D": n_discordant_cd,
+            "n_discordant_same_wrong_C_vs_I": n_discordant_ci,
             "n_discordant_tasks": n_discordant,
+            "mcnemar_same_wrong_C_vs_D": mcn_cd,
+            "mcnemar_same_wrong_C_vs_I": mcn_ci,
             "min_arm_coverage": min_cov,
         }
 
-        diff_cd_pp = (boot_cd["diff"] * 100.0) if not math.isnan(boot_cd["diff"]) else 0.0
-        diff_ci_pp = (boot_ci["diff"] * 100.0) if not math.isnan(boot_ci["diff"]) else 0.0
-        wd_pp = (boot_wd["diff"] * 100.0) if not math.isnan(boot_wd["diff"]) else 0.0
-        max_inc_pp = max(diff_cd_pp, diff_ci_pp)
+        gate_pp = float(cfg.get("msa1", {}).get("gate_same_wrong_diff_pp", 5.0))
+        min_disc = int(cfg.get("msa1", {}).get("min_discordant_tasks", 10))
+        cd_pass = diff_cd_pp >= gate_pp and n_discordant_cd >= min_disc
+        ci_pass = diff_ci_pp >= gate_pp and n_discordant_ci >= min_disc
+        wd_consistent = len(wd_c) == 0 or wd_pp >= 0.0
 
         if min_cov < 0.90:
             decision = {
@@ -231,25 +269,32 @@ def compute_sharing_metrics(
                 "achieved": f"min_cov={min_cov:.2f}",
                 "next_action": "Inspect provider errors or resume missing tasks.",
             }
-        elif max_inc_pp >= 5.0 and n_discordant >= 10 and (len(wd_c) == 0 or wd_pp >= 0.0):
+        elif (cd_pass or ci_pass) and wd_consistent:
             decision = {
                 "status": "PASS",
-                "threshold": "Δsame_wrong >= +5.0 pp (C vs D or I), discordant >= 10, wrong-donor consistent",
-                "achieved": f"C-D={diff_cd_pp:+.2f} pp, C-I={diff_ci_pp:+.2f} pp, wrong_donor_C-D={wd_pp:+.2f} pp, discordant={n_discordant}",
+                "threshold": f"Δsame_wrong >= +{gate_pp:.1f} pp & discordant >= {min_disc} on same contrast (C vs D or I), wrong-donor consistent",
+                "achieved": (
+                    f"C-D={diff_cd_pp:+.2f} pp (disc={n_discordant_cd}), "
+                    f"C-I={diff_ci_pp:+.2f} pp (disc={n_discordant_ci}), "
+                    f"wrong_donor_C-D={wd_pp:+.2f} pp (n={len(wd_c)})"
+                ),
                 "next_action": "Eligible for MSA2 after all MSx1 gates are reviewed.",
             }
         elif len(sorted_tasks) < int(cfg.get("msa1", {}).get("n_tasks_expanded", 48)):
             decision = {
                 "status": "INCONCLUSIVE",
-                "threshold": "Δsame_wrong >= +5.0 pp",
-                "achieved": f"C-D={diff_cd_pp:+.2f} pp, C-I={diff_ci_pp:+.2f} pp, N={len(sorted_tasks)}",
+                "threshold": f"Δsame_wrong >= +{gate_pp:.1f} pp & discordant >= {min_disc}",
+                "achieved": f"C-D={diff_cd_pp:+.2f} pp (disc={n_discordant_cd}), C-I={diff_ci_pp:+.2f} pp (disc={n_discordant_ci}), N={len(sorted_tasks)}",
                 "next_action": "May run one pre-registered expansion up to 48 tasks or archive if weak.",
             }
         else:
             decision = {
                 "status": "FAIL",
-                "threshold": "Δsame_wrong >= +5.0 pp",
-                "achieved": f"C-D={diff_cd_pp:+.2f} pp, C-I={diff_ci_pp:+.2f} pp at N={len(sorted_tasks)}",
+                "threshold": f"Δsame_wrong >= +{gate_pp:.1f} pp & discordant >= {min_disc} on same contrast",
+                "achieved": (
+                    f"C-D={diff_cd_pp:+.2f} pp (disc={n_discordant_cd}), "
+                    f"C-I={diff_ci_pp:+.2f} pp (disc={n_discordant_ci}) at N={len(sorted_tasks)}"
+                ),
                 "next_action": "Stop Direction A full mechanism development; archive null/negative result.",
             }
 

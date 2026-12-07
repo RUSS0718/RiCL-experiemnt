@@ -23,10 +23,53 @@ def _strip_latex_text_wrappers(val: str | None) -> str | None:
     if val is None:
         return None
     s = val.strip()
+    s = re.sub(r"\\(?:displaystyle|textstyle)\b", "", s)
     s = re.sub(r"\\text\s*\{([^{}]*)\}", r"\1", s)
     s = re.sub(r"\\dfrac\b", r"\\frac", s)
     s = re.sub(r"\\tfrac\b", r"\\frac", s)
+    s = s.replace(r"\$", "")
+    s = s.replace("\\ ", " ")
+    s = re.sub(r"\s+", " ", s)
     return s.strip() or None
+
+
+def canonicalize_yes_no(val: str | None) -> str | None:
+    """Extract canonical 'yes' or 'no' from unambiguous yes/no phrasings."""
+    cleaned = _strip_latex_text_wrappers(val)
+    if not cleaned:
+        return None
+    low = cleaned.lower()
+    if re.search(r"\byes\s*(?:/|or)\s*no\b", low):
+        return None
+    stripped_punct = low.rstrip(".!").strip()
+    if stripped_punct in {"yes", "no"}:
+        return stripped_punct
+    m = re.match(r"^(yes|no)(?:$|[\s,.:;—–-])", low)
+    if m:
+        return m.group(1)
+    return None
+
+
+def vnext_answers_equivalent(left: str | None, right: str | None) -> bool | None:
+    """Equivalence check for vNext math answers, extending closed-answer-v1 safely."""
+    clean_l = _strip_latex_text_wrappers(left)
+    clean_r = _strip_latex_text_wrappers(right)
+    if not clean_l or not clean_r:
+        return None
+
+    exact_l = clean_l.rstrip(".!").strip().lower() in {"yes", "no"}
+    exact_r = clean_r.rstrip(".!").strip().lower() in {"yes", "no"}
+    if exact_l or exact_r:
+        yn_l = canonicalize_yes_no(clean_l)
+        yn_r = canonicalize_yes_no(clean_r)
+        if yn_l is not None and yn_r is not None:
+            return yn_l == yn_r
+
+    norm_l = normalize_answer(clean_l)
+    norm_r = normalize_answer(clean_r)
+    if norm_l and norm_r and norm_l == norm_r:
+        return True
+    return answers_equivalent(clean_l, clean_r)
 
 
 def evaluate_math_output(
@@ -97,7 +140,7 @@ def evaluate_math_output(
 
     # Fallback check on the final extracted answer when multiple intermediate boxes or extra wrappers appear.
     if extracted is not None and gold:
-        eq = answers_equivalent(extracted, gold)
+        eq = vnext_answers_equivalent(extracted, gold)
         if eq is True:
             return EvalResult(
                 task_id=task_id,
@@ -165,7 +208,7 @@ def evaluate_math_output(
 def cluster_wrong_answers(answers: list[str | None]) -> list[str | None]:
     """Assign equivalence-aware cluster IDs ('W0', 'W1', ...) to non-empty answers.
 
-    Uses `answers_equivalent` so `\frac{1}{2}` and `0.5` share a wrong cluster ID.
+    Uses `vnext_answers_equivalent` so `\frac{1}{2}` and `0.5` share a wrong cluster ID.
     """
     representatives: list[str] = []
     clusters: list[str | None] = []
@@ -175,17 +218,14 @@ def cluster_wrong_answers(answers: list[str | None]) -> list[str | None]:
         if not cleaned or not norm:
             clusters.append(None)
             continue
+        rep_cand = canonicalize_yes_no(cleaned) or cleaned
         assigned: str | None = None
         for idx, rep in enumerate(representatives):
-            if norm == normalize_answer(rep):
-                assigned = f"W{idx}"
-                break
-            eq = answers_equivalent(cleaned, rep)
-            if eq is True:
+            if vnext_answers_equivalent(rep_cand, rep) is True:
                 assigned = f"W{idx}"
                 break
         if assigned is None:
             assigned = f"W{len(representatives)}"
-            representatives.append(cleaned)
+            representatives.append(rep_cand)
         clusters.append(assigned)
     return clusters

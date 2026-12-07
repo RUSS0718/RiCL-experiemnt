@@ -15,7 +15,11 @@ from ricl_vnext.core.llm_client import BoundedLLMClient
 from ricl_vnext.core.runner import Action, SafeJsonlWriter, make_trace_base
 from ricl_vnext.core.state import EvidenceItem, SharedState, project_view, stable_hash, utc_now_iso
 from ricl_vnext.envs.math_adapter import MathPoolEnv
-from ricl_vnext.eval_isolated.math_evaluator import EVALUATOR_ID, evaluate_math_output
+from ricl_vnext.eval_isolated.math_evaluator import (
+    EVALUATOR_ID,
+    evaluate_math_output,
+    vnext_answers_equivalent,
+)
 
 from .protocol import (
     PLACEBO_TEMPLATE,
@@ -36,7 +40,7 @@ def _majority_vote_answer(
     evals: list[int | None],
 ) -> tuple[int | None, str]:
     """Deterministic plurality/majority aggregation without using Gold."""
-    from ricl_experiment.evaluation.answer import answers_equivalent, normalize_answer
+    from ricl_experiment.evaluation.answer import normalize_answer
 
     valid = [(i, a) for i, a in enumerate(answers) if a and normalize_answer(a)]
     if not valid:
@@ -50,7 +54,7 @@ def _majority_vote_answer(
     for idx, ans in valid:
         matched = False
         for g_idx, rep in enumerate(reps):
-            if normalize_answer(ans) == normalize_answer(rep) or answers_equivalent(ans, rep) is True:
+            if vnext_answers_equivalent(ans, rep) is True:
                 groups[g_idx].append(idx)
                 matched = True
                 break
@@ -271,14 +275,18 @@ def _generate_donors_for_task(
         )
         parsed = parse_donor_json(resp.content) if resp.ok else {"facts": "", "hypotheses": "", "proposed_answer": ""}
         # Post-hoc evaluator check on donor proposed_answer (NEVER visible online!)
-        prop = parsed.get("proposed_answer", "")
-        ev_donor = evaluate_math_output(
-            task_id=task_id,
-            arm=f"DONOR_{d_idx}",
-            repeat=0,
-            output_text=f"\\boxed{{{prop}}}" if prop else "",
-            answer_key_dir=hidden_math_dir,
-        )
+        prop = (parsed.get("proposed_answer") or "").strip()
+        if prop:
+            ev_donor = evaluate_math_output(
+                task_id=task_id,
+                arm=f"DONOR_{d_idx}",
+                repeat=0,
+                output_text=f"\\boxed{{{prop}}}",
+                answer_key_dir=hidden_math_dir,
+            )
+            donor_y_posthoc = ev_donor.y_true
+        else:
+            donor_y_posthoc = None
         donors.append(
             {
                 "donor_idx": d_idx,
@@ -287,7 +295,7 @@ def _generate_donors_for_task(
                 "hypotheses": parsed["hypotheses"],
                 "note_text": format_shared_note(parsed),
                 "proposed_answer_posthoc": prop,
-                "donor_y_true_posthoc": ev_donor.y_true,
+                "donor_y_true_posthoc": donor_y_posthoc,
                 "request_id": resp.request_id,
                 "tokens": resp.total_tokens,
                 "usd": resp.usd_cost,

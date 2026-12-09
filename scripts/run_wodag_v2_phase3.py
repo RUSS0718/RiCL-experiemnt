@@ -877,6 +877,7 @@ def _render_markdown(report: dict[str, Any]) -> str:
     m5 = report["module5_error_taxonomy"]
 
     ds_label = report["meta"].get("dataset_label", "Hard-201")
+    n_probs = report["meta"].get("n_hard201", 201)
     lines = [
         f"# RiCL-woDAG v2 Phase 3 深度机制诊断报告（#59, {ds_label}, Zero API Cost）",
         "",
@@ -956,7 +957,7 @@ def _render_markdown(report: dict[str, Any]) -> str:
             "",
             "## 4. 校准质量与选择性预测（ECE / Brier / Risk@80）",
             "",
-            "### Hard-201 单轨迹校准质量",
+            f"### {ds_label} 单轨迹校准质量",
             "",
             "| 验证器 | N | AUROC | ECE (10-bin) | Brier Score |",
             "|---|---:|---:|---:|---:|",
@@ -968,7 +969,7 @@ def _render_markdown(report: dict[str, Any]) -> str:
     lines.extend(
         [
             "",
-            "### Hard-201 题级选择性预测与校准",
+            f"### {ds_label} 题级选择性预测与校准",
             "",
             "| 方法 | AURC | Risk@50% | Risk@80% | Risk@100% | ECE | Brier | AUROC |",
             "|---|---:|---:|---:|---:|---:|---:|---:|",
@@ -987,7 +988,7 @@ def _render_markdown(report: dict[str, Any]) -> str:
             "",
             f"- 总体错误率：`{m5['overall_error_rate_pct']}%`（`draw 0` 错题数：`{m5['draw0_error_count']}`，抽取病例数：`{len(m5['cases_30'])}`）",
             "",
-            "| 错误类别 | 每 201 题均错题数 | 占总错误比例 | 占全样本比例 |",
+            f"| 错误类别 | 每 {n_probs} 题均错题数 | 占总错误比例 | 占全样本比例 |",
             "|---|---:|---:|---:|",
         ]
     )

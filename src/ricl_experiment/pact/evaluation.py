@@ -143,24 +143,16 @@ def _weighted_risk_at_cov_batch(
     total_W = cum_W[:, -1]
     k_target = np.maximum(1, np.rint(float(target_cov) * total_W).astype(np.int64))
 
-    # Locate the tie-block covering rank k_target per bootstrap replicate
-    out = np.zeros(n_boot, dtype=np.float64)
-    for bi in range(n_boot):
-        kt = int(k_target[bi])
-        cw = cum_W[bi]
-        idx = int(np.searchsorted(cw, kt, side="left"))
-        idx = min(idx, cw.shape[0] - 1)
-        prev_w = int(cw[idx - 1]) if idx > 0 else 0
-        prev_e = float(cum_E[bi, idx - 1]) if idx > 0 else 0.0
-        blk_w = int(W[bi, idx])
-        blk_e = float(E[bi, idx])
-        if blk_w > 0:
-            frac_in_blk = (kt - prev_w) / blk_w
-            err_at_k = prev_e + frac_in_blk * blk_e
-        else:
-            err_at_k = prev_e
-        out[bi] = err_at_k / max(1, kt)
-    return out
+    # Locate the tie-block covering rank k_target per bootstrap replicate (vectorized across n_boot)
+    idx = np.argmax(cum_W >= k_target[:, None], axis=1)
+    rows = np.arange(n_boot)
+    prev_w = np.where(idx > 0, cum_W[rows, np.maximum(0, idx - 1)], 0)
+    prev_e = np.where(idx > 0, cum_E[rows, np.maximum(0, idx - 1)], 0.0)
+    blk_w = W[rows, idx]
+    blk_e = E[rows, idx]
+    frac_in_blk = np.where(blk_w > 0, (k_target - prev_w) / np.maximum(1, blk_w), 0.0)
+    err_at_k = prev_e + frac_in_blk * blk_e
+    return err_at_k / np.maximum(1, k_target)
 
 
 def paired_cluster_bootstrap_selective(

@@ -2,12 +2,18 @@
 
 from __future__ import annotations
 
-import json
+import random
+import sys
 from pathlib import Path
 
 import numpy as np
 import pytest
 
+REPO_ROOT = Path(__file__).resolve().parents[1]
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
+from ricl_experiment.evaluation.trustworthy import TrustworthyItem
 from ricl_experiment.wodag_v2 import (
     STEP_FEATURE_NAMES,
     HybridVerifier,
@@ -15,18 +21,33 @@ from ricl_experiment.wodag_v2 import (
     RoutingConfig,
     check_pilot_gate,
     compute_decoupled_confidence,
+    compute_tie_averaged_aurc,
+    evaluate_hetero_mc_replay,
     extract_step_features,
     fit_balanced_l2_logreg,
+    paired_cluster_bootstrap_delta,
     predict_logreg,
     prior_adjust_prob,
     route_hetero_problem,
+    weighted_tie_averaged_aurc_batch,
 )
 
 
-def _make_trace(pid: str, idx: int, ans: str | None, correct: bool, *, trunc: bool = False, skip: bool = False, tok: int = 1000) -> dict:
-    return {
-        "trace_key": f"fam|{pid}|{idx}",
-        "cohort": "fam",
+def _make_trace(
+    pid: str,
+    idx: int,
+    ans: str | None,
+    correct: bool,
+    *,
+    trunc: bool = False,
+    skip: bool = False,
+    tok: int = 1000,
+    cohort: str = "fam",
+    canonical_answer: str | None = None,
+) -> dict:
+    row = {
+        "trace_key": f"{cohort}|{pid}|{idx}",
+        "cohort": cohort,
         "problem_id": pid,
         "question_group_id": f"grp:{pid}",
         "sample_idx": idx,
@@ -36,9 +57,13 @@ def _make_trace(pid: str, idx: int, ans: str | None, correct: bool, *, trunc: bo
         "correct": correct,
         "total_tokens": tok,
     }
+    if canonical_answer is not None:
+        row["canonical_answer"] = canonical_answer
+    return row
 
 
 def test_step_feature_extraction_and_logreg_roundtrip() -> None:
+    assert len(STEP_FEATURE_NAMES) == 16
     traces = [
         _make_trace("p1", 0, "42", True),
         _make_trace("p1", 1, "99", False),
@@ -52,10 +77,12 @@ def test_step_feature_extraction_and_logreg_roundtrip() -> None:
         "fam|p2|1": {"prm_last": 0.15, "prm_min": 0.15, "prm_geo": 0.15, "prm_mean": 0.15, "prm_prod": 0.15, "step_scores": [0.15], "n_steps": 1, "n_tokens": 800},
     }
     feats = extract_step_features(traces, scores)
-    assert feats.matrix.shape == (4, len(STEP_FEATURE_NAMES))
+    assert feats.matrix.shape == (4, 16)
     assert np.all(np.isfinite(feats.matrix))
-    # Within-problem z-score of positive trace should be > 0 and negative trace < 0
-    assert feats.matrix[0, 16] > 0 and feats.matrix[1, 16] < 0
+
+    # Single-trace invariance: adding/perturbing other traces for the same problem must not change trace 0's features
+    solo_feats = extract_step_features([traces[0]], scores)
+    assert np.allclose(solo_feats.matrix[0], feats.matrix[0], atol=0.0, rtol=0.0)
 
     y = np.array([1, 0, 1, 0])
     mu, sd, w, b = fit_balanced_l2_logreg(feats.matrix, y, c_reg=0.5)
@@ -93,7 +120,7 @@ def test_three_tier_routing_escalation_and_early_exit() -> None:
     res1 = route_hetero_problem(fam_a, fam_b, lambda t: 0.9, cfg)
     assert res1.exit_tier == 1 and res1.k_used == 2 and res1.total_tokens == 200 and res1.correct
 
-    # Case 2: Tier 1 agrees with low score (<0.60), Tier 2 gets 3/4 votes with high winner mean (>=0.60) -> exits at Tier 2 (K=4)
+    # Case 2: Tier 1 agrees with low score (<0.60), Tier 2 gets 2+2 split -> escalates to Tier 3 (K=8)
     fam_a2 = [
         _make_trace("p2", 0, "10", False, tok=100),
         _make_trace("p2", 1, "42", True, tok=100),
@@ -106,7 +133,6 @@ def test_three_tier_routing_escalation_and_early_exit() -> None:
         _make_trace("p2", 2, "42", True, tok=100),
         _make_trace("p2", 3, "42", True, tok=100),
     ]
-    # Note: pair agrees on "10" with score 0.2 < 0.60 -> goes to Tier 2 (2+2: two "10", two "42"), top_cnt=2 < 3 -> escalates to Tier 3 (K=8)
     res_esc = route_hetero_problem(fam_a2, fam_b2, lambda t: 0.9 if t["extracted_answer"] == "42" else 0.2, cfg)
     assert res_esc.exit_tier == 3 and res_esc.k_used == 8 and res_esc.selected_answer == "42" and res_esc.correct
 
@@ -120,6 +146,134 @@ def test_three_tier_routing_escalation_and_early_exit() -> None:
     fam_b3 = [_make_trace("p3", i, "42", True, tok=100) for i in range(4)]
     res_t2 = route_hetero_problem(fam_a3, fam_b3, lambda t: 0.85 if t["extracted_answer"] == "42" else 0.3, cfg)
     assert res_t2.exit_tier == 2 and res_t2.k_used == 4 and res_t2.selected_answer == "42" and res_t2.correct
+
+
+def test_causal_prefix_invariance_router() -> None:
+    """Mutating unobserved tail candidates (or injecting stale global canonical_answer) must not change Tier 1/2 decisions."""
+    cfg = RoutingConfig(mode="2to4to8", tier1_tau=0.50, tier2_tau=0.50, tier2_min_votes=3, conf_rule="WinSum_over_K")
+    score_map: dict[str, float] = {}
+
+    # Tier 1 case: pair agrees on 42 (via equivalent LaTeX), scores >= 0.50
+    a_base = [
+        _make_trace("pc1", 0, "42", True, tok=120, cohort="A", canonical_answer="FORGED_GLOBAL_X"),
+        _make_trace("pc1", 1, "999", False, tok=900, cohort="A", canonical_answer="42"),
+        _make_trace("pc1", 2, "888", False, tok=900, cohort="A"),
+        _make_trace("pc1", 3, "777", False, tok=900, cohort="A"),
+    ]
+    b_base = [
+        _make_trace("pc1", 0, r"\frac{84}{2}", True, tok=150, cohort="B", canonical_answer="FORGED_GLOBAL_Y"),
+        _make_trace("pc1", 1, "111", False, tok=800, cohort="B"),
+        _make_trace("pc1", 2, "222", False, tok=800, cohort="B"),
+        _make_trace("pc1", 3, None, False, trunc=True, skip=True, tok=32000, cohort="B"),
+    ]
+    for t in a_base + b_base:
+        score_map[t["trace_key"]] = 0.82 if t["sample_idx"] == 0 else 0.15
+
+    res_base = route_hetero_problem(a_base, b_base, lambda t: score_map[t["trace_key"]], cfg)
+    assert res_base.exit_tier == 1 and res_base.k_used == 2
+
+    rng = random.Random(123)
+    for trial in range(10):
+        a_mut = [dict(a_base[0])] + [
+            _make_trace("pc1", idx, rng.choice(["-5", "0", r"\frac{1}{3}", None]), False, trunc=(idx == 3), skip=(idx == 3), tok=rng.randint(50, 20000), cohort="A", canonical_answer="FORGED")
+            for idx in range(1, 4)
+        ]
+        b_mut = [dict(b_base[0])] + [
+            _make_trace("pc1", idx, rng.choice(["42", "100", None]), trial % 2 == 0, tok=rng.randint(50, 20000), cohort="B", canonical_answer="FORGED")
+            for idx in range(1, 4)
+        ]
+        for t in a_mut + b_mut:
+            if t["sample_idx"] > 0:
+                score_map[t["trace_key"]] = rng.random()
+        res_mut = route_hetero_problem(a_mut, b_mut, lambda t: score_map[t["trace_key"]], cfg)
+        assert res_mut == res_base
+
+    # Tier 2 case: Tier 1 disagrees (10 vs 42), Tier 2 gets 3 votes for 42 with mean >= 0.50 -> mutating [2:] must not affect outcome
+    a_t2 = [
+        _make_trace("pc2", 0, "10", False, tok=200, cohort="A", canonical_answer="FORGED"),
+        _make_trace("pc2", 1, "42", True, tok=250, cohort="A"),
+        _make_trace("pc2", 2, "10", False, tok=900, cohort="A"),
+        _make_trace("pc2", 3, "10", False, tok=900, cohort="A"),
+    ]
+    b_t2 = [
+        _make_trace("pc2", 0, "42", True, tok=180, cohort="B"),
+        _make_trace("pc2", 1, r"\frac{84}{2}", True, tok=210, cohort="B"),
+        _make_trace("pc2", 2, "0", False, tok=900, cohort="B"),
+        _make_trace("pc2", 3, "0", False, tok=900, cohort="B"),
+    ]
+    s_t2 = {t["trace_key"]: (0.85 if t["sample_idx"] < 2 and t["extracted_answer"] != "10" else 0.25) for t in a_t2 + b_t2}
+    res_t2_base = route_hetero_problem(a_t2, b_t2, lambda t: s_t2[t["trace_key"]], cfg)
+    assert res_t2_base.exit_tier == 2 and res_t2_base.k_used == 4 and res_t2_base.correct
+
+    a_t2_mut = a_t2[:2] + [
+        _make_trace("pc2", 2, "999", False, tok=5000, cohort="A"),
+        _make_trace("pc2", 3, "999", False, tok=5000, cohort="A"),
+    ]
+    b_t2_mut = b_t2[:2] + [
+        _make_trace("pc2", 2, None, False, trunc=True, skip=True, tok=32000, cohort="B"),
+        _make_trace("pc2", 3, "999", False, tok=5000, cohort="B"),
+    ]
+    res_t2_mut = route_hetero_problem(a_t2_mut, b_t2_mut, lambda t: s_t2.get(t["trace_key"], 0.99), cfg)
+    assert res_t2_mut == res_t2_base
+
+
+def test_harmonic_weighted_aurc_and_bootstrap_consistency() -> None:
+    rng = np.random.default_rng(7)
+    n_items = 25
+    has_ans = rng.random(n_items) > 0.15
+    confs = np.where(has_ans, rng.choice([0.1, 0.5, 0.5, 0.8, 0.95], size=n_items), 0.0)
+    errs = rng.integers(0, 2, size=n_items).astype(np.float64)
+    errs = np.where(has_ans, errs, 1.0)
+    weights = rng.integers(0, 5, size=(12, n_items))
+
+    batch_vals = weighted_tie_averaged_aurc_batch(has_ans, confs, errs, weights)
+    for b_idx in range(weights.shape[0]):
+        expanded = []
+        for i in range(n_items):
+            for _ in range(int(weights[b_idx, i])):
+                expanded.append(
+                    TrustworthyItem(
+                        problem_id=f"p{i}",
+                        question_group_id=f"g{i}",
+                        condition="m",
+                        has_answer=bool(has_ans[i]),
+                        correct=not bool(errs[i]),
+                        confidence=float(confs[i]),
+                        total_tokens=100,
+                    )
+                )
+        exact_val = compute_tie_averaged_aurc(expanded)
+        assert batch_vals[b_idx] == pytest.approx(exact_val, abs=1e-12)
+
+    # Full-draw consistency between evaluate_hetero_mc_replay summary AURC and paired_cluster_bootstrap_delta
+    pids = [f"p{i}" for i in range(12)]
+    fam_a = {}
+    fam_b = {}
+    score_map = {}
+    for idx, pid in enumerate(pids):
+        is_easy = idx < 8
+        fam_a[pid] = [_make_trace(pid, s, "1" if is_easy else str(s), is_easy, tok=300, cohort="A") for s in range(4)]
+        fam_b[pid] = [_make_trace(pid, s, "1" if (is_easy or s > 0) else "9", (is_easy or s > 0), tok=200, cohort="B") for s in range(4)]
+        for t in fam_a[pid] + fam_b[pid]:
+            score_map[t["trace_key"]] = 0.85 if t["correct"] else 0.15
+
+    rep = evaluate_hetero_mc_replay(
+        pids,
+        fam_a,
+        fam_b,
+        lambda t: score_map[t["trace_key"]],
+        fam_a_label="A",
+        fam_b_label="B",
+        n_perms=10,
+        n_boot=200,
+        seed=42,
+    )
+    comp = rep["comparisons"]["vs_Homo_A_K4_SC"]
+    expected_diff = rep["methods"]["RiCL_woDAG_v2"]["aurc"] - rep["methods"]["Homo_A_K4_SC"]["aurc"]
+    assert comp["aurc"]["diff_B_minus_A"] == pytest.approx(expected_diff, abs=2e-5)
+    assert comp["aurc"]["p_value"] > 0.0
+    assert "p_value_display" in comp["aurc"]
+    assert comp["acc"]["ci_low"] <= comp["acc"]["diff_B_minus_A"] <= comp["acc"]["ci_high"]
 
 
 def test_hybrid_verifier_and_track2_readonly_guard() -> None:

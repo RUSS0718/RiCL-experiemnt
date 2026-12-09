@@ -1,0 +1,139 @@
+{
+  "base_model": "Qwen/Qwen2.5-Math-PRM-7B",
+  "checkpoints": {
+    "lora_protocol1_ep2": {
+      "path": "D:\\project\\RiCL-woDAG-v2\\results\\wodag_v2_checkpoints\\lora_protocol1_ep2",
+      "scope": "Train!=beyondaime (1594 traces, 2 epochs BF16, legacy reference)",
+      "purpose": "Historical Protocol 1 archive",
+      "train_timing_meta": null,
+      "files": {
+        "adapter_config.json": {
+          "bytes": 1366,
+          "sha256": "15c6b853ee056f0c035d3464d207734b988692148b234cea095ed40b8048eef3"
+        },
+        "adapter_model.safetensors": {
+          "bytes": 187245228,
+          "sha256": "3f6d4e1aaa2e7ed4b0cde278210c12ba2000514669fcd4442aae46ec9ddd94cc"
+        },
+        "README.md": {
+          "bytes": 5210,
+          "sha256": "8eeaa5afe050b5745b88a7e3caaa6c01167c7f57291ef20b65cf6997835ef6d7"
+        }
+      }
+    },
+    "lora_full310_ep1": {
+      "path": "D:\\project\\RiCL-woDAG-v2\\results\\wodag_v2_checkpoints\\lora_full310_ep1",
+      "scope": "All Track 1 (2761 traces, 309 question groups, 1 epoch BF16)",
+      "purpose": "Primary Phase 1/2/4a/4c Stage2B_ep1 adapter",
+      "train_timing_meta": {
+        "run_name": "lora_full310_ep1",
+        "exclude_source": null,
+        "n_traces": 2761,
+        "n_groups": 600,
+        "n_question_groups": 309,
+        "trainable_params": 53225986,
+        "total_params": 7136700932,
+        "train_loss_mean": 1.3804,
+        "train_elapsed_s": 1750.51,
+        "total_elapsed_s": 1770.43,
+        "peak_vram_gb": 24.83,
+        "gpu_name": "NVIDIA GeForce RTX 4080 SUPER",
+        "dtype": "bfloat16",
+        "attn_impl": "sdpa"
+      },
+      "files": {
+        "adapter_config.json": {
+          "bytes": 1366,
+          "sha256": "668b7e2586316df454bafd823fb32795fc0671e6bd804bd42fb8f5a31c2914ee"
+        },
+        "adapter_model.safetensors": {
+          "bytes": 187245228,
+          "sha256": "af8239b2ecc60aee9db3d2d2b6accc97cdc9f08a263f72f8011637d2cd8c9687"
+        },
+        "README.md": {
+          "bytes": 5210,
+          "sha256": "8eeaa5afe050b5745b88a7e3caaa6c01167c7f57291ef20b65cf6997835ef6d7"
+        },
+        "train_timing_meta.json": {
+          "bytes": 398,
+          "sha256": "24dbacb429ade6dcdb3a15161cde05cd3c97afa4ba85193a2a8f970c0c9e3230"
+        }
+      }
+    },
+    "lora_no_a25_ep1": {
+      "path": "D:\\project\\RiCL-woDAG-v2\\results\\wodag_v2_checkpoints\\lora_no_a25_ep1",
+      "scope": "Track 1 excluding aime_2025 (2486 traces, 279 question groups, 1 epoch BF16)",
+      "purpose": "Anti-contamination adapter for Phase 4b AIME2025+HMMT2025",
+      "train_timing_meta": {
+        "run_name": "lora_no_a25_ep1",
+        "exclude_source": "aime_2025",
+        "n_traces": 2486,
+        "n_groups": 558,
+        "n_question_groups": 279,
+        "trainable_params": 53225986,
+        "total_params": 7136700932,
+        "train_loss_mean": 0.9969,
+        "train_elapsed_s": 1628.49,
+        "total_elapsed_s": 1646.88,
+        "peak_vram_gb": 24.81,
+        "gpu_name": "NVIDIA GeForce RTX 4080 SUPER",
+        "dtype": "bfloat16",
+        "attn_impl": "sdpa"
+      },
+      "files": {
+        "adapter_config.json": {
+          "bytes": 1366,
+          "sha256": "668b7e2586316df454bafd823fb32795fc0671e6bd804bd42fb8f5a31c2914ee"
+        },
+        "adapter_model.safetensors": {
+          "bytes": 187245228,
+          "sha256": "66f226bc446fb9ffe03fb05ac2a763e69e6a80fe98cda367fe0460d55a62b503"
+        },
+        "README.md": {
+          "bytes": 5210,
+          "sha256": "8eeaa5afe050b5745b88a7e3caaa6c01167c7f57291ef20b65cf6997835ef6d7"
+        },
+        "train_timing_meta.json": {
+          "bytes": 404,
+          "sha256": "eb298b4611a7c78a89882f550feb74017009d6b81a4f408ac6128c172020cb8b"
+        }
+      }
+    },
+    "lora_alt_prm_proto1_ep1": {
+      "path": "D:\\project\\RiCL-woDAG-v2\\results\\wodag_v2_checkpoints\\lora_alt_prm_proto1_ep1",
+      "base_model": "RLHFlow/Llama3.1-8B-PRM-Deepseek-Data",
+      "scope": "Track 1 excl beyondaime (1594 traces, 1 epoch BF16)",
+      "purpose": "Phase 4 P2 cross-architecture Verifier-Agnostic Protocol 1 adapter",
+      "train_timing_meta": {
+        "base_model": "RLHFlow/Llama3.1-8B-PRM-Deepseek-Data",
+        "run_name": "lora_alt_prm_proto1_ep1",
+        "exclude_source": "beyondaime",
+        "n_traces": 1594,
+        "n_groups": 350,
+        "trainable_params": 41943040,
+        "total_params": 8072204288,
+        "train_loss_mean": 0.875,
+        "train_elapsed_s": 1191.26,
+        "peak_vram_gb": 27.4
+      },
+      "files": {
+        "adapter_config.json": {
+          "bytes": 1339,
+          "sha256": "e05c65b3972393ba887dfb5ea8ec30b397bd3db5b4bfc9a95e591ae2b4d58955"
+        },
+        "adapter_model.safetensors": {
+          "bytes": 167832240,
+          "sha256": "b2684b1453e790f2a1865789560ab4853c8e5bb8b442d428ba5af93b5896adb6"
+        },
+        "README.md": {
+          "bytes": 5238,
+          "sha256": "838e3695846e7d9dcde3ba360db8e2ec63313ac45808a7c3867d63fcdcfa739e"
+        },
+        "train_timing_meta.json": {
+          "bytes": 317,
+          "sha256": "3f1fc19a73d73e3d35d7ee0d3213d7f46708f5fdaab2c11eee036af2e103615e"
+        }
+      }
+    }
+  }
+}

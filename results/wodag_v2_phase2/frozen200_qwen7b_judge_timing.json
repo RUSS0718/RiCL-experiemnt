@@ -1,0 +1,7 @@
+{
+  "model": "Qwen/Qwen2.5-Math-7B-Instruct",
+  "n": 1563,
+  "mean_ms": 115.9,
+  "p50_ms": 101.4,
+  "p95_ms": 219.34
+}

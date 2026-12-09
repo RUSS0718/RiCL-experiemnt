@@ -58,16 +58,12 @@ def route_hetero_problem(
     if not a_pool or not b_pool:
         raise ValueError("Both heterogeneous model families must provide at least 1 trace.")
 
-    full_pool = a_pool + b_pool
-    canon_all = ensure_canonical_answers(full_pool)
-    canon_by_idx = {id(t): can for t, can in zip(full_pool, canon_all)}
-
     if cfg.mode == "always_k8":
-        selected_traces = full_pool
+        selected_traces = a_pool + b_pool
         exit_tier = 3
     else:
         pair = [a_pool[0], b_pool[0]]
-        c0, c1 = canon_by_idx[id(pair[0])], canon_by_idx[id(pair[1])]
+        c0, c1 = ensure_canonical_answers(pair)
         both_ok = _is_valid_trace(pair[0], c0) and _is_valid_trace(pair[1], c1)
         agree_t1 = both_ok and (c0 == c1)
         min_score_t1 = min(score_fn(pair[0]), score_fn(pair[1])) if both_ok else 0.0
@@ -76,18 +72,19 @@ def route_hetero_problem(
             selected_traces = pair
             exit_tier = 1
         elif cfg.mode == "2to8":
-            selected_traces = full_pool
+            selected_traces = a_pool + b_pool
             exit_tier = 3
         elif cfg.mode == "2to4to8":
             k4_pool = a_pool[:2] + b_pool[:2]
-            valid_canons = [canon_by_idx[id(t)] for t in k4_pool if _is_valid_trace(t, canon_by_idx[id(t)])]
+            k4_canons = ensure_canonical_answers(k4_pool)
+            valid_canons = [can for t, can in zip(k4_pool, k4_canons) if _is_valid_trace(t, can)]
             counts = collections.Counter(valid_canons)
             top_ans, top_cnt = counts.most_common(1)[0] if counts else (None, 0)
             if top_ans is not None and top_cnt >= cfg.tier2_min_votes:
                 win_scores = [
                     score_fn(t)
-                    for t in k4_pool
-                    if _is_valid_trace(t, canon_by_idx[id(t)]) and canon_by_idx[id(t)] == top_ans
+                    for t, can in zip(k4_pool, k4_canons)
+                    if _is_valid_trace(t, can) and can == top_ans
                 ]
                 mean_win = sum(win_scores) / max(1, len(win_scores))
             else:
@@ -97,7 +94,7 @@ def route_hetero_problem(
                 selected_traces = k4_pool
                 exit_tier = 2
             else:
-                selected_traces = full_pool
+                selected_traces = a_pool + b_pool
                 exit_tier = 3
         else:
             raise ValueError(f"Unsupported routing mode: {cfg.mode}")

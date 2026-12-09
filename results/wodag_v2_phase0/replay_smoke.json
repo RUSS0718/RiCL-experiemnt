@@ -1,0 +1,257 @@
+{
+  "config": {
+    "verifier_mode": "tri_zero_param",
+    "routing": {
+      "mode": "2to4to8",
+      "tier1_tau": 0.5,
+      "tier2_tau": 0.5,
+      "tier2_min_votes": 3,
+      "conf_rule": "WinSum_over_K",
+      "lam": 0.5
+    }
+  },
+  "hard201_ds_q38": {
+    "n_problems": 201,
+    "methods": {
+      "Homo_DS_K4_SC": {
+        "avg_k": 4.0,
+        "avg_tok": 60237.1,
+        "acc": 0.8109,
+        "aurc": 0.10011,
+        "auroc": 0.7637
+      },
+      "Homo_Q38_K4_SC": {
+        "avg_k": 4.0,
+        "avg_tok": 77218.4,
+        "acc": 0.8378,
+        "aurc": 0.0729,
+        "auroc": 0.7935
+      },
+      "Hetero_SC_K8": {
+        "avg_k": 8.0,
+        "avg_tok": 137455.5,
+        "acc": 0.8373,
+        "aurc": 0.06054,
+        "auroc": 0.8303
+      },
+      "RiCL_woDAG_v2": {
+        "avg_k": 3.12,
+        "avg_tok": 65712.7,
+        "acc": 0.8585,
+        "aurc": 0.05204,
+        "auroc": 0.8124
+      }
+    },
+    "comparisons": {
+      "vs_Homo_DS_K4_SC": {
+        "n_groups": 201,
+        "acc": {
+          "diff_B_minus_A": 0.04751,
+          "ci_low": 0.01316,
+          "ci_high": 0.07787,
+          "p_value": 0.01493,
+          "p_value_display": "0.0149",
+          "n_boot": 200
+        },
+        "aurc": {
+          "diff_B_minus_A": -0.04806,
+          "ci_low": -0.08584,
+          "ci_high": -0.01775,
+          "p_value": 0.00498,
+          "p_value_display": "< 0.00995",
+          "n_boot": 200
+        },
+        "tokens": {
+          "diff_B_minus_A": 5475.59826,
+          "ci_low": 908.04868,
+          "ci_high": 10709.78953,
+          "p_value": 0.01493,
+          "p_value_display": "0.0149",
+          "n_boot": 200
+        }
+      },
+      "vs_Homo_Q38_K4_SC": {
+        "n_groups": 201,
+        "acc": {
+          "diff_B_minus_A": 0.02065,
+          "ci_low": 0.00248,
+          "ci_high": 0.04632,
+          "p_value": 0.01493,
+          "p_value_display": "0.0149",
+          "n_boot": 200
+        },
+        "aurc": {
+          "diff_B_minus_A": -0.02085,
+          "ci_low": -0.04746,
+          "ci_high": 0.00127,
+          "p_value": 0.07463,
+          "p_value_display": "0.0746",
+          "n_boot": 200
+        },
+        "tokens": {
+          "diff_B_minus_A": -11505.7699,
+          "ci_low": -19159.73595,
+          "ci_high": -2479.76132,
+          "p_value": 0.00498,
+          "p_value_display": "< 0.00995",
+          "n_boot": 200
+        }
+      },
+      "vs_Hetero_SC_K8": {
+        "n_groups": 201,
+        "acc": {
+          "diff_B_minus_A": 0.02114,
+          "ci_low": -0.00399,
+          "ci_high": 0.04354,
+          "p_value": 0.09453,
+          "p_value_display": "0.0945",
+          "n_boot": 200
+        },
+        "aurc": {
+          "diff_B_minus_A": -0.00849,
+          "ci_low": -0.02815,
+          "ci_high": 0.01139,
+          "p_value": 0.46269,
+          "p_value_display": "0.4627",
+          "n_boot": 200
+        },
+        "tokens": {
+          "diff_B_minus_A": -71742.83458,
+          "ci_low": -77716.35078,
+          "ci_high": -65988.75384,
+          "p_value": 0.00498,
+          "p_value_display": "< 0.00995",
+          "n_boot": 200
+        }
+      }
+    }
+  },
+  "ds1017_glm53": {
+    "n_problems": 42,
+    "methods": {
+      "Homo_DS1017_K4_SC": {
+        "avg_k": 4.0,
+        "avg_tok": 20091.6,
+        "acc": 0.9762,
+        "aurc": 0.00057,
+        "auroc": 1.0
+      },
+      "Homo_GLM53_K4_SC": {
+        "avg_k": 4.0,
+        "avg_tok": 26327.4,
+        "acc": 0.8821,
+        "aurc": 0.01077,
+        "auroc": 0.9835
+      },
+      "Hetero_SC_K8": {
+        "avg_k": 8.0,
+        "avg_tok": 46419.0,
+        "acc": 0.9762,
+        "aurc": 0.00057,
+        "auroc": 1.0
+      },
+      "RiCL_woDAG_v2": {
+        "avg_k": 2.88,
+        "avg_tok": 23371.9,
+        "acc": 0.9762,
+        "aurc": 0.00057,
+        "auroc": 1.0
+      }
+    },
+    "comparisons": {
+      "vs_Homo_DS1017_K4_SC": {
+        "n_groups": 42,
+        "acc": {
+          "diff_B_minus_A": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "p_value": 1.0,
+          "p_value_display": "1.0000",
+          "n_boot": 200
+        },
+        "aurc": {
+          "diff_B_minus_A": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "p_value": 1.0,
+          "p_value_display": "1.0000",
+          "n_boot": 200
+        },
+        "tokens": {
+          "diff_B_minus_A": 3280.30476,
+          "ci_low": -3540.83104,
+          "ci_high": 13719.79741,
+          "p_value": 0.48259,
+          "p_value_display": "0.4826",
+          "n_boot": 200
+        }
+      },
+      "vs_Homo_GLM53_K4_SC": {
+        "n_groups": 42,
+        "acc": {
+          "diff_B_minus_A": 0.09405,
+          "ci_low": 0.02378,
+          "ci_high": 0.17277,
+          "p_value": 0.01493,
+          "p_value_display": "0.0149",
+          "n_boot": 200
+        },
+        "aurc": {
+          "diff_B_minus_A": -0.01021,
+          "ci_low": -0.03207,
+          "ci_high": -0.00174,
+          "p_value": 0.01493,
+          "p_value_display": "0.0149",
+          "n_boot": 200
+        },
+        "tokens": {
+          "diff_B_minus_A": -2955.5131,
+          "ci_low": -9627.66964,
+          "ci_high": 5256.83036,
+          "p_value": 0.46269,
+          "p_value_display": "0.4627",
+          "n_boot": 200
+        }
+      },
+      "vs_Hetero_SC_K8": {
+        "n_groups": 42,
+        "acc": {
+          "diff_B_minus_A": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "p_value": 1.0,
+          "p_value_display": "1.0000",
+          "n_boot": 200
+        },
+        "aurc": {
+          "diff_B_minus_A": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "p_value": 1.0,
+          "p_value_display": "1.0000",
+          "n_boot": 200
+        },
+        "tokens": {
+          "diff_B_minus_A": -23047.12381,
+          "ci_low": -29036.60229,
+          "ci_high": -17298.39164,
+          "p_value": 0.00498,
+          "p_value_display": "< 0.00995",
+          "n_boot": 200
+        }
+      }
+    }
+  },
+  "pilot_gate": {
+    "passed": true,
+    "acc_gain_significant": true,
+    "aurc_improved_vs_homo": true,
+    "token_budget_ok": true,
+    "v2_acc": 0.8585,
+    "homo_acc": 0.8378,
+    "v2_aurc": 0.05204,
+    "homo_aurc": 0.0729,
+    "v2_avg_tok": 65712.7,
+    "homo_avg_tok": 77218.4
+  }
+}

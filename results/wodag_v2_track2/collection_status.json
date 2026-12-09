@@ -1,0 +1,10 @@
+{
+  "deepseek-v4.1-flash": {
+    "traces_collected": 800,
+    "expected": 800
+  },
+  "qwen3.8-flash": {
+    "traces_collected": 800,
+    "expected": 800
+  }
+}

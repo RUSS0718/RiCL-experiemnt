@@ -4,13 +4,14 @@ from __future__ import annotations
 
 import collections
 import random
+from functools import lru_cache
 from typing import Any, Callable
 
 import numpy as np
 
 from ricl_experiment.baselines.qwen_tir import _cluster_equivalent_answers
 from ricl_experiment.care_study.care_metrics import compute_care_score
-from ricl_experiment.evaluation.trustworthy import TrustworthyItem, compute_risk_coverage_curve
+from ricl_experiment.evaluation.trustworthy import TrustworthyItem
 from ricl_experiment.motivation_v5.ms1_censored import compute_auroc
 
 from .calibration import compute_decoupled_confidence
@@ -18,7 +19,7 @@ from .router import RoutingConfig, route_hetero_problem
 
 
 def pre_canonicalize_records(records: list[dict[str, Any]]) -> None:
-    """Populate canonical_answer jointly per problem_id across all cohorts."""
+    """Populate canonical_answer jointly per problem_id across all cohorts (offline diagnostics only)."""
     by_pid: dict[str, list[dict[str, Any]]] = collections.defaultdict(list)
     for row in records:
         by_pid[str(row["problem_id"])].append(row)
@@ -48,31 +49,125 @@ def regime_of(traces: list[dict[str, Any]]) -> dict[str, Any]:
     return {"regime": regime, "maj_ans": cs["majority_answer"], "maj_corr": bool(cs["majority_correct"])}
 
 
-def _fast_aurc(confs: np.ndarray, errs: np.ndarray) -> float:
-    order = np.argsort(-confs, kind="mergesort")
-    e_sorted = errs[order]
-    c_sorted = confs[order]
-    n = len(e_sorted)
-    cum = np.cumsum(e_sorted)
+@lru_cache(maxsize=8)
+def _harmonic_table(max_n: int) -> np.ndarray:
+    """Return H[0..max_n] where H[k] = sum_{j=1..k} 1/j and H[0] = 0."""
+    n = max(1, int(max_n))
+    inv = np.zeros(n + 1, dtype=np.float64)
+    inv[1:] = 1.0 / np.arange(1, n + 1, dtype=np.float64)
+    return np.cumsum(inv)
+
+
+def compute_tie_averaged_aurc(items: list[TrustworthyItem]) -> float:
+    """Compute exact tie-averaged AURC matching ``(has_answer, confidence)`` descending order."""
+    n = len(items)
+    if n == 0:
+        return 0.0
+    tie_groups: dict[tuple[bool, float], list[float]] = collections.defaultdict(list)
+    for it in items:
+        err = 0.0 if (it.has_answer and it.correct) else 1.0
+        tie_groups[(bool(it.has_answer), float(it.confidence))].append(err)
+    sorted_errors = np.empty(n, dtype=np.float64)
+    pos = 0
+    for key in sorted(tie_groups.keys(), reverse=True):
+        grp = tie_groups[key]
+        m = len(grp)
+        sorted_errors[pos : pos + m] = sum(grp) / m
+        pos += m
+    cum = np.cumsum(sorted_errors)
     cov = np.arange(1, n + 1, dtype=np.float64)
-    if np.any(c_sorted[:-1] == c_sorted[1:]):
-        risk = np.empty(n, dtype=np.float64)
-        i = 0
-        while i < n:
-            j = i + 1
-            while j < n and c_sorted[j] == c_sorted[i]:
-                j += 1
-            if j - i > 1:
-                prev_err = cum[i - 1] if i > 0 else 0.0
-                mean_tie = float(np.sum(e_sorted[i:j])) / (j - i)
-                for k_pos in range(i, j):
-                    risk[k_pos] = (prev_err + (k_pos - i + 1) * mean_tie) / (k_pos + 1)
-            else:
-                risk[i] = cum[i] / (i + 1)
-            i = j
+    return float(np.mean(cum / cov))
+
+
+def weighted_tie_averaged_aurc_batch(
+    has_ans: np.ndarray,
+    confs: np.ndarray,
+    errs: np.ndarray,
+    item_weights: np.ndarray,
+) -> np.ndarray:
+    """Vectorized exact tie-averaged AURC for a batch of integer sample multiplicities.
+
+    Args:
+        has_ans: Shape ``(N,)`` boolean/int indicator.
+        confs: Shape ``(N,)`` float confidence scores.
+        errs: Shape ``(N,)`` binary error indicators (1 if wrong or unanswered else 0).
+        item_weights: Shape ``(B, N)`` non-negative integer multiplicities per bootstrap replicate.
+
+    Returns:
+        Array of shape ``(B,)`` giving exact tie-averaged AURC per bootstrap replicate.
+    """
+    n_boot, n_items = item_weights.shape
+    if n_items == 0:
+        return np.zeros(n_boot, dtype=np.float64)
+
+    order = np.asarray(
+        sorted(range(n_items), key=lambda idx: (bool(has_ans[idx]), float(confs[idx])), reverse=True),
+        dtype=np.int64,
+    )
+    h_ord = np.asarray(has_ans[order], dtype=bool)
+    c_ord = np.asarray(confs[order], dtype=np.float64)
+    e_ord = np.asarray(errs[order], dtype=np.float64)
+
+    w_ord = np.asarray(item_weights[:, order], dtype=np.int64)
+    ew_ord = w_ord.astype(np.float64) * e_ord
+
+    if n_items == 1:
+        W = w_ord
+        E = ew_ord
     else:
-        risk = cum / cov
-    return float(np.mean(risk))
+        is_new = np.empty(n_items, dtype=bool)
+        is_new[0] = True
+        is_new[1:] = (h_ord[1:] != h_ord[:-1]) | (c_ord[1:] != c_ord[:-1])
+        block_starts = np.flatnonzero(is_new)
+        if len(block_starts) == n_items:
+            W = w_ord
+            E = ew_ord
+        else:
+            W = np.add.reduceat(w_ord, block_starts, axis=1)
+            E = np.add.reduceat(ew_ord, block_starts, axis=1)
+
+    cum_W = np.cumsum(W, axis=1)
+    P = cum_W - W
+    total_W = cum_W[:, -1]
+    cum_E = np.cumsum(E, axis=1)
+    E_prev = cum_E - E
+
+    max_total = int(np.max(total_W))
+    H = _harmonic_table(max(1, max_total))
+
+    e_bar = np.where(W > 0, E / np.maximum(W, 1), 0.0)
+    delta_H = H[P + W] - H[P]
+    block_contrib = E + (E_prev - P.astype(np.float64) * e_bar) * delta_H
+    risk_sum = np.sum(block_contrib, axis=1)
+    return np.where(total_W > 0, risk_sum / np.maximum(total_W, 1), 0.0)
+
+
+def format_finite_p_value(n_le: int, n_ge: int, n_boot: int) -> tuple[float, str]:
+    """Compute conservative two-sided finite-resample p-value (never exactly 0.0)."""
+    k_min = int(min(n_le, n_ge))
+    p_exact = min(1.0, (2.0 * k_min + 1.0) / (n_boot + 1.0))
+    if k_min == 0:
+        if n_boot >= 2000:
+            disp = "< 0.001"
+        else:
+            disp = f"< {2.0 / (n_boot + 1.0):.4g}"
+    else:
+        disp = f"{p_exact:.4f}"
+    return round(float(p_exact), 5), disp
+
+
+def _summarize_bootstrap_diff(obs: float, boots: np.ndarray, n_boot: int) -> dict[str, Any]:
+    n_le = int(np.sum(boots <= 0.0))
+    n_ge = int(np.sum(boots >= 0.0))
+    p_val, p_disp = format_finite_p_value(n_le, n_ge, n_boot)
+    return {
+        "diff_B_minus_A": round(float(obs), 5),
+        "ci_low": round(float(np.percentile(boots, 2.5)), 5),
+        "ci_high": round(float(np.percentile(boots, 97.5)), 5),
+        "p_value": p_val,
+        "p_value_display": p_disp,
+        "n_boot": int(n_boot),
+    }
 
 
 def paired_cluster_bootstrap_delta(
@@ -84,63 +179,67 @@ def paired_cluster_bootstrap_delta(
     n_boot: int = 2000,
     seed: int = 42,
 ) -> dict[str, Any]:
-    """Cluster bootstrap paired differences (B - A) grouped by question_group_id."""
-    gids_unique = sorted({it.question_group_id for it in items_a})
-    gid_to_idx: dict[str, list[int]] = collections.defaultdict(list)
-    for idx, it in enumerate(items_a):
-        gid_to_idx[it.question_group_id].append(idx)
+    """Exact full-draw cluster bootstrap paired differences (B - A) grouped by question_group_id."""
+    if len(items_a) != n_problems * n_draws or len(items_b) != n_problems * n_draws:
+        raise ValueError(
+            f"Expected {n_problems * n_draws} items per condition, got {len(items_a)} and {len(items_b)}."
+        )
 
-    a_corr = np.asarray([1.0 if x.correct else 0.0 for x in items_a])
-    b_corr = np.asarray([1.0 if x.correct else 0.0 for x in items_b])
+    # Canonical group ordering derived from draw 0 (all draws share the same problem sequence)
+    gids_unique = sorted({it.question_group_id for it in items_a[:n_problems]})
+    gid_to_col = {g: idx for idx, g in enumerate(gids_unique)}
+    n_groups = len(gids_unique)
+
+    prob_cols = np.asarray([gid_to_col[it.question_group_id] for it in items_a[:n_problems]], dtype=np.int64)
+    gid_to_idx_all: dict[str, list[int]] = collections.defaultdict(list)
+    for idx, it in enumerate(items_a):
+        gid_to_idx_all[it.question_group_id].append(idx)
+
+    a_corr = np.asarray([1.0 if (x.has_answer and x.correct) else 0.0 for x in items_a], dtype=np.float64)
+    b_corr = np.asarray([1.0 if (x.has_answer and x.correct) else 0.0 for x in items_b], dtype=np.float64)
     a_err = 1.0 - a_corr
     b_err = 1.0 - b_corr
-    a_conf = np.asarray([float(x.confidence) for x in items_a])
-    b_conf = np.asarray([float(x.confidence) for x in items_b])
-    a_tok = np.asarray([float(x.total_tokens) for x in items_a])
-    b_tok = np.asarray([float(x.total_tokens) for x in items_b])
+    a_has = np.asarray([x.has_answer for x in items_a], dtype=bool)
+    b_has = np.asarray([x.has_answer for x in items_b], dtype=bool)
+    a_conf = np.asarray([float(x.confidence) for x in items_a], dtype=np.float64)
+    b_conf = np.asarray([float(x.confidence) for x in items_b], dtype=np.float64)
+    a_tok = np.asarray([float(x.total_tokens) for x in items_a], dtype=np.float64)
+    b_tok = np.asarray([float(x.total_tokens) for x in items_b], dtype=np.float64)
 
     rng = np.random.default_rng(seed)
-    n_groups = len(gids_unique)
-    grp_n = np.asarray([len(gid_to_idx[g]) for g in gids_unique], dtype=np.float64)
-    grp_d_acc = np.asarray([float(np.sum(b_corr[gid_to_idx[g]] - a_corr[gid_to_idx[g]])) for g in gids_unique])
-    grp_d_tok = np.asarray([float(np.sum(b_tok[gid_to_idx[g]] - a_tok[gid_to_idx[g]])) for g in gids_unique])
+    grp_n = np.asarray([len(gid_to_idx_all[g]) for g in gids_unique], dtype=np.float64)
+    grp_d_acc = np.asarray([float(np.sum(b_corr[gid_to_idx_all[g]] - a_corr[gid_to_idx_all[g]])) for g in gids_unique])
+    grp_d_tok = np.asarray([float(np.sum(b_tok[gid_to_idx_all[g]] - a_tok[gid_to_idx_all[g]])) for g in gids_unique])
 
     idx_mat = rng.integers(0, n_groups, size=(n_boot, n_groups))
-    w_counts = np.zeros((n_boot, n_groups), dtype=np.float64)
+    w_counts = np.zeros((n_boot, n_groups), dtype=np.int64)
     for bi in range(n_boot):
         w_counts[bi] = np.bincount(idx_mat[bi], minlength=n_groups)
-    tot_n = w_counts @ grp_n
-    acc_boots = (w_counts @ grp_d_acc) / tot_n
-    tok_boots = (w_counts @ grp_d_tok) / tot_n
 
-    step = max(1, n_draws // 20)
-    sub_idxs = [i for d_i in range(0, n_draws, step) for i in range(d_i * n_problems, (d_i + 1) * n_problems)]
-    sub_gid_to_loc: dict[str, list[int]] = collections.defaultdict(list)
-    for loc_i, orig_i in enumerate(sub_idxs):
-        sub_gid_to_loc[items_a[orig_i].question_group_id].append(loc_i)
-    sub_a_err, sub_b_err = a_err[sub_idxs], b_err[sub_idxs]
-    sub_a_conf, sub_b_conf = a_conf[sub_idxs], b_conf[sub_idxs]
+    w_counts_f = w_counts.astype(np.float64)
+    tot_n = w_counts_f @ grp_n
+    acc_boots = (w_counts_f @ grp_d_acc) / tot_n
+    tok_boots = (w_counts_f @ grp_d_tok) / tot_n
 
-    n_aurc_boot = min(500, n_boot)
-    aurc_boots = np.empty(n_aurc_boot, dtype=np.float64)
-    for bi in range(n_aurc_boot):
-        loc = [li for gi in idx_mat[bi] for li in sub_gid_to_loc[gids_unique[gi]]]
-        aurc_boots[bi] = _fast_aurc(sub_b_conf[loc], sub_b_err[loc]) - _fast_aurc(sub_a_conf[loc], sub_a_err[loc])
+    # Map group multiplicities (B, G) -> per-problem multiplicities (B, N_problems)
+    item_weights = w_counts[:, prob_cols]
+    aurc_boots = np.zeros(n_boot, dtype=np.float64)
+    obs_aurc_diffs = np.empty(n_draws, dtype=np.float64)
 
-    def _summarize(obs: float, arr: np.ndarray) -> dict[str, float]:
-        p = float(2.0 * min(np.mean(arr <= 0.0), np.mean(arr >= 0.0)))
-        return {
-            "diff_B_minus_A": round(obs, 5),
-            "ci_low": round(float(np.percentile(arr, 2.5)), 5),
-            "ci_high": round(float(np.percentile(arr, 97.5)), 5),
-            "p_value": round(min(1.0, max(0.0, p)), 4),
-        }
+    for d_i in range(n_draws):
+        s = d_i * n_problems
+        e = s + n_problems
+        obs_aurc_diffs[d_i] = compute_tie_averaged_aurc(items_b[s:e]) - compute_tie_averaged_aurc(items_a[s:e])
+        aurc_b = weighted_tie_averaged_aurc_batch(b_has[s:e], b_conf[s:e], b_err[s:e], item_weights)
+        aurc_a = weighted_tie_averaged_aurc_batch(a_has[s:e], a_conf[s:e], a_err[s:e], item_weights)
+        aurc_boots += aurc_b - aurc_a
+    aurc_boots /= float(n_draws)
 
     return {
         "n_groups": n_groups,
-        "acc": _summarize(float(np.mean(b_corr - a_corr)), acc_boots),
-        "aurc": _summarize(_fast_aurc(b_conf, b_err) - _fast_aurc(a_conf, a_err), aurc_boots),
-        "tokens": _summarize(float(np.mean(b_tok - a_tok)), tok_boots),
+        "acc": _summarize_bootstrap_diff(float(np.mean(b_corr - a_corr)), acc_boots, n_boot),
+        "aurc": _summarize_bootstrap_diff(float(np.mean(obs_aurc_diffs)), aurc_boots, n_boot),
+        "tokens": _summarize_bootstrap_diff(float(np.mean(b_tok - a_tok)), tok_boots, n_boot),
     }
 
 
@@ -157,7 +256,7 @@ def evaluate_hetero_mc_replay(
     seed: int = 42,
     n_boot: int = 2000,
 ) -> dict[str, Any]:
-    """Run Monte Carlo permutation replay comparing Homo K=4 baselines vs Hetero-SC K=8 vs RiCL-woDAG v2."""
+    """Run causal Monte Carlo permutation replay comparing Homo K=4 baselines vs Hetero-SC K=8 vs RiCL-woDAG v2."""
     cfg = config or RoutingConfig()
     rng = random.Random(seed)
     methods = (f"Homo_{fam_a_label}_K4_SC", f"Homo_{fam_b_label}_K4_SC", "Hetero_SC_K8", "RiCL_woDAG_v2")
@@ -182,7 +281,9 @@ def evaluate_hetero_mc_replay(
             ):
                 res, conf = compute_decoupled_confidence(trs, [1.0] * len(trs), rule="CARE", lam=cfg.lam)
                 tok = sum(int(t["total_tokens"]) for t in trs)
-                it = TrustworthyItem(pid, gid, mname, res["majority_answer"] is not None, res["majority_correct"], conf, tok)
+                it = TrustworthyItem(
+                    pid, gid, mname, res["majority_answer"] is not None, bool(res["majority_correct"]), conf, tok
+                )
                 per_draw[mname].append(it)
                 pooled[mname].append(it)
                 per_k[mname].append(len(trs))
@@ -195,10 +296,11 @@ def evaluate_hetero_mc_replay(
 
         for m in methods:
             its = per_draw[m]
-            rc = compute_risk_coverage_curve(its, coverage_grid=(0.80,))
-            draw_metrics[m]["acc"].append(sum(1 for x in its if x.correct) / len(its))
-            draw_metrics[m]["aurc"].append(rc["aurc"])
-            draw_metrics[m]["auroc"].append(compute_auroc([x.confidence for x in its], [0 if x.correct else 1 for x in its]))
+            draw_metrics[m]["acc"].append(sum(1 for x in its if x.has_answer and x.correct) / len(its))
+            draw_metrics[m]["aurc"].append(compute_tie_averaged_aurc(its))
+            au = compute_auroc([x.confidence for x in its], [0 if (x.has_answer and x.correct) else 1 for x in its])
+            if au is not None:
+                draw_metrics[m]["auroc"].append(float(au))
             draw_metrics[m]["avg_k"].append(sum(per_k[m]) / len(its))
             draw_metrics[m]["avg_tok"].append(sum(x.total_tokens for x in its) / len(its))
 
@@ -208,7 +310,7 @@ def evaluate_hetero_mc_replay(
             "avg_tok": round(float(np.mean(draw_metrics[m]["avg_tok"])), 1),
             "acc": round(float(np.mean(draw_metrics[m]["acc"])), 4),
             "aurc": round(float(np.mean(draw_metrics[m]["aurc"])), 5),
-            "auroc": round(float(np.mean(draw_metrics[m]["auroc"])), 4),
+            "auroc": round(float(np.mean(draw_metrics[m]["auroc"])), 4) if draw_metrics[m]["auroc"] else None,
         }
         for m in methods
     }

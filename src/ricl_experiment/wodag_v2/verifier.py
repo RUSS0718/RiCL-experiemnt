@@ -27,8 +27,6 @@ STEP_FEATURE_NAMES: tuple[str, ...] = (
     "step_std",
     "log1p_n_steps",
     "log1p_n_tokens",
-    "z_prm_last_within_prob",
-    "z_prm_geo_within_prob",
 )
 
 
@@ -69,7 +67,7 @@ def extract_single_trace_vector(
     n_steps: int,
     n_tokens: int,
 ) -> list[float]:
-    """Compute the 16 per-trace trajectory summary features (z-scores filled per problem later)."""
+    """Compute the 16 per-trace trajectory summary features strictly from a single trace."""
     s = np.asarray(step_scores, dtype=np.float64)
     if len(s) == 0:
         s = np.asarray([float(prm_last)], dtype=np.float64)
@@ -96,8 +94,6 @@ def extract_single_trace_vector(
         float(np.std(s)),
         math.log1p(max(0, int(n_steps))),
         math.log1p(max(0, int(n_tokens))),
-        0.0,
-        0.0,
     ]
 
 
@@ -105,10 +101,9 @@ def extract_step_features(
     traces: list[dict[str, Any]],
     scores_by_key: dict[str, dict[str, Any]],
 ) -> StepTrajectoryFeatures:
-    """Build the 18-column feature matrix with test-time causal within-problem z-scores."""
+    """Build the causal 16-column single-trace feature matrix with zero cross-trace lookahead."""
     keys: list[str] = []
     vecs: list[list[float]] = []
-    by_prob: dict[tuple[str, str], list[int]] = collections.defaultdict(list)
 
     for trace in traces:
         if trace.get("skip_prm"):
@@ -125,19 +120,10 @@ def extract_step_features(
             n_steps=int(sc.get("n_steps", len(sc.get("step_scores") or []))),
             n_tokens=int(sc.get("n_tokens", trace.get("total_tokens", 0))),
         )
-        idx = len(keys)
         keys.append(tk)
         vecs.append(vec)
-        by_prob[(str(trace.get("cohort", "")), str(trace["problem_id"]))].append(idx)
 
     X = np.asarray(vecs, dtype=np.float64) if vecs else np.zeros((0, len(STEP_FEATURE_NAMES)), dtype=np.float64)
-    for idxs in by_prob.values():
-        if len(idxs) <= 1:
-            continue
-        for src_col, dst_col in ((0, 16), (2, 17)):
-            vals = X[idxs, src_col]
-            sd = float(np.std(vals))
-            X[idxs, dst_col] = (vals - float(np.mean(vals))) / (sd if sd > 1e-6 else 1.0)
     return StepTrajectoryFeatures(trace_keys=keys, matrix=X)
 
 

@@ -1,0 +1,31 @@
+{
+  "channel_a": {
+    "fresh2025": {
+      "ok": true,
+      "elapsed_s": 0.0
+    },
+    "gpqa_diamond": {
+      "ok": true,
+      "elapsed_s": 0.0
+    }
+  },
+  "channel_b": {
+    "fresh2025_qwen3.8": {
+      "ok": true,
+      "elapsed_s": 0.0
+    },
+    "glm_frozen200_glm5.3": {
+      "ok": true,
+      "elapsed_s": 8451.4
+    },
+    "gpqa_diamond_qwen3.8": {
+      "ok": true,
+      "elapsed_s": 13647.9
+    },
+    "mimo_judge": {
+      "total": 1563,
+      "done": 1563,
+      "halted": false
+    }
+  }
+}

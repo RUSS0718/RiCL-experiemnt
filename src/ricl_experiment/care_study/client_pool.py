@@ -30,22 +30,52 @@ from ricl_experiment.runtime.providers.chat_completions import (
     _nonempty_string,
     _opener_for_url,
 )
-from ricl_experiment.runtime.providers.track1 import AIGCPRO_HOST, TOKENRHYTHM_HOST, TOKENRHYTHM_MODELS
+from ricl_experiment.runtime.providers.track1 import AIGCPRO_HOST, AIGCPRO_MODELS, TOKENRHYTHM_HOST, TOKENRHYTHM_MODELS
 
 BACKUP_KEY_POOL: tuple[str, ...] = ("JIYUAN_8", "JIYUAN_9")
+ALL_JIYUAN_KEYS: tuple[str, ...] = (
+    "JIYUAN_1",
+    "JIYUAN_2",
+    "JIYUAN_3",
+    "JIYUAN_4",
+)
 
 LIVE_CARE_MODELS: tuple[str, ...] = ("glm-5.3-flash", "deepseek-v4.1-flash-1017")
 
 CARE_MODELS: dict[str, dict[str, Any]] = {
     "glm-5.3-flash": {
         "family": "GLM-5.3",
-        "key_order": ("JIYUAN_8", "JIYUAN_9"),
+        "key_order": ALL_JIYUAN_KEYS,
+        "timeout": 1800.0,
+        "socket_timeout": 120.0,
+    },
+    "qwen3.8-flash": {
+        "family": "Qwen3.8-Flash",
+        "host": TOKENRHYTHM_HOST,
+        "api_model": "qwen3.8-flash",
+        "key_order": ALL_JIYUAN_KEYS,
         "timeout": 1800.0,
         "socket_timeout": 120.0,
     },
     "qwen3.8-27b": {
         "family": "Qwen3.8-27B",
-        "key_order": ("JIYUAN_8", "JIYUAN_9"),
+        "key_order": ALL_JIYUAN_KEYS,
+        "timeout": 1800.0,
+        "socket_timeout": 120.0,
+    },
+    "mimo-v2.6-flash": {
+        "family": "MiMo-v2.6-Flash",
+        "host": TOKENRHYTHM_HOST,
+        "api_model": "mimo-v2.6-flash",
+        "key_order": ALL_JIYUAN_KEYS,
+        "timeout": 600.0,
+        "socket_timeout": 120.0,
+    },
+    "deepseek-v4.1-flash": {
+        "family": "DeepSeek-v4.1",
+        "host": AIGCPRO_HOST,
+        "api_model": "deepseek-v4.1-flash",
+        "key_order": ("API_KEY_GUO",),
         "timeout": 1800.0,
         "socket_timeout": 120.0,
     },
@@ -194,8 +224,8 @@ class CareSSEClient:
         socket_timeout_cap: float | None = None,
         max_retries_per_call: int = 1,
     ) -> None:
-        if model not in TOKENRHYTHM_MODELS:
-            raise ProviderConfigurationError(f"Unsupported TokenRhythm model: {model}")
+        if model not in CARE_MODELS and model not in TOKENRHYTHM_MODELS and model not in AIGCPRO_MODELS:
+            raise ProviderConfigurationError(f"Unsupported CareSSEClient model: {model}")
         cfg = CARE_MODELS.get(model, {})
         self.model = model
         self.host = str(cfg.get("host", TOKENRHYTHM_HOST))

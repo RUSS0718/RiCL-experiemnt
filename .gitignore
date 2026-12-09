@@ -11,3 +11,5 @@ __pycache__/
 !.env.example
 /data/
 /artifacts/
+*.safetensors
+results/wodag_v2_checkpoints/kaggle_*/

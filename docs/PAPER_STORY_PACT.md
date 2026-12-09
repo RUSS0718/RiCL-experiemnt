@@ -1,85 +1,54 @@
-# PACT · 论文核心 Story 与 Claim–Evidence 蓝图
+# PACT · 论文核心 Story 与 Claim–Evidence 蓝图（终稿）
 
 **文档定位**：现行论文核心叙事与投稿定位真源（供 Abstract / Introduction / Method / Experiments 对齐）  
-**版本**：`PACT`（Prefix-Causal Adaptive Cross-Family Test-Time Scaling，基于 `RiCL-woDAG v2` 全量审稿级问题清零升级，2026-12-09）  
+**版本**：`PACT`（Prefix-Causal Adaptive Cross-Family Test-Time Scaling · WP-1–10 全面加固版，2026-12-09）  
 **配套规格真源**：[METHOD_ALIGNMENT_PACT.md](METHOD_ALIGNMENT_PACT.md)  
-**升级评测真源**：[`PACT_UPGRADE_REPORT.md`](../results/pact_upgrade/PACT_UPGRADE_REPORT.md)（`100` 排列 × `2000` 簇 Bootstrap，零新增 API/GPU 费用）  
-**历史基线审计真源**：[`PHASE0_AUDIT_REPORT.md`](../results/wodag_v2_phase0/PHASE0_AUDIT_REPORT.md) · [`TRACK2_FROZEN200_REPORT.md`](../results/wodag_v2_track2/TRACK2_FROZEN200_REPORT.md) · [`PHASE2_ABLATION_COST_REPORT.md`](../results/wodag_v2_phase2/PHASE2_ABLATION_COST_REPORT.md) · [`PHASE2_7B_JUDGE_AND_ALT_PRM_REPORT.md`](../results/wodag_v2_phase2/PHASE2_7B_JUDGE_AND_ALT_PRM_REPORT.md) · [`PHASE3_DIAGNOSTICS_REPORT.md`](../results/wodag_v2_phase3/PHASE3_DIAGNOSTICS_REPORT.md) · [`PHASE4_GENERALIZATION_REPORT.md`](../results/wodag_v2_phase4/PHASE4_GENERALIZATION_REPORT.md)
+**实测报告真源**：[`PACT_UPGRADE_REPORT.md`](../results/pact_upgrade/PACT_UPGRADE_REPORT.md) · [`PACT_PHASE2_REPORT.md`](../results/pact_phase2/PACT_PHASE2_REPORT.md)  
+**历史基线真源**：[`PHASE0_AUDIT_REPORT.md`](../results/wodag_v2_phase0/PHASE0_AUDIT_REPORT.md) · [`TRACK2_FROZEN200_REPORT.md`](../results/wodag_v2_track2/TRACK2_FROZEN200_REPORT.md) · [`PHASE2_ABLATION_COST_REPORT.md`](../results/wodag_v2_phase2/PHASE2_ABLATION_COST_REPORT.md) · [`PHASE3_DIAGNOSTICS_REPORT.md`](../results/wodag_v2_phase3/PHASE3_DIAGNOSTICS_REPORT.md) · [`PHASE4_GENERALIZATION_REPORT.md`](../results/wodag_v2_phase4/PHASE4_GENERALIZATION_REPORT.md)
 
 ---
 
-## 1. 论文标题、命名映射与核心研究问题
+## 1. 论文标题与核心研究问题收敛
 
 ### 核心标题
-- **主选**：**PACT: Closing the Diversity–Reliability Gap in Black-Box Test-Time Scaling via Prefix-Causal Routing and Selective Verification**
-- **副选**：**PACT: Prefix-Causal Adaptive Cross-Family Test-Time Scaling for Trustworthy Reasoning**
+- **主选**：**Preventing False-Consensus Early Stopping in Adaptive Cross-Family Test-Time Scaling**
+- **副选**：**PACT: Cost-Optimal Prefix-Causal Verification under Risk Constraints for Heterogeneous Reasoning**
 
-> **口径纠偏声明**：全文不再使用 `Truncation-Aware Calibration` 作为主方法标题，也不再把原 `CARE` 公式作为独立方法创新主张；离散风险排序质量（`AURC` / `E-AURC` / `Risk@Coverage`）与概率置信度校准（`ECE` / `Brier`）严格解耦评估。
-
-### 术语与符号映射表
-| 论文正式英文命名 | 中文表述 | 数学符号 / 公式 | 原脚本代号 |
-| :--- | :--- | :--- | :--- |
-| **`PACT`** | 前缀因果自适应跨家族测试时扩展框架 | — | `RiCL-woDAG v2` |
-| **`Tri-View Hybrid Verifier`** | 等权三视图混合验证器 | $v_{\mathrm{tri}}(\tau_i) = \frac{1}{3}(p_{\mathrm{zs}} + p_{\mathrm{stat}} + p_{\mathrm{adapt}})$ | `Hybrid_Tri_16d` |
-| **`Zero-Shot Terminal Prior`** | 零样本尾步先验分 | $p_{\mathrm{zs}}(\tau_i)$ | `Stage0_last` |
-| **`Trajectory Structural Calibrator`** | 16 维全链结构统计校准分 | $p_{\mathrm{stat}}(\tau_i)$ | `Stage2A_16d` |
-| **`Outcome-Adapted PRM Head`** | 轻量结果适配微调分 | $p_{\mathrm{adapt}}(\tau_i)$ | `Stage2B_ep1` |
-| **`Truncation-Penalized Consensus Support (TPCS)`** | 截断惩罚归一化获胜支持度 | $\mathrm{TPCS}_K = \frac{1}{K}\sum_{i \in \mathcal{W}_{\mathrm{valid}}} v(\tau_i)$ | `CARE + WinSum_over_K` |
-| **`Prefix-Causal Tiered Router`** | 严格前缀因果三层路由器 | $K \in \{2 \to 4 \to 8\}$ | `Adap 2->4->8` |
+### 核心研究问题（唯一锋利痛点）
+随着多模型互补采样与基于一致性的动态切换框架（如 `ModelSwitch`, AAAI 2026）的提出，「异构采样 + 自适应扩展」本身已不再构成主要原创性来源。我们聚焦于一个更本质、此前未解决的失效机制：
+> **当多个强推理模型在采样早期达成一致时，现有自适应扩展方法（`ESC`、`ASC`、`ModelSwitch`）往往因同/跨家族高相关错误共识而过早停止；轻量适配验证信号能否以足够低的额外代价识别并拦截「错误共识早停（False-Consensus Early Stopping, `FC-ESR`）」，从而在相同选择性风险约束下最小化总推理成本（$\min_\pi \mathbb{E}[\mathrm{Cost}_\pi]\;\text{s.t.}\;\mathrm{Risk}_\pi(c) \le \alpha$）？**
 
 ---
 
-## 2. 核心 Story：Diversity–Reliability Gap 与三大瓶颈
+## 2. Story 三幕结构与三大精炼贡献
 
-> **核心问题**：*Why doesn't heterogeneous reasoning diversity reliably translate into reliability?*
+### 第一幕：核心瓶颈与动机链条
+1. **相关性盲区（动机）**：在 `Hard-201` 上，同家族条件同错率高达 `0.7761`（联合错率是独立假设的 `3.728×`），即使跨家族采样（条件同错率 `0.7149`），在 `ModelSwitch (Q38→DS, K_first=2)`、`ESC_W2` 与 `Adap_Ungated_SC` 上仍有 **`8.08%–10.14%`** 的题目因早期一致错误触发早停（`FC-ESR`），导致在严苛风险约束（`Hard-201 Risk@80% ≤ 0.065`，或 `frozen200 Risk@80% ≤ 0.005`）下全部**不可行**。
+2. **PRM 域偏移与竞争工作直接对比（障碍）**：无论是零样本 `Qwen2.5-Math-PRM-7B`（`Hard-201 AUROC=0.6107`）还是专为长链推理设计的开源 **`ReasonFlux-PRM-7B`**（NeurIPS 2025；同硬件 `RTX 4080 SUPER` 实测 `Hard-201 AUROC=0.6158 (last) / 0.5539 (mean)`、`frozen200 AUROC=0.6440 / 0.6723`）和资源受限版 **`ReasonFlux-PRM-1.5B`**（`26.79–43.43 ms/trace`，但单轨 `AUROC=0.6799 / 0.6873`、`ECE=0.23305 / 0.19438`），直接零样本接入均难以可靠拦截错误共识早停。
+3. **验证器信号效用失配（机制洞见）**：`Trajectory Structural Calibrator (p_stat)` 的退化归因证明，通过去长度与先验还原把 `frozen200` 单轨迹 `ECE` 从 `0.29658` 降至 `0.04428`（`AUROC 0.5543 -> 0.5966`）后，下游路由 `AURC` 反而从 `0.00568` 恶化至 `0.00781`——**单轨迹判别/概率校准与下游早停决策效用并不等价**。
 
-### 第一幕：Diversity–Reliability Gap 的三大瓶颈（实证动机）
-1. **Generation Bottleneck（生成瓶颈：同家族共错盲区 vs 跨家族覆盖上限）**：
-   - 在 `Hard-201` 上，同家族条件同错率高达 `0.7761`（联合错率是独立假设的 `3.728×`）；`frozen200` 上跨家族采样把条件同错率从 `0.7761` 降至 `0.5522`（`GLM→DS` 降至 `0.3788`），并将候选覆盖率 `Pass@8` 拉升至 `90.05%`（`Hard-201`）与 `96.50%`（`frozen200`）。
-2. **Verification Bottleneck（验证瓶颈：投票稀释、截断删失与跨分布信号收益反转）**：
-   - 朴素异构等权投票（`Hetero_K8_SC`）在 `Hard-201` 上稀释强单模型准确率（`83.70%` vs `Homo_Q38_K4_SC 83.84%`）且耗费 `+78%` Token；
-   - 未适配 PRM（`p_zs`）在长链推理上严重域塌陷（`BeyondAIME` `AUROC=0.6108`，`Llama3.1-8B` 仅 `0.4930`）；
-   - **验证信号适用域与收益反转（WP-3 实证）**：在 7 组配置中，`Tri-View` 仅在 3/7（`Hard-201`, `frozen200`, `GPQA`）AURC 优于单用 `p_adapt`，而在 `BeyondAIME-100`（`0.04069 vs 0.04447`）、`fresh2025`（`0.00039 vs 0.00120`）、`DS×GLM`（`0.00480 vs 0.00589`）、`Llama_frozen200`（`0.00429 vs 0.00548`）上 `p_adapt` 更优。归因实验表明，`p_stat` 在高正确率简单集（`frozen200`）上因关闭先验偏移还原与长度特征分布偏移而退化（`Trace AUROC=0.5543, ECE=0.29658`；移除长度特征并还原类别先验后，`AUROC` 回升至 `0.5966`、`ECE` 降至 `0.04428`，`Tri_View_refined` 在 `frozen200` 上将轨迹 `AUROC` 提升至 `0.7943`、`ECE` 降至 `0.02696`）。
-3. **Allocation Bottleneck（分配瓶颈：固定池浪费与无门控早停共振）**：
-   - 固定 `K=8` 在简单共识题上浪费 `2×` 预算；无验证器早停（`Adap_Ungated_SC`、`ESC_W2_Hetero`）把双错共振直接放行至 Tier 1，导致 `Hard-201` `AURC=0.08904`、`frozen200` `AURC=0.01613–0.01617`。只有将预算按前缀生成-验证联合状态路由至异构分歧难题（`Hard-201` `Tier 3` 仅占 `18.36%`，准确率比 `Homo_Q38_K4_SC` 净高 `+9.08pp`），才能实现准确率、风险与成本的联合改善。
+### 第二幕：最小有效解决方案（开发集锁定的 `PACT-Lite`）
+所有组件不再各自强撑独立创新点，而是作为服务于“防错误共识早停”的最小工程闭环：
+1. **轻量结果适配（`Outcome-Adapted PRM Head`, $p_{\mathrm{adapt}}$）**：仅微调 `0.7458%` LoRA 参数（`1-epoch BF16`，约 `\$0.17` 一次性成本；`Llama3.1-8B-PRM` 仅 `0.5196%` 参数、`1191s`），将 `Trace AUROC` 拉升至 `0.8125`（`Hard-201`）与 `0.8303`（`frozen200`）。
+2. **`Hard-201` 开发集严格锁定 `PACT-Lite`**：
+   - **极简单前向主选 `PACT-1Pass (p_adapt)`**：剔除 `16D p_stat` 线性回归与额外 `p_zs` 前向（单次推理仅 `140.6 ms/trace`，比双前向减半 GPU 耗时），在开发集 `Hard-201` 上实现最低 `FC-ESR=3.65%` 与最低 `Risk@80%=0.05907`，并在独立集 `BeyondAIME-100 (AURC 0.04069)`、`DS×GLM (0.00480)`、`fresh2025 (0.00039)`、`Llama (0.00429)` 上全面领先；
+   - **双前向均衡版 `PACT-Dual (p_zs + p_adapt)`**：仅保留原始与适配 PRM 等权平均（删去 `p_stat`），在 `Hard-201` 取得最低 `AURC=0.05253`（`69.1k tok`），零调参迁移至 `frozen200` 取得 `Acc=0.9522, AvgTok=41,166.1, AURC=0.00528`（比强同质 `Q38_K4_SC` 仅 `-0.04pp` 且省 `-31.1%` Token）。
+   - *注：`Tri-View`（含 `p_stat`）在 `frozen200` `Risk@80% (0.00494)` 仍有联合收益，但 7 组对 `p_adapt` `AURC` 均未达 $p<0.05$ 显著差，故退居完整对比线而非全局默认。*
+3. **截断处理与保序后校准（辅助实现）**：`TPCS` 过滤无答案截断轨迹并用 `1/K`（或 `K_valid`）支持度输出风险评分；开发集拟合的全局/分层单调保序 Platt 校准在不改或微改排序的前提下将 `frozen200` 题级 `ECE` 降至 `0.03063–0.03485`。
 
-### 第二幕：三项精炼核心贡献
-1. **实证发现**：揭示黑盒异构测试时扩展中的 **Diversity–Reliability Gap**，量化同家族共错放大、异构投票稀释以及不同验证信号在不同难度/正确率分布下的收益反转规律。
-2. **验证与风险聚合**：提出低成本结果适配（`Outcome-Adapted PRM Head` $p_{\mathrm{adapt}}$，LoRA `0.7458%` 参数 / 约 `\$0.17` 训练成本）与三视图组合（`Tri-View Hybrid Verifier`），配套 **截断惩罚共识支持度（`TPCS`）** 与 **单调保序后校准**——在不改变风险排序（`AURC / E-AURC / Risk@Cov` 严格不变）的前提下将题级校准误差 `ECE` 压缩 `4×–5.5×`。
-3. **严格前缀因果计算分配与前沿对标**：提出 `Prefix-Causal Tiered Router`（$K \in \{2 \to 4 \to 8\}$），在不拆解推理链、无前视泄漏的前提下改善准确率、等覆盖率选择性风险与成本权衡，并在同口径下完成对 2025–2026 五项代表性工作的差异化实证对照。
+### 第三幕：三项核心贡献（精炼终版）
+1. **问题与机制发现**：揭示并量化多模型自适应扩展（`ESC`/`ASC`/`ModelSwitch`）中的 **False-Consensus Early Stopping (`FC-ESR`)** 失效机理，以及“单轨迹校准改善 ≠ 下游路由效用提升”的验证器失配现象。
+2. **轻量适配与 `2×2` 解耦实证**：通过 `1-epoch` 低成本结果适配与严格的 `2×2` 因子消融，分离验证器在「选答」与「早停门控」上的独立与交互贡献，并给出由开发集锁定的极简 `PACT-Lite` 方案（`1-Pass p_adapt` 与 `Dual`）。
+3. **等风险最小成本前沿与同硬件对标**：以 **Cost-at-Matched-Risk** 为主准则，证明 `PACT` 在严苛风险约束下相比 `ModelSwitch`、`ESC`、`ASC`、`CISC`、固定池验证器与同硬件实跑的 `ReasonFlux-PRM-1.5B/7B` 均实现了更优的风险-成本权衡（并将 `p_adapt` 反向赋能给 `ModelSwitch` 形成协同增益）。
 
 ---
 
-## 3. 审稿级关键升级证据（WP-2 至 WP-5 全量实测汇总）
+## 3. 核心主张与精确降调边界表（Claim–Evidence & Scope）
 
-### 3.1 WP-2：真·截断机制四路正交消融（取消 `CARE` 独立创新主张）
-由于缓存池中所有 `is_length_truncated=True` 轨迹均无提取答案（`extracted_answer=None`），`A0 (no_filter_no_penalty)` 与 `A1 (filter_only_kvalid)` 在缓存数据上表现一致；对比 **`A1 (denom=K_valid)`**、**`A2 (unweighted, denom=K)`** 与 **`A3 (Full TPCS, denom=K)`** 清晰剥离了“验证器加权”与“$1/K$ 截断惩罚”各自的作用：
-- **验证器加权的显著增益（`A3` vs `A2`）**：
-  - `Hard-201`：`AURC 0.07291 -> 0.05425 (-0.01866)`, `E-AURC 0.05834 -> 0.04354`, `Risk@80% 0.07861 -> 0.06789 (p=0.0395)`, `Acc 83.65% -> 85.96% (+2.31pp)`；
-  - `frozen200`：`AURC 0.01615 -> 0.00522 (p < 0.001)`, `Risk@80% 0.01439 -> 0.00494 (p=0.0115)`；
-  - `DS×GLM frozen200`（高截断 10.9%）：`AURC 0.01044 -> 0.00589 (p=0.0335)`。
-- **$1/K$ 分母惩罚（`A3` vs `A1`）的权衡边界**：
-  - 在偏易/高分歧 `DS×GLM` 与 `GPQA` 上，全池分母 $1/K$ 将 `Risk@80%` 从 `0.01094` 降至 `0.00600`（`DS×GLM`）及 `AURC` 从 `0.02949` 降至 `0.02792`（`GPQA`）；但在少量含截断高正确池（`frozen200 N_trunc=11`）中，分母惩罚会将少量最终仍答对的含截断题推低至排序尾部，使 `A1` 全局 `AURC` 略低（`0.00465 vs 0.00522, p=0.0105`），揭示了过度惩罚部分截断正确池的真实风险权衡。
-
-### 3.2 WP-3：7 组配置验证器适用域与选型结论
-明确区分 **4 个独立测试分布**（`Hard-201`, `frozen200`, `fresh2025`, `GPQA-Diamond`）与 **3 个受控扩展切片**（`BeyondAIME-100`, `DS×GLM`, `Llama_frozen200`）：
-- **无单一验证器在所有分布上绝对支配**：
-  - **高难竞争 / 高分歧 / 领域偏移场景**（`Hard-201`）：`Tri-View`（`Acc=0.8596, AURC=0.05425, AvgTok=71,430`）与 `Dual (p_zs + p_adapt)`（`Acc=0.8578, AURC=0.05253, AvgTok=69,123`）在准确率、风险与 Token 上形成比单用 `p_adapt`（`Acc=0.8549, AURC=0.06183, AvgTok=79,194`）更优的联合帕累托权衡；
-  - **干净 / 时序外推 / 非对称弱模型 / 跨架构底座场景**（`fresh2025`, `DS×GLM`, `Llama_frozen200`）：`p_adapt` 及单前向 `OnePass_S2B_Tri` 凭借更高的单轨迹判别力与更低校准误差取得更优 `AURC`（`0.00036–0.00039`, `0.00480`, `0.00429`）与更低 GPU 推理开销（`0.37s/题` vs `0.63s/题`）。
-
-### 3.3 WP-4：等覆盖率选择性风险与单调保序后校准
-1. **等覆盖率风险对比（`Risk@80%` / `Risk@90%` / `E-AURC`，取代裸 `CW(conf>=0.70)` 主张）**：
-   - `Hard-201`：`PACT_TriView_TPCS` 取得 `E-AURC=0.04354, Risk@80%=0.06789, Risk@90%=0.09481`，显著击败 `Adap_Ungated_SC`（`E-AURC 0.07416, p=0.0085`; `Risk@80% 0.08447, p=0.0045`）与 `ESC_W2_Hetero`（`E-AURC 0.07426, p=0.0085`; `Risk@80% 0.08427, p=0.0065`）；`PACT_p_adapt_TPCS` 将 `Risk@80%` 进一步压至 `0.05907`。
-   - `frozen200`：`PACT_TriView_TPCS` 取得 `E-AURC=0.00337, Risk@80%=0.00494`（vs `Homo_Q38_K4_SC` `0.00586 / 0.00538`；显著优于 `Adap_Ungated_SC` 与 `ESC_W2_Hetero` 的 `0.01437–0.01441 / 0.01436`，`p < 0.001` / `p=0.0115`）。
-2. **单调保序后校准（严守零目标集调参：在 `Hard-201` 拟合，零调参迁移至 `frozen200`）**：
-   - `PACT_TriView_TPCS` 在 `frozen200` 上：**`AURC=0.00522`、`E-AURC=0.00337`、`Risk@80%=0.00494` 严格保持 100% 不变**，而题级 `ECE` 从 `0.15690` 降至 **`0.03859`（Platt） / `0.02867`（Isotonic）**，Brier 从 `0.06000` 降至 `0.03551 / 0.03367`；
-   - `PACT_p_adapt_TPCS` 在 `frozen200` 上：**`AURC=0.00610`、`E-AURC=0.00455`、`Risk@80%=0.01081` 严格不变**，题级 `ECE` 从 `0.06511` 降至 **`0.03063`（Platt） / `0.03109`（Isotonic）**（全面持平或优于 `Homo_Q38_K4_SC` 的 `0.03255`）。
-
-### 3.4 WP-5：五篇 2025–2026 强相关前沿工作零成本忠实对照
-| 前沿工作 | 同口径忠实对照结论（实测数据） | PACT 的差异化定位与价值 |
+| 主张维度 | 核心实测证据（`100` 排列 × `2000` 簇 Bootstrap） | 诚实边界与精确降调表述 |
 | :--- | :--- | :--- |
-| **CISC** (ACL 2025 Findings) | 补齐原生 `SOFTMAX(T)` 协议：`DS-1017` `AURC=0.04056`（vs `Tri_View 0.01115`）；`frozen200` 上 `CISC_Hetero_K4 (T=0.5)` `AURC=0.01542, Risk@80%=0.01342`、`CISC_Hetero_K8 (T=0.5)` `AURC=0.00756`（`83.5k tok`）vs **`PACT_TriView` `AURC=0.00522, Risk@80%=0.00494`（`41.6k tok`）** | 原生自我口头置信度在黑盒强推理长链下排序力不足；`PACT` 以一半 Token 实现更低 `AURC` 与 `Risk@80%` |
-| **LLMs as a Jury** (2026) | 利用 `frozen200` 3 家族缓存（`DS×Q38×GLM`）：强三家族 `Jury_3Fam_K6/K12` 达 `Acc=0.9509/0.9537, AURC=0.00320/0.00269`（耗 `54.8k/109.7k tok`）；但在**非对称含弱池 `DS×GLM` 上 `Jury_K8` 跌至 `Acc=0.9250`（`50.0k tok`）**，而 **`PACT_DS_GLM` 达 `Acc=0.9340` 且省 `-35.7%` Token（`32.1k`）** | 清晰界定验证器不可替代边界：当模型池存在弱家族（`GLM`）或需要高难 `Tier 3` 仲裁及低预算早停时，无验证器 Jury 无法替代验证器门控 |
-| **Target-Local Verifier Choice** (EMNLP 2026 Findings) | 在 `Hard-201` 固定池 `Fixed_Hetero_K4` 上，即使假设每题选到最理想验证器的 **`OraclePerProblem` 上界**也仅达 `Acc=0.8533, AURC=0.05813, E-AURC=0.04639`；而 **`PACT` 联合生成-验证路由**达到 **`Acc=0.8596, AURC=0.05425, E-AURC=0.04354`**（且比 `Fixed_K8` 省 `-48.0%` Token） | 证明**联合生成预算分配（Allocation）** 提供了纯验证器选择无法触及的准确率与风险上限 |
-| **Agreement Is Not Truth** (EMNLP 2026) | `Hard-201 → frozen200` 跨集 Split-Conformal（`δ=0.10`）：在严苛目标风险 `α=0.05` 下，`Homo_Q38_K4_SC` 与 `Adap_Ungated_SC` 均因标定不过而**完全拒答（Coverage `0.0000`）**，而 **`PACT_p_adapt` 与 `PACT_TriView` 分别实现 `91.54%`（实测风险 `0.01354`）与 `87.78%`（`0.01065`）有效覆盖** | 有限样本风险控制（LTT/Conformal）依赖高分离度排序分；`PACT` 在低风险约束下大幅释放有效覆盖率 |
-| **ReasonFlux-PRM** (NeurIPS 2025) | 仅训 `0.7458%` LoRA 参数（`53.2M / 7.14B`, `1750.51s` BF16 约 `\$0.17` 一次性成本）；7B PRM 推理 `103.5–140.6 ms/trace`（`OnePass` 变体 `0.37s/题`），并在 `Llama3.1-8B-PRM` 跨架构复现（`0.5196%` 参数、`1191.26s`、`frozen200 AURC=0.00429`） | 证明极低成本结果适配 + 轻量结构校准即可为黑盒长链推理提供可迁移的高性价比验证信号 |
+| **对抗 `ModelSwitch` (AAAI 2026) & `ESC`/`ASC`** | `Hard-201`: `PACT_Dual` 相比 `ModelSwitch_Q38toDS_k2_g1.0` 提 Acc `+2.09pp (p=0.0135)`、降 `AURC -0.04975 (p<0.001)`、降 `Risk@80% -2.57pp (p<0.001)`；`PACT_p_adapt` 将 `FC-ESR` 压至 `3.65%`（vs `ModelSwitch 8.08–10.14%`）；在 `Risk@80% ≤ 0.065` 下**仅 `PACT_p_adapt` 可行**。<br>`frozen200`: 在 `Risk@80% ≤ 0.005`（Acc ≥ 0.94）下仅 `PACT_TriView`（`41.1k tok`）与高成本固定/3-fam 池可行；把 `p_adapt` 接入 `ModelSwitch` 可在 `33.8k tok` 实现 `Risk@80%=0.00950` | 在 `frozen200` 较宽松风险（`Risk@80% ≤ 0.015`）下，无验证器 `ASC_p0.85` (`36.2k tok`) 与 `ESC_W2` (`40.0k tok`) Token 更省，但 `Risk@80%` 停留在 `0.01436`（高于 `PACT` `0.00494–0.01081`） |
+| **同硬件实跑 `ReasonFlux-PRM-1.5B & 7B`** | `RTX 4080 SUPER (BF16, max_len=4096)`：`RF-1.5B` 延迟 `26.79 / 43.43 ms`、`RF-7B` `101.88 / 177.60 ms`、`Qwen-7B` `69.46 ms`（64 轨同口径对标 `RF-7B 68.19 ms`）；`PACT_Dual` 在 `frozen200` 显著击败 `RF_7B_last`（`AURC 0.00528 vs 0.00981, p=0.0235`）且比 `RF_1.5B` 省 `-7,265 tok` 兼压低 `Risk@80%`（`0.00931 vs 0.01581, p=0.0465`）；在 `Hard-201` 上相比 `RF_7B_last` 显著压低 `Risk@80%`（`p=0.0125–0.0225`） | `RF_1.5B` 在 `Hard-201` 上凭借保守高扩采（`AvgK=3.77, 77.9k tok`）点估计准确率达 `0.8629`，但 `AURC (0.06893)` 与单轨 `ECE (0.19438)` 均劣于 `PACT_Dual (0.05253 / 0.05480)` |
+| **`2×2` 解耦消融（选答 × 门控）** | `Hard-201`: 门控（`D` vs `B`）在三种验证信号下均显著降 `AURC`（`p<0.001–0.0015`）且 `p_adapt` 下将 `FC-ESR` 从 `8.31%` 腰斩至 `3.65%`；选答（`D` vs `C`）贡献准确率核心增益（`+1.80pp ~ +2.31pp`） | `frozen200`: 选答（`B`）贡献绝大部分 `AURC` 降幅，`D` vs `B` 仅在 `p_adapt` 下微降 `AURC (-0.00008, p=0.0235)`，说明早停门控在高难分歧分布上价值最大 |
+| **修复后逐排列独立题组 LTT 风险控制** | `frozen200`（单排列 `N_cal=100` 独立题组，`α=0.10`）：`PACT_TriView_TPCS` 实现 `80.59%` 有效覆盖（实测均值风险 `0.00663`, P90 `0.01205`, 达标率 `100%`） | 受 `N_cal=100` 二项上界（$1-0.1^{1/100}\approx 2.28\%$）限制，$\alpha \le 0.05$ 理论上不可认证；`Hard-201 → frozen200` 明确界定为探索性跨分布迁移 |
+| **与 `Jury`、`Target-Local` 及 `TPCS` 分母的关系** | 2-家族非对称 `DS×GLM` 上 `PACT`（`0.9340, 32.1k tok`）击败 `Jury_2Fam_K8`（`0.9250, 50.0k`）；`Hard-201` 上 `PACT`（`85.96%`）优于固定 `K4 + Oracle`（`85.33%`） | **精确降调**：`frozen200` 上 `3-家族 Jury K6`（`95.09%, 54.8k, AURC 0.00320`）与 `Fixed Hetero K4 + Tri`（`41.6k, E-AURC 0.00175`）构成边界反例；`TPCS 1/K` 分母在 3/4 数据集 `AURC` 略劣于 $K_{\mathrm{valid}}$，仅作为截断实现权衡选项 |

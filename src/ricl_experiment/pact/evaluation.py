@@ -238,3 +238,60 @@ def paired_cluster_bootstrap_selective(
         key = f"risk_at_{int(round(c * 100))}"
         base[key] = _summarize_bootstrap_diff(float(np.mean(obs_rc_diffs[c])), rc_boots[c], n_boot)
     return base
+
+
+def compute_false_consensus_early_stop_metrics(
+    items: list[TrustworthyItem],
+    early_stopped_flags: list[bool],
+) -> dict[str, float]:
+    """Quantify early-stop rate, error rate among early stops, and overall False-Consensus Early-Stop Rate (FC-ESR)."""
+    n = len(items)
+    if n == 0 or len(early_stopped_flags) != n:
+        return {"early_stop_rate": 0.0, "early_stop_error_rate": 0.0, "fc_esr": 0.0}
+    n_es = sum(1 for f in early_stopped_flags if f)
+    n_fc = sum(
+        1
+        for it, f in zip(items, early_stopped_flags)
+        if f and not (it.has_answer and it.correct)
+    )
+    return {
+        "early_stop_rate": round(n_es / n, 4),
+        "early_stop_error_rate": round((n_fc / n_es) if n_es > 0 else 0.0, 4),
+        "fc_esr": round(n_fc / n, 5),
+    }
+
+
+def compute_cost_at_matched_risk(
+    strategy_rows: list[dict[str, Any]],
+    *,
+    coverage_key: str = "0.80",
+    risk_targets: tuple[float, ...] = (0.005, 0.01, 0.02, 0.05, 0.065, 0.08),
+    min_acc: float | None = None,
+) -> dict[str, dict[str, Any]]:
+    """Find minimum expected token cost per strategy family achieving Risk@Coverage <= alpha (and optional Acc floor)."""
+    families = sorted({str(r["family"]) for r in strategy_rows})
+    table: dict[str, dict[str, Any]] = {}
+    for alpha in risk_targets:
+        a_key = f"{alpha:.3f}"
+        table[a_key] = {}
+        for fam in families:
+            cands = [
+                r
+                for r in strategy_rows
+                if str(r["family"]) == fam
+                and float(r["risk_at_coverage"][coverage_key]) <= alpha + 1e-12
+                and (min_acc is None or float(r["acc"]) >= min_acc - 1e-12)
+            ]
+            if not cands:
+                table[a_key][fam] = {"feasible": False, "min_avg_tok": None, "config": None}
+            else:
+                best = min(cands, key=lambda r: (float(r["avg_tok"]), float(r["risk_at_coverage"][coverage_key])))
+                table[a_key][fam] = {
+                    "feasible": True,
+                    "min_avg_tok": round(float(best["avg_tok"]), 1),
+                    "acc": round(float(best["acc"]), 4),
+                    "risk": round(float(best["risk_at_coverage"][coverage_key]), 5),
+                    "eaurc": round(float(best["eaurc"]), 5),
+                    "config": str(best["config"]),
+                }
+    return table

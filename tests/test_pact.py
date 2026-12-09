@@ -18,24 +18,33 @@ from ricl_experiment.pact import (
     STEP_FEATURE_NAMES,
     STEP_FEATURE_NAMES_NO_LENGTH,
     PactRoutingConfig,
+    TierConditionedPlattCalibrator,
     TriViewHybridVerifier,
     TriViewVerifierConfig,
     apply_isotonic_calibrator,
     apply_platt_calibrator,
+    apply_tier_conditioned_platt,
+    compute_cost_at_matched_risk,
     compute_eaurc,
     compute_ece_and_brier,
+    compute_false_consensus_early_stop_metrics,
     compute_optimal_aurc,
     compute_risk_at_coverage,
     compute_tie_averaged_aurc,
     compute_tpcs_support,
+    evaluate_exploratory_cross_dist_transfer,
     evaluate_faithful_cisc,
     evaluate_llm_jury,
+    evaluate_modelswitch,
+    evaluate_per_draw_split_conformal_risk_control,
     evaluate_split_conformal_risk_control,
     evaluate_target_local_verifier_choice,
     extract_step_features_no_length,
     fit_isotonic_calibrator,
     fit_platt_calibrator,
+    fit_tier_conditioned_platt,
     paired_cluster_bootstrap_selective,
+    route_2x2_ablation,
     route_prefix_causal,
 )
 from ricl_experiment.wodag_v2 import RoutingConfig, route_hetero_problem
@@ -284,3 +293,85 @@ def test_wp5_baselines_smoke() -> None:
     test = [TrustworthyItem(f"t{i}", f"gt{i}", "m", True, i < 18, 0.9 if i < 17 else 0.2, 100) for i in range(20)]
     sc_rows = evaluate_split_conformal_risk_control(dev, test, target_risks=(0.10, 0.20), delta=0.10)
     assert len(sc_rows) == 2
+
+
+def test_wp6_per_draw_ltt_prevents_pseudoreplication() -> None:
+    """Per-draw LTT must calibrate strictly on N_cal_groups per draw, never pooling correlated draws."""
+    n_probs = 40
+    n_draws = 5
+    pooled = [
+        TrustworthyItem(f"p{i}", f"g{i}", "m", True, i < 38, 0.95 if i < 36 else 0.2, 100)
+        for _ in range(n_draws)
+        for i in range(n_probs)
+    ]
+    rows = evaluate_per_draw_split_conformal_risk_control(
+        pooled, n_problems=n_probs, n_draws=n_draws, target_risks=(0.10, 0.15), delta=0.10
+    )
+    assert len(rows) == 2
+    assert rows[0]["n_cal_groups"] == 20
+    assert rows[0]["n_eval_groups"] == 20
+    assert rows[0]["n_draws"] == n_draws
+
+    exp_rows = evaluate_exploratory_cross_dist_transfer(
+        pooled, pooled, n_dev=n_probs, n_test=n_probs, n_draws=n_draws, target_risks=(0.10,), delta=0.10
+    )
+    assert exp_rows[0]["n_cal_groups"] == n_probs
+
+
+def test_wp7_modelswitch_and_cost_at_matched_risk() -> None:
+    """ModelSwitch early-exits on high primary consistency and switches otherwise; cost-at-risk picks min cost."""
+    # M1 agrees on wrong answer "10" (false consensus), M2 has right answer "42"
+    m1_fc = [_make_trace("p1", 0, "10", False, tok=100, cohort="M1"), _make_trace("p1", 1, "10", False, tok=100, cohort="M1")]
+    m2_ok = [_make_trace("p1", i, "42", True, tok=150, cohort="M2") for i in range(4)]
+
+    ms_es = evaluate_modelswitch(m1_fc, m2_ok, consistency_threshold=0.75, k_first=2, k_second=4, order="a_then_b")
+    assert ms_es["early_stopped"] and ms_es["false_consensus_early_stop"] and ms_es["k_used"] == 2
+
+    # When M1 disagrees (consistency=0.5 < 0.75), ModelSwitch switches to M2
+    m1_split = [_make_trace("p2", 0, "10", False, tok=100, cohort="M1"), _make_trace("p2", 1, "20", False, tok=100, cohort="M1")]
+    ms_sw = evaluate_modelswitch(m1_split, m2_ok, consistency_threshold=0.75, k_first=2, k_second=4, order="a_then_b")
+    assert (not ms_sw["early_stopped"]) and ms_sw["correct"] and ms_sw["k_used"] == 6
+
+    fc_m = compute_false_consensus_early_stop_metrics(
+        [
+            TrustworthyItem("p1", "g1", "ms", ms_es["has_answer"], ms_es["correct"], ms_es["confidence"], ms_es["total_tokens"]),
+            TrustworthyItem("p2", "g2", "ms", ms_sw["has_answer"], ms_sw["correct"], ms_sw["confidence"], ms_sw["total_tokens"]),
+        ],
+        [ms_es["early_stopped"], ms_sw["early_stopped"]],
+    )
+    assert fc_m["early_stop_rate"] == pytest.approx(0.5)
+    assert fc_m["fc_esr"] == pytest.approx(0.5)
+
+    cost_tbl = compute_cost_at_matched_risk(
+        [
+            {"family": "ModelSwitch", "config": "g=1.0", "avg_tok": 50000, "acc": 0.94, "eaurc": 0.012, "risk_at_coverage": {"0.80": 0.015}},
+            {"family": "PACT", "config": "t=0.5", "avg_tok": 41000, "acc": 0.95, "eaurc": 0.004, "risk_at_coverage": {"0.80": 0.005}},
+        ],
+        coverage_key="0.80",
+        risk_targets=(0.01, 0.02),
+    )
+    assert not cost_tbl["0.010"]["ModelSwitch"]["feasible"]
+    assert cost_tbl["0.010"]["PACT"]["feasible"] and cost_tbl["0.010"]["PACT"]["min_avg_tok"] == 41000.0
+
+
+def test_wp8_2x2_ablation_and_tier_conditioned_platt() -> None:
+    """2x2 ablation separates gating vs weighted selection; TierConditionedPlatt aligns per-tier probabilities."""
+    # Tier 1 agrees on wrong "10" with low verifier score 0.15; remaining traces have right "42" with score 0.90
+    fam_a = [_make_trace("p1", 0, "10", False, tok=100, cohort="A")] + [_make_trace("p1", i, "42", True, tok=100, cohort="A") for i in range(1, 4)]
+    fam_b = [_make_trace("p1", 0, "10", False, tok=100, cohort="B")] + [_make_trace("p1", i, "42", True, tok=100, cohort="B") for i in range(1, 4)]
+    sfn = lambda t: 0.90 if t["correct"] else 0.15
+
+    r_a = route_2x2_ablation(fam_a, fam_b, sfn, use_verifier_gate=False, use_verifier_vote=False)
+    r_c = route_2x2_ablation(fam_a, fam_b, sfn, use_verifier_gate=True, use_verifier_vote=False)
+    r_d = route_2x2_ablation(fam_a, fam_b, sfn, use_verifier_gate=True, use_verifier_vote=True)
+    assert r_a.exit_tier == 1 and not r_a.correct
+    assert r_c.exit_tier == 3 and r_c.correct
+    assert r_d.exit_tier == 3 and r_d.correct and r_d.confidence > 0.5
+
+    scores = [0.2, 0.4, 0.8, 0.9] * 10
+    labels = [0, 0, 1, 1] * 10
+    tiers = [1, 3, 1, 3] * 10
+    tc = fit_tier_conditioned_platt(scores, labels, tiers, min_samples_per_tier=5)
+    assert isinstance(tc, TierConditionedPlattCalibrator)
+    preds = apply_tier_conditioned_platt(scores, tiers, tc)
+    assert len(preds) == len(scores) and all(0.0 < p < 1.0 for p in preds)

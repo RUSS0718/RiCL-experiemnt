@@ -41,6 +41,85 @@ def _is_valid_trace(trace: dict[str, Any], canon: str | None, *, allow_truncated
     return (not trace.get("is_length_truncated")) and (canon is not None) and (not trace.get("skip_prm"))
 
 
+def _select_tiered_traces(
+    a_pool: list[dict[str, Any]],
+    b_pool: list[dict[str, Any]],
+    score_fn: Callable[[dict[str, Any]], float],
+    cfg: PactRoutingConfig,
+    *,
+    use_verifier_gate: bool = True,
+) -> tuple[list[dict[str, Any]], int]:
+    """Select prefix-causal trace subset and exit tier under optional verifier gating."""
+    if cfg.mode == "always_k8":
+        return a_pool + b_pool, 3
+
+    pair = [a_pool[0], b_pool[0]]
+    c0, c1 = ensure_canonical_answers(pair)
+    both_ok = _is_valid_trace(pair[0], c0) and _is_valid_trace(pair[1], c1)
+    agree_t1 = both_ok and (c0 == c1)
+    gate_t1 = True if not use_verifier_gate else (both_ok and min(score_fn(pair[0]), score_fn(pair[1])) >= cfg.tier1_tau)
+
+    if agree_t1 and gate_t1:
+        return pair, 1
+    if cfg.mode == "2to8":
+        return a_pool + b_pool, 3
+    if cfg.mode == "2to4to8":
+        k4_pool = a_pool[:2] + b_pool[:2]
+        k4_canons = ensure_canonical_answers(k4_pool)
+        valid_canons = [can for t, can in zip(k4_pool, k4_canons) if _is_valid_trace(t, can)]
+        counts = collections.Counter(valid_canons)
+        top_ans, top_cnt = counts.most_common(1)[0] if counts else (None, 0)
+        if not use_verifier_gate:
+            gate_t2 = top_ans is not None and top_cnt >= cfg.tier2_min_votes
+        elif top_ans is not None and top_cnt >= cfg.tier2_min_votes:
+            win_scores = [
+                score_fn(t)
+                for t, can in zip(k4_pool, k4_canons)
+                if _is_valid_trace(t, can) and can == top_ans
+            ]
+            gate_t2 = (sum(win_scores) / max(1, len(win_scores))) >= cfg.tier2_tau
+        else:
+            gate_t2 = False
+
+        if top_cnt >= cfg.tier2_min_votes and gate_t2:
+            return k4_pool, 2
+        return a_pool + b_pool, 3
+
+    raise ValueError(f"Unsupported routing mode: {cfg.mode}")
+
+
+def _finalize_routing_result(
+    selected_traces: list[dict[str, Any]],
+    exit_tier: int,
+    score_fn: Callable[[dict[str, Any]], float],
+    *,
+    use_verifier_vote: bool,
+    support_variant: str,
+) -> PactResult:
+    """Aggregate selected traces into a PactResult."""
+    if use_verifier_vote:
+        weights = [0.0 if t.get("skip_prm") else float(score_fn(t)) for t in selected_traces]
+        var = support_variant
+    else:
+        weights = [1.0] * len(selected_traces)
+        var = "filter_only_kvalid" if support_variant == "filter_only_kvalid" else "filter_unweighted_k"
+
+    tpcs_res, conf = compute_tpcs_support(selected_traces, weights, variant=var)
+    tot_tok = sum(int(t["total_tokens"]) for t in selected_traces)
+    ref = selected_traces[0]
+    return PactResult(
+        problem_id=str(ref["problem_id"]),
+        question_group_id=str(ref["question_group_id"]),
+        selected_answer=tpcs_res["majority_answer"],
+        has_answer=tpcs_res["majority_answer"] is not None,
+        correct=bool(tpcs_res["majority_correct"]),
+        confidence=float(conf),
+        exit_tier=exit_tier,
+        k_used=len(selected_traces),
+        total_tokens=tot_tok,
+    )
+
+
 def route_prefix_causal(
     family_a_traces: list[dict[str, Any]],
     family_b_traces: list[dict[str, Any]],
@@ -59,63 +138,44 @@ def route_prefix_causal(
     if not a_pool or not b_pool:
         raise ValueError("Both heterogeneous model families must provide at least 1 trace.")
 
-    if cfg.mode == "always_k8":
-        selected_traces = a_pool + b_pool
-        exit_tier = 3
-    else:
-        pair = [a_pool[0], b_pool[0]]
-        c0, c1 = ensure_canonical_answers(pair)
-        both_ok = _is_valid_trace(pair[0], c0) and _is_valid_trace(pair[1], c1)
-        agree_t1 = both_ok and (c0 == c1)
-        min_score_t1 = min(score_fn(pair[0]), score_fn(pair[1])) if both_ok else 0.0
-
-        if agree_t1 and min_score_t1 >= cfg.tier1_tau:
-            selected_traces = pair
-            exit_tier = 1
-        elif cfg.mode == "2to8":
-            selected_traces = a_pool + b_pool
-            exit_tier = 3
-        elif cfg.mode == "2to4to8":
-            k4_pool = a_pool[:2] + b_pool[:2]
-            k4_canons = ensure_canonical_answers(k4_pool)
-            valid_canons = [can for t, can in zip(k4_pool, k4_canons) if _is_valid_trace(t, can)]
-            counts = collections.Counter(valid_canons)
-            top_ans, top_cnt = counts.most_common(1)[0] if counts else (None, 0)
-            if top_ans is not None and top_cnt >= cfg.tier2_min_votes:
-                win_scores = [
-                    score_fn(t)
-                    for t, can in zip(k4_pool, k4_canons)
-                    if _is_valid_trace(t, can) and can == top_ans
-                ]
-                mean_win = sum(win_scores) / max(1, len(win_scores))
-            else:
-                mean_win = 0.0
-
-            if top_cnt >= cfg.tier2_min_votes and mean_win >= cfg.tier2_tau:
-                selected_traces = k4_pool
-                exit_tier = 2
-            else:
-                selected_traces = a_pool + b_pool
-                exit_tier = 3
-        else:
-            raise ValueError(f"Unsupported routing mode: {cfg.mode}")
-
-    weights = [0.0 if t.get("skip_prm") else float(score_fn(t)) for t in selected_traces]
-    tpcs_res, conf = compute_tpcs_support(
-        selected_traces,
-        weights,
-        variant=cfg.support_variant,
+    selected_traces, exit_tier = _select_tiered_traces(a_pool, b_pool, score_fn, cfg, use_verifier_gate=True)
+    return _finalize_routing_result(
+        selected_traces, exit_tier, score_fn, use_verifier_vote=True, support_variant=cfg.support_variant
     )
-    tot_tok = sum(int(t["total_tokens"]) for t in selected_traces)
-    ref = selected_traces[0]
-    return PactResult(
-        problem_id=str(ref["problem_id"]),
-        question_group_id=str(ref["question_group_id"]),
-        selected_answer=tpcs_res["majority_answer"],
-        has_answer=tpcs_res["majority_answer"] is not None,
-        correct=bool(tpcs_res["majority_correct"]),
-        confidence=float(conf),
-        exit_tier=exit_tier,
-        k_used=len(selected_traces),
-        total_tokens=tot_tok,
+
+
+def route_2x2_ablation(
+    family_a_traces: list[dict[str, Any]],
+    family_b_traces: list[dict[str, Any]],
+    score_fn: Callable[[dict[str, Any]], float],
+    *,
+    use_verifier_gate: bool,
+    use_verifier_vote: bool,
+    tier1_tau: float = 0.50,
+    tier2_tau: float = 0.50,
+    tier2_min_votes: int = 3,
+    support_variant: str = "full_tpcs",
+) -> PactResult:
+    """Controlled 2x2 factorial ablation isolating verifier answer-selection vs verifier early-stop gating."""
+    cfg = PactRoutingConfig(
+        mode="2to4to8",
+        tier1_tau=tier1_tau,
+        tier2_tau=tier2_tau,
+        tier2_min_votes=tier2_min_votes,
+        support_variant=support_variant,
+    )
+    a_pool = list(family_a_traces[:4])
+    b_pool = list(family_b_traces[:4])
+    if not a_pool or not b_pool:
+        raise ValueError("Both heterogeneous model families must provide at least 1 trace.")
+
+    selected_traces, exit_tier = _select_tiered_traces(
+        a_pool, b_pool, score_fn, cfg, use_verifier_gate=use_verifier_gate
+    )
+    return _finalize_routing_result(
+        selected_traces,
+        exit_tier,
+        score_fn,
+        use_verifier_vote=use_verifier_vote,
+        support_variant=support_variant,
     )

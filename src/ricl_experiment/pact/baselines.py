@@ -244,3 +244,173 @@ def evaluate_split_conformal_risk_control(
             }
         )
     return rows
+
+
+def evaluate_per_draw_split_conformal_risk_control(
+    items: list[TrustworthyItem],
+    *,
+    n_problems: int,
+    n_draws: int,
+    target_risks: tuple[float, ...] = (0.05, 0.08, 0.10, 0.15),
+    delta: float = 0.10,
+    cal_frac: float = 0.5,
+    max_grid_points: int = 40,
+) -> list[dict[str, Any]]:
+    """Run leak-free per-draw independent question-group LTT risk control (fixes WP-6 pseudoreplication)."""
+    import hashlib
+
+    if len(items) != n_problems * n_draws:
+        raise ValueError(f"Expected {n_problems * n_draws} items, got {len(items)}")
+
+    rows: list[dict[str, Any]] = []
+    for alpha in target_risks:
+        covs: list[float] = []
+        risks: list[float] = []
+        ctrl_flags: list[bool] = []
+        thrs: list[float] = []
+        n_cal_groups_list: list[int] = []
+        n_eval_groups_list: list[int] = []
+
+        for d_i in range(n_draws):
+            draw = items[d_i * n_problems : (d_i + 1) * n_problems]
+            groups: dict[str, list[TrustworthyItem]] = collections.defaultdict(list)
+            for it in draw:
+                groups[it.question_group_id].append(it)
+            ordered_g = sorted(groups.keys(), key=lambda g: hashlib.sha256(g.encode("utf-8")).hexdigest())
+            n_cal = max(1, min(len(ordered_g) - 1, int(round(len(ordered_g) * cal_frac))))
+            cal_its = [it for g in ordered_g[:n_cal] for it in groups[g]]
+            eval_its = [it for g in ordered_g[n_cal:] for it in groups[g]]
+
+            cal = calibrate_ltt_threshold(cal_its, alpha, delta=delta, max_grid_points=max_grid_points)
+            thr = float(cal["threshold"])
+            ev = compute_selective_metrics(eval_its, threshold=thr)
+            covs.append(float(ev["coverage"]))
+            risks.append(float(ev["selective_risk"]))
+            ctrl_flags.append(float(ev["selective_risk"]) <= alpha)
+            thrs.append(thr)
+            n_cal_groups_list.append(n_cal)
+            n_eval_groups_list.append(len(ordered_g) - n_cal)
+
+        rows.append(
+            {
+                "target_risk": float(alpha),
+                "delta": float(delta),
+                "n_draws": int(n_draws),
+                "n_cal_groups": int(n_cal_groups_list[0]),
+                "n_eval_groups": int(n_eval_groups_list[0]),
+                "mean_threshold": round(float(np.mean(thrs)), 4),
+                "mean_coverage": round(float(np.mean(covs)), 4),
+                "p10_coverage": round(float(np.percentile(covs, 10)), 4),
+                "mean_test_risk": round(float(np.mean(risks)), 5),
+                "p90_test_risk": round(float(np.percentile(risks, 90)), 5),
+                "empirical_control_rate": round(float(np.mean(ctrl_flags)), 4),
+            }
+        )
+    return rows
+
+
+def evaluate_exploratory_cross_dist_transfer(
+    dev_items: list[TrustworthyItem],
+    test_items: list[TrustworthyItem],
+    *,
+    n_dev: int,
+    n_test: int,
+    n_draws: int,
+    target_risks: tuple[float, ...] = (0.05, 0.08, 0.10),
+    delta: float = 0.10,
+    max_grid_points: int = 40,
+) -> list[dict[str, Any]]:
+    """Per-draw exploratory threshold transfer from dev distribution to test distribution (no formal ID guarantee)."""
+    if len(dev_items) != n_dev * n_draws or len(test_items) != n_test * n_draws:
+        raise ValueError("Item length mismatch for per-draw exploratory transfer.")
+
+    rows: list[dict[str, Any]] = []
+    for alpha in target_risks:
+        covs: list[float] = []
+        risks: list[float] = []
+        ctrl_flags: list[bool] = []
+        thrs: list[float] = []
+        n_dev_groups = len({it.question_group_id for it in dev_items[:n_dev]})
+
+        for d_i in range(n_draws):
+            d_sl = dev_items[d_i * n_dev : (d_i + 1) * n_dev]
+            t_sl = test_items[d_i * n_test : (d_i + 1) * n_test]
+            cal = calibrate_ltt_threshold(d_sl, alpha, delta=delta, max_grid_points=max_grid_points)
+            thr = float(cal["threshold"])
+            ev = compute_selective_metrics(t_sl, threshold=thr)
+            covs.append(float(ev["coverage"]))
+            risks.append(float(ev["selective_risk"]))
+            ctrl_flags.append(float(ev["selective_risk"]) <= alpha)
+            thrs.append(thr)
+
+        rows.append(
+            {
+                "target_risk": float(alpha),
+                "delta": float(delta),
+                "n_draws": int(n_draws),
+                "n_cal_groups": int(n_dev_groups),
+                "mean_threshold": round(float(np.mean(thrs)), 4),
+                "mean_coverage": round(float(np.mean(covs)), 4),
+                "mean_test_risk": round(float(np.mean(risks)), 5),
+                "empirical_transfer_below_alpha_rate": round(float(np.mean(ctrl_flags)), 4),
+            }
+        )
+    return rows
+
+
+def evaluate_modelswitch(
+    fam_a_traces: list[dict[str, Any]],
+    fam_b_traces: list[dict[str, Any]],
+    *,
+    consistency_threshold: float = 0.75,
+    k_first: int = 2,
+    k_second: int = 4,
+    order: str = "a_then_b",
+    score_fn: Any = None,
+    support_variant: str | None = None,
+) -> dict[str, Any]:
+    """Faithful prefix-causal ModelSwitch (AAAI 2026, arXiv:2504.00762) multi-LLM consistency switching baseline.
+
+    Samples ``k_first`` traces from the primary model; if internal consistency (top valid votes / k_first)
+    reaches ``consistency_threshold``, early-exits. Otherwise switches to sample ``k_second`` traces from
+    the secondary model and aggregates the combined pool.
+    """
+    if order == "a_then_b":
+        first_pool, second_pool = list(fam_a_traces), list(fam_b_traces)
+    elif order == "b_then_a":
+        first_pool, second_pool = list(fam_b_traces), list(fam_a_traces)
+    else:
+        raise ValueError(f"Unsupported ModelSwitch order: {order!r}")
+
+    prefix1 = first_pool[: max(1, int(k_first))]
+    canons1 = ensure_canonical_answers(prefix1)
+    valid1 = [c for t, c in zip(prefix1, canons1) if (not t.get("is_length_truncated")) and (c is not None)]
+    if valid1:
+        top_cnt = collections.Counter(valid1).most_common(1)[0][1]
+        consistency = top_cnt / len(prefix1)
+    else:
+        consistency = 0.0
+
+    early_stopped = bool(valid1 and (consistency >= consistency_threshold))
+    used_traces = prefix1 if early_stopped else (prefix1 + second_pool[: max(1, int(k_second))])
+
+    if score_fn is None:
+        ws = [1.0] * len(used_traces)
+        var = support_variant or "filter_unweighted_k"
+    else:
+        ws = [0.0 if t.get("skip_prm") else float(score_fn(t)) for t in used_traces]
+        var = support_variant or "full_tpcs"
+
+    res, conf = compute_tpcs_support(used_traces, ws, variant=var)
+    has_ans = res["majority_answer"] is not None
+    corr = bool(res["majority_correct"])
+    return {
+        "selected_answer": res["majority_answer"],
+        "has_answer": has_ans,
+        "correct": corr,
+        "confidence": float(conf),
+        "k_used": len(used_traces),
+        "total_tokens": sum(int(t["total_tokens"]) for t in used_traces),
+        "early_stopped": early_stopped,
+        "false_consensus_early_stop": bool(early_stopped and not (has_ans and corr)),
+    }

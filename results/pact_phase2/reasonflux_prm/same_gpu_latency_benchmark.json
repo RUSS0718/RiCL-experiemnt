@@ -1,0 +1,34 @@
+{
+  "gpu_name": "NVIDIA GeForce RTX 4080 SUPER",
+  "dtype": "bfloat16",
+  "attn_impl": "sdpa",
+  "max_len": 4096,
+  "rf7b_64": {
+    "n": 64,
+    "mean_ms": 68.19
+  },
+  "rf7b_frozen200": {
+    "n": 1563,
+    "mean_ms": 101.88
+  },
+  "rf7b_hard201": {
+    "n": 1599,
+    "mean_ms": 177.6
+  },
+  "rf15b_64": {
+    "n": 64,
+    "mean_ms": 23.72
+  },
+  "rf15b_frozen200": {
+    "n": 1563,
+    "mean_ms": 26.79
+  },
+  "rf15b_hard201": {
+    "n": 1599,
+    "mean_ms": 43.43
+  },
+  "qwen7b_64": {
+    "n": 64,
+    "mean_ms": 69.46
+  }
+}

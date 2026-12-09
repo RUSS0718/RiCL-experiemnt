@@ -1,25 +1,33 @@
 """PACT: Prefix-Causal Adaptive Cross-Family Test-Time Scaling."""
 
 from .baselines import (
+    evaluate_exploratory_cross_dist_transfer,
     evaluate_faithful_cisc,
     evaluate_llm_jury,
+    evaluate_modelswitch,
+    evaluate_per_draw_split_conformal_risk_control,
     evaluate_split_conformal_risk_control,
     evaluate_target_local_verifier_choice,
 )
 from .calibration_posthoc import (
     IsotonicCalibrator,
     PlattCalibrator,
+    TierConditionedPlattCalibrator,
     apply_isotonic_calibrator,
     apply_platt_calibrator,
+    apply_tier_conditioned_platt,
     fit_isotonic_calibrator,
     fit_platt_calibrator,
+    fit_tier_conditioned_platt,
     serialize_calibrator,
 )
 from .evaluation import (
     DEFAULT_SELECTIVE_COVERAGES,
     check_pilot_gate,
+    compute_cost_at_matched_risk,
     compute_eaurc,
     compute_ece_and_brier,
+    compute_false_consensus_early_stop_metrics,
     compute_optimal_aurc,
     compute_risk_at_coverage,
     compute_tie_averaged_aurc,
@@ -31,7 +39,7 @@ from .evaluation import (
     regime_of,
     weighted_tie_averaged_aurc_batch,
 )
-from .router import PactResult, PactRoutingConfig, route_prefix_causal
+from .router import PactResult, PactRoutingConfig, route_2x2_ablation, route_prefix_causal
 from .support import VALID_SUPPORT_VARIANTS, compute_tpcs_support, ensure_canonical_answers
 from .verifier import (
     STEP_FEATURE_NAMES,
@@ -58,6 +66,7 @@ __all__ = [
     "DEFAULT_SELECTIVE_COVERAGES",
     "PlattCalibrator",
     "IsotonicCalibrator",
+    "TierConditionedPlattCalibrator",
     "extract_step_features",
     "extract_step_features_no_length",
     "fit_balanced_l2_logreg",
@@ -66,6 +75,7 @@ __all__ = [
     "ensure_canonical_answers",
     "compute_tpcs_support",
     "route_prefix_causal",
+    "route_2x2_ablation",
     "pre_canonicalize_records",
     "regime_of",
     "compute_tie_averaged_aurc",
@@ -73,6 +83,8 @@ __all__ = [
     "compute_eaurc",
     "compute_risk_at_coverage",
     "compute_ece_and_brier",
+    "compute_false_consensus_early_stop_metrics",
+    "compute_cost_at_matched_risk",
     "weighted_tie_averaged_aurc_batch",
     "format_finite_p_value",
     "paired_cluster_bootstrap_delta",
@@ -83,9 +95,14 @@ __all__ = [
     "apply_platt_calibrator",
     "fit_isotonic_calibrator",
     "apply_isotonic_calibrator",
+    "fit_tier_conditioned_platt",
+    "apply_tier_conditioned_platt",
     "serialize_calibrator",
     "evaluate_faithful_cisc",
     "evaluate_llm_jury",
     "evaluate_target_local_verifier_choice",
     "evaluate_split_conformal_risk_control",
+    "evaluate_per_draw_split_conformal_risk_control",
+    "evaluate_exploratory_cross_dist_transfer",
+    "evaluate_modelswitch",
 ]

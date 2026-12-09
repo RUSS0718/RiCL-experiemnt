@@ -134,3 +134,53 @@ def serialize_calibrator(cal: PlattCalibrator | IsotonicCalibrator) -> dict[str,
         "values_y": list(cal.values_y),
         "tie_eps": cal.tie_eps,
     }
+
+
+@dataclass(frozen=True)
+class TierConditionedPlattCalibrator:
+    """Exit-tier-conditioned positive-slope Platt calibrator aligning Tier 1/2/3 support scales."""
+
+    global_cal: PlattCalibrator
+    per_tier: dict[int, PlattCalibrator]
+
+    def predict(
+        self,
+        scores: list[float] | np.ndarray,
+        tiers: list[int] | np.ndarray,
+    ) -> list[float]:
+        out: list[float] = []
+        for s, t in zip(scores, tiers):
+            cal = self.per_tier.get(int(t), self.global_cal)
+            out.append(float(cal.predict([float(s)])[0]))
+        return out
+
+
+def fit_tier_conditioned_platt(
+    scores: list[float] | np.ndarray,
+    labels: list[int] | np.ndarray,
+    tiers: list[int] | np.ndarray,
+    *,
+    min_samples_per_tier: int = 10,
+) -> TierConditionedPlattCalibrator:
+    """Fit positive-slope Platt scaling globally and per exit_tier (falling back to global when sparse)."""
+    s = np.asarray(scores, dtype=np.float64)
+    y = np.asarray(labels, dtype=np.float64)
+    t_arr = np.asarray(tiers, dtype=np.int32)
+    global_cal = fit_platt_calibrator(s, y)
+    per_tier: dict[int, PlattCalibrator] = {}
+    for tier_val in sorted({int(x) for x in t_arr}):
+        mask = t_arr == tier_val
+        if int(np.sum(mask)) >= min_samples_per_tier and len(set(y[mask].tolist())) >= 2:
+            per_tier[tier_val] = fit_platt_calibrator(s[mask], y[mask])
+        else:
+            per_tier[tier_val] = global_cal
+    return TierConditionedPlattCalibrator(global_cal=global_cal, per_tier=per_tier)
+
+
+def apply_tier_conditioned_platt(
+    scores: list[float] | np.ndarray,
+    tiers: list[int] | np.ndarray,
+    cal: TierConditionedPlattCalibrator,
+) -> list[float]:
+    """Apply fitted TierConditionedPlattCalibrator across tiers."""
+    return cal.predict(scores, tiers)

@@ -1,0 +1,21 @@
+{
+  "dataset_name": "BlindHard-112",
+  "total_problems": 112,
+  "per_source": {
+    "MathArena/aime_2026": 30,
+    "MathArena/hmmt_nov_2025": 30,
+    "MathArena/cmimc_2025": 40,
+    "MathArena/apex_2025": 12
+  },
+  "dropped_empty": 0,
+  "dropped_image": 0,
+  "dropped_overlap": 0,
+  "dedup_checked_files": [
+    "D:\\project\\RiCL_experiment\\data\\track3-hard310\\problems.jsonl",
+    "D:\\project\\RiCL-woDAG-v2\\results\\track2-frozen200\\dataset\\problems.jsonl",
+    "D:\\project\\RiCL-woDAG-v2\\results\\wodag_v2_phase4\\fresh2025\\dataset\\problems.jsonl",
+    "D:\\project\\RiCL-woDAG-v2\\results\\wodag_v2_phase4\\gpqa_diamond\\dataset\\problems.jsonl"
+  ],
+  "problems_sha256": "cd003de44e51862004f1ea44088fb7be231ffee4150db1b0ae8cc729124d0d38",
+  "answer_key_sha256": "a8c3d4a532f491b7bc5368e38bc0bbba2b458b1211e8082a5c251c9a00c42138"
+}

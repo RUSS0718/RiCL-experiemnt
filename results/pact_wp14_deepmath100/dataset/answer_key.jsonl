@@ -1,0 +1,100 @@
+{"problem_id": "deepmath_65_70__000", "question_group_id": "deepmath:cf75c3f4eedbd7a5", "reference_answer": "12"}
+{"problem_id": "deepmath_65_70__001", "question_group_id": "deepmath:5efdbd226093e38e", "reference_answer": "0"}
+{"problem_id": "deepmath_65_70__002", "question_group_id": "deepmath:36bdfa2c9076a887", "reference_answer": "\\dfrac{\\pi}{4}"}
+{"problem_id": "deepmath_65_70__003", "question_group_id": "deepmath:d82fd05763896c36", "reference_answer": "-2\\pi"}
+{"problem_id": "deepmath_65_70__004", "question_group_id": "deepmath:56b381c4b8fd4236", "reference_answer": "0"}
+{"problem_id": "deepmath_65_70__005", "question_group_id": "deepmath:e1041cf6ab7f0ee5", "reference_answer": "F(1, k)"}
+{"problem_id": "deepmath_65_70__006", "question_group_id": "deepmath:79318713514b7f40", "reference_answer": "-\\dfrac{1}{2}"}
+{"problem_id": "deepmath_65_70__007", "question_group_id": "deepmath:d71f90bc5af4486c", "reference_answer": "0"}
+{"problem_id": "deepmath_65_70__008", "question_group_id": "deepmath:5fafc066899ce68a", "reference_answer": "0"}
+{"problem_id": "deepmath_65_70__009", "question_group_id": "deepmath:2317fc6c044e932d", "reference_answer": "1 - e"}
+{"problem_id": "deepmath_65_70__010", "question_group_id": "deepmath:b8708aa328fbebd3", "reference_answer": "(1, -2)"}
+{"problem_id": "deepmath_65_70__011", "question_group_id": "deepmath:fdbcb01b4c56a325", "reference_answer": "2x^2 + 2x + 3"}
+{"problem_id": "deepmath_65_70__012", "question_group_id": "deepmath:992233c70f142be4", "reference_answer": "1 - x^2"}
+{"problem_id": "deepmath_65_70__013", "question_group_id": "deepmath:2e24bd67942be588", "reference_answer": "0"}
+{"problem_id": "deepmath_65_70__014", "question_group_id": "deepmath:a8e4e05035e4267d", "reference_answer": "0"}
+{"problem_id": "deepmath_65_70__015", "question_group_id": "deepmath:262baeb51c4b0abe", "reference_answer": "1"}
+{"problem_id": "deepmath_65_70__016", "question_group_id": "deepmath:82cc39a6141e02ab", "reference_answer": "\\dfrac{25}{4}"}
+{"problem_id": "deepmath_65_70__017", "question_group_id": "deepmath:949cbc365c8725e5", "reference_answer": "(-1, 1)"}
+{"problem_id": "deepmath_65_70__018", "question_group_id": "deepmath:5d48454801454d30", "reference_answer": "0"}
+{"problem_id": "deepmath_65_70__019", "question_group_id": "deepmath:132617f90eb7bdee", "reference_answer": "\\dfrac{6}{5}"}
+{"problem_id": "deepmath_65_70__020", "question_group_id": "deepmath:4f6dc04a641f8d1f", "reference_answer": "4\\pi \\ln 7"}
+{"problem_id": "deepmath_65_70__021", "question_group_id": "deepmath:352e2c6792613fce", "reference_answer": "\\sqrt{2}"}
+{"problem_id": "deepmath_65_70__022", "question_group_id": "deepmath:2854aaccee862fcf", "reference_answer": "1"}
+{"problem_id": "deepmath_65_70__023", "question_group_id": "deepmath:e2ea6f7ee317cff1", "reference_answer": "4"}
+{"problem_id": "deepmath_65_70__024", "question_group_id": "deepmath:4b0cf8e2482b435e", "reference_answer": "\\dfrac{x^2}{5}"}
+{"problem_id": "deepmath_65_70__025", "question_group_id": "deepmath:56e717be7e92c19c", "reference_answer": "3t^2"}
+{"problem_id": "deepmath_65_70__026", "question_group_id": "deepmath:6a87c1a9ef40c7ea", "reference_answer": "\\dfrac{1}{2}"}
+{"problem_id": "deepmath_65_70__027", "question_group_id": "deepmath:6b6d6e0f548204ce", "reference_answer": "f(x) = x + 1"}
+{"problem_id": "deepmath_65_70__028", "question_group_id": "deepmath:1b2b8ee20f0bf8d8", "reference_answer": "2"}
+{"problem_id": "deepmath_65_70__029", "question_group_id": "deepmath:2aace36b217514d7", "reference_answer": "6x^2 - 28x + 50"}
+{"problem_id": "deepmath_65_70__030", "question_group_id": "deepmath:df565d06c2431508", "reference_answer": "-\\dfrac{\\pi}{4}"}
+{"problem_id": "deepmath_65_70__031", "question_group_id": "deepmath:07adaf3c4f839681", "reference_answer": "2"}
+{"problem_id": "deepmath_65_70__032", "question_group_id": "deepmath:1078bb2e256a3e8a", "reference_answer": "(2, 5)"}
+{"problem_id": "deepmath_65_70__033", "question_group_id": "deepmath:3fd840cfe3a88d93", "reference_answer": "(1)"}
+{"problem_id": "deepmath_65_70__034", "question_group_id": "deepmath:0a6b5e1c29fe9cbb", "reference_answer": "\\dfrac{1}{C_A}"}
+{"problem_id": "deepmath_65_70__035", "question_group_id": "deepmath:370092205c360fa6", "reference_answer": "1"}
+{"problem_id": "deepmath_65_70__036", "question_group_id": "deepmath:8a3802de06c5a521", "reference_answer": "-\\dfrac{2}{9}"}
+{"problem_id": "deepmath_65_70__037", "question_group_id": "deepmath:7601e4a0a29968bf", "reference_answer": "1"}
+{"problem_id": "deepmath_65_70__038", "question_group_id": "deepmath:fc3db06d2fedefd5", "reference_answer": "2\\pi J_0(1)"}
+{"problem_id": "deepmath_65_70__039", "question_group_id": "deepmath:9a9c8c4c0d6c0c5a", "reference_answer": "1"}
+{"problem_id": "deepmath_75__000", "question_group_id": "deepmath:f7fd15bc0dc10fab", "reference_answer": "42"}
+{"problem_id": "deepmath_75__001", "question_group_id": "deepmath:f4bb8600dafd470d", "reference_answer": "0"}
+{"problem_id": "deepmath_75__002", "question_group_id": "deepmath:eca7a86df582c09b", "reference_answer": "(-\\infty, -1)"}
+{"problem_id": "deepmath_75__003", "question_group_id": "deepmath:e2705ec137fc9b7e", "reference_answer": "e^{x/2}"}
+{"problem_id": "deepmath_75__004", "question_group_id": "deepmath:ce5a0d9382ff717d", "reference_answer": "10"}
+{"problem_id": "deepmath_75__005", "question_group_id": "deepmath:5f028ce4c85ab95e", "reference_answer": "p + 1"}
+{"problem_id": "deepmath_75__006", "question_group_id": "deepmath:523972b757f355ad", "reference_answer": "\\dfrac{1}{2}"}
+{"problem_id": "deepmath_75__007", "question_group_id": "deepmath:3cb4d296c422f82f", "reference_answer": "\\aleph_0"}
+{"problem_id": "deepmath_75__008", "question_group_id": "deepmath:a01a1d42f27af8d2", "reference_answer": "x^k - 1"}
+{"problem_id": "deepmath_75__009", "question_group_id": "deepmath:da3fee143d867a23", "reference_answer": "-\\dfrac{1}{111}"}
+{"problem_id": "deepmath_75__010", "question_group_id": "deepmath:8b8df4b2fa264933", "reference_answer": "0"}
+{"problem_id": "deepmath_75__011", "question_group_id": "deepmath:66c1f482e035b6a8", "reference_answer": "3"}
+{"problem_id": "deepmath_75__012", "question_group_id": "deepmath:fc5de035fbf59166", "reference_answer": "1"}
+{"problem_id": "deepmath_75__013", "question_group_id": "deepmath:0a8b2f5fa7093462", "reference_answer": "2"}
+{"problem_id": "deepmath_75__014", "question_group_id": "deepmath:1b9a2093bb39318f", "reference_answer": "6^n"}
+{"problem_id": "deepmath_75__015", "question_group_id": "deepmath:9fcffc30f86c286b", "reference_answer": "2014"}
+{"problem_id": "deepmath_75__016", "question_group_id": "deepmath:c6e06da4c174ac3a", "reference_answer": "2"}
+{"problem_id": "deepmath_75__017", "question_group_id": "deepmath:bd908daf7b53ce34", "reference_answer": "p > 1"}
+{"problem_id": "deepmath_75__018", "question_group_id": "deepmath:69d756cc5c4279e6", "reference_answer": "\\dfrac{1}{2}"}
+{"problem_id": "deepmath_75__019", "question_group_id": "deepmath:0f039ee17adb0051", "reference_answer": "8"}
+{"problem_id": "deepmath_75__020", "question_group_id": "deepmath:91da270a542eb87f", "reference_answer": "e^{-\\pi w^2}"}
+{"problem_id": "deepmath_75__021", "question_group_id": "deepmath:a47b4c4ebeac3d46", "reference_answer": "73"}
+{"problem_id": "deepmath_75__022", "question_group_id": "deepmath:13d7abb2a3a2c081", "reference_answer": "-36\\pi i"}
+{"problem_id": "deepmath_75__023", "question_group_id": "deepmath:4c446a6b37acd388", "reference_answer": "0"}
+{"problem_id": "deepmath_75__024", "question_group_id": "deepmath:df585ae0792c2a9a", "reference_answer": "0"}
+{"problem_id": "deepmath_75__025", "question_group_id": "deepmath:150080a0fcf6f019", "reference_answer": "\\dfrac{1}{4}"}
+{"problem_id": "deepmath_75__026", "question_group_id": "deepmath:40e28f1ec99fd61b", "reference_answer": "e^{-12}"}
+{"problem_id": "deepmath_75__027", "question_group_id": "deepmath:2023650cccd96209", "reference_answer": "0"}
+{"problem_id": "deepmath_75__028", "question_group_id": "deepmath:6bc503dc8dec0f07", "reference_answer": "0"}
+{"problem_id": "deepmath_75__029", "question_group_id": "deepmath:69c448ca8b28a423", "reference_answer": "\\{1\\}"}
+{"problem_id": "deepmath_75__030", "question_group_id": "deepmath:970099e235367bb7", "reference_answer": "\\alpha > 1"}
+{"problem_id": "deepmath_75__031", "question_group_id": "deepmath:ade77239a1101ee0", "reference_answer": "0"}
+{"problem_id": "deepmath_75__032", "question_group_id": "deepmath:c5a43542842238a8", "reference_answer": "-2\\pi i"}
+{"problem_id": "deepmath_75__033", "question_group_id": "deepmath:c6a0f9dd06408740", "reference_answer": "F_{20}"}
+{"problem_id": "deepmath_75__034", "question_group_id": "deepmath:33dfe0f179392664", "reference_answer": "3"}
+{"problem_id": "deepmath_75__035", "question_group_id": "deepmath:16819329725d1ebf", "reference_answer": "1 - \\sqrt{2}"}
+{"problem_id": "deepmath_75__036", "question_group_id": "deepmath:c99274c870ed8b3f", "reference_answer": "1"}
+{"problem_id": "deepmath_75__037", "question_group_id": "deepmath:099974213b51b24c", "reference_answer": "2n"}
+{"problem_id": "deepmath_75__038", "question_group_id": "deepmath:0339b54dab8757b8", "reference_answer": "2u \\cdot h"}
+{"problem_id": "deepmath_75__039", "question_group_id": "deepmath:3fc23195dca5bb07", "reference_answer": "\\dfrac{3}{8}"}
+{"problem_id": "deepmath_80__000", "question_group_id": "deepmath:5c7d652377f8d25d", "reference_answer": "0"}
+{"problem_id": "deepmath_80__001", "question_group_id": "deepmath:0f4626951353dca0", "reference_answer": "0"}
+{"problem_id": "deepmath_80__002", "question_group_id": "deepmath:76d7ce13e3a6af5d", "reference_answer": "2"}
+{"problem_id": "deepmath_80__003", "question_group_id": "deepmath:fb760f8326477a6d", "reference_answer": "4"}
+{"problem_id": "deepmath_80__004", "question_group_id": "deepmath:29ae14672b35f2eb", "reference_answer": "2010"}
+{"problem_id": "deepmath_80__005", "question_group_id": "deepmath:b76c57f225ee826b", "reference_answer": "1"}
+{"problem_id": "deepmath_80__006", "question_group_id": "deepmath:4e64188647affa22", "reference_answer": "2 K_1(2)"}
+{"problem_id": "deepmath_80__007", "question_group_id": "deepmath:5315956d8a3044d4", "reference_answer": "0"}
+{"problem_id": "deepmath_80__008", "question_group_id": "deepmath:b7b4dbeb90af5aa7", "reference_answer": "2"}
+{"problem_id": "deepmath_80__009", "question_group_id": "deepmath:5f8f66ea5cb83430", "reference_answer": "0"}
+{"problem_id": "deepmath_80__010", "question_group_id": "deepmath:e7d954a0b097166d", "reference_answer": "0"}
+{"problem_id": "deepmath_80__011", "question_group_id": "deepmath:769d944d5f7f0c9b", "reference_answer": "y = 4\\sqrt{x}"}
+{"problem_id": "deepmath_80__012", "question_group_id": "deepmath:146d7453b41f62b6", "reference_answer": "\\dfrac{a^2}{2}"}
+{"problem_id": "deepmath_80__013", "question_group_id": "deepmath:e67d686aa9980747", "reference_answer": "0"}
+{"problem_id": "deepmath_80__014", "question_group_id": "deepmath:43445ed8a049f452", "reference_answer": "1"}
+{"problem_id": "deepmath_80__015", "question_group_id": "deepmath:03d5f9a4d498d2fc", "reference_answer": "f(x) = x^2"}
+{"problem_id": "deepmath_80__016", "question_group_id": "deepmath:f422e9cd8a2f8958", "reference_answer": "2^n"}
+{"problem_id": "deepmath_80__017", "question_group_id": "deepmath:f032fbc40fcdff39", "reference_answer": "0"}
+{"problem_id": "deepmath_80__018", "question_group_id": "deepmath:549cc5f293b232f2", "reference_answer": "1"}
+{"problem_id": "deepmath_80__019", "question_group_id": "deepmath:c1b0f20a32937b33", "reference_answer": "L^2[0,1]"}

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import collections
+import math
 from typing import Any
 
 import numpy as np
@@ -358,6 +359,53 @@ def evaluate_exploratory_cross_dist_transfer(
     return rows
 
 
+def _aggregate_weighted_modelswitch(
+    stage_pools: list[tuple[list[dict[str, Any]], float]],
+) -> tuple[dict[str, Any], float]:
+    """Compute ModelSwitch (arXiv:2504.00762) internal entropy weight W_alpha * external weight W_beta."""
+    flat_traces = [t for pool, _ in stage_pools for t in pool]
+    all_canons = ensure_canonical_answers(flat_traces)
+    cluster_w: dict[str, float] = collections.defaultdict(float)
+    cluster_corr: dict[str, bool] = {}
+
+    offset = 0
+    total_mass = 0.0
+    for pool, w_beta in stage_pools:
+        n_m = len(pool)
+        can_m = all_canons[offset : offset + n_m]
+        offset += n_m
+        valid_indices = [
+            i for i, (t, c) in enumerate(zip(pool, can_m)) if (not t.get("is_length_truncated")) and (c is not None)
+        ]
+        if not valid_indices:
+            continue
+        counts = collections.Counter(can_m[i] for i in valid_indices)
+        n_val = len(valid_indices)
+        entropy = 0.0
+        for cnt in counts.values():
+            p = cnt / n_val
+            if p > 0.0:
+                entropy -= p * math.log(p)
+        denom_ent = math.log(max(2, n_val))
+        norm_ent = min(1.0, max(0.0, entropy / denom_ent)) if denom_ent > 0 else 0.0
+        w_alpha = max(1e-3, 1.0 - norm_ent)
+        w_trace = w_alpha * max(1e-6, float(w_beta))
+        total_mass += w_trace * n_m
+        for i in valid_indices:
+            c = str(can_m[i])
+            cluster_w[c] += w_trace
+            cluster_corr[c] = cluster_corr.get(c, False) or bool(pool[i].get("correct"))
+
+    if not cluster_w:
+        return {"majority_answer": None, "majority_correct": False}, 0.0
+
+    ordered = sorted(cluster_w.items(), key=lambda kv: (-kv[1], kv[0]))
+    maj_ans, w1 = ordered[0]
+    maj_corr = bool(cluster_corr.get(maj_ans, False))
+    conf = float(w1) / max(1e-12, total_mass)
+    return {"majority_answer": maj_ans, "majority_correct": maj_corr}, min(1.0, max(0.0, conf))
+
+
 def evaluate_modelswitch(
     fam_a_traces: list[dict[str, Any]],
     fam_b_traces: list[dict[str, Any]],
@@ -368,13 +416,20 @@ def evaluate_modelswitch(
     order: str = "a_then_b",
     score_fn: Any = None,
     support_variant: str | None = None,
+    aggregation: str = "unweighted",
+    external_weights: tuple[float, float] = (1.0, 1.0),
+    verifier_gate_tau: float | None = None,
 ) -> dict[str, Any]:
     """Faithful prefix-causal ModelSwitch (AAAI 2026, arXiv:2504.00762) multi-LLM consistency switching baseline.
 
-    Samples ``k_first`` traces from the primary model; if internal consistency (top valid votes / k_first)
-    reaches ``consistency_threshold``, early-exits. Otherwise switches to sample ``k_second`` traces from
-    the secondary model and aggregates the combined pool.
+    Supports unweighted vote fallback, faithful W_alpha * W_beta weighted voting (``aggregation='weighted_ms'``),
+    and optional verifier gating (``verifier_gate_tau``) / verifier aggregation (``score_fn``).
     """
+    if aggregation not in ("unweighted", "weighted_ms"):
+        raise ValueError(f"Unsupported ModelSwitch aggregation: {aggregation!r}")
+    if verifier_gate_tau is not None and score_fn is None:
+        raise ValueError("score_fn is required when verifier_gate_tau is set.")
+
     if order == "a_then_b":
         first_pool, second_pool = list(fam_a_traces), list(fam_b_traces)
     elif order == "b_then_a":
@@ -386,22 +441,44 @@ def evaluate_modelswitch(
     canons1 = ensure_canonical_answers(prefix1)
     valid1 = [c for t, c in zip(prefix1, canons1) if (not t.get("is_length_truncated")) and (c is not None)]
     if valid1:
-        top_cnt = collections.Counter(valid1).most_common(1)[0][1]
+        top_ans, top_cnt = collections.Counter(valid1).most_common(1)[0]
         consistency = top_cnt / len(prefix1)
     else:
+        top_ans = None
         consistency = 0.0
 
-    early_stopped = bool(valid1 and (consistency >= consistency_threshold))
-    used_traces = prefix1 if early_stopped else (prefix1 + second_pool[: max(1, int(k_second))])
-
-    if score_fn is None:
-        ws = [1.0] * len(used_traces)
-        var = support_variant or "filter_unweighted_k"
+    cons_ok = bool(valid1 and (consistency >= consistency_threshold))
+    if verifier_gate_tau is not None and cons_ok:
+        top_scores = [
+            0.0 if t.get("skip_prm") else float(score_fn(t))
+            for t, c in zip(prefix1, canons1)
+            if (not t.get("is_length_truncated")) and (c == top_ans)
+        ]
+        if len(prefix1) <= 2:
+            ver_ok = bool(top_scores) and min(top_scores) >= float(verifier_gate_tau)
+        else:
+            ver_ok = bool(top_scores) and (sum(top_scores) / len(top_scores)) >= float(verifier_gate_tau)
+        early_stopped = bool(cons_ok and ver_ok)
     else:
+        early_stopped = cons_ok
+
+    prefix2 = [] if early_stopped else second_pool[: max(1, int(k_second))]
+    used_traces = prefix1 + prefix2
+
+    if score_fn is not None:
         ws = [0.0 if t.get("skip_prm") else float(score_fn(t)) for t in used_traces]
         var = support_variant or "full_tpcs"
+        res, conf = compute_tpcs_support(used_traces, ws, variant=var)
+    elif aggregation == "weighted_ms":
+        stage_pools = [(prefix1, float(external_weights[0]))]
+        if prefix2:
+            stage_pools.append((prefix2, float(external_weights[1])))
+        res, conf = _aggregate_weighted_modelswitch(stage_pools)
+    else:
+        ws = [1.0] * len(used_traces)
+        var = support_variant or "filter_unweighted_k"
+        res, conf = compute_tpcs_support(used_traces, ws, variant=var)
 
-    res, conf = compute_tpcs_support(used_traces, ws, variant=var)
     has_ans = res["majority_answer"] is not None
     corr = bool(res["majority_correct"])
     return {
@@ -410,6 +487,7 @@ def evaluate_modelswitch(
         "correct": corr,
         "confidence": float(conf),
         "k_used": len(used_traces),
+        "stage_sizes": (len(prefix1), len(prefix2)),
         "total_tokens": sum(int(t["total_tokens"]) for t in used_traces),
         "early_stopped": early_stopped,
         "false_consensus_early_stop": bool(early_stopped and not (has_ans and corr)),

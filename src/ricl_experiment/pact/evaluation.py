@@ -261,16 +261,184 @@ def compute_false_consensus_early_stop_metrics(
     }
 
 
+def analyze_early_stop_mechanism(records: list[dict[str, Any]]) -> dict[str, Any]:
+    """Decompose ungated early-stop errors into MECE causes and audit verifier-gate recovery vs overhead.
+
+    Required per-draw record fields (comparing ungated consensus routing vs verifier-gated routing
+    on identical ordered pools):
+      - ungated_early_stopped, ungated_correct, ungated_exit_tier, ungated_k_used, ungated_tokens
+      - gated_early_stopped, gated_correct, gated_exit_tier, gated_k_used, gated_tokens
+      - prefix_has_valid_correct: whether the ungated early-stopped prefix pool already has >= 1 valid correct trace
+      - full_has_valid_correct: whether the full K=8 pool contains >= 1 valid correct trace
+    """
+    n_total = len(records)
+    if n_total == 0:
+        return {
+            "n_total": 0,
+            "ungated_es_rate": 0.0,
+            "ungated_fc_esr": 0.0,
+            "gated_fc_esr": 0.0,
+            "extra_tok_per_problem": 0.0,
+        }
+
+    n_ungated_es = 0
+    n_gated_fc = 0
+    n_fc = 0
+    n_sel = 0
+    n_rec = 0
+    n_unrec = 0
+    n_tc = 0
+
+    int_fc = 0
+    flip_fc = 0
+    int_sel = 0
+    flip_sel = 0
+    int_rec = 0
+    flip_rec = 0
+    int_unrec = 0
+    flip_unrec = 0
+    int_tc = 0
+    harm_tc = 0
+
+    tot_extra_tok = 0
+    extra_productive_tok = 0
+    extra_failed_rec_sel_tok = 0
+    extra_unrec_waste_tok = 0
+    extra_tc_overhead_tok = 0
+
+    for rec in records:
+        u_es = bool(rec["ungated_early_stopped"])
+        u_corr = bool(rec["ungated_correct"])
+        g_es = bool(rec["gated_early_stopped"])
+        g_corr = bool(rec["gated_correct"])
+        u_k = int(rec["ungated_k_used"])
+        g_k = int(rec["gated_k_used"])
+        u_tok = int(rec["ungated_tokens"])
+        g_tok = int(rec["gated_tokens"])
+        pref_ok = bool(rec["prefix_has_valid_correct"])
+        full_ok = bool(rec["full_has_valid_correct"])
+
+        if g_es and (not g_corr):
+            n_gated_fc += 1
+
+        delta_tok = max(0, g_tok - u_tok)
+        tot_extra_tok += delta_tok
+
+        if not u_es:
+            # Non-early-stopped ungated draws use full K; delta_tok is typically 0.
+            if delta_tok > 0:
+                extra_tc_overhead_tok += delta_tok
+            continue
+
+        n_ungated_es += 1
+        intercepted = g_k > u_k
+
+        if u_corr:
+            n_tc += 1
+            if intercepted:
+                int_tc += 1
+                if not g_corr:
+                    harm_tc += 1
+            extra_tc_overhead_tok += delta_tok
+        else:
+            n_fc += 1
+            if intercepted:
+                int_fc += 1
+                if g_corr:
+                    flip_fc += 1
+
+            if pref_ok:
+                n_sel += 1
+                if intercepted:
+                    int_sel += 1
+                    if g_corr:
+                        flip_sel += 1
+                if intercepted and g_corr:
+                    extra_productive_tok += delta_tok
+                else:
+                    extra_failed_rec_sel_tok += delta_tok
+            elif full_ok:
+                n_rec += 1
+                if intercepted:
+                    int_rec += 1
+                    if g_corr:
+                        flip_rec += 1
+                if intercepted and g_corr:
+                    extra_productive_tok += delta_tok
+                else:
+                    extra_failed_rec_sel_tok += delta_tok
+            else:
+                n_unrec += 1
+                if intercepted:
+                    int_unrec += 1
+                    if g_corr:
+                        flip_unrec += 1
+                extra_unrec_waste_tok += delta_tok
+
+    def _safe_div(num: float, den: float, digits: int = 4) -> float:
+        return round(float(num) / float(den), digits) if den > 0 else 0.0
+
+    return {
+        "n_total": n_total,
+        "ungated_es_rate": _safe_div(n_ungated_es, n_total),
+        "ungated_fc_esr": _safe_div(n_fc, n_total, 5),
+        "gated_fc_esr": _safe_div(n_gated_fc, n_total, 5),
+        "fc_counts": {
+            "total_fc": n_fc,
+            "selection_error": n_sel,
+            "recoverable_error": n_rec,
+            "unrecoverable_error": n_unrec,
+            "true_consensus": n_tc,
+        },
+        "fc_shares_within_fc": {
+            "selection_error": _safe_div(n_sel, n_fc),
+            "recoverable_error": _safe_div(n_rec, n_fc),
+            "unrecoverable_error": _safe_div(n_unrec, n_fc),
+        },
+        "fc_rates_over_total": {
+            "selection_error": _safe_div(n_sel, n_total, 5),
+            "recoverable_error": _safe_div(n_rec, n_total, 5),
+            "unrecoverable_error": _safe_div(n_unrec, n_total, 5),
+        },
+        "interception_and_recovery": {
+            "fc_interception_rate": _safe_div(int_fc, n_fc),
+            "fc_flip_given_intercepted": _safe_div(flip_fc, int_fc),
+            "fc_net_flip_rate": _safe_div(flip_fc, n_fc),
+            "selection_interception_rate": _safe_div(int_sel, n_sel),
+            "selection_flip_given_intercepted": _safe_div(flip_sel, int_sel),
+            "recoverable_interception_rate": _safe_div(int_rec, n_rec),
+            "recoverable_flip_given_intercepted": _safe_div(flip_rec, int_rec),
+            "recoverable_true_flip_rate": _safe_div(flip_rec, n_rec),
+            "unrecoverable_interception_rate": _safe_div(int_unrec, n_unrec),
+        },
+        "true_consensus_cost": {
+            "false_interception_rate": _safe_div(int_tc, n_tc),
+            "harm_rate_over_tc": _safe_div(harm_tc, n_tc, 5),
+            "harm_count": harm_tc,
+        },
+        "extra_token_conservation": {
+            "extra_tok_per_problem": round(float(tot_extra_tok) / n_total, 1),
+            "total_extra_tok": int(tot_extra_tok),
+            "share_productive_recovery": _safe_div(extra_productive_tok, tot_extra_tok, 6),
+            "share_failed_recoverable_or_sel": _safe_div(extra_failed_rec_sel_tok, tot_extra_tok, 6),
+            "share_unrecoverable_waste": _safe_div(extra_unrec_waste_tok, tot_extra_tok, 6),
+            "share_true_consensus_overhead": _safe_div(extra_tc_overhead_tok, tot_extra_tok, 6),
+        },
+    }
+
+
 def compute_cost_at_matched_risk(
     strategy_rows: list[dict[str, Any]],
     *,
     coverage_key: str = "0.80",
     risk_targets: tuple[float, ...] = (0.005, 0.01, 0.02, 0.05, 0.065, 0.08),
     min_acc: float | None = None,
+    cost_key: str = "avg_tok",
 ) -> dict[str, dict[str, Any]]:
-    """Find minimum expected token cost per strategy family achieving Risk@Coverage <= alpha (and optional Acc floor)."""
+    """Find minimum expected cost per strategy family achieving Risk@Coverage <= alpha (and optional Acc floor)."""
     families = sorted({str(r["family"]) for r in strategy_rows})
     table: dict[str, dict[str, Any]] = {}
+    round_digits = 1 if cost_key == "avg_tok" else 4
     for alpha in risk_targets:
         a_key = f"{alpha:.3f}"
         table[a_key] = {}
@@ -279,16 +447,20 @@ def compute_cost_at_matched_risk(
                 r
                 for r in strategy_rows
                 if str(r["family"]) == fam
+                and r.get(cost_key) is not None
                 and float(r["risk_at_coverage"][coverage_key]) <= alpha + 1e-12
                 and (min_acc is None or float(r["acc"]) >= min_acc - 1e-12)
             ]
             if not cands:
-                table[a_key][fam] = {"feasible": False, "min_avg_tok": None, "config": None}
+                table[a_key][fam] = {"feasible": False, "min_avg_tok": None, "min_cost": None, "config": None}
             else:
-                best = min(cands, key=lambda r: (float(r["avg_tok"]), float(r["risk_at_coverage"][coverage_key])))
+                best = min(cands, key=lambda r: (float(r[cost_key]), float(r["risk_at_coverage"][coverage_key])))
+                cost_val = round(float(best[cost_key]), round_digits)
                 table[a_key][fam] = {
                     "feasible": True,
-                    "min_avg_tok": round(float(best["avg_tok"]), 1),
+                    "min_avg_tok": round(float(best["avg_tok"]), 1) if best.get("avg_tok") is not None else None,
+                    "min_cost": cost_val,
+                    "cost_key": cost_key,
                     "acc": round(float(best["acc"]), 4),
                     "risk": round(float(best["risk_at_coverage"][coverage_key]), 5),
                     "eaurc": round(float(best["eaurc"]), 5),

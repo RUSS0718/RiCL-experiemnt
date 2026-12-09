@@ -21,6 +21,7 @@ from ricl_experiment.pact import (
     TierConditionedPlattCalibrator,
     TriViewHybridVerifier,
     TriViewVerifierConfig,
+    analyze_early_stop_mechanism,
     apply_isotonic_calibrator,
     apply_platt_calibrator,
     apply_tier_conditioned_platt,
@@ -375,3 +376,102 @@ def test_wp8_2x2_ablation_and_tier_conditioned_platt() -> None:
     assert isinstance(tc, TierConditionedPlattCalibrator)
     preds = apply_tier_conditioned_platt(scores, tiers, tc)
     assert len(preds) == len(scores) and all(0.0 < p < 1.0 for p in preds)
+
+
+def test_analyze_early_stop_mechanism_three_way_and_token_conservation() -> None:
+    """analyze_early_stop_mechanism must cleanly separate selection/recoverable/unrecoverable errors and conserve extra tokens."""
+    records = [
+        # 1. Selection error: intercepted and flipped (+400 tok -> productive recovery)
+        {
+            "ungated_early_stopped": True, "ungated_correct": False, "ungated_exit_tier": 2, "ungated_k_used": 4, "ungated_tokens": 400,
+            "gated_early_stopped": False, "gated_correct": True, "gated_exit_tier": 3, "gated_k_used": 8, "gated_tokens": 800,
+            "prefix_has_valid_correct": True, "full_has_valid_correct": True,
+        },
+        # 2. Recoverable error: intercepted and flipped (+600 tok -> productive recovery)
+        {
+            "ungated_early_stopped": True, "ungated_correct": False, "ungated_exit_tier": 1, "ungated_k_used": 2, "ungated_tokens": 200,
+            "gated_early_stopped": False, "gated_correct": True, "gated_exit_tier": 3, "gated_k_used": 8, "gated_tokens": 800,
+            "prefix_has_valid_correct": False, "full_has_valid_correct": True,
+        },
+        # 3. Recoverable error: intercepted but still wrong (+600 tok -> failed recoverable)
+        {
+            "ungated_early_stopped": True, "ungated_correct": False, "ungated_exit_tier": 1, "ungated_k_used": 2, "ungated_tokens": 200,
+            "gated_early_stopped": False, "gated_correct": False, "gated_exit_tier": 3, "gated_k_used": 8, "gated_tokens": 800,
+            "prefix_has_valid_correct": False, "full_has_valid_correct": True,
+        },
+        # 4. Unrecoverable error: intercepted, all-8 wrong (+600 tok -> unrecoverable waste)
+        {
+            "ungated_early_stopped": True, "ungated_correct": False, "ungated_exit_tier": 1, "ungated_k_used": 2, "ungated_tokens": 200,
+            "gated_early_stopped": False, "gated_correct": False, "gated_exit_tier": 3, "gated_k_used": 8, "gated_tokens": 800,
+            "prefix_has_valid_correct": False, "full_has_valid_correct": False,
+        },
+        # 5. True consensus spared (+0 tok)
+        {
+            "ungated_early_stopped": True, "ungated_correct": True, "ungated_exit_tier": 1, "ungated_k_used": 2, "ungated_tokens": 200,
+            "gated_early_stopped": True, "gated_correct": True, "gated_exit_tier": 1, "gated_k_used": 2, "gated_tokens": 200,
+            "prefix_has_valid_correct": True, "full_has_valid_correct": True,
+        },
+        # 6. True consensus falsely intercepted and harmed (+600 tok -> tc overhead)
+        {
+            "ungated_early_stopped": True, "ungated_correct": True, "ungated_exit_tier": 1, "ungated_k_used": 2, "ungated_tokens": 200,
+            "gated_early_stopped": False, "gated_correct": False, "gated_exit_tier": 3, "gated_k_used": 8, "gated_tokens": 800,
+            "prefix_has_valid_correct": True, "full_has_valid_correct": True,
+        },
+    ]
+    res = analyze_early_stop_mechanism(records)
+    assert res["fc_counts"]["total_fc"] == 4
+    assert res["fc_counts"]["selection_error"] == 1
+    assert res["fc_counts"]["recoverable_error"] == 2
+    assert res["fc_counts"]["unrecoverable_error"] == 1
+    assert res["fc_counts"]["true_consensus"] == 2
+    assert res["interception_and_recovery"]["recoverable_interception_rate"] == pytest.approx(1.0)
+    assert res["interception_and_recovery"]["recoverable_flip_given_intercepted"] == pytest.approx(0.5)
+    assert res["true_consensus_cost"]["false_interception_rate"] == pytest.approx(0.5)
+    assert res["true_consensus_cost"]["harm_count"] == 1
+
+    cons = res["extra_token_conservation"]
+    assert cons["total_extra_tok"] == 2800
+    share_sum = (
+        cons["share_productive_recovery"]
+        + cons["share_failed_recoverable_or_sel"]
+        + cons["share_unrecoverable_waste"]
+        + cons["share_true_consensus_overhead"]
+    )
+    assert share_sum == pytest.approx(1.0, abs=1e-4)
+
+
+def test_modelswitch_weighted_voting_and_verifier_gate() -> None:
+    """ModelSwitch W_alpha*W_beta breaks ties toward stronger model; verifier_gate_tau blocks low-score false consensus."""
+    # Stage 1 (M1): unanimous on wrong "10" (low verifier score 0.15)
+    m1 = [_make_trace("p1", 0, "10", False, tok=100, cohort="M1"), _make_trace("p1", 1, "10", False, tok=100, cohort="M1")]
+    # Stage 2 (M2): unanimous on right "42" (high verifier score 0.90)
+    m2 = [_make_trace("p1", i, "42", True, tok=150, cohort="M2") for i in range(2)]
+    sfn = lambda t: 0.90 if t["correct"] else 0.15
+
+    # Without gate -> early stops on wrong "10"
+    res_nogate = evaluate_modelswitch(m1, m2, consistency_threshold=1.0, k_first=2, k_second=2)
+    assert res_nogate["early_stopped"] and not res_nogate["correct"]
+
+    # With verifier_gate_tau=0.5 -> intercepts M1 false consensus, switches to M2, wins on 42
+    res_gated = evaluate_modelswitch(m1, m2, consistency_threshold=1.0, k_first=2, k_second=2, score_fn=sfn, verifier_gate_tau=0.50)
+    assert (not res_gated["early_stopped"]) and res_gated["correct"] and res_gated["stage_sizes"] == (2, 2)
+
+    # Weighted ModelSwitch aggregation breaks split tie (2 vs 2) toward higher W_beta * W_alpha
+    m1_split = [_make_trace("p2", 0, "10", False, tok=100, cohort="M1"), _make_trace("p2", 1, "20", False, tok=100, cohort="M1")]
+    m2_right = [_make_trace("p2", 0, "42", True, tok=150, cohort="M2"), _make_trace("p2", 1, "42", True, tok=150, cohort="M2")]
+    res_w = evaluate_modelswitch(
+        m1_split, m2_right, consistency_threshold=1.0, k_first=2, k_second=2, aggregation="weighted_ms", external_weights=(0.6, 0.9)
+    )
+    assert (not res_w["early_stopped"]) and res_w["selected_answer"] == "42" and res_w["correct"]
+
+
+def test_cost_at_matched_risk_custom_cost_key() -> None:
+    """compute_cost_at_matched_risk must support custom E2E cost keys and skip None entries cleanly."""
+    rows = [
+        {"family": "A", "config": "a1", "avg_tok": 40000, "e2e_cost_usd_per_1k": None, "acc": 0.95, "eaurc": 0.01, "risk_at_coverage": {"0.80": 0.008}},
+        {"family": "A", "config": "a2", "avg_tok": 45000, "e2e_cost_usd_per_1k": 24.5, "acc": 0.95, "eaurc": 0.005, "risk_at_coverage": {"0.80": 0.009}},
+        {"family": "B", "config": "b1", "avg_tok": 42000, "e2e_cost_usd_per_1k": 21.0, "acc": 0.95, "eaurc": 0.004, "risk_at_coverage": {"0.80": 0.008}},
+    ]
+    tbl = compute_cost_at_matched_risk(rows, risk_targets=(0.01,), cost_key="e2e_cost_usd_per_1k")
+    assert tbl["0.010"]["A"]["feasible"] and tbl["0.010"]["A"]["min_cost"] == pytest.approx(24.5) and tbl["0.010"]["A"]["config"] == "a2"
+    assert tbl["0.010"]["B"]["feasible"] and tbl["0.010"]["B"]["min_cost"] == pytest.approx(21.0)

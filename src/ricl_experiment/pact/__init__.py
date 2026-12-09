@@ -23,6 +23,7 @@ from .calibration_posthoc import (
 )
 from .evaluation import (
     DEFAULT_SELECTIVE_COVERAGES,
+    analyze_early_stop_mechanism,
     check_pilot_gate,
     compute_cost_at_matched_risk,
     compute_eaurc,
@@ -84,6 +85,7 @@ __all__ = [
     "compute_risk_at_coverage",
     "compute_ece_and_brier",
     "compute_false_consensus_early_stop_metrics",
+    "analyze_early_stop_mechanism",
     "compute_cost_at_matched_risk",
     "weighted_tie_averaged_aurc_batch",
     "format_finite_p_value",

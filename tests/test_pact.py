@@ -475,3 +475,61 @@ def test_cost_at_matched_risk_custom_cost_key() -> None:
     tbl = compute_cost_at_matched_risk(rows, risk_targets=(0.01,), cost_key="e2e_cost_usd_per_1k")
     assert tbl["0.010"]["A"]["feasible"] and tbl["0.010"]["A"]["min_cost"] == pytest.approx(24.5) and tbl["0.010"]["A"]["config"] == "a2"
     assert tbl["0.010"]["B"]["feasible"] and tbl["0.010"]["B"]["min_cost"] == pytest.approx(21.0)
+
+
+def test_pact_tristate_backwards_compat() -> None:
+    """Default PactRoutingConfig with None abort thresholds matches baseline routing and reports accept_t1/accept_t2/full_t3."""
+    sfn = lambda t: 0.90 if t["correct"] else 0.20
+
+    # Tier 1 accept
+    a1 = [_make_trace("p1", i, "42", True, tok=100, cohort="A") for i in range(4)]
+    b1 = [_make_trace("p1", i, "42", True, tok=100, cohort="B") for i in range(4)]
+    r1 = route_prefix_causal(a1, b1, sfn, PactRoutingConfig())
+    assert r1.exit_tier == 1 and r1.exit_state == "accept_t1" and r1.k_used == 2
+
+    # Tier 2 accept (disagree at t1, 3 votes at t2)
+    a2 = [_make_trace("p2", 0, "10", False, tok=100, cohort="A")] + [_make_trace("p2", i, "42", True, tok=100, cohort="A") for i in range(1, 4)]
+    b2 = [_make_trace("p2", i, "42", True, tok=100, cohort="B") for i in range(4)]
+    r2 = route_prefix_causal(a2, b2, sfn, PactRoutingConfig())
+    assert r2.exit_tier == 2 and r2.exit_state == "accept_t2" and r2.k_used == 4 and r2.correct
+
+    # Tier 3 full
+    a3 = [_make_trace("p3", i, str(10 + i), False, tok=100, cohort="A") for i in range(4)]
+    b3 = [_make_trace("p3", i, "42", True, tok=100, cohort="B") for i in range(4)]
+    r3 = route_prefix_causal(a3, b3, sfn, PactRoutingConfig())
+    assert r3.exit_tier == 3 and r3.exit_state == "full_t3" and r3.k_used == 8
+
+
+def test_pact_tristate_early_abstain_and_prefix_invariance() -> None:
+    """Tri-State early abstain stops at K=2 or K=4 on low-score hopeless pools and is strictly prefix-causal."""
+    scores = {
+        "A|p1|0": 0.15, "B|p1|0": 0.20,
+        "A|p1|1": 0.85, "B|p1|1": 0.85,
+        "A|p1|2": 0.90, "A|p1|3": 0.90, "B|p1|2": 0.90, "B|p1|3": 0.90,
+    }
+    a1 = [_make_trace("p1", 0, "10", False, tok=100, cohort="A")] + [_make_trace("p1", i, "42", True, tok=100, cohort="A") for i in range(1, 4)]
+    b1 = [_make_trace("p1", 0, "20", False, tok=100, cohort="B")] + [_make_trace("p1", i, "42", True, tok=100, cohort="B") for i in range(1, 4)]
+    a1_mut = [_make_trace("p1", 0, "10", False, tok=100, cohort="A")] + [_make_trace("p1", i, "99", False, tok=500, cohort="A") for i in range(1, 4)]
+    b1_mut = [_make_trace("p1", 0, "20", False, tok=100, cohort="B")] + [_make_trace("p1", i, "88", False, tok=500, cohort="B") for i in range(1, 4)]
+    sfn = lambda t: scores[t["trace_key"]]
+
+    cfg_t1 = PactRoutingConfig(tier1_abort_tau=0.25, tier2_abort_tau=0.35)
+    r_ab1 = route_prefix_causal(a1, b1, sfn, cfg_t1)
+    r_ab1_mut = route_prefix_causal(a1_mut, b1_mut, sfn, cfg_t1)
+    assert r_ab1.exit_tier == 1 and r_ab1.exit_state == "abstain_t1" and r_ab1.k_used == 2
+    assert r_ab1 == r_ab1_mut
+
+    # Tier 1 passes (max=0.45 > 0.25), Tier 2 low scores (max <= 0.35) -> abstain_t2
+    scores_t2 = {
+        "A|p2|0": 0.45, "B|p2|0": 0.25, "A|p2|1": 0.30, "B|p2|1": 0.35,
+        "A|p2|2": 0.95, "A|p2|3": 0.95, "B|p2|2": 0.95, "B|p2|3": 0.95,
+    }
+    a2 = [_make_trace("p2", i, str(10 + i), False, tok=100, cohort="A") for i in range(4)]
+    b2 = [_make_trace("p2", i, str(20 + i), False, tok=100, cohort="B") for i in range(4)]
+    a2_mut = a2[:2] + [_make_trace("p2", i, "77", True, tok=900, cohort="A") for i in range(2, 4)]
+    b2_mut = b2[:2] + [_make_trace("p2", i, "77", True, tok=900, cohort="B") for i in range(2, 4)]
+    cfg_t2 = PactRoutingConfig(tier2_abort_tau=0.45)
+    r_ab2 = route_prefix_causal(a2, b2, lambda t: scores_t2[t["trace_key"]], cfg_t2)
+    r_ab2_mut = route_prefix_causal(a2_mut, b2_mut, lambda t: scores_t2[t["trace_key"]], cfg_t2)
+    assert r_ab2.exit_tier == 2 and r_ab2.exit_state == "abstain_t2" and r_ab2.k_used == 4
+    assert r_ab2 == r_ab2_mut

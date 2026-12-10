@@ -18,6 +18,9 @@ class PactRoutingConfig:
     tier2_tau: float = 0.50
     tier2_min_votes: int = 3
     support_variant: str = "full_tpcs"
+    tier1_abort_tau: float | None = None
+    tier2_abort_tau: float | None = None
+    tier2_accept_tpcs_tau: float | None = None
 
 
 @dataclass(frozen=True)
@@ -33,6 +36,7 @@ class PactResult:
     exit_tier: int
     k_used: int
     total_tokens: int
+    exit_state: str = "full_t3"
 
 
 def _is_valid_trace(trace: dict[str, Any], canon: str | None, *, allow_truncated: bool = False) -> bool:
@@ -48,10 +52,10 @@ def _select_tiered_traces(
     cfg: PactRoutingConfig,
     *,
     use_verifier_gate: bool = True,
-) -> tuple[list[dict[str, Any]], int]:
-    """Select prefix-causal trace subset and exit tier under optional verifier gating."""
+) -> tuple[list[dict[str, Any]], int, str]:
+    """Select prefix-causal trace subset, exit tier, and tri-state decision under optional verifier gating."""
     if cfg.mode == "always_k8":
-        return a_pool + b_pool, 3
+        return a_pool + b_pool, 3, "full_t3"
 
     pair = [a_pool[0], b_pool[0]]
     c0, c1 = ensure_canonical_answers(pair)
@@ -60,9 +64,14 @@ def _select_tiered_traces(
     gate_t1 = True if not use_verifier_gate else (both_ok and min(score_fn(pair[0]), score_fn(pair[1])) >= cfg.tier1_tau)
 
     if agree_t1 and gate_t1:
-        return pair, 1
+        return pair, 1, "accept_t1"
+    if use_verifier_gate and cfg.tier1_abort_tau is not None:
+        valid_scores_t1 = [float(score_fn(t)) for t, c in zip(pair, (c0, c1)) if _is_valid_trace(t, c)]
+        max_v1 = max(valid_scores_t1) if valid_scores_t1 else 0.0
+        if max_v1 <= cfg.tier1_abort_tau:
+            return pair, 1, "abstain_t1"
     if cfg.mode == "2to8":
-        return a_pool + b_pool, 3
+        return a_pool + b_pool, 3, "full_t3"
     if cfg.mode == "2to4to8":
         k4_pool = a_pool[:2] + b_pool[:2]
         k4_canons = ensure_canonical_answers(k4_pool)
@@ -82,8 +91,18 @@ def _select_tiered_traces(
             gate_t2 = False
 
         if top_cnt >= cfg.tier2_min_votes and gate_t2:
-            return k4_pool, 2
-        return a_pool + b_pool, 3
+            return k4_pool, 2, "accept_t2"
+        if use_verifier_gate and cfg.tier2_accept_tpcs_tau is not None and top_cnt >= 2:
+            ws_k4 = [0.0 if t.get("skip_prm") else float(score_fn(t)) for t in k4_pool]
+            _, tpcs_k4 = compute_tpcs_support(k4_pool, ws_k4, variant=cfg.support_variant)
+            if tpcs_k4 >= cfg.tier2_accept_tpcs_tau:
+                return k4_pool, 2, "accept_t2"
+        if use_verifier_gate and cfg.tier2_abort_tau is not None:
+            valid_scores_t2 = [float(score_fn(t)) for t, can in zip(k4_pool, k4_canons) if _is_valid_trace(t, can)]
+            max_v2 = max(valid_scores_t2) if valid_scores_t2 else 0.0
+            if max_v2 <= cfg.tier2_abort_tau:
+                return k4_pool, 2, "abstain_t2"
+        return a_pool + b_pool, 3, "full_t3"
 
     raise ValueError(f"Unsupported routing mode: {cfg.mode}")
 
@@ -95,6 +114,7 @@ def _finalize_routing_result(
     *,
     use_verifier_vote: bool,
     support_variant: str,
+    exit_state: str = "full_t3",
 ) -> PactResult:
     """Aggregate selected traces into a PactResult."""
     if use_verifier_vote:
@@ -117,6 +137,7 @@ def _finalize_routing_result(
         exit_tier=exit_tier,
         k_used=len(selected_traces),
         total_tokens=tot_tok,
+        exit_state=exit_state,
     )
 
 
@@ -128,8 +149,10 @@ def route_prefix_causal(
 ) -> PactResult:
     """Route a problem across two heterogeneous model families using strict prefix causality (K=2 -> 4 -> 8).
 
-    Tier 1 (K=2: 1 A + 1 B): early-exit if both valid, canonical answers agree, and min verifier score >= tier1_tau.
-    Tier 2 (K=4: 2 A + 2 B): early-exit if top canonical answer has >= tier2_min_votes and mean winner score >= tier2_tau.
+    Tier 1 (K=2: 1 A + 1 B): early-exit if both valid, canonical answers agree, and min verifier score >= tier1_tau
+        (or early-abstain if tier1_abort_tau is set and max verifier score <= tier1_abort_tau).
+    Tier 2 (K=4: 2 A + 2 B): early-exit if top canonical answer has >= tier2_min_votes and mean winner score >= tier2_tau
+        (or soft TPCS accept if tier2_accept_tpcs_tau is set; or early-abstain if max score <= tier2_abort_tau).
     Tier 3 (K=8: up to 4 A + 4 B): full heterogeneous pool aggregated with TPCS support.
     """
     cfg = config or PactRoutingConfig()
@@ -138,9 +161,9 @@ def route_prefix_causal(
     if not a_pool or not b_pool:
         raise ValueError("Both heterogeneous model families must provide at least 1 trace.")
 
-    selected_traces, exit_tier = _select_tiered_traces(a_pool, b_pool, score_fn, cfg, use_verifier_gate=True)
+    selected_traces, exit_tier, exit_state = _select_tiered_traces(a_pool, b_pool, score_fn, cfg, use_verifier_gate=True)
     return _finalize_routing_result(
-        selected_traces, exit_tier, score_fn, use_verifier_vote=True, support_variant=cfg.support_variant
+        selected_traces, exit_tier, score_fn, use_verifier_vote=True, support_variant=cfg.support_variant, exit_state=exit_state
     )
 
 
@@ -169,7 +192,7 @@ def route_2x2_ablation(
     if not a_pool or not b_pool:
         raise ValueError("Both heterogeneous model families must provide at least 1 trace.")
 
-    selected_traces, exit_tier = _select_tiered_traces(
+    selected_traces, exit_tier, exit_state = _select_tiered_traces(
         a_pool, b_pool, score_fn, cfg, use_verifier_gate=use_verifier_gate
     )
     return _finalize_routing_result(
@@ -178,4 +201,5 @@ def route_2x2_ablation(
         score_fn,
         use_verifier_vote=use_verifier_vote,
         support_variant=support_variant,
+        exit_state=exit_state,
     )

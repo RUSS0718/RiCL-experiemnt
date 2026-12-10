@@ -1,0 +1,31 @@
+{
+  "refreshed_keys": [
+    "JIYUAN_1",
+    "JIYUAN_2",
+    "JIYUAN_3",
+    "API_KEY_GUO"
+  ],
+  "n_problems": 100,
+  "k_per_model": 4,
+  "expected_per_model": 400,
+  "channels": {
+    "channel_a_ds": {
+      "model": "deepseek-v4.1-flash",
+      "ok": true,
+      "collected": 400,
+      "expected": 400,
+      "passes": 1,
+      "dropped_unknown": 0,
+      "elapsed_s": 1047.1
+    },
+    "channel_b_q38": {
+      "model": "qwen3.8-flash",
+      "ok": true,
+      "collected": 400,
+      "expected": 400,
+      "passes": 1,
+      "dropped_unknown": 0,
+      "elapsed_s": 5546.7
+    }
+  }
+}

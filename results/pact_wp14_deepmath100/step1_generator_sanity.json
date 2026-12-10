@@ -1,0 +1,262 @@
+{
+  "dataset_name": "BlindDeepMath-100",
+  "n_problems": 100,
+  "n_traces": 800,
+  "n_permutations": 100,
+  "per_stratum": {
+    "deepmath_65_70": {
+      "deepseek": {
+        "n": 160,
+        "pass_at_1": 0.6813,
+        "trunc_rate": 0.025,
+        "parse_empty_rate": 0.0,
+        "mean_total_tokens": 4323.1,
+        "mean_latency_s": 25.11
+      },
+      "qwen3_8": {
+        "n": 160,
+        "pass_at_1": 0.7312,
+        "trunc_rate": 0.0,
+        "parse_empty_rate": 0.0,
+        "mean_total_tokens": 11367.5,
+        "mean_latency_s": 106.25
+      }
+    },
+    "deepmath_75": {
+      "deepseek": {
+        "n": 160,
+        "pass_at_1": 0.6813,
+        "trunc_rate": 0.025,
+        "parse_empty_rate": 0.0,
+        "mean_total_tokens": 4978.5,
+        "mean_latency_s": 41.57
+      },
+      "qwen3_8": {
+        "n": 160,
+        "pass_at_1": 0.7312,
+        "trunc_rate": 0.0,
+        "parse_empty_rate": 0.0,
+        "mean_total_tokens": 11720.6,
+        "mean_latency_s": 123.71
+      }
+    },
+    "deepmath_80": {
+      "deepseek": {
+        "n": 80,
+        "pass_at_1": 0.625,
+        "trunc_rate": 0.0875,
+        "parse_empty_rate": 0.0,
+        "mean_total_tokens": 7160.6,
+        "mean_latency_s": 51.36
+      },
+      "qwen3_8": {
+        "n": 80,
+        "pass_at_1": 0.7625,
+        "trunc_rate": 0.0,
+        "parse_empty_rate": 0.0,
+        "mean_total_tokens": 16212.9,
+        "mean_latency_s": 157.45
+      }
+    },
+    "OVERALL": {
+      "deepseek": {
+        "n": 400,
+        "pass_at_1": 0.67,
+        "trunc_rate": 0.0375,
+        "parse_empty_rate": 0.0,
+        "mean_total_tokens": 5152.7,
+        "mean_latency_s": 36.94
+      },
+      "qwen3_8": {
+        "n": 400,
+        "pass_at_1": 0.7375,
+        "trunc_rate": 0.0,
+        "parse_empty_rate": 0.0,
+        "mean_total_tokens": 12477.8,
+        "mean_latency_s": 123.47
+      }
+    }
+  },
+  "solvability": {
+    "deepmath_65_70": {
+      "n_problems": 40,
+      "all_correct_8": 23,
+      "mixed_solvable": 11,
+      "all_wrong_8": 6,
+      "pair0_false_consensus_count": 2,
+      "pair0_false_consensus_rate": 0.05
+    },
+    "deepmath_75": {
+      "n_problems": 40,
+      "all_correct_8": 23,
+      "mixed_solvable": 9,
+      "all_wrong_8": 8,
+      "pair0_false_consensus_count": 2,
+      "pair0_false_consensus_rate": 0.05
+    },
+    "deepmath_80": {
+      "n_problems": 20,
+      "all_correct_8": 10,
+      "mixed_solvable": 7,
+      "all_wrong_8": 3,
+      "pair0_false_consensus_count": 0,
+      "pair0_false_consensus_rate": 0.0
+    },
+    "OVERALL": {
+      "n_problems": 100,
+      "all_correct_8": 56,
+      "mixed_solvable": 27,
+      "all_wrong_8": 17,
+      "pair0_false_consensus_count": 4,
+      "pair0_false_consensus_rate": 0.04
+    }
+  },
+  "generator_baselines": {
+    "Homo_DS_K4_SC": {
+      "acc": 0.6903,
+      "avg_tokens": 20611.0,
+      "avg_k": 4.0,
+      "aurc": 0.11095,
+      "eaurc": 0.05546,
+      "risk_at_80": 0.16918,
+      "fc_esr": 0.0,
+      "early_stop_rate": 0.0
+    },
+    "Homo_Q38_K4_SC": {
+      "acc": 0.7377,
+      "avg_tokens": 49911.2,
+      "avg_k": 4.0,
+      "aurc": 0.08447,
+      "eaurc": 0.04523,
+      "risk_at_80": 0.1125,
+      "fc_esr": 0.0,
+      "early_stop_rate": 0.0
+    },
+    "Ungated_Hetero_K8_SC": {
+      "acc": 0.7248,
+      "avg_tokens": 70522.2,
+      "avg_k": 8.0,
+      "aurc": 0.05607,
+      "eaurc": 0.01272,
+      "risk_at_80": 0.14643,
+      "fc_esr": 0.0,
+      "early_stop_rate": 0.0
+    },
+    "Adap_Ungated_SC": {
+      "acc": 0.7292,
+      "avg_tokens": 44939.0,
+      "avg_k": 3.63,
+      "aurc": 0.09919,
+      "eaurc": 0.05723,
+      "risk_at_80": 0.13761,
+      "fc_esr": 0.075,
+      "early_stop_rate": 0.7495,
+      "mece_pooled_100perms": {
+        "total_fc": 750,
+        "selection_error": 83,
+        "recoverable_error": 219,
+        "unrecoverable_error": 448,
+        "true_consensus": 6745
+      },
+      "mece_per_100probs_avg": {
+        "total_fc": 7.5,
+        "selection_error": 0.83,
+        "recoverable_error": 2.19,
+        "unrecoverable_error": 4.48,
+        "true_consensus": 67.45
+      },
+      "fc_rates_over_total": {
+        "selection_error": 0.0083,
+        "recoverable_error": 0.0219,
+        "unrecoverable_error": 0.0448
+      }
+    },
+    "ESC_W2_Hetero": {
+      "acc": 0.7287,
+      "avg_tokens": 44228.9,
+      "avg_k": 3.53,
+      "aurc": 0.0992,
+      "eaurc": 0.05707,
+      "risk_at_80": 0.13653,
+      "fc_esr": 0.1008,
+      "early_stop_rate": 0.7898,
+      "mece_pooled_100perms": {
+        "total_fc": 1008,
+        "selection_error": 197,
+        "recoverable_error": 230,
+        "unrecoverable_error": 581,
+        "true_consensus": 6890
+      },
+      "mece_per_100probs_avg": {
+        "total_fc": 10.08,
+        "selection_error": 1.97,
+        "recoverable_error": 2.3,
+        "unrecoverable_error": 5.81,
+        "true_consensus": 68.9
+      },
+      "fc_rates_over_total": {
+        "selection_error": 0.0197,
+        "recoverable_error": 0.023,
+        "unrecoverable_error": 0.0581
+      }
+    },
+    "ModelSwitch_Weighted_k2_4": {
+      "acc": 0.7338,
+      "avg_tokens": 38039.5,
+      "avg_k": 3.19,
+      "aurc": 0.13915,
+      "eaurc": 0.09866,
+      "risk_at_80": 0.14246,
+      "fc_esr": 0.0874,
+      "early_stop_rate": 0.7028,
+      "mece_pooled_100perms": {
+        "total_fc": 874,
+        "selection_error": 0,
+        "recoverable_error": 464,
+        "unrecoverable_error": 410,
+        "true_consensus": 6154
+      },
+      "mece_per_100probs_avg": {
+        "total_fc": 8.74,
+        "selection_error": 0.0,
+        "recoverable_error": 4.64,
+        "unrecoverable_error": 4.1,
+        "true_consensus": 61.54
+      },
+      "fc_rates_over_total": {
+        "selection_error": 0.0,
+        "recoverable_error": 0.0464,
+        "unrecoverable_error": 0.041
+      }
+    },
+    "ModelSwitch_Weighted_k4_4": {
+      "acc": 0.73,
+      "avg_tokens": 47062.0,
+      "avg_k": 5.04,
+      "aurc": 0.10081,
+      "eaurc": 0.05921,
+      "risk_at_80": 0.14423,
+      "fc_esr": 0.1,
+      "early_stop_rate": 0.74,
+      "mece_pooled_100perms": {
+        "total_fc": 1000,
+        "selection_error": 300,
+        "recoverable_error": 200,
+        "unrecoverable_error": 500,
+        "true_consensus": 6400
+      },
+      "mece_per_100probs_avg": {
+        "total_fc": 10.0,
+        "selection_error": 3.0,
+        "recoverable_error": 2.0,
+        "unrecoverable_error": 5.0,
+        "true_consensus": 64.0
+      },
+      "fc_rates_over_total": {
+        "selection_error": 0.03,
+        "recoverable_error": 0.02,
+        "unrecoverable_error": 0.05
+      }
+    }
+  }
+}

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import collections
 from dataclasses import dataclass
+import math
 from typing import Any, Callable
 
 from .support import compute_tpcs_support, ensure_canonical_answers
@@ -11,7 +12,14 @@ from .support import compute_tpcs_support, ensure_canonical_answers
 
 @dataclass(frozen=True)
 class PactRoutingConfig:
-    """Locked configuration for PACT Prefix-Causal Tiered Routing."""
+    """Locked configuration for PACT Prefix-Causal Tiered Routing.
+
+    `tier1_abort_tau` and `tier2_abort_tau` configure optional Stop-Loss early
+    termination: halting further escalation (`exit_state` `"stoploss_t1"` /
+    `"stoploss_t2"`) and returning the best TPCS answer from the currently
+    generated prefix (`has_answer=True` whenever valid answers exist), which is
+    distinct from selective abstention (`has_answer=False`).
+    """
 
     mode: str = "2to4to8"  # 2to4to8 | 2to8 | always_k8
     tier1_tau: float = 0.50
@@ -69,7 +77,7 @@ def _select_tiered_traces(
         valid_scores_t1 = [float(score_fn(t)) for t, c in zip(pair, (c0, c1)) if _is_valid_trace(t, c)]
         max_v1 = max(valid_scores_t1) if valid_scores_t1 else 0.0
         if max_v1 <= cfg.tier1_abort_tau:
-            return pair, 1, "abstain_t1"
+            return pair, 1, "stoploss_t1"
     if cfg.mode == "2to8":
         return a_pool + b_pool, 3, "full_t3"
     if cfg.mode == "2to4to8":
@@ -101,7 +109,7 @@ def _select_tiered_traces(
             valid_scores_t2 = [float(score_fn(t)) for t, can in zip(k4_pool, k4_canons) if _is_valid_trace(t, can)]
             max_v2 = max(valid_scores_t2) if valid_scores_t2 else 0.0
             if max_v2 <= cfg.tier2_abort_tau:
-                return k4_pool, 2, "abstain_t2"
+                return k4_pool, 2, "stoploss_t2"
         return a_pool + b_pool, 3, "full_t3"
 
     raise ValueError(f"Unsupported routing mode: {cfg.mode}")
@@ -150,9 +158,10 @@ def route_prefix_causal(
     """Route a problem across two heterogeneous model families using strict prefix causality (K=2 -> 4 -> 8).
 
     Tier 1 (K=2: 1 A + 1 B): early-exit if both valid, canonical answers agree, and min verifier score >= tier1_tau
-        (or early-abstain if tier1_abort_tau is set and max verifier score <= tier1_abort_tau).
+        (or stop-loss early exit `"stoploss_t1"` if tier1_abort_tau is set and max verifier score <= tier1_abort_tau,
+        returning the best TPCS answer from the current prefix without escalating).
     Tier 2 (K=4: 2 A + 2 B): early-exit if top canonical answer has >= tier2_min_votes and mean winner score >= tier2_tau
-        (or soft TPCS accept if tier2_accept_tpcs_tau is set; or early-abstain if max score <= tier2_abort_tau).
+        (or soft TPCS accept if tier2_accept_tpcs_tau is set; or stop-loss `"stoploss_t2"` if max score <= tier2_abort_tau).
     Tier 3 (K=8: up to 4 A + 4 B): full heterogeneous pool aggregated with TPCS support.
     """
     cfg = config or PactRoutingConfig()
@@ -203,3 +212,96 @@ def route_2x2_ablation(
         support_variant=support_variant,
         exit_state=exit_state,
     )
+
+
+def _logit(p: float) -> float:
+    pc = max(1e-6, min(1.0 - 1e-6, float(p)))
+    return math.log(pc / (1.0 - pc))
+
+
+def _sigmoid(z: float) -> float:
+    zc = max(-40.0, min(40.0, float(z)))
+    return 1.0 / (1.0 + math.exp(-zc))
+
+
+class StreamingLogitZAligner:
+    """Strictly causal online Logit-Z threshold aligner observing only generated traces.
+
+    Thresholds for problem `t` are adapted solely from valid non-truncated traces
+    actually generated in prior problems `0..t-1`, ensuring zero unobserved-trace leakage.
+    """
+
+    def __init__(
+        self,
+        mu_src: float,
+        sd_src: float,
+        *,
+        warmup_traces: int = 40,
+        downward_only: bool = False,
+    ) -> None:
+        self.mu_src = float(mu_src)
+        self.sd_src = float(sd_src)
+        self.warmup_traces = int(warmup_traces)
+        self.downward_only = bool(downward_only)
+        self._buf: list[float] = []
+
+    @property
+    def n_observed_traces(self) -> int:
+        return len(self._buf)
+
+    def map_threshold(self, tau: float) -> float:
+        if len(self._buf) < self.warmup_traces:
+            return float(tau)
+        logits = [_logit(x) for x in self._buf]
+        n = len(logits)
+        mu_cur = sum(logits) / n
+        if self.downward_only and mu_cur >= self.mu_src:
+            return float(tau)
+        var_cur = sum((x - mu_cur) ** 2 for x in logits) / n
+        sd_cur = math.sqrt(max(0.0, var_cur))
+        z = mu_cur + (sd_cur / max(1e-6, self.sd_src)) * (_logit(tau) - self.mu_src)
+        return max(1e-4, min(1.0 - 1e-4, _sigmoid(z)))
+
+    def adapt_config(self, cfg: PactRoutingConfig) -> PactRoutingConfig:
+        return PactRoutingConfig(
+            mode=cfg.mode,
+            tier1_tau=self.map_threshold(cfg.tier1_tau),
+            tier2_tau=self.map_threshold(cfg.tier2_tau),
+            tier2_min_votes=cfg.tier2_min_votes,
+            support_variant=cfg.support_variant,
+            tier1_abort_tau=self.map_threshold(cfg.tier1_abort_tau) if cfg.tier1_abort_tau is not None else None,
+            tier2_abort_tau=self.map_threshold(cfg.tier2_abort_tau) if cfg.tier2_abort_tau is not None else None,
+            tier2_accept_tpcs_tau=cfg.tier2_accept_tpcs_tau,
+        )
+
+    def observe_used_traces(
+        self,
+        used_traces: list[dict[str, Any]],
+        score_fn: Callable[[dict[str, Any]], float],
+    ) -> int:
+        added = 0
+        for t in used_traces:
+            if not t.get("skip_prm") and not t.get("is_length_truncated"):
+                self._buf.append(float(score_fn(t)))
+                added += 1
+        return added
+
+    def route_problem(
+        self,
+        family_a_traces: list[dict[str, Any]],
+        family_b_traces: list[dict[str, Any]],
+        score_fn: Callable[[dict[str, Any]], float],
+        base_cfg: PactRoutingConfig,
+    ) -> tuple[PactResult, PactRoutingConfig, list[dict[str, Any]]]:
+        dyn_cfg = self.adapt_config(base_cfg)
+        res = route_prefix_causal(family_a_traces, family_b_traces, score_fn, dyn_cfg)
+        a_pool = list(family_a_traces[:4])
+        b_pool = list(family_b_traces[:4])
+        if res.exit_tier == 1:
+            used = a_pool[:1] + b_pool[:1]
+        elif res.exit_tier == 2:
+            used = a_pool[:2] + b_pool[:2]
+        else:
+            used = a_pool + b_pool
+        self.observe_used_traces(used, score_fn)
+        return res, dyn_cfg, used

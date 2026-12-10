@@ -287,7 +287,7 @@ def _eval_specs_on_dataset(
         )
         st_cnt = collections.Counter(acc_states[idx])
         tot_n = max(1, len(acc_states[idx]))
-        s["exit_state_rates"] = {k: round(st_cnt.get(k, 0) / tot_n, 4) for k in ("accept_t1", "abstain_t1", "accept_t2", "abstain_t2", "full_t3")}
+        s["exit_state_rates"] = {k: round(st_cnt.get(k, 0) / tot_n, 4) for k in ("accept_t1", "stoploss_t1", "accept_t2", "stoploss_t2", "full_t3")}
         s["family"] = sp["family"]
         s["config"] = sp["config"]
         rows.append(s)
@@ -624,12 +624,12 @@ def _render_md(rep: dict[str, Any]) -> str:
             "",
             f"### {ds_name} (`n={obj['n_problems']}`)",
             "",
-            "| Config | Acc ↑ | AvgTok ↓ | AURC ↓ | E-AURC ↓ | Risk@80% ↓ | FC-ESR | USD/1k | Exit States (Acc1 / Abst1 / Acc2 / Abst2 / Full3) |",
+            "| Config | Acc ↑ | AvgTok ↓ | AURC ↓ | E-AURC ↓ | Risk@80% ↓ | FC-ESR | USD/1k | Exit States (Acc1 / SL1 / Acc2 / SL2 / Full3) |",
             "| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |",
         ])
         for r in obj["strategies"]:
             es = r["exit_state_rates"]
-            es_str = f"{es['accept_t1']*100:.1f}% / {es['abstain_t1']*100:.1f}% / {es['accept_t2']*100:.1f}% / {es['abstain_t2']*100:.1f}% / {es['full_t3']*100:.1f}%"
+            es_str = f"{es['accept_t1']*100:.1f}% / {es['stoploss_t1']*100:.1f}% / {es['accept_t2']*100:.1f}% / {es['stoploss_t2']*100:.1f}% / {es['full_t3']*100:.1f}%"
             lines.append(
                 f"| `{r['config']}` | {r['acc']*100:.2f}% | {r['avg_tok']:,.0f} | {r['aurc']:.5f} | {r['eaurc']:.5f} | {r['risk_at_coverage']['0.80']*100:.2f}% | {r['fc_esr']*100:.2f}% | ${r['e2e_cost_usd_per_1k']:.2f} | {es_str} |"
             )
@@ -656,12 +656,12 @@ def _render_md(rep: dict[str, Any]) -> str:
             "",
             f"### Zero-Label Alignment Evaluation — {ds_name}",
             "",
-            "| Config | Acc ↑ | AvgTok ↓ | AURC ↓ | E-AURC ↓ | Risk@80% ↓ | FC-ESR | Exit (Acc1/Abst1/Acc2/Abst2/T3) |",
+            "| Config | Acc ↑ | AvgTok ↓ | AURC ↓ | E-AURC ↓ | Risk@80% ↓ | FC-ESR | Exit (Acc1/SL1/Acc2/SL2/T3) |",
             "| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |",
         ])
         for r in obj["strategies"]:
             es = r["exit_state_rates"]
-            es_str = f"{es['accept_t1']*100:.1f}% / {es['abstain_t1']*100:.1f}% / {es['accept_t2']*100:.1f}% / {es['abstain_t2']*100:.1f}% / {es['full_t3']*100:.1f}%"
+            es_str = f"{es['accept_t1']*100:.1f}% / {es['stoploss_t1']*100:.1f}% / {es['accept_t2']*100:.1f}% / {es['stoploss_t2']*100:.1f}% / {es['full_t3']*100:.1f}%"
             lines.append(
                 f"| `{r['config']}` | {r['acc']*100:.2f}% | {r['avg_tok']:,.0f} | {r['aurc']:.5f} | {r['eaurc']:.5f} | {r['risk_at_coverage']['0.80']*100:.2f}% | {r['fc_esr']*100:.2f}% | {es_str} |"
             )

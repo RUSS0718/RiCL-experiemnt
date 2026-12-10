@@ -18,6 +18,7 @@ from ricl_experiment.pact import (
     STEP_FEATURE_NAMES,
     STEP_FEATURE_NAMES_NO_LENGTH,
     PactRoutingConfig,
+    StreamingLogitZAligner,
     TierConditionedPlattCalibrator,
     TriViewHybridVerifier,
     TriViewVerifierConfig,
@@ -500,8 +501,8 @@ def test_pact_tristate_backwards_compat() -> None:
     assert r3.exit_tier == 3 and r3.exit_state == "full_t3" and r3.k_used == 8
 
 
-def test_pact_tristate_early_abstain_and_prefix_invariance() -> None:
-    """Tri-State early abstain stops at K=2 or K=4 on low-score hopeless pools and is strictly prefix-causal."""
+def test_pact_tristate_stoploss_and_prefix_invariance() -> None:
+    """Tri-State stop-loss halts escalation at K=2 or K=4 on low-score hopeless pools and is strictly prefix-causal."""
     scores = {
         "A|p1|0": 0.15, "B|p1|0": 0.20,
         "A|p1|1": 0.85, "B|p1|1": 0.85,
@@ -516,10 +517,10 @@ def test_pact_tristate_early_abstain_and_prefix_invariance() -> None:
     cfg_t1 = PactRoutingConfig(tier1_abort_tau=0.25, tier2_abort_tau=0.35)
     r_ab1 = route_prefix_causal(a1, b1, sfn, cfg_t1)
     r_ab1_mut = route_prefix_causal(a1_mut, b1_mut, sfn, cfg_t1)
-    assert r_ab1.exit_tier == 1 and r_ab1.exit_state == "abstain_t1" and r_ab1.k_used == 2
+    assert r_ab1.exit_tier == 1 and r_ab1.exit_state == "stoploss_t1" and r_ab1.has_answer is True and r_ab1.k_used == 2
     assert r_ab1 == r_ab1_mut
 
-    # Tier 1 passes (max=0.45 > 0.25), Tier 2 low scores (max <= 0.35) -> abstain_t2
+    # Tier 1 passes (max=0.45 > 0.25), Tier 2 low scores (max <= 0.35) -> stoploss_t2
     scores_t2 = {
         "A|p2|0": 0.45, "B|p2|0": 0.25, "A|p2|1": 0.30, "B|p2|1": 0.35,
         "A|p2|2": 0.95, "A|p2|3": 0.95, "B|p2|2": 0.95, "B|p2|3": 0.95,
@@ -531,5 +532,74 @@ def test_pact_tristate_early_abstain_and_prefix_invariance() -> None:
     cfg_t2 = PactRoutingConfig(tier2_abort_tau=0.45)
     r_ab2 = route_prefix_causal(a2, b2, lambda t: scores_t2[t["trace_key"]], cfg_t2)
     r_ab2_mut = route_prefix_causal(a2_mut, b2_mut, lambda t: scores_t2[t["trace_key"]], cfg_t2)
-    assert r_ab2.exit_tier == 2 and r_ab2.exit_state == "abstain_t2" and r_ab2.k_used == 4
+    assert r_ab2.exit_tier == 2 and r_ab2.exit_state == "stoploss_t2" and r_ab2.has_answer is True and r_ab2.k_used == 4
     assert r_ab2 == r_ab2_mut
+
+
+def test_streaming_logitz_causal_invariance_and_downward_guard() -> None:
+    """StreamingLogitZAligner must observe only generated traces and respect downward_only guard."""
+    base_cfg = PactRoutingConfig(tier1_tau=0.50, tier2_tau=0.50, tier2_abort_tau=0.50)
+
+    def _build_stream(poison_tail: bool) -> tuple[list[tuple[list[dict], list[dict]]], dict[str, float]]:
+        stream = []
+        scores: dict[str, float] = {}
+        for idx in range(25):
+            pid = f"s{idx}"
+            if idx < 24:
+                # Tier 1 accepts (agree at idx=0 with high score 0.85 >= 0.50) -> k_used = 2
+                fam_a = [_make_trace(pid, 0, "42", True, cohort="A")] + [
+                    _make_trace(pid, j, "99", False, cohort="A") for j in range(1, 4)
+                ]
+                fam_b = [_make_trace(pid, 0, "42", True, cohort="B")] + [
+                    _make_trace(pid, j, "99", False, cohort="B") for j in range(1, 4)
+                ]
+                for t in fam_a + fam_b:
+                    if t["sample_idx"] == 0:
+                        scores[t["trace_key"]] = 0.85
+                    else:
+                        scores[t["trace_key"]] = 0.01 if poison_tail else 0.70
+            else:
+                # Target test problem on index 24 (disagree at t1, test adapted tier2 threshold)
+                fam_a = [_make_trace(pid, j, "42", True, cohort="A") for j in range(4)]
+                fam_b = [_make_trace(pid, 0, "10", False, cohort="B")] + [
+                    _make_trace(pid, j, "42", True, cohort="B") for j in range(1, 4)
+                ]
+                for t in fam_a + fam_b:
+                    scores[t["trace_key"]] = 0.75
+            stream.append((fam_a, fam_b))
+        return stream, scores
+
+    s_clean, sc_clean = _build_stream(poison_tail=False)
+    s_poison, sc_poison = _build_stream(poison_tail=True)
+
+    al_clean = StreamingLogitZAligner(mu_src=1.5, sd_src=1.0, warmup_traces=20, downward_only=False)
+    al_poison = StreamingLogitZAligner(mu_src=1.5, sd_src=1.0, warmup_traces=20, downward_only=False)
+
+    res_clean = []
+    res_poison = []
+    tot_k_clean = 0
+    for (a1, b1), (a2, b2) in zip(s_clean, s_poison):
+        r1, cfg1, _ = al_clean.route_problem(a1, b1, lambda t, _s=sc_clean: _s[t["trace_key"]], base_cfg)
+        r2, cfg2, _ = al_poison.route_problem(a2, b2, lambda t, _s=sc_poison: _s[t["trace_key"]], base_cfg)
+        res_clean.append((r1, cfg1))
+        res_poison.append((r2, cfg2))
+        tot_k_clean += r1.k_used
+
+    assert res_clean == res_poison
+    assert al_clean.n_observed_traces == tot_k_clean
+    assert al_clean.n_observed_traces == 24 * 2 + res_clean[-1][0].k_used
+
+    # Check downward_only=True guard:
+    # 1) High-score stream (mu_cur > mu_src) -> config remains strictly unchanged
+    al_high = StreamingLogitZAligner(mu_src=1.0, sd_src=1.0, warmup_traces=10, downward_only=True)
+    high_traces = [_make_trace("hi", i, "42", True) for i in range(12)]
+    al_high.observe_used_traces(high_traces, lambda _t: 0.90)  # logit(0.9) ~ 2.197 > 1.0
+    assert al_high.adapt_config(base_cfg) == base_cfg
+
+    # 2) Low-score stream (mu_cur < mu_src) -> thresholds adapt downward
+    al_low = StreamingLogitZAligner(mu_src=1.5, sd_src=1.0, warmup_traces=10, downward_only=True)
+    low_traces = [_make_trace("lo", i, "42", True) for i in range(12)]
+    al_low.observe_used_traces(low_traces, lambda _t: 0.30)  # logit(0.3) ~ -0.847 < 1.5
+    adapted_low = al_low.adapt_config(base_cfg)
+    assert adapted_low.tier1_tau < base_cfg.tier1_tau
+    assert adapted_low.tier2_abort_tau is not None and adapted_low.tier2_abort_tau < base_cfg.tier2_abort_tau

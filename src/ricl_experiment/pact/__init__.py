@@ -40,7 +40,7 @@ from .evaluation import (
     regime_of,
     weighted_tie_averaged_aurc_batch,
 )
-from .router import PactResult, PactRoutingConfig, route_2x2_ablation, route_prefix_causal
+from .router import PactResult, PactRoutingConfig, StreamingLogitZAligner, route_2x2_ablation, route_prefix_causal
 from .support import VALID_SUPPORT_VARIANTS, compute_tpcs_support, ensure_canonical_answers
 from .verifier import (
     STEP_FEATURE_NAMES,
@@ -63,6 +63,7 @@ __all__ = [
     "TriViewHybridVerifier",
     "PactRoutingConfig",
     "PactResult",
+    "StreamingLogitZAligner",
     "VALID_SUPPORT_VARIANTS",
     "DEFAULT_SELECTIVE_COVERAGES",
     "PlattCalibrator",

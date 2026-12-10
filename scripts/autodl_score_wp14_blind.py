@@ -9,9 +9,14 @@ Scores all valid traces on the exact same GPU under BF16 / sdpa / max_len=4096:
 
 from __future__ import annotations
 
+import os
+
+os.environ.setdefault("HF_HUB_DISABLE_XET", "1")
+
 import argparse
 import gc
 import gzip
+import hashlib
 import json
 import math
 import time
@@ -69,9 +74,12 @@ def _latency_summary(out_path: Path) -> dict[str, Any]:
 
 
 def _resolve_model_dir(local_dir: Path, repo_id: str, max_workers: int = 4) -> str:
-    if local_dir.exists() and any(local_dir.iterdir()):
+    marker = local_dir / ".download_complete"
+    if marker.exists():
         return str(local_dir)
-    return snapshot_download(repo_id, local_dir=str(local_dir), max_workers=max_workers)
+    path = snapshot_download(repo_id, local_dir=str(local_dir), max_workers=max_workers)
+    marker.write_text("ok\n", encoding="utf-8")
+    return path
 
 
 def _score_step_prm(
@@ -219,37 +227,83 @@ def _score_rf15b(
     return _latency_summary(out_path) if limit is None else {"n": len(items)}
 
 
+def _sha256_file(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as fh:
+        while True:
+            chunk = fh.read(1 << 20)
+            if not chunk:
+                break
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def _parse_bundles(bundle_args: list[str] | None, fallback_gz: Path) -> list[tuple[str, Path]]:
+    if not bundle_args:
+        return [("blind_hard", fallback_gz)]
+    out: list[tuple[str, Path]] = []
+    for spec in bundle_args:
+        if "=" not in spec:
+            raise ValueError(f"Invalid --bundle spec {spec!r}; expected name=path")
+        name, p_str = spec.split("=", 1)
+        out.append((name.strip(), Path(p_str.strip())))
+    return out
+
+
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Score WP-14 BlindHard-112 on a single AutoDL >=24GB GPU.")
+    parser = argparse.ArgumentParser(description="Score WP-14 blind bundles on a single AutoDL >=24GB GPU.")
     parser.add_argument("--input-gz", type=Path, default=Path("/root/autodl-tmp/wp14_blind/blind_hard_prm_inputs.json.gz"))
+    parser.add_argument(
+        "--bundle",
+        action="append",
+        default=None,
+        help="Bundle spec as name=path/to/prm_inputs.json.gz (repeatable; scores all bundles in single model load)",
+    )
     parser.add_argument("--lora-dir", type=Path, default=Path("/root/autodl-tmp/wp14_blind/lora_full310_ep1"))
     parser.add_argument("--out-dir", type=Path, default=Path("/root/autodl-tmp/wp14_blind/scores"))
     parser.add_argument("--models-root", type=Path, default=Path("/root/autodl-tmp/models"))
     parser.add_argument("--max-len", type=int, default=4096)
     args = parser.parse_args()
 
+    bundles = _parse_bundles(args.bundle, args.input_gz)
     args.out_dir.mkdir(parents=True, exist_ok=True)
     args.models_root.mkdir(parents=True, exist_ok=True)
 
+    lora_weights = args.lora_dir / "adapter_model.safetensors"
+    if not lora_weights.exists():
+        raise FileNotFoundError(f"Missing LoRA weights at {lora_weights}")
+    lora_sha256 = _sha256_file(lora_weights)
+
     attn_impl = _get_attn_impl()
     gpu_name = torch.cuda.get_device_name(0)
-    print(f"[wp14-gpu] GPU={gpu_name}, attn_impl={attn_impl}, max_len={args.max_len}", flush=True)
-    timing: dict[str, Any] = {"gpu_name": gpu_name, "dtype": "bfloat16", "attn_impl": attn_impl, "max_len": args.max_len}
+    print(f"[wp14-gpu] GPU={gpu_name}, attn_impl={attn_impl}, max_len={args.max_len}, bundles={[b[0] for b in bundles]}", flush=True)
+    timing: dict[str, Any] = {
+        "gpu_name": gpu_name,
+        "dtype": "bfloat16",
+        "attn_impl": attn_impl,
+        "max_len": args.max_len,
+        "lora_adapter_sha256": lora_sha256,
+        "bundles": {bname: {} for bname, _ in bundles},
+    }
+
+    first_gz = bundles[0][1]
 
     # 1. Qwen2.5-Math-PRM-7B base (p_zs) + LoRA lora_full310_ep1 (p_adapt / PACT-1Pass)
     qwen_dir = _resolve_model_dir(args.models_root / "Qwen2.5-Math-PRM-7B", QWEN_REPO, max_workers=4)
     tok_q = AutoTokenizer.from_pretrained(qwen_dir, trust_remote_code=True)
     m_q = AutoModel.from_pretrained(qwen_dir, torch_dtype=torch.bfloat16, attn_implementation=attn_impl, trust_remote_code=True).cuda().eval()
-    _score_step_prm(m_q, tok_q, args.input_gz, args.out_dir / "_warmup_q.jsonl", max_len=args.max_len, use_system_prompt=True, is_s2b=False, limit=4)
-    timing["stage0_p_zs"] = _score_step_prm(
-        m_q, tok_q, args.input_gz, args.out_dir / "blind_hard_stage0_scores.jsonl", max_len=args.max_len, use_system_prompt=True, is_s2b=False
-    )
+    _score_step_prm(m_q, tok_q, first_gz, args.out_dir / "_warmup_q.jsonl", max_len=args.max_len, use_system_prompt=True, is_s2b=False, limit=4)
+    for bname, gz_p in bundles:
+        timing["bundles"][bname]["stage0_p_zs"] = _score_step_prm(
+            m_q, tok_q, gz_p, args.out_dir / f"{bname}_stage0_scores.jsonl", max_len=args.max_len, use_system_prompt=True, is_s2b=False
+        )
 
     m_s2b = PeftModel.from_pretrained(m_q, str(args.lora_dir)).cuda().eval()
-    _score_step_prm(m_s2b, tok_q, args.input_gz, args.out_dir / "_warmup_s2b.jsonl", max_len=args.max_len, use_system_prompt=True, is_s2b=True, limit=4)
-    timing["stage2b_p_adapt"] = _score_step_prm(
-        m_s2b, tok_q, args.input_gz, args.out_dir / "blind_hard_stage2b_scores.jsonl", max_len=args.max_len, use_system_prompt=True, is_s2b=True
-    )
+    _score_step_prm(m_s2b, tok_q, first_gz, args.out_dir / "_warmup_s2b.jsonl", max_len=args.max_len, use_system_prompt=True, is_s2b=True, limit=4)
+    for bname, gz_p in bundles:
+        timing["bundles"][bname]["stage2b_p_adapt"] = _score_step_prm(
+            m_s2b, tok_q, gz_p, args.out_dir / f"{bname}_stage2b_scores.jsonl", max_len=args.max_len, use_system_prompt=True, is_s2b=True
+        )
     del m_s2b, m_q
     gc.collect()
     torch.cuda.empty_cache()
@@ -258,10 +312,11 @@ def main() -> None:
     rf7_dir = _resolve_model_dir(args.models_root / "ReasonFlux-PRM-7B", RF7B_REPO, max_workers=4)
     tok_rf7 = AutoTokenizer.from_pretrained(rf7_dir, trust_remote_code=True)
     m_rf7 = AutoModel.from_pretrained(rf7_dir, torch_dtype=torch.bfloat16, attn_implementation=attn_impl, trust_remote_code=True).cuda().eval()
-    _score_step_prm(m_rf7, tok_rf7, args.input_gz, args.out_dir / "_warmup_rf7b.jsonl", max_len=args.max_len, use_system_prompt=False, is_s2b=False, limit=4)
-    timing["rf7b"] = _score_step_prm(
-        m_rf7, tok_rf7, args.input_gz, args.out_dir / "blind_hard_rf7b_scores.jsonl", max_len=args.max_len, use_system_prompt=False, is_s2b=False
-    )
+    _score_step_prm(m_rf7, tok_rf7, first_gz, args.out_dir / "_warmup_rf7b.jsonl", max_len=args.max_len, use_system_prompt=False, is_s2b=False, limit=4)
+    for bname, gz_p in bundles:
+        timing["bundles"][bname]["rf7b"] = _score_step_prm(
+            m_rf7, tok_rf7, gz_p, args.out_dir / f"{bname}_rf7b_scores.jsonl", max_len=args.max_len, use_system_prompt=False, is_s2b=False
+        )
     del m_rf7
     gc.collect()
     torch.cuda.empty_cache()
@@ -276,8 +331,11 @@ def main() -> None:
     r_head = nn.Linear(m_rf15.config.hidden_size, 1)
     r_head.load_state_dict(torch.load(str(rh_p), map_location="cpu"))
     r_head = r_head.cuda().eval()
-    _score_rf15b(m_rf15, r_head, tok_rf15, args.input_gz, args.out_dir / "_warmup_rf15b.jsonl", max_len=args.max_len, limit=4)
-    timing["rf15b"] = _score_rf15b(m_rf15, r_head, tok_rf15, args.input_gz, args.out_dir / "blind_hard_rf15b_scores.jsonl", max_len=args.max_len)
+    _score_rf15b(m_rf15, r_head, tok_rf15, first_gz, args.out_dir / "_warmup_rf15b.jsonl", max_len=args.max_len, limit=4)
+    for bname, gz_p in bundles:
+        timing["bundles"][bname]["rf15b"] = _score_rf15b(
+            m_rf15, r_head, tok_rf15, gz_p, args.out_dir / f"{bname}_rf15b_scores.jsonl", max_len=args.max_len
+        )
     del m_rf15, r_head
     gc.collect()
     torch.cuda.empty_cache()

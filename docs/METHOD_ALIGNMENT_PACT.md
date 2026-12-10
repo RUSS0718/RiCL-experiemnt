@@ -1,9 +1,9 @@
 # PACT · 方法对齐与算法规格书（终稿）
 
-**版本**：`PACT`（Prefix-Causal Adaptive Cross-Family Test-Time Scaling · WP-1–13 审稿终版，2026-12-09）  
+**版本**：`PACT`（Prefix-Causal Adaptive Cross-Family Test-Time Scaling · WP-1–14 审稿与预注册盲测终版，2026-12-10）  
 **实现真源**：[`src/ricl_experiment/pact/`](../src/ricl_experiment/pact/__init__.py)（保留 [`src/ricl_experiment/wodag_v2/`](../src/ricl_experiment/wodag_v2/__init__.py) 兼容层）  
 **论文蓝图**：[PAPER_STORY_PACT.md](PAPER_STORY_PACT.md)  
-**实测报告真源**：[`PACT_UPGRADE_REPORT.md`](../results/pact_upgrade/PACT_UPGRADE_REPORT.md) · [`PACT_PHASE2_REPORT.md`](../results/pact_phase2/PACT_PHASE2_REPORT.md) · [`PACT_PHASE3_REPORT.md`](../results/pact_phase3/PACT_PHASE3_REPORT.md)  
+**实测报告真源**：[`PACT_UPGRADE_REPORT.md`](../results/pact_upgrade/PACT_UPGRADE_REPORT.md) · [`PACT_PHASE2_REPORT.md`](../results/pact_phase2/PACT_PHASE2_REPORT.md) · [`PACT_PHASE3_REPORT.md`](../results/pact_phase3/PACT_PHASE3_REPORT.md) · [`WP14_BLIND_REPORT.md`](../results/pact_wp14_deepmath100/WP14_BLIND_REPORT.md)  
 **权重清单**：[`results/wodag_v2_checkpoints/CHECKPOINTS_MANIFEST.json`](../results/wodag_v2_checkpoints/CHECKPOINTS_MANIFEST.json)
 
 ---
@@ -62,3 +62,4 @@ $$\hat{y}^* = \arg\max_{c} \sum_{i \in \mathcal{V},\; \hat{y}(\tau_i) = c} v(\ta
    - Phase 2（WP-6–9）：`scripts/run_pact_phase2_suite.py --n-perms 100 --n-boot 2000`
    - Phase 3（WP-11–13）：`scripts/run_pact_phase3_suite.py --n-perms 100 --n-boot 2000`
    - AutoDL `ReasonFlux-PRM-1.5B/7B` 同硬件打分：`scripts/autodl_score_reasonflux_prm.py`
+   - WP-14 预注册盲测流水线：`scripts/prepare_wp14_deepmath100.py` -> `scripts/collect_wp14_deepmath100.py` -> `scripts/autodl_score_wp14_blind.py` -> `scripts/eval_wp14_blind.py --n-perms 100 --n-boot 2000`（锁定 [`preregistration_lock.json`](../results/pact_wp14_deepmath100/preregistration_lock.json)，零后验调参）。

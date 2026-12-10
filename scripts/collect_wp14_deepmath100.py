@@ -12,6 +12,9 @@ import json
 import os
 import sys
 import time
+
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
+os.environ.setdefault("OMP_NUM_THREADS", "1")
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any
@@ -85,7 +88,7 @@ def _sanitize_pool_jsonl(model_name: str) -> tuple[int, int]:
             continue
         rec = json.loads(line)
         fr = str(rec.get("finish_reason") or "").strip().lower()
-        has_body = bool(str(rec.get("reasoning_content") or "").strip() or str(rec.get("content") or "").strip())
+        has_body = bool(str(rec.get("response_text") or "").strip() or int(rec.get("reasoning_chars") or 0) > 0)
         if (not rec.get("ok")) or fr == "unknown" or (not has_body):
             dropped += 1
             continue

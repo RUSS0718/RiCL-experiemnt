@@ -1,0 +1,116 @@
+{
+  "utc_timestamp": "2026-12-10T12:15:27.242229+00:00",
+  "git_head_at_lock": "3fae8468ba170d8e38bf8ac2980e2e4badd17c9b",
+  "selection_dataset": "Hard-201 (exclusively; external datasets untouched in selection)",
+  "selection_rule": "max mean_delta_iso_add across alpha={0.05,0.08,0.10,0.15} subject to risk_control_rate>=0.98; prefer 3-tier Tri248 and lower token on <0.5pp near-ties",
+  "locked_method": {
+    "name": "CertPACT_Tri248_m1.0",
+    "routing_tiers": "2->4->8",
+    "bayesian_shrinkage_m": 1.0,
+    "score_formula": "s_k = (k / (k + m)) * TPCS_k = W_1(k) / (k + m)",
+    "early_abstain_pruning": "exact_algebraic_futility_pruning: ub_cluster(k) = (W_1(k) + (8 - k)) / (8 + m) < tau -> early abstain at tier k",
+    "strict_fallback_bound": "ub_strict(k) = (sum_v_ret(k) + (8 - k)) / (8 + m)",
+    "tier1_accept_gate": "agree_t1 & has2 & (s2 >= tau)"
+  },
+  "locked_ltt_protocol": {
+    "cal_eval_split": "SHA-256 question_group_id 50/50 split",
+    "ucb_bound": "exact Clopper-Pearson finite-sample upper confidence bound",
+    "fwer_delta": 0.1,
+    "max_grid_points": 40,
+    "grid_selection": "exact_float64_order_statistics_scaling_invariant",
+    "primary_alpha_endpoints": [
+      0.05,
+      0.1,
+      0.15
+    ]
+  },
+  "locked_verifier": {
+    "base_model": "Qwen/Qwen2.5-Math-PRM-7B",
+    "primary_adapter": "results/wodag_v2_checkpoints/lora_full310_ep1",
+    "primary_adapter_sha256": {
+      "adapter_model.safetensors": "af8239b2ecc60aee9db3d2d2b6accc97cdc9f08a263f72f8011637d2cd8c9687",
+      "adapter_config.json": "668b7e2586316df454bafd823fb32795fc0671e6bd804bd42fb8f5a31c2914ee"
+    },
+    "fresh2025_anti_contamination_adapter_sha256": {
+      "adapter_model.safetensors": "66f226bc446fb9ffe03fb05ac2a763e69e6a80fe98cda367fe0460d55a62b503"
+    }
+  },
+  "locked_hard201_thresholds": {
+    "0.03": {
+      "mean_tau": 1.01,
+      "q75_tau": 1.01,
+      "min_tau": 1.01,
+      "max_tau": 1.01
+    },
+    "0.05": {
+      "mean_tau": 1.01,
+      "q75_tau": 1.01,
+      "min_tau": 1.01,
+      "max_tau": 1.01
+    },
+    "0.08": {
+      "mean_tau": 1.01,
+      "q75_tau": 1.01,
+      "min_tau": 1.01,
+      "max_tau": 1.01
+    },
+    "0.10": {
+      "mean_tau": 0.9199,
+      "q75_tau": 1.01,
+      "min_tau": 0.6917,
+      "max_tau": 1.01
+    },
+    "0.12": {
+      "mean_tau": 0.419,
+      "q75_tau": 0.4255,
+      "min_tau": 0.3733,
+      "max_tau": 0.706
+    },
+    "0.15": {
+      "mean_tau": 0.2989,
+      "q75_tau": 0.314,
+      "min_tau": 0.2502,
+      "max_tau": 0.3826
+    },
+    "0.20": {
+      "mean_tau": 0.188,
+      "q75_tau": 0.1992,
+      "min_tau": 0.1471,
+      "max_tau": 0.2435
+    }
+  },
+  "hard201_candidate_scorecard": {
+    "CertPACT_Tri248_m0.5": {
+      "min_ctrl_rate_sel": 0.99,
+      "mean_cov_sel": 0.31631,
+      "mean_tok_sel": 49949.9,
+      "mean_delta_iso_add": 0.02354,
+      "mean_delta_iso_tpcs": 0.01482,
+      "passes_ctrl_gate": true
+    },
+    "CertPACT_Tri248_m1.0": {
+      "min_ctrl_rate_sel": 0.99,
+      "mean_cov_sel": 0.32782,
+      "mean_tok_sel": 51929.2,
+      "mean_delta_iso_add": 0.03,
+      "mean_delta_iso_tpcs": 0.02137,
+      "passes_ctrl_gate": true
+    },
+    "CertPACT_Tri2468_m0.5": {
+      "min_ctrl_rate_sel": 0.99,
+      "mean_cov_sel": 0.31782,
+      "mean_tok_sel": 47376.2,
+      "mean_delta_iso_add": 0.02931,
+      "mean_delta_iso_tpcs": 0.02097,
+      "passes_ctrl_gate": true
+    },
+    "CertPACT_Tri2468_m1.0": {
+      "min_ctrl_rate_sel": 0.97,
+      "mean_cov_sel": 0.33703,
+      "mean_tok_sel": 50130.6,
+      "mean_delta_iso_add": 0.04192,
+      "mean_delta_iso_tpcs": 0.03361,
+      "passes_ctrl_gate": false
+    }
+  }
+}

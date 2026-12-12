@@ -1,61 +1,65 @@
-# PACT · 论文核心 Story 与 Claim–Evidence 蓝图（终稿）
+# Certified PACT · 论文核心 Story 与 Claim–Evidence 蓝图（v2 定稿）
 
-**文档定位**：现行论文核心叙事与投稿定位真源（供 Abstract / Introduction / Method / Experiments 对齐）  
-**版本**：`PACT`（Prefix-Causal Adaptive Cross-Family Test-Time Scaling · WP-1–14 审稿与预注册盲测终版，2026-12-10）  
-**配套规格真源**：[METHOD_ALIGNMENT_PACT.md](METHOD_ALIGNMENT_PACT.md)  
-**实测报告真源**：[`PACT_UPGRADE_REPORT.md`](../results/pact_upgrade/PACT_UPGRADE_REPORT.md) · [`PACT_PHASE2_REPORT.md`](../results/pact_phase2/PACT_PHASE2_REPORT.md) · [`PACT_PHASE3_REPORT.md`](../results/pact_phase3/PACT_PHASE3_REPORT.md) · [`WP14_BLIND_REPORT.md`](../results/pact_wp14_deepmath100/WP14_BLIND_REPORT.md)  
-**历史基线真源**：[`PHASE0_AUDIT_REPORT.md`](../results/wodag_v2_phase0/PHASE0_AUDIT_REPORT.md) · [`TRACK2_FROZEN200_REPORT.md`](../results/wodag_v2_track2/TRACK2_FROZEN200_REPORT.md) · [`PHASE2_ABLATION_COST_REPORT.md`](../results/wodag_v2_phase2/PHASE2_ABLATION_COST_REPORT.md) · [`PHASE3_DIAGNOSTICS_REPORT.md`](../results/wodag_v2_phase3/PHASE3_DIAGNOSTICS_REPORT.md) · [`PHASE4_GENERALIZATION_REPORT.md`](../results/wodag_v2_phase4/PHASE4_GENERALIZATION_REPORT.md)
+**文档定位**：现行论文核心叙事与顶会投稿定位唯一真源（供 Abstract / Introduction / Method / Experiments / Limitations 对齐）  
+**版本**：`Certified PACT`（Coupled Risk-Certified Sequential Test-Time Scaling · Stage 0–1 / P0 / P1 / Tier A 全套闭环定稿，2026-12-11）  
+**配套方法与证明真源**：[METHOD_ALIGNMENT_PACT.md](METHOD_ALIGNMENT_PACT.md)  
+**实证报告真源**：[`PACT_STAGE0_REDTEAM_REPORT.md`](../results/pact_stage0_redteam/PACT_STAGE0_REDTEAM_REPORT.md) · [`PACT_STAGE1_PROBES_REPORT.md`](../results/pact_stage1_probes/PACT_STAGE1_PROBES_REPORT.md) · [`PACT_P0_FRONTIER_REPORT.md`](../results/pact_p0_frontier/PACT_P0_FRONTIER_REPORT.md) · [`PACT_P1_BLIND120_REPORT.md`](../results/pact_p1_blind120/PACT_P1_BLIND120_REPORT.md) · [`PACT_TIERA_STRESS_REPORT.md`](../results/pact_tierA_stress/PACT_TIERA_STRESS_REPORT.md)
 
 ---
 
-## 1. 论文标题、单一默认主方法锁定与核心研究问题
+## 1. 论文标题、研究范式跃迁与核心问题
 
 ### 核心标题
-- **主选**：**Preventing False-Consensus Early Stopping in Adaptive Cross-Family Test-Time Scaling**
-- **副选**：**PACT: Cost-Optimal Prefix-Causal Verification under Risk Constraints for Heterogeneous Reasoning**
+- **主选**：**Certified PACT: Risk-Certified Sequential Test-Time Scaling via Coupled Calibration, Sample-Size Shrinkage, and Exact Futility Pruning**
+- **副选**：**Coupled Risk-Certified Sequential Test-Time Scaling Across Heterogeneous Reasoning Models**
 
-### 单一默认主方法锁定（WP-13）
-论文只突出唯一默认主方法 **`PACT-1Pass`**（单次 7B 结果适配前向 $p_{\mathrm{adapt}}$ + 截断过滤加权支持度 `TPCS` + 可选开发集拟合全局 `Global Platt` 后校准）：
-- **`PACT-1Pass`**：在 PACT 三种变体对比的全部 7 组评估配置中，有 6 组达到最低 `Risk@80%`（`Hard-201 0.05907`, `BeyondAIME-100 0.05887`, `DS_GLM_frozen200 0.00031`, `fresh2025 0.00000`, `GPQA-Diamond 0.03241`, `Llama_frozen200 0.00344`），且单次前向 GPU 延迟仅为双前向的一半（RTX 4080 SUPER 上 `339.4–819.1 ms/query`，仅占端到端并行延迟 `0.14%–0.18%` 与端到端总美元成本 `0.16%–0.20%`）。
-- **变体与对照分工**：`PACT-Dual`（$p_{\mathrm{zs}}+p_{\mathrm{adapt}}$）退居双前向精度变体；`Tri-View`（含 16 维 `p_stat`）仅保留作完整三视图消融对照；**正式移除 `Tier-Conditioned Platt` 作为独立贡献**（实测在 `PACT-1Pass` 上全局 `Global Platt` 优于分层校准：`frozen200 ECE 0.03063 vs 0.04739`，且 `AURC=0.00610` 严格不劣）。
-
-### 核心研究问题
-随着多模型互补采样与基于一致性的动态切换框架（如 `ModelSwitch`, AAAI 2026）的提出，「异构采样 + 自适应扩展」本身已不再构成主要原创性来源。我们聚焦于一个更本质的失效机制：
-> **当多个强推理模型在采样早期达成一致时，现有自适应扩展方法（`ESC`、`ASC`、`ModelSwitch`）因同/跨家族错误共识而触发早停（`FC-ESR`）。轻量单前向适配验证信号（`PACT-1Pass`）能否识别并拦截其中「可恢复的错误共识」，同时控制「正确共识误拦截」与端到端延迟代价，在相同选择性风险约束下实现更优的成本–风险权衡（$\min_\pi \mathbb{E}[\mathrm{Cost}_\pi]\;\text{s.t.}\;\mathrm{Risk}_\pi(c) \le \alpha$）？**
+### 核心研究问题与范式升级
+早期异构推理路由工作主要聚焦「能否发现错误共识并继续扩采」。我们在按顶会最严口径（同分布 Learn-then-Test 风险认证 × 单调上凹包络等成本对比）对静态门控方案进行红队压测后，发现了一个更根本、此前被忽视的统计学瓶颈：
+> **在有限样本风险认证（LTT）约束下，为何将现有早停门控直接接入风险认证往往不如固定预算策略（如 `RISC`），我们如何通过耦合校准、跨层级样本量收缩与精确代数无用剪枝，在严格维持有限样本风险受控与逐样本决策等价的前提下，在相同风险与相同生成成本下系统性超越所有固定预算策略的上凹包络？**
 
 ---
 
-## 2. Story 三幕结构与三大精炼贡献
+## 2. 三幕叙事结构与三大核心贡献
 
-### 第一幕：核心瓶颈、错误早停三分归因与域偏移障碍
-1. **相关性盲区与错误早停 MECE 三分拆解（WP-11 因果打穿）**：
-   - 跨 5 组分布（`Hard-201`、`BeyondAIME-100`、`frozen200`、`GPQA-Diamond`、`DS_GLM_frozen200`），无门控共识早停（`Ungated SC`）中约 **`59.9%–65.6%`** 的错误早停属于 **不可恢复错误**（完整 $K=8$ 候选池全错，`DS×GLM` 上达 `85.6%`），**`24.4%–30.3%`** 属于 **可恢复错误**（前缀全错但后续 $K=8$ 池包含正确答案，`DS×GLM` 上为 `12.1%`），**`7.8%–13.4%`**（`DS×GLM` 上 `2.3%`）属于 **选答错误**（前缀池已含正确答案）。
-   - 该三分结构直接解释了 `2×2` 消融的分布规律：高准确率简单集（`frozen200` `Ungated FC-ESR=1.69%`）绝对错误少，主体收益来自验证器加权选答；困难集（`Hard-201 8.28%`, `BeyondAIME-100 9.21%`, `GPQA-Diamond 4.74%`）中约四分之一至三成的错误早停可通过后续扩采挽回，此时验证器早停门控才展现出不可替代的价值。
-2. **现成 PRM 域偏移与共识判别力不足（障碍）**：
-   - 在真正发生共识的前缀子集（Tier-1 `agree_t1` 与 Tier-2）上，同硬件实跑的开源 **`ReasonFlux-PRM-7B`**（NeurIPS 2025）与 **`ReasonFlux-PRM-1.5B`** 均难以有效区分正确与错误共识：`Hard-201` 上 `Tier-1 Consensus AUROC` 仅为 `0.5830`（`RF_7B_last`）、`0.5145`（`RF_7B_mean`）和 `0.6704`（`RF_1.5B_last`）；`RF_7B_last/mean` 对 `Hard-201` 可恢复错误共识的拦截率仅为 `7.7% / 4.5%`，真实翻盘率为 **`0.0%`**。
-3. **验证器信号效用失配（机制洞见）**：`p_stat` 去长度并还原类别先验后将 `frozen200` 单轨迹 `ECE` 从 `0.29658` 降至 `0.04428`，但路由 `AURC` 反从 `0.00568` 恶化至 `0.00781`，说明单轨迹概率校准与下游早停门控效用并不等价。
+### 第一幕：诊断与瓶颈发现——为什么简单自适应早停在 LTT 下会失守？（Stage 0 + Stage 1 实证）
+1. **红队证伪静态解耦门控（[PACT_STAGE0_REDTEAM_REPORT.md](../results/pact_stage0_redteam/PACT_STAGE0_REDTEAM_REPORT.md)）**：
+   - 将旧版解耦静态门控 `PACT-1Pass`（`t=0.50`）与 `RISC`（EMNLP 2026）做 50/50 题组隔离 LTT 同台对比：不仅实证匹配风险胜场为 `0/7`（`BlindDeepMath-100@0.10 ΔCov=-0.5pp, p=0.8861`），在 LTT 认证下反而在 `Hard-201@0.10` 落后 `RISC_Add_K4` **`-9.6pp`**、`frozen200@0.10` 落后 **`-22.9pp`**、`GPQA-Diamond@0.10` 落后 **`-9.4pp`**（均 `p<0.001`）。
+   - 同时对 `Stop-Loss` 扩展执行 5-Seed 同预算随机控制全方差检验：`sig_wins=0/7`，确认将其从主方法彻底退役。
+   - 对错误早停的 MECE 三分拆解与 Scaling 相图表明：不同数据集处于截然不同的 `K4→K8` 净收益相区（`BeyondAIME-100 +3.08pp`、`Hard-201 +1.96pp` vs `BlindDeepMath-100 -0.22pp`，跨集 Spearman $\rho=-0.6071$），固定不看全局认证阈值的本地启发式早停无法适配不同风险目标 $\alpha$。
+2. **两大根因与机理揭示（Stage 1 + Proposition 3）**：
+   - **根因 A（解耦错位）**：固定前向停采门控对目标风险 $\alpha$ 盲目，紧约束下留不住可挽回样本，松约束下浪费后续算力。
+   - **根因 B（跨层级异方差尾部污染）**：直接把同一阈值 $\tau_\alpha$ 耦合进各层级而不加收缩（`m=0.0`），会允许高方差的 $K=2$ 小样本前缀以高分挤占得分最高尾部（例如 `m=0.0` 时 `frozen200@0.10` 仅 `65.5%`、`GPQA@0.10` 仅 `22.4%`、`BlindOmniCert@0.30` 骤降至 `14.8%`），少量 $K=2$ 错误共识样本直接把 Clopper-Pearson 上界拉爆。
 
-### 第二幕：`PACT-1Pass` 因果恢复机制与端到端低成本
-1. **轻量单前向结果适配（$p_{\mathrm{adapt}}$）**：基于 PRM 仅训 `0.7458%` LoRA 参数（`1-epoch BF16`，约 `\$0.17` 一次性开销；`Llama3.1-8B-PRM` 仅 `0.5196%`），将共识子集 `Tier-1 AUROC` 提升至 `0.7614`（`Hard-201`）、`0.8726`（`BeyondAIME-100`）、`0.8245`（`frozen200`）与 `0.9838`（`DS_GLM_frozen200`）。
-2. **门控拦截率、真实翻盘率与正确共识代价（WP-11 实证）**：
-   - **`Hard-201`**：`PACT-1Pass` 拦截 **`82.2%`** 的可恢复错误共识，其中 **`19.4%`** 真正翻盘变对，将 `FC-ESR` 从 `8.31%` 腰斩至 `3.65%`；正确共识误拦截率（`TrueConFIR`）为 `16.55%`，门控额外 Token 中 `4.9%` 直接用于翻盘成功、仅 `21.0%` 落在全 8 错不可恢复样本上。
-   - **`BeyondAIME-100`**：拦截 **`69.9%`** 可恢复错误共识，真实翻盘率 **`27.2%`**，`TrueConFIR` 低至 **`3.46%`**，`17.7%`** 额外 Token 转化为有效翻盘。
-   - **`frozen200` / `DS_GLM_frozen200`**：得益于高 `Tier-1 AUROC`，`TrueConFIR` 仅 **`0.34%` / `1.14%`**（额外开销仅 `510.1 / 35.5 tok/Q`），几乎不误伤简单题。
-   - **诚实揭示跨域局限（`GPQA-Diamond`）**：数学训练的 `p_adapt` 在科学推理跨域分布上共识 `Tier-1 AUROC` 降至 `0.6018`，虽然拦截了 `91.5%` 可恢复错误（`17.2%` 翻盘，`FC-ESR` `4.75% -> 0.78%`），但代价是高达 **`79.73%`** 的正确共识误拦截率与 `+39.3k tok/Q` 的额外开销——这解释了为什么非数学跨域中仅靠静态 `Fixed K4 + p_adapt` 或重校准后才能进一步压缩成本。
-3. **端到端总延迟与总美元成本分解（WP-12）**：依托 `frozen200` / `GPQA-Diamond` 轨迹真实 `latency_s` 与 RTX 4080 SUPER 同卡验证耗时，**`PACT-1Pass` 的验证器 GPU 延迟仅占端到端并行关键路径总耗时（`244.23–463.99s/query`）的 `0.14%–0.18%`**，折算 GPU 费用仅 **`\$0.0330–\$0.0796 / 1k queries`**（端到端总成本 `\$20.77–\$40.56 / 1k` 的 **`<0.20%`**）。
+### 第二幕：`Certified PACT`——耦合认证 × 样本量收缩 × 精确代数无用剪枝
+我们提出 **score-agnostic** 的耦合风险认证序贯扩展框架 `Certified PACT`，仅基于 `Hard-201` 无泄漏锁定单一默认实例 `CertPACT_Tri248_m1.0`（`2→4→8`, $m=1.0$），核心由三件套构成：
+1. **耦合早停与风险认证**：以 LTT 单一全局风险阈值 $\tau_\alpha$ 同步控制各层接受与全局拒答决策，消除解耦门控错位；
+2. **跨层级样本量收缩（Sample-Size Shrinkage, $\tilde{s}_K(m) = \frac{K}{K+m} s_K$）**：对小样本前缀施加系统性上界压缩（$m=1.0$ 时 $K=2/4/8$ 上界严格阶梯分离为 `0.667 / 0.800 / 0.889`），隔离低证据早停对高分尾部的污染，并在宽超参平台 $m \in [0.25, 1.0]$ 上稳健有效；
+3. **精确代数无用剪枝（Exact Algebraic Futility Pruning）**：对任意分数上界函数（包括乘性 `TPCS` 与加法 `RISC_Add`），在前缀层实时计算所有未来可达层能达到的闭式精确上界 $\mathrm{UB}_t(m)$；当 $\mathrm{UB}_t(m) < \tau_\alpha - 10^{-12}$ 时立即早停拒答。
+   - **严格理论证明**：Proposition 1–3 严格证明剪枝前后的逐样本决策恒等、有限样本 LTT 风险保证严格保持，并导出 Clopper-Pearson 零错可行下界 $\alpha_{\min}(n_{\mathrm{cal}},\delta,M) = 1 - (\delta/M)^{1/n_{\mathrm{cal}}}$。
+   - **零偏差实证**：在 P0 / P1 / Tier A 跨数据集、跨拓扑（`2→8`/`2→4→8`/`2→4→6→8`）与跨 5 类验证器的全部 **`90` 项正式审计中，掩码失配数全部为 `0`（`ViolationRate = 0.0000%`）**，同时免去 **`17.5%–89.9%`**（`-6.3k ~ -87.2k tok/题`）的无效扩采开销。
 
-### 第三幕：三项核心贡献（最终定稿）
-1. **错误早停三元因果机理**：首次将多模型自适应扩展的早停错误拆解为「选答 / 可恢复 / 不可恢复」三类，定量刻画截获翻盘率、正确共识误拦截率、额外 Token 守恒分摊及共识子集判别力与单轨校准的分离规律。
-2. **极简单前向框架 `PACT-1Pass`**：仅以单次 `1-epoch` LoRA 前向 + 截断过滤加权 `TPCS` + 全局 `Global Platt` 实现因果门控与风险排序（相比双前向变体 GPU 耗时减半，端到端延迟占比 `< 0.2%`）。
-3. **完整公平 `Cost-at-Matched-Risk` 前沿与双向赋能**：在同一前沿下系统对照忠实加权 `ModelSwitch（W_α·W_β）`、`ModelSwitch+p_adapt（VoteOnly / GateVote）`、`Fixed K4/K8 + p_adapt/Dual/Tri`、`B_NoGate_VerVote`、`ESC`/`ASC`/`CISC`/`Jury` 与全阈值扫描的 `ReasonFlux-PRM-1.5B/7B`，证明 `PACT-1Pass` 在高难分布及严风险约束下处于最小成本前沿，且验证门控可即插即用改善逆序 `ModelSwitch` 的 `FC-ESR`。
+### 第三幕：全维度顶会级实证矩阵（10 集对比 × 正交 DiD × 验证器无关性 × 在线 L4 闭环）
+1. **全线击败固定预算风险认证上凹包络（P0 8 集 + P1 `BlindOmniCert-120` + 合并盲测 `BlindMath-220`）**：
+   - 在与同验证器 `RISC_Add` / `RISC_TPCS`（$K \in \{2,4,6,8\}$）单调上凹包络的**严格等风险、等 Token 成本**比较中，`CertPACT_Tri248_m1.0` 在全部活跃区间实现显著领先（均 $p<0.001$ 除非另注）：`Hard-201@0.10` **`+9.58pp`**（`@0.15 +4.46pp, @0.20 +4.48pp`）、`BeyondAIME-100@0.20` **`+10.18pp`**（`@0.15 +4.92pp`）、`BlindDeepMath-100@0.20` **`+5.94pp`**、`frozen200@0.10` **`+12.85pp`**、`DS_GLM_frozen200@0.15` **`+8.09pp`**、`fresh2025@0.20` **`+1.74pp`**（`p=0.0315`）、`GPQA-Diamond@0.10` **`+2.44pp`**、`Blind2026-90@0.15` **`+6.41pp`**；
+   - 在严格四重去重、零重叠的全新独立盲测 **`BlindOmniCert-120`**（`120` 题，3 档难度×40 题，风险控制率均 `100%`）活跃区间 $\alpha=0.30/0.35/0.40$ 下，分别领先 `RISC_Add_Hull` **`+18.24pp` / `+16.45pp` / `+5.82pp`**（`p < 0.001`），剪枝省去 `-65.8k / -45.7k / -26.1k tok`。
+   - 合并独立盲测 **`BlindMath-220`**（`220` 题、`0` 题干重叠、$n_{\mathrm{cal}}=110$）：`@0.25` 下 `CertRISCAdd_Tri248_m1.0` 覆盖 `43.0%` 领先 `RISC_Add_Hull` **`+11.54pp`**；`@0.30 / @0.35` 下 `CertPACT_Tri248_m1.0` 覆盖 `74.7% / 88.5%` 领先 **`+7.45pp / +5.74pp`**（均 $p<0.001$）。
+2. **正交 2×2/2×3 消融与超加性交互效应（DiD）**：
+   - 相比仅加收缩的固定策略（`0.0pp` 增量）与解耦早停，耦合策略与收缩 $m=1.0$ 产生了高度显著的超加性交互增益：`Hard-201@0.10` **`+13.62pp`**、`BeyondAIME-100@0.15` **`+8.24pp`**、`frozen200@0.10` **`+20.26pp`**、`GPQA-Diamond@0.10` **`+16.85pp`**、`BlindOmniCert-120@0.30/0.35/0.40` **`+27.13pp / +26.38pp / +19.13pp`**（全部 $p<0.001$）。
+3. **跨验证器普适性与 Score-Agnostic 双实例化（Tier A A1 + A2）**：
+   - **4 组零自训/跨骨干外部验证器全面成立**：零样本 `Qwen2.5-Math-PRM-7B`（`p_zs`，8/8 集显著胜出，最高 `Blind2026-90@0.15 +20.37pp`、`Hard-201@0.15 +13.06pp / DiD +42.92pp`）、开源 `ReasonFlux-PRM-7B`（5 集全胜，`Hard-201@0.15 +9.60pp`、`BlindDeepMath@0.20 +44.31pp / DiD +53.14pp`）、轻量 `ReasonFlux-PRM-1.5B`（3 集显著胜出）与跨骨干 `Llama-3.1-8B-PRM`（零样本 `+5.27pp` / 适配 `+4.01pp`, `p<0.001`）。
+   - **Score-Agnostic 互补规律**：`CertRISCAdd_Tri248_m1.0` 在全 9 集同样击败固定 `RISC_Add_Hull`（`Hard-201@0.10 +12.54pp`, `GPQA@0.10 +6.49pp`, `BlindOmniCert@0.35 +19.70pp`），且在域外科学题 `GPQA@0.10/0.15` 反超 `CertPACT`（`+26.40pp / +5.56pp`）；而 `CertPACT`（`TPCS`）在高难数学与长链加权选答（如 `BeyondAIME@0.15 +23.42pp`、`DS_GLM@0.15 +2.56pp`）显著占优。
+4. **超越 `VecCISC` 与真实在线 API + L4 BF16 闭环**：
+   - **vs `VecCISC`（ACL 2026）**：在全部 9 集活跃区大幅击败 4 种 `VecCISC` 聚簇变体的等生成成本凹包络（如高难集领先 `+12.6pp ~ +35.4pp`, `p<0.001`），同时诚实分离 PRM 调用次数权衡（`VecCISC_K8` `1.10–2.42` 次 vs `CertPACT` `2.14–5.53` 次）。
+   - **真实在线系统闭环（P1-2）**：在独立 `Colab NVIDIA L4 BF16` PRM 服务与真实 `DeepSeek + Qwen3.8` 并发 API 上完成 `60` 题完整序贯在线运行（实测覆盖 `61.7%`、风险 `16.22%`、平均 `K=4.10`、`87,827 tok`，实时代数剪枝触发 `13/60` 题；L4 PRM 纯 GPU 计算仅 `1.642s`、HTTP 含网络仅 `4.839s` 占端到端 `637.93s` 墙钟的 **`0.8%`**）；同题 `30` 题在线 `Fixed-K4` 对照验证离线并行关键路径延迟模型误差 **`< 0.8%`**（`277.33s vs 275.23s`），并测得单题交互串行延迟与节省 Token（`-18.5%`, 正确率/覆盖提升）之间的系统权衡。
 
 ---
 
-## 3. 核心主张与精确降调边界表（Claim–Evidence & Scope）
+## 3. 核心主张–证据与诚实边界对照表（Claim–Evidence & Honest Limitations）
 
-| 主张维度 | 核心实测证据（`100` 排列 × `2000` 簇 Bootstrap） | 诚实边界与精确降调表述 |
+| 主张维度 | 核心量化证据（严格来自 P0 / P1 / Tier A / Stage 0） | 诚实边界与审慎表述 |
 | :--- | :--- | :--- |
-| **高难分布严风险前沿（`Hard-201`, Acc ≥ 0.85）** | 在 `Risk@80% ≤ 0.060` 与 `≤ 0.065` 下，**`PACT-1Pass`（`t0.3`: `71,972.5 tok`, `\$36.07/1k`, `Acc=0.8536`, `Risk@80%=0.05994`）是全场最小成本可行方案**（`MS_Vote_DS2Q38_k4+4` 需 `81,488.7 tok / \$40.86/1k`，`Fixed_K8_p_adapt` 需 `137,455.5 tok / \$68.92/1k`；`ESC`/`ASC`/`MS_Weighted`/`RF-1.5B`/`RF-7B`/`B_NoGate_VerVote` 全部**不可行**）。`PACT_1Pass_t0.5` 显著击败 `MS_Vote_Q38toDS_k2+4`（`Risk@80% -1.97pp, p=0.0045`）、`MS_Weighted`（`Risk@80% -3.87~-6.05pp, p<0.001`）与 `B_NoGate`（`AURC -0.00216, p<0.001`）。 | 当 `Risk@80%` 放宽至 `≤ 0.075` 时，`B_NoGate_VerVote_p_adapt`（`61.7k tok`, `Risk@80%=0.06621`）与 `PACT_Dual`（`63.9k tok`, `Risk@80%=0.07460`）Token 更低，但无法满足 `≤ 0.065` 约束。 |
-| **对抗忠实 `ModelSwitch`（$W_\alpha \cdot W_\beta$）及其顺序敏感性** | 纯加权 `MS_Weighted` 在 `Hard-201` 全部预算不可行；在 `GPQA-Diamond` 顺序选 `DS→Q38` 时 `MS_Vote` `Risk@80%=0.04614`（`FC-ESR=4.08%`），接入 `p_adapt` 门控（`MS_Gate`）将 `FC-ESR` 压至 `0.56%` 并降至 `Risk@80%=0.03165`。 | **正面界定**：在 `frozen200`（`Risk@80% ≤ 0.010`）与 `GPQA-Diamond`（`≤ 0.035`）上，若**事先已知强→弱排序（`Q38→DS`）**，`MS_Vote(k2+2)+p_adapt` 仅需 `31,980 / 34,323 tok`（`\$16.02 / \$17.19 / 1k`），生成费用低于 `PACT-1Pass`；但在 `Hard-201` 仍不可行且排序反转即失守。 |
-| **同硬件全阈值扫描 `ReasonFlux-PRM-1.5B & 7B`** | `RTX 4080 SUPER`: 仅将 `RF` 自身扫 $\tau \in \{0.3..0.7\}$，`RF_7B_last/mean` 在 `Hard-201` 对全部风险目标（至 `0.085`）均**不可行**，`PACT_1Pass_t0.5` 显著压低 `Risk@80%`（`vs RF_7B_last -2.49pp p=0.0125`; `vs RF_7B_mean -2.58pp p=0.0165`）。 | 在 `frozen200` 固定 4 轨池中，`Fixed_K4_RF7B_mean`（`41,746.3 tok, 160.62s, Acc=0.9476`）达到 `Risk@80%=0.00000`，`RF_7B_mean_t0.3` 达到 `Risk@80%=0.00631`，说明 `RF_7B_mean` 在常规数学简单池上排序表现强，但跨域迁移到高难长链时严重退化。 |
-| **简单/高正确分布与预注册真盲测（`WP-14`）** | **`BlindDeepMath-100`**（`100` 题 × `8` 轨，`100%` 异源 `DeepMath-103K`，零调参，RTX 4080 SUPER BF16）：`p_adapt` `Trace AUROC=0.8313 / ECE=0.07069` 位列 6 路第一（显著领先 `p_zs 0.6574` 与 `RF_7B_mean 0.6406`）；`PACT_1Pass_t0.5`（`Acc=75.32%, AURC=0.05307, E-AURC=0.01849, Risk@80%=10.67%, FC-ESR=4.54%`）在 `AURC` 与 `E-AURC` 上均显著击败 `ESC_W2`（`-0.04613 / -0.03858, p<0.001`）、`A_Ungated_SC`（`p<0.001`）、`MS_Weighted_k2+4`（`-0.08608 / -0.08017, p<0.001`）与 `RF_7B_mean_t0.5`（`ΔAURC=-0.01940 p=0.0065, ΔE-AURC=-0.02255 p<0.001`）；锁定 Hard-201 Platt 将题级 ECE 从 `0.17944 -> 0.11369`。伴随高天花板防污染附表 **`Blind2026-90`**（`90` 题 `98.89%` 饱和）上 `p_adapt` `Trace AUROC=0.8625` 仍居第一且 `Risk@80%=0.00%`。 | **正面界定**：在 `BlindDeepMath-100`（`DS 67.0% / Q38 73.75%`, 混合可解 `27/100`）上，`Fixed_Hetero_K4_p_adapt`（`35.2k tok, $17.655/1k, 144.5s, Risk@80%=10.57%, AURC=0.04988`）因 `K=4` 已近饱和且避免了 `Tier-3` 扩采开销，在 `Risk@80%<=0.120` 成本线上优于自适应 `PACT_1Pass_t0.5`（`50.2k tok`, `ΔAURC=+0.00318 p=0.1614`）；对比 `B_NoGate_VerVote`，门控仍显著压低 `E-AURC`（`-0.00191 p=0.0255`）并把 `FC-ESR` 从 `7.50%` 压至 `4.54%`（`rec_intercept=21.9%, true_flip=2.3%`）。极端高难（`Hard-201`）依赖自适应扩采突破风险阈值，而中难分布上 `Fixed_K4+p_adapt` 即可主导 Pareto 成本线。 |
+| **1. 等风险 × 等成本超越 `RISC` 上凹包络** | P0 8 集 + P1 `BlindOmniCert-120` + `BlindMath-220` 活跃区稳定击败 `RISC_Add` / `RISC_TPCS` 凹包络：`+2.44pp ~ +19.70pp`（均 `p < 0.001` 或 `≤ 0.0315`）；`VecCISC` 对照领先 `+12.6pp ~ +35.4pp`。 | ① 与 `VecCISC` 对照按“生成 Token”等成本；若仅比 PRM 前向次数，`VecCISC_K8`（`1.10–2.42` 次）更少，但牺牲了大额 LTT 覆盖率。<br>② `Hard-201` 选型锁定，风险控制指 LTT 有限样本概率认证（$\delta=0.10$）。 |
+| **2. 耦合 × 收缩的超加性交互（DiD）** | 固定策略收缩增量恒 `0`；无收缩 `m=0.0` 跨集尾部塌缩（`14.8%–65.5%`）；两者耦合在 6 个活跃代表场景产生 `+8.24pp ~ +53.14pp`（`p<0.001`）超加性交互效应；$m \in [0.25, 1.0]$ 呈宽稳定平台。 | ① 当分布极易饱和或错误率为 0 时（如 `Blind2026-90` `@0.15`），无收缩与收缩均逼近 `100%` 覆盖，交互项接近 `0`。<br>② 极弱 1.5B PRM（`RF_1.5B_last`）在极紧约束 `Hard-201@0.15` 下会因误放错题导致 `CertPACT` 退化（`-10.13pp`），此时未加权多数更抗噪的 `CertRISCAdd` 仍保住 `+4.85pp`。 |
+| **3. 精确代数无用剪枝（0% 失配）** | Proposition 1 理论证明；90/90 跨集/跨拓扑/跨验证器正式审计 `acc/corr` 失配全部为 `0`（`0.0000%`），节省 `17.5%–89.9%`（`-6.3k ~ -87.2k tok`）；`10,000` 次对抗试炼 `max(actual−ub)=0.000e+00`。 | ① 前提是验证器打分落在有界区间 `[0, 1]`（已做防御性裁剪）且聚类满足前缀单调不变性。<br>② 剪枝本身不改变正确率上限，它把“注定不可认证题”提前释放以节省计算预算。 |
+| **4. 独立盲测与验证器/协议泛化** | 4 类非自训/跨骨干验证器（`p_zs` 8 集、`RF-7B` 5 集、`RF-1.5B` 3 集、`Llama3.1-8B-PRM`）全部显著胜出；`BlindOmniCert-120` 零重叠复现 `+18.24pp / +16.45pp`；`n_cal` 曲线实证复现 Clopper-Pearson 理论下界。 | **LTT 可交换性边界（重要）**：跨难度零校准迁移（`Hard-201 → BlindOmniCert-120`）因目标基础错误率远高于校准集，控制率降至 `0%`；同时受 Proposition 2 下界约束，当 $n_{\mathrm{cal}}=60$ 且池错率 `~32.5%` 时活跃区后移至 $\alpha \ge 0.30$（增大样本至 $n=250\text{–}300$ 或纳入中难/高可解样本可拉回 $\alpha \in [0.15, 0.20]$）。 |
+| **5. 真实在线 API + L4 闭环** | 60 题真在线运行完整跑通，PRM HTTP 开销占 `0.8%`（GPU `1.64s`），在线 `Fixed-K4` 实测延迟与离线模型仅差 `0.8%`（`277.33s vs 275.23s`），总 Token 相比 `Fixed-K4` 省 `18.5%`（`61.8k vs 75.8k`）。 | **交互单题延迟 vs 批处理吞吐权衡**：由于 `2→4→8` 存在最多 3 轮串行等待，在线单题均值墙钟慢于一次性并发 `Fixed-K4`（`481.56s vs 277.33s`, `1.74×`）；多轮拓扑 `2→8 / 2→4→8 / 2→4→6→8` 提供延迟–成本帕累托调节，且批处理队列总吞吐增益有待固定并发槽基准实测（B3）。 |

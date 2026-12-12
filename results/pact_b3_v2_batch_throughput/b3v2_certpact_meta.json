@@ -1,0 +1,20 @@
+{
+  "makespan_s": 4112.12,
+  "concurrency": 8,
+  "problem_workers": 16,
+  "max_in_flight_observed": 8,
+  "total_api_calls": 114,
+  "slot_utilization": 0.583,
+  "prm_health": {
+    "ok": true,
+    "gpu": "Tesla T4",
+    "vram_total_gb": 14.56,
+    "vram_alloc_gb": 13.27,
+    "vram_peak_gb": 13.68,
+    "dtype": "float16",
+    "attn_impl": "sdpa",
+    "max_len": 4096,
+    "lora_sha256": "af8239b2ecc60aee9db3d2d2b6accc97cdc9f08a263f72f8011637d2cd8c9687",
+    "total_scored": 225
+  }
+}

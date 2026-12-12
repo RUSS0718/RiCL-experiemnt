@@ -1,0 +1,63 @@
+{
+  "utc_timestamp": "2026-12-11T02:51:04.019673+00:00",
+  "dataset_name": "BlindOmniCert-260",
+  "original_blind120_count": 120,
+  "new_added_count": 140,
+  "total_problems": 260,
+  "new140_per_source": {
+    "omni_45_50": 80,
+    "omni_50_55": 40,
+    "omni_60_65": 20
+  },
+  "total260_per_source": {
+    "omni_50_55": 80,
+    "omni_60_65": 60,
+    "omni_70_75": 40,
+    "omni_45_50": 80
+  },
+  "clean_candidates_available_per_band": {
+    "omni_45_50": 357,
+    "omni_50_55": 966,
+    "omni_60_65": 76
+  },
+  "rejected_exact_or_near_dup_count": 225,
+  "overlap_count_with_all_existing": 0,
+  "max_5gram_jaccard_kept": 0.434,
+  "dedup_checked_files": [
+    {
+      "path": "D:\\project\\RiCL_experiment\\data\\track3-hard310\\problems.jsonl",
+      "n_rows": 310
+    },
+    {
+      "path": "D:\\project\\RiCL-woDAG-v2\\results\\track2-frozen200\\dataset\\problems.jsonl",
+      "n_rows": 200
+    },
+    {
+      "path": "D:\\project\\RiCL-woDAG-v2\\results\\wodag_v2_phase4\\fresh2025\\dataset\\problems.jsonl",
+      "n_rows": 60
+    },
+    {
+      "path": "D:\\project\\RiCL-woDAG-v2\\results\\wodag_v2_phase4\\gpqa_diamond\\dataset\\problems.jsonl",
+      "n_rows": 198
+    },
+    {
+      "path": "D:\\project\\RiCL-woDAG-v2\\results\\pact_wp14_blind\\dataset\\problems.jsonl",
+      "n_rows": 112
+    },
+    {
+      "path": "D:\\project\\RiCL-woDAG-v2\\results\\pact_wp14_deepmath100\\dataset\\problems.jsonl",
+      "n_rows": 100
+    },
+    {
+      "path": "D:\\project\\RiCL-woDAG-v2\\results\\pact_wp14_probe\\probe_problems.jsonl",
+      "n_rows": 12
+    },
+    {
+      "path": "D:\\project\\RiCL-woDAG-v2\\results\\pact_p1_blind120\\dataset\\problems.jsonl",
+      "n_rows": 120
+    }
+  ],
+  "preregistration_lock_sha256": "982ef90959bd5aef238557c176715f5a8e9824f33e45989beb3fb6ec62349623",
+  "new140_problems_sha256": "5db278746be31dd33ff0c95105092ade1d01debb3b270bf0ff79617ceaf8a1e5",
+  "problems260_sha256": "dd93b4174a4a16204a5e99328222f71fc0780491a9332d6f36ae09c73f1a6265"
+}

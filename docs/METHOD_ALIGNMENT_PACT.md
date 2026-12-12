@@ -1,112 +1,140 @@
-# PACT · 方法对齐、普适理论与严格评测规格书（v3 · Best Paper 审定版）
+# PACT · 停止规则、决策等价与选择性风险
 
-**版本**：`PACT v3`（Prefix-Adaptive Certified Test-Time Scaling · 通用风险受控自适应采样理论、P0 全量统计修复与 E1–E3 机理闭环，2026-12-12）  
-**实现与测试真源**：[`src/ricl_experiment/pact/`](../src/ricl_experiment/pact/__init__.py) · [`tests/test_pact.py`](../tests/test_pact.py)（18/18 通过）· [`run_pact_p0_frontier.py`](../scripts/run_pact_p0_frontier.py) · [`eval_pact_p1_blind120.py`](../scripts/eval_pact_p1_blind120.py) · [`eval_pact_b1_blind260.py`](../scripts/eval_pact_b1_blind260.py) · [`run_pact_tierA_stress_suite.py`](../scripts/run_pact_tierA_stress_suite.py) · [`run_pact_ab_refinement_suite.py`](../scripts/run_pact_ab_refinement_suite.py) · [`run_pact_mechanism_suite.py`](../scripts/run_pact_mechanism_suite.py)  
-**论文蓝图**：[PAPER_STORY_PACT.md](PAPER_STORY_PACT.md)  
-**实证报告真源（均经修正真上凹包络 + 数据无关 `Fixed40` 网格 + 增量前缀顺序全量重算）**：  
-- P0 8 集前沿与正交消融：[`PACT_P0_FRONTIER_REPORT.md`](../results/pact_p0_frontier/PACT_P0_FRONTIER_REPORT.md)  
-- P1 独立盲测与在线 L4 闭环：[`PACT_P1_BLIND120_REPORT.md`](../results/pact_p1_blind120/PACT_P1_BLIND120_REPORT.md)  
-- B1 扩池盲测（260 / 140-New）：[`PACT_B1_BLIND260_REPORT.md`](../results/pact_b1_blind260/PACT_B1_BLIND260_REPORT.md)  
-- Tier A 多验证器 / Score-Agnostic / VecCISC / 敏感性与 `BlindMath-220`：[`PACT_TIERA_STRESS_REPORT.md`](../results/pact_tierA_stress/PACT_TIERA_STRESS_REPORT.md)  
-- A/B 精炼（A1 严格四协议 / A2 固定网格联合选参 / B2 单模型同构 / B3 $\delta$ / B4 并发调度）：[`PACT_AB_REFINEMENT_REPORT.md`](../results/pact_ab_refinement/PACT_AB_REFINEMENT_REPORT.md)  
-- E1–E3 解剖刀机理与在线账单审计：[`PACT_MECHANISM_SUITE_REPORT.md`](../results/pact_mechanism_suite/PACT_MECHANISM_SUITE_REPORT.md)
+PACT v3 · 2026-12-12 · [论文主张](PAPER_STORY_PACT.md) · [PR #80 证据与复验设计](PR80_AUDIT_PACT.md)
 
----
+本规格区分两种保证。给定同一条完整样本路径，剪枝能否保持指定策略的决策，由确定性上界决定。部署时接受题目的总体错率能否满足目标，由对完整策略的独立校准决定。调整早答门、题目分布、验证器或候选顺序后，应重新核对第二种保证的前提。
 
-## 1. 通用问题形式化：风险受控自适应测试时缩放
+## 1. 记号与实现
 
-给定推理问题 $x$（真值答案 $y(x)$）、黑盒推理采样源 $\mathcal{M}$（既可是**单模型同构采样** $\mathcal{M}_A$，也可是**跨家族异构交替采样** $\mathcal{M}_A, \mathcal{M}_B$）及有界过程/结果验证器 $v(\cdot) \in [0, 1]$，设分级扩展预算序列为 $\mathcal{K} = (K_1, K_2, \dots, K_L)$（同构单模型默认 $K=(1,2,4)$；异构跨家族默认三层 $K=(2,4,8)$，另有两层 $(2,8)$ 与四层 $(2,4,6,8)$ 拓扑）。
+给定一道题及其候选序列，允许在预算集合 $\mathcal K=(K_1,\ldots,K_L)$ 上检查，记 $H=K_L$。同构主例为 `1→2→4`，异构主例为 `2→4→8`。异构前缀按每家样本索引交错 `A₀,B₀,A₁,B₁,…`，并发请求的完成时间不决定规范顺序。题内候选可以相关。轨迹截断标志、既有验证器权重和代表元归属在扩展时保持固定。
 
-- **严格到达增量前缀嵌套（Arrival-Order Prefix Nesting）**：轨迹按生成到达顺序严格嵌套 $\mathcal{T}_{K_1} \subset \mathcal{T}_{K_2} \subset \dots \subset \mathcal{T}_{K_L}$。在异构场景中统一采用交错前缀序 $\mathcal{T}_{K_t} = (\tau_1^A, \tau_1^B, \dots, \tau_{K_t/2}^A, \tau_{K_t/2}^B)$，确保离线评测与在线路由逐元素完全一致。
-- **增量代表元聚类（Sequential Representative Clustering）**：`ensure_canonical_answers` 对前缀 $\mathcal{T}_K = (\tau_1, \dots, \tau_K)$ 顺次扫描，仅当新轨迹规范答案与既有代表元集合 $\mathcal{R}$ 均不等价时才新增代表元。有效轨迹集合定义为：
-  $$\mathcal{V}_K = \{i \in \{1,\dots,K\} : \neg\mathrm{trunc}(\tau_i) \land \hat{y}_K(\tau_i) \neq \bot \land \neg\mathrm{skip\_prm}(\tau_i)\}, \qquad \tilde{v}_i = \mathbf{1}[i \in \mathcal{V}_K]\cdot \mathrm{clip}(v(\tau_i), 0, 1) \in [0, 1].$$
-- **Score-Agnostic 基础共识置信度泛函 $\Phi(\mathcal{T}_K, \tilde{v}) \in [0, 1]$**：框架对底层评分函数完全解耦，主要实例化两类代表性共识评分：
-  1. **`RISC_Add`（EMNLP 2026，未加权多数 + 均值验证分，抗弱/域外 PRM 噪声更强）**：取有效票数最高簇 $a_K^{\mathrm{maj}} = \arg\max_a |\mathcal{V}_K(a)|$（按票数降序与规范串字典序打破平局），令 $c_a = |\mathcal{V}_K(a)|, S_a = \sum_{i \in \mathcal{V}_K(a)} \tilde{v}_i$：
-     $$s_K^{\mathrm{Add}} = \frac{1}{2}\cdot \frac{c_{a_K^{\mathrm{maj}}}}{K} + \frac{1}{2}\cdot \frac{S_{a_K^{\mathrm{maj}}}}{c_{a_K^{\mathrm{maj}}}} \in [0, 1].$$
-  2. **`TPCS`（Truncation-Penalized Consensus Support，乘性加权选答，强数学 PRM 下剪枝更紧）**：取累积权重最高簇 $a_K^* = \arg\max_a \sum_{i \in \mathcal{V}_K(a)} \tilde{v}_i$：
-     $$s_K^{\mathrm{TPCS}} = \frac{1}{K} \sum_{i \in \mathcal{V}_K(a_K^*)} \tilde{v}_i \in [0, 1], \qquad W_1(K) = K\cdot s_K^{\mathrm{TPCS}},\quad W_{\mathrm{all}}(K) = \sum_{i \in \mathcal{V}_K} \tilde{v}_i.$$
+- 评分权重 $\tilde v_i$ 限在 $[0,1]$。截断、无法解析或跳过验证的轨迹贡献零分。计费和 TPCS 分母保留已发出的全部 $K$ 条。对有效答案簇 $a$，$c_a$ 是票数，$S_a$ 是累积权重。$W_1(K)=\max_a S_a$，$W_{\rm all}(K)=\sum_a S_a$。空集合的最大权重取零，无答案时禁止接受。
+- TPCS 输出最高权重簇，平局按首次出现顺序，$s_K=W_1(K)/K$。RISC-Add 实例取票数最多的有效簇，平局按规范串字典序，$s_K=(c_a/K+S_a/c_a)/2$。后者是本仓统一接口下的实现。TPCS 脚本给 `skip_prm` 项零权重，Add 排除这些项。正阈值下的零分簇不会单独通过门控。[支持度实现](../src/ricl_experiment/pact/support.py) · [Tier A 逐层统计](../scripts/run_pact_tierA_stress_suite.py#L277)
+- 对任意给定 $m\ge0$，使用 $\tilde s_K=K s_K/(K+m)$。等价地，原始分数门槛为 $\tau_K=\tau(1+m/K)$。$m>0$ 时，不同预算拥有不同的最高可能分数，但值域重叠。固定 $K$ 时这只是线性缩放，配套缩放网格仅可能引入数值舍入差异。
+- 将 $m$ 理解为补入的零分伪计数即可。$\mathrm{Beta}(0,m)$ 是非正规极限，零成功时更新仍可能非正规。胜出簇由数据选择，验证器给出软分，同题轨迹又可能相关。后验正确率的解释需要额外概率模型。本文的风险保证来自题组级检验。
 
----
+## 2. 完整策略
 
-## 2. `PACT` 框架：1-DoF 悲观伪计数收缩 × 耦合 LTT 认证 × 精确代数无用剪枝
+校准成功后从首层开始检查。若当前有合法答案且 $\tilde s_{K_t}\ge \tau$ 则作答。异构首层另要求两家均有效且答案一致。否则在非终层计算所有允许后缀的乐观上界 $U_t$，当 $U_t<\tau-\epsilon$ 即拒答，其余情形继续扩采。终层未通过则拒答。理论推导用 $\epsilon=0$，回放用 $\epsilon=10^{-12}$ 留浮点余量。有界分数下，$U_t$ 随前缀可计算才有实际加速价值。
 
-给定目标选择性风险 $\alpha \in (0, 1)$ 与显著性水平 $\delta \in (0, 1)$，`PACT[Φ]` 通过三项简洁机制将固定预算风险控制升级为序贯自适应计算分配：
+校准失败时，服务端可在发出任何请求前拒答。PR #80 部分脚本将 `1.01` 作为哨兵阈值继续模拟，仍计首层或整个固定预算。新增复核保留原计费列，并对所有臂统一执行零生成回退。零覆盖时选择性风险在表中写 NA，另列无证率、有证但没有测试接受样本的比例。[计费对照](../scripts/audit_pact_pr80.py)
 
-### 2.1 1-DoF 悲观伪计数收缩（Pessimistic Pseudo-Count Shrinkage）
-在任意层级 $K \in \mathcal{K}$，对原始共识支持度 $s_K = \Phi(\mathcal{T}_K, \tilde{v}) \in [0, 1]$ 施加样本量感知收缩：
-$$\tilde{s}_K(m) = \frac{K}{K + m}\, s_K, \qquad m \ge 0 \quad (\text{默认锁定 } m = 1.0).$$
-- **概率解释（Beta 悲观先验后验均值）**：将每条轨迹的验证支持度视为对胜出答案正确性的软证据，引入含 $m$ 条虚拟“反证/拒答”伪计数的悲观先验 $p \sim \mathrm{Beta}(0, m)$（即在未观测到轨迹前默认计入 $m$ 条零分反证），则在观测到 $K$ 条轨迹、累积支持度 $W_K = K s_K$ 后的后验均值精确等于：
-  $$\mathbb{E}[p \mid \mathcal{T}_K] = \frac{0 + W_K}{0 + m + K} = \frac{K}{K + m}\, s_K = \tilde{s}_K(m).$$
-- **跨层阶梯隔离性质**：策略的确定性值域上界为 $U_{\max}(\mathcal{K}, m) = \frac{K_L}{K_L + m}$（纯由策略定义确定，100% 独立于数据），且各层级上界严格阶梯分离（例如异构 $m=1.0$ 时 $\tilde{s}_2 \le 2/3 < \tilde{s}_4 \le 4/5 < \tilde{s}_8 \le 8/9$；同构 $m=1.0$ 时 $\tilde{s}_1 \le 1/2 < \tilde{s}_2 \le 2/3 < \tilde{s}_4 \le 4/5$）。
+## 3. 路径保证
 
-### 2.2 耦合早停与精确代数无用剪枝控制流
-设由数据无关固定网格 LTT 校准锁定单一全局阈值 $\hat{\tau}_\alpha$。对单道测试题，从 $t = 1$ 逐层执行：
-1. **接受判定（Accept Gate）**：若当前层合法（同构 $t=1$ 要求 $\mathcal{V}_{K_1} \neq \emptyset$；异构 $t=1$ 要求双家族首轨均有效且规范答案一致 `agree_t1`；$t \ge 2$ 要求 $\mathcal{V}_{K_t} \neq \emptyset$）且 $\tilde{s}_{K_t}(m) \ge \hat{\tau}_\alpha$，立即早停并输出当前胜出答案；
-2. **精确代数无用剪枝（Exact Algebraic Futility Pruning，$t < L$）**：实时计算当前前缀对所有未来可达层级 $\mathcal{K}_{>t} = \{K' \in \mathcal{K} : K' > K_t\}$ 的最乐观可实现分数上界 $\mathrm{UB}_t(m)$。若 $\mathrm{UB}_t(m) < \hat{\tau}_\alpha - \epsilon$（$\epsilon = 10^{-12}$ 消除 IEEE-754 浮点误差），立即**早停并拒答（Prune-and-Abstain）**，彻底免除后续 $K_{t+1} \dots K_L$ 的全部生成与验证开销；
-3. **否则扩采**：增量采样至 $K_{t+1}$；若到终层 $K_L$ 仍未满足 $\tilde{s}_{K_L}(m) \ge \hat{\tau}_\alpha$，则常规拒答。
+### 引理 1　前缀代表元稳定性
 
----
+`ensure_canonical_answers` 按规范顺序对每条候选依次匹配已有代表元或追加代表元。两个嵌套前缀在相同位置之前的输入与代表元列表相同，归纳可知旧轨迹的代表元相同。该论证允许等价判定缺乏传递性，但要求匹配确定、既有簇不合并、已打分轨迹不回溯重算。[规范化实现](../src/ricl_experiment/wodag_v2/calibration.py)
 
-## 3. 核心理论体系与严格证明
+### 定理 1　保持既定策略的决策
 
-### Lemma 1（Constructive Prefix Cluster Invariance under Sequential Representative Clustering）
-按到达顺序严格嵌套的前缀 $\mathcal{T}_{K_1} \subset \dots \subset \mathcal{T}_{K_L}$ 在 `ensure_canonical_answers` 的增量代表元聚类规则下，对任意 $K_t < K'$ 与任意 $i \in \{1, \dots, K_t\}$ 恒有 $\hat{y}_{K'}(\tau_i) = \hat{y}_{K_t}(\tau_i)$，即**前 $K_t$ 条轨迹的簇划分永不因后续扩展而发生簇间合并或重分配**。
+记当前前缀为 $h_t$。设对每个未来检查点和允许的后缀 $z$ 都有
 
-**证明**：算法对序列下标 $i = 1, \dots, K'$ 顺次执行，第 $i$ 步的匹配结果仅依赖前 $i-1$ 步已确定的代表元列表 $\mathcal{R}_{i-1}$。由于 $\mathcal{T}_{K_t}$ 是 $\mathcal{T}_{K'}$ 的严格前缀，前 $K_t$ 步的输入序列与代表元列表演化路径逐位恒等；后继 $r = K' - K_t$ 条轨迹只能并入单一既有代表元或新增代表元，永不修改前 $K_t$ 条轨迹的归属。$\blacksquare$
+$$U_t(h_t)\ \ge\ \sup_{j>t,\,z}\tilde s_{K_j}(h_t,z).$$
 
----
+给同一未剪枝策略增加上述拒答条件，在每条完整实现上保持接受指示、接受时的答案和正确指示。若尚未作答且 $U_t<\tau$，任一未来层的分数均无法通过。原策略将一直运行到终层并拒答。其余路径执行相同的决策。若校准器只依赖接受和错误指示、固定顺序及相同的平局规则，校准结果亦相同。若以实际耗费破平局，需固定原选择结果或重新证明。跳过正成本后缀严格节约该部分计算，墙钟还取决于并发、排队和重试。
 
-### Theorem 1（Universal Exact Futility Pruning Equivalence for Bounded Monotone Aggregators）
-设 $\Phi(\mathcal{T}_K, \tilde{v}) \in [0, 1]$ 为任意有界前缀共识评分泛函，其在缩放置换 $\tilde{\Phi}_K = \frac{K}{K+m}\Phi$ 下具有前缀可计算的最乐观未来延拓上界：
-$$\mathrm{UB}_t(\Phi; \mathcal{T}_{K_t}) \ge \sup_{\substack{K' \in \mathcal{K}_{>t} \\ \mathcal{T}_{K' \setminus K_t},\; \tilde{v}_{K_t+1:K'} \in [0, 1]^{K'-K_t}}} \tilde{\Phi}_{K'}(\mathcal{T}_{K'}, \tilde{v}_{1:K'}).$$
-则对任意数据分布、任意有界验证器 $v(\cdot) \in [0, 1]$、任意阈值 $\tau > 0$ 与任意有效风险校准器 $\mathcal{A}$（如 Fixed-Grid Bonferroni 或 Split-FST）：
-1. **逐样本路径恒等**：剪枝策略 $\pi_\tau^{\mathrm{pru}}$ 与未剪枝策略 $\pi_\tau^{\mathrm{unp}}$ 在每一条完整轨迹实现 $\mathcal{T}_{K_L}$ 上产生严格恒等的接受示性 $A_\tau^{\mathrm{pru}} \equiv A_\tau^{\mathrm{unp}}$、输出答案 $\hat{y}_\tau^{\mathrm{pru}} \equiv \hat{y}_\tau^{\mathrm{unp}}$ 与正确示性 $\mathbf{1}[\hat{y}_\tau^{\mathrm{pru}}=y] \equiv \mathbf{1}[\hat{y}_\tau^{\mathrm{unp}}=y]$（违例率严格为 `0`）；
-2. **零统计效度损失**：两者产生完全相同的校准阈值 $\hat{\tau}_\alpha^{\mathrm{pru}} = \hat{\tau}_\alpha^{\mathrm{unp}}$，严格保持原风险认证保证 $\mathbb{P}(R_{\mathrm{eval}}(\hat{\tau}_\alpha^{\mathrm{pru}}) \le \alpha) = \mathbb{P}(R_{\mathrm{eval}}(\hat{\tau}_\alpha^{\mathrm{unp}}) \le \alpha) \ge 1 - \delta$；
-3. **非负算力节省**：对每条样本的生成与验证成本满足 $C(\pi_\tau^{\mathrm{pru}}, \mathcal{T}_{K_L}) \le C(\pi_\tau^{\mathrm{unp}}, \mathcal{T}_{K_L})$，且凡 $\exists t < L$ 满足未接受且 $\mathrm{UB}_t < \tau$ 时严格小于。
+**推论 1a　TPCS 的 Strict 上界。** 仅需历史权重固定且每条未来贡献至多 1，允许历史簇重组。未来预算从 $K_t$ 增至 $K'$，$(W_{\rm all}(K_t)+K'-K_t)/(K'+m)$ 非减，因为 $W_{\rm all}(K_t)\le K_t$。因此可取
 
-**证明**：仅当直到层 $t$ 均未触发接受且 $\mathrm{UB}_t < \tau$ 时，$\pi_\tau^{\mathrm{pru}}$ 在层 $t$ 提前终止拒答；由上界定义知对一切 $K' \in \mathcal{K}_{>t}$ 必有 $\tilde{\Phi}_{K'} \le \mathrm{UB}_t < \tau$，故 $\pi_\tau^{\mathrm{unp}}$ 在层 $t+1 \dots L$ 同样绝不可能接受而必于 $K_L$ 拒答。因此两者对所有 $\tau$ 逐样本决策完全一致，从而在任意仅依赖接受与错误示性的风险校准器 $\mathcal{A}$ 上产生恒等校准输出与恒等测试风险。$\blacksquare$
+$$U_t^{\rm strict}=\frac{W_{\rm all}(K_t)+H-K_t}{H+m}.$$
 
-**三个闭式推论（Corollaries 1a–1c）**：
-- **Corollary 1a（Assumption-Free `Strict` TPCS 上界，零聚类假设）**：不依赖任何等价类稳定性假设，仅由 $\tilde{v}_i \in [0, 1]$ 与 $W_{\mathrm{all}}(K_t) \le K_t$ 及 $f(K') = \frac{W_{\mathrm{all}}(K_t) + K' - K_t}{K' + m}$ 导数 $\frac{m + K_t - W_{\mathrm{all}}}{(K'+m)^2} \ge 0$ 得：
-  $$\mathrm{UB}_t^{\mathrm{TPCS\text{-}Strict}}(m) = \frac{W_{\mathrm{all}}(K_t) + (K_L - K_t)}{K_L + m}.$$
-- **Corollary 1b（Sequential-Clustering `Cluster` TPCS 紧致上界）**：结合 Lemma 1（既有簇不合并），任意既有簇权重至多增至 $W_1(K_t) + (K' - K_t)$，任意新簇权重至多 $K' - K_t \le W_1(K_t) + (K' - K_t)$，由同样单调性得：
-  $$\mathrm{UB}_t^{\mathrm{TPCS\text{-}Cluster}}(m) = \frac{W_1(K_t) + (K_L - K_t)}{K_L + m} \le \mathrm{UB}_t^{\mathrm{TPCS\text{-}Strict}}(m).$$
-- **Corollary 1c（Score-Agnostic `RISC-Add` 精确闭式上界）**：结合 Lemma 1，记既有各簇 $(c_a, S_a)$、最大票数 $c_{\max}$ 及除 $a$ 外他簇最高票数 $c_{\max}^{\mathrm{other}}(a)$，对 $r = K' - K_t$ 由 $\frac{\mathrm{d}}{\mathrm{d}r_a}\!\left(\frac{c_a+r_a}{2K'}+\frac{S_a+r_a}{2(c_a+r_a)}\right) = \frac{1}{2K'} + \frac{c_a-S_a}{2(c_a+r_a)^2} > 0$ 得精确闭式上界：
-  $$\mathrm{UB}_t^{\mathrm{Add}}(m) = \max_{K' \in \mathcal{K}_{>t}} \frac{K'}{K'+m} \max\!\left\{\max_{a:\; c_a + r \ge c_{\max}^{\mathrm{other}}(a)} \left(\frac{c_a + r}{2K'} + \frac{S_a + r}{2(c_a + r)}\right),\;\; \mathbf{1}[r \ge c_{\max}]\left(\frac{r}{2K'} + \frac{1}{2}\right)\right\}.$$
+**推论 1b　TPCS 的 Cluster 上界与最早安全拒答。** 由引理 1，每个旧簇最多增长 $K'-K_t$，新簇最多拥有相同权重。因此
 
----
+$$U_t^{\rm cluster}=\frac{W_1(K_t)+H-K_t}{H+m}\ \le\ U_t^{\rm strict}.$$
 
-### Theorem 2（Finite-Sample Risk Control & Degrees-of-Freedom vs. Certification Power Trade-off）
-设校准集 $\mathcal{D}_{\mathrm{cal}}$（题组数 $n_{\mathrm{cal}}$）与测试集 $\mathcal{D}_{\mathrm{eval}}$ 按题组可交换，使用与校准/测试数据**完全独立预先固定**的网格 $\Lambda_{\mathrm{fixed}} = \{0.05\,U_{\max} + \frac{j}{M-1}(0.945\,U_{\max})\}_{j=0}^{M-1}$（$M = 40$），在单边 Clopper-Pearson 上界水平 $u = \delta / |\Lambda|$ 下执行 LTT 校准。则：
-1. **严格有限样本风险保证**：对任意固定或序贯策略（含 `PACT`），均严格满足 $\mathbb{P}(R_{\mathrm{eval}}(\hat{\tau}_\alpha) \le \alpha) \ge 1 - \delta$；
-2. **多阈值自由度–功效权衡（DoF–Power Trade-off）**：
-   - **独立 $L$-层自由阈值 $(\tau_1, \dots, \tau_L) \in \Lambda^L$**：假设空间规模指数扩张为 $M_{\mathrm{tot}} = M^L$（即使加单调约束 $\tau_1 \ge \dots \ge \tau_L$ 亦达 $\binom{M+L-1}{L} = \Theta(M^L/L!)$），导致零错最小可认证风险下界急剧恶化为：
-     $$\alpha_{\min}(n_{\mathrm{cal}}, \delta, M_{\mathrm{tot}}) = 1 - \left(\frac{\delta}{M_{\mathrm{tot}}}\right)^{1/n_{\mathrm{cal}}} \approx \frac{\ln(M_{\mathrm{tot}}/\delta)}{n_{\mathrm{cal}}} = \Omega\!\left(\frac{L\ln M}{n_{\mathrm{cal}}}\right),$$
-     等价于有效校准样本量萎缩 $O(L)$ 倍；两阶段数据拆分学习分层偏移（留 $\rho n_{\mathrm{cal}}$ 定偏移、$(1-\rho)n_{\mathrm{cal}}$ 做 1D LTT）则直接损失 $\rho$ 比例样本量，令下界放大为 $\frac{1}{1-\rho}\alpha_{\min}$；
-   - **无收缩共享阈值（$m=0$，1-DoF）**：虽保持 $M_{\mathrm{tot}} = M$，但允许高方差小 $K$ 错误共识（$\tilde{s}_{K_1} \to 1$）直接混入最高分尾，抬高顶部条件错率 $\epsilon_{\mathrm{top}}$，使 Clopper-Pearson 上界越过 $\alpha$；
-   - **1-DoF 悲观伪计数收缩（$m > 0$）**：在**零额外多重检验自由度（$M_{\mathrm{tot}} = M$）**下将小 $K$ 层上界严格压低至 $\frac{K_1}{K_1+m} < \frac{K_L}{K_L+m}$，以最优有限样本统计功效同步破解“尾部污染”与“维数灾难”。$\blacksquare$
+若允许剩余每条轨迹均加入当前最高权重簇并得满分（空前缀可共建新簇），且终层有答案、分数达标就接受，则此界可达。对当前尚未作答的前缀，$U_t^{\rm cluster}\ge\tau$ 时，上述后缀可使策略至迟在终层作答。任何要在**所有允许后缀**保持决策的前缀规则都无法此时拒答。于是实数精确比较下，首次 $U_t^{\rm cluster}<\tau$ 是这个后缀类与检查点集合内最早的安全拒答时刻。若后缀受模型、分数上限或额外终层门约束，保留上界充分性，最早性需重新验证。
 
----
+**推论 1c　RISC-Add 的安全上界。** 引理 1 下，对未来每个 $K'$ 记 $r=K'-K_t$。某簇新增票越多，假设新票全部满分的置信上界越高，因为其导数为 $1/(2K')+(c_a-S_a)/(2(c_a+r_a)^2)>0$。旧簇只需枚举可追平其他簇最高票数的候选，新簇只需考虑 $r\ge c_{\max}$。平票时把每个可能追平的簇都当作潜在赢家，界可能保守。
 
-### Remark 3（Cold-Start Trap of Selective-Risk FST & Strictly Valid Split-Order FST）
-在**选择性风险** $\mathbb{P}(Y \neq \hat{Y} \mid A=1)$ 的固定序贯检验（FST）中，从最高阈值 $\tau_1$ 向低阈值逐点检验的朴素无跳空 FST 面临结构性冷启动陷阱：当最高阈值处接受样本数 $n_{\mathrm{acc}}(\tau_1)$ 极小时，即便零错误，Clopper-Pearson 上界 $1 - \delta^{1/n_{\mathrm{acc}}(\tau_1)}$ 亦必然大于 $\alpha$，触发检验立刻终止（全量实证 40/40 配置覆盖率均塌缩至 `0.0%`）；而若依据校准集碰巧跳过 `n_acc == 0` 格点则破坏预设顺序的数据无关假设。  
-**严格有效修复（`Split_FST_Fixed40`）**：按 `question_group_id` 确定性将 $\mathcal{D}_{\mathrm{cal}}$ 拆分为互不相交的 `pilot`（25%）与 `test`（75%）；仅基于 `pilot` 选择具备足够样本量与安全经验风险的确定起测点 $j_0$，再在独立 `test` 切片上从 $j_0$ 起以水平 $\delta$ 执行**严格无跳空** FST（遇到首个 `n_acc == 0` 或 `UCB > alpha` 立即终止）。条件于 `pilot` 后检验顺序完全固定，故无条件 FWER 严格 $\le \delta$。
+$$\mathrm{UB}_t^{\mathrm{Add}}(m) = \max_{K' \in \mathcal{K}_{>t}} \frac{K'}{K'+m} \max\!\left\{\max_{a:\; c_a + r \ge c_{\max}^{\mathrm{other}}(a)} \left(\frac{c_a + r}{2K'} + \frac{S_a + r}{2(c_a + r)}\right),\;\; \mathbf{1}[r \ge c_{\max}]\left(\frac{r}{2K'} + \frac{1}{2}\right)\right\}.$$
 
----
+### 推论 1d　什么时候可以提前给出和终层完全一样的答案
 
-## 4. 审定统一评测协议与一键复现命令
+现在参照物是**只在终层作答的 TPCS**，与每层按各自分母判断的 PACT 分开。记 $j$ 为已生成的条数，$r=H-j$，终层接受所需的总权重为 $T=(H+m)\tau>0$。记当前领先簇为 $a$，权重为 $W$。无有效簇时取 $W=0$ 且赢家尚未锁定。
 
-### 4.1 四项铁律评测口径（已全部固化并由 18 项单元测试守卫）
-1. **严格数据无关固定网格**：全量主评测统一采用 `Bonf_Fixed40`（$M=40$, 独立于任何校准/测试数据，按策略确定性值域上界 $U_{\max} = \frac{K_L}{K_L+m}$ 等距构造）；历史 `Bonf_OS40` 仅留作 A1 协议对比中的 legacy 对照。
-2. **修正后真单调上凹包络 + 免费拒答锚点**：`_monotone_upper_concave_hull` 严格保留顺时针上凹顶点（`cross >= -1e-12` 时弹出下凸被支配点），并纳入合法的零成本拒答锚点 `("ABSTAIN_0", 0.0, 0.0)`，代表包含免费拒答在内的全部固定预算随机混合可行域；同步报告 **Iso-Cost ΔCov (95% CI, p)** 与 **Matched-Cov Token Saving (%)** 双主指标。
-3. **Apples-to-Apples 同评分器解耦对照**：核心主结论严格区分 `PACT[TPCS]` vs `Fixed-Hull[TPCS]` 与 `PACT[RISC-Add]` vs `Fixed-Hull[RISC-Add]`，消除评分函数差异与序贯控制框架差异的变量混杂。
-4. **严格增量前缀顺序与 `Strict/Cluster` 双审计**：全部离线脚本采用 `[a0, b0, a1, b1, ...]` 交错前缀顺序，与在线路由器 100% 一致；全仓 **172 项正式审计**（含 `Cluster`、`Strict`、`CertRISCAdd`、同构、联合选参）全部通过 `0/0` 失配断言。
+首先判断赢家是否锁定。对于每个对手 $b$，若 $b$ 在平局时优先，须有 $W>S_b+r$，否则只需 $W\ge S_b+r$。还须有 $W\ge r$，因为新簇在平局时靠后。这一步沿用加权投票的可达性论证。[Li 与 Li，附录 B.2](https://arxiv.org/pdf/2610.01014#page=15)讨论了固定权重和依赖回复的有界权重。[更早的集成剪枝](https://proceedings.neurips.cc/paper_files/paper/2016/file/d1a21da7bca4abff8b0b61b87597de73-Paper.pdf#page=6)也使用剩余票数与领先差。这里额外要求达到**终层选择性作答门槛**。
 
-### 4.2 全套一键复现指令（均在 `D:\project\RiCL-woDAG-v2` 根目录执行）
-1. 单元测试（18 项，含凸包/固定网格/前缀聚类/Split-FST）：`.venv\Scripts\python.exe -m pytest -q tests/test_pact.py`
-2. P0 前沿与正交消融：`.venv\Scripts\python.exe -W ignore scripts/run_pact_p0_frontier.py --n-perms 100 --n-boot 2000 --seed 42`
-3. P1 独立盲测与在线总结：`.venv\Scripts\python.exe -W ignore scripts/eval_pact_p1_blind120.py --n-perms 100 --n-boot 2000 --seed 42`
-4. B1 扩池盲测（260 / 140-New）：`.venv\Scripts\python.exe -W ignore scripts/eval_pact_b1_blind260.py --n-perms 100 --n-boot 2000 --seed 42`
-5. Tier A 多验证器 / Score-Agnostic / VecCISC / BlindMath-220：`.venv\Scripts\python.exe -W ignore scripts/run_pact_tierA_stress_suite.py --n-perms 100 --n-boot 2000 --seed 42`
-6. A/B 精炼套件（A1 四协议 / A2 联合选参 / B2 同构单模型 / B3 $\delta$ / B4 队列仿真）：`.venv\Scripts\python.exe -W ignore scripts/run_pact_ab_refinement_suite.py --n-perms 100 --n-boot 2000 --seed 42`
-7. E1–E3 解剖刀机理与 B3 v2 在线账单审计：`.venv\Scripts\python.exe -W ignore scripts/run_pact_mechanism_suite.py --n-perms 100 --n-boot 2000 --seed 42`
+| 当前状态 | 保持终层输出的动作 | 依据 |
+| --- | --- | --- |
+| $W+r<T$ | 立即拒答 | 任意簇都无法达到终层门槛，赢家可以尚未确定 |
+| $W\ge T$ 且赢家已锁定 | 输出当前赢家 | 既有权重不会减少，对手也无法取胜 |
+| 其他 | 继续 | 存在终层输出不同的两条允许后缀，条件见下 |
+
+在允许后缀全零或把每一票满分投给指定单簇（含新簇）的模型下，这两个停止条件也是必要的。若 $W<T\le W+r$，全零与满分补到首簇分别导致拒答与作答。若 $W\ge T$ 且赢家未锁定，全零保留首簇，把所有满分投给仍能取胜的对手则改写答案。两例都排除了保持所有路径终层输出的更早决定。由此得到在指定检查点上逐路径最早的精确停止规则。若模型达不到两个极端，保留充分性。实际服务应用保守数值容差，边界状态继续采样。判分若依赖整个答案簇中某条轨迹的正确标签，还须独立核对该标签和规范答案是否一致。
+
+若 $T>H/2$，$W\ge T$ 自动锁定赢家，因为其余簇即使补满总和也至多为 $H-W<W$。B3 下 $T=5.7312$，第 2 和 4 条不可能在保留所有路径终层决定的前提下作答。第 6 条可以。例如权重为 $(3,3)$ 时，赢家仍可改变但必然拒答。仅一个权重 4 的簇时，赢家已锁定但终层可能作答也可能拒答。权重为 6 时，答案和接受决定均已确定。
+
+**可检验的计算量分解。** 在同一条路径上记 $C_V$ 为只求加权投票赢家的精确停止成本，$C_S$ 为同时执行终层选择阈值的精确停止成本，每层追加生成成本记为 $d_t$。在第 $t$ 个非终层，令 $D_t$ 表示赢家已锁定，令 $J_t$ 表示选择性输出已确定。在给定后缀类下，两种状态一旦成立就保持。于是
+
+$$ C_V-C_S=\sum_{t<L} d_t \big[\mathbf 1\{J_t,\neg D_t\}-\mathbf 1\{D_t,\neg J_t\}\big]. $$
+
+此处 $d_t$ 指从当前层到下一层的增量。第一项衡量赢家未定时提前拒答省掉的计算，第二项衡量赢家已定后等待确认是否过门的额外消耗。两项都可能为正。两种策略的输出任务不同，差值用于研究机制。比较服务效用时，两方都须允许拒答并使用相同风险约束。[回放](../scripts/pact_terminal_audit.py) · [枚举测试](../tests/test_pact_terminal_audit.py)
+
+### 命题 2　早答与早拒何时可以分开计费（本次新增推导）
+
+以下早答使用当前层分母，可能改变终层结果。限定 TPCS、固定 $m,\tau>0$、前缀稳定、非负权重、相同的交错路径及累积生成成本。在每题上定义四个臂。
+
+| 记号 | 作答条件 | 早拒条件 |
+| --- | --- | --- |
+| $F$ | 仅在 $H$ 检查 | 无 |
+| $P$ | 同 $F$ | 到达非终层时检查 $U^{\rm cluster}<\tau$ |
+| $A$ | 所有合法层均检查，通过即答 | 无 |
+| $B$ | 同 $A$ | 同 $P$，当前层先检查作答 |
+
+设 $C_i$ 为该臂在这条路径上消费的 token。由定理 1，$P$ 与 $F$ 的输出相同，$B$ 与 $A$ 的输出相同。又有 $C_B=\min(C_A,C_P)$。因此一般情形下总节省为两种单独节省的最大值。直接相加会多计 $\min(C_F-C_A,C_F-C_P)$。
+
+若某个非终层 $j$ 能提前作答，则 $W_1(j)\ge(j+m)\tau$，必要条件为 $\tau\le j/(j+m)$。任何后层 $\ell$ 的首簇权重至少为 $W_1(j)$。于是
+
+$$U_\ell^{\rm cluster}\ge \frac{(j+m)\tau+H-\ell}{H+m}\ge\tau
+\quad\text{当}\quad \tau\le\frac{H-\ell}{H-j}.$$
+
+若每一对非终层 $j<\ell$ 均满足 $j/(j+m)\le(H-\ell)/(H-j)$，那么在任意阈值下，早答后也没有潜在的终层早拒路径。更早或同层的早拒已被上界有效性排除。此时两类节省逐路径互斥，故
+
+$$C_F-C_B=(C_F-C_A)+(C_F-C_P).$$
+
+- `2→4→8` 的充分条件为 $m\ge1$。`1→2→4` 为 $m\ge1/2$。一个更直接的可证伪预言是，若 $\tau\le(H-j)/(H+m)$，则在 $j$ 层必然无法提前拒答，因为 $W_1(j)\ge0$。可行动作仍取决于实际分数和是否到达该层。
+- 反例取 `2→4→8`、$m=0.5,\ \tau=0.75$。头两条答案相同且权重均为 0.9375，后两条权重为零。$A$ 在第 2 条恰好通过，$P$ 到第 4 条算出上界 $5.875/8.5<0.75$ 而拒答。此时相加会重复计算最后四条。实际验证建议再用首两条各 0.94 的非边界版本。
+- 该式针对同一阈值下的逐题路径成本。各臂独立校准后阈值可以不同，此时用各自的实测成本比较。并行重叠、推测执行和重试产生的墙钟时间需要真实队列测量。
+
+### 命题 3　多回答的问题怎样改变风险
+
+同阈值时，终层接受集合 $S_F\subseteq S_A$。记 $X=S_A\setminus S_F$，$w_X$ 为新增作答中的错误数，$b$ 为共同接受中从终层对变成早答错的数目，$g$ 为逆向数目。将两种策略的**错误数减去允许错误数**作差，得到精确恒等式
+
+$$ (e_A-\alpha n_A)-(e_F-\alpha n_F)=w_X-\alpha |X|+b-g. $$
+
+用 $|X|-w_X+g-b$ 得到新增正确数。该分解在空集合上仍有定义。它说明整体早答准确率可能很高，同时新增覆盖部分可能带来大量错误。报告 $X$ 的题组数、错误数、共同接受的双向翻转、总覆盖与每百题答对数。这个分解是描述量，不能替代完整策略认证。
+
+## 4. 选择性风险认证与统计功效
+
+### 命题 4　固定策略族的总体选择性风险
+
+每个独立题组提供一个预定的题目、真值和采样路径。校准与未来部署的题组独立同分布。模型、评分器、后校准器、候选规则、门控与测试顺序在这些校准数据之外确定。给定一个完整策略 $\pi$，定义 $q_\pi=\Pr(A_\pi=1)$ 和 $R_\pi=\Pr(\hat Y_\pi\ne Y\mid A_\pi=1)$（$q_\pi>0$）。零覆盖时使用单独的全拒答状态。目标是
+
+$$\Pr_{\mathcal D_{\rm cal}}\{\text{返回全拒答}\ \text{或}\ R_{\hat\pi}\le\alpha\}\ \ge\ 1-\delta.$$
+
+对固定策略，给定 $n$ 个被接受的独立校准题组，错误数 $e$ 服从 $\mathrm{Binomial}(n,R_\pi)$。当 $0\le e<n$，取单侧 Clopper–Pearson 上界 $U=\mathrm{BetaQuantile}_{1-u}(e+1,n-e)$，$n=0$ 或 $e=n$ 取 1。对预先独立固定的 $M$ 个完整策略以 $u=\delta/M$ 检验，联合界给出上述保证。通过者中可按预设规则选取任一项。每次检验的单位是一条完整的序贯策略，题内反复检查已被纳入其输出分布。[Learn then Test 的选择性分类检验](https://arxiv.org/pdf/2110.01052#page=8)
+
+- 保证的对象是未来分布中已答题的条件风险。有限测试集的实测比率、各难度层和各退出层都可能超限。仅有有限可交换性无法直接推出上述条件二项模型。同一题的 100 个排列仅用于顺序敏感性。若一个题组含多个相关问题，需预先抽一个问题或另证组级检验。
+- 跨拟合 OOF 分数允许开发诊断。不同题的 OOF 模型可共享训练数据，独立部署保证要用校准外固定的同一模型。目标域漂移时重新划出独立校准组。难度配额固定的样本需明确目标混合分布，或分层认证后合成。
+- `Fixed40` 取 $U_{\max}=H/(H+m)$，网格为 $\operatorname{round}_6[(0.05+0.945j/39)U_{\max}]$，$j=0,\ldots,39$。固定 K 对照使用其自身上限。v3 从通过者中取校准接受数最大者，同数时按升序首个点。E1 的元组实现按最低校准 token 破平局。若联合选择评分器、$m$、拓扑或验证器，必须计入整个候选族或在独立开发集预选。不能拿多条单独证书在测试集上挑选赢家。[网格](../scripts/run_pact_p0_frontier.py#L520) · [E1](../scripts/run_pact_mechanism_suite.py#L127)
+- 对固定族，层数与 Bonferroni 代价的联系取决于枚举方式。每层 $G$ 个离散候选，$L$ 层笛卡尔积有 $G^L$ 项，非增元组有 $\binom{G+L-1}{L}$ 项。E1 的 10 点三层单调网格含 220 项。一个三维族也可以预先只取 40 个元组。维度、网格密度和检验数须分别消融。
+- 零错误时 $U=1-(\delta/M)^{1/n}$，通过所需的**最少已接受校准组**为 $\lceil\log(\delta/M)/\log(1-\alpha)\rceil$。在 $\alpha=\delta=0.10$ 时，$M=40,220,1000$ 分别需要 57、74、88 组。这是特定检验的必要条件。完整功效还取决于 $q_\pi$ 与真实错率。[样本量设计](PR80_AUDIT_PACT.md)
+
+### 固定序列检验
+
+最高阈值处接受数小于 $\lceil\log\delta/\log(1-\alpha)\rceil$ 时，首项即便零错误也无法通过，严格 FST 当场结束。`Split_FST_Fixed40` 按题组拆出约 25% pilot 确定起点。优先选择满足最小接受数且经验错误率至多 $0.85\alpha$ 的最高点，其次仅看接受数，仍无可行点则从最低点开始。在剩余独立约 75% 校准组上按既定方向逐点以 $\delta$ 测试，遇空或失败立即停止。条件于 pilot，错误认证必须跨过第一项真实不合格的假设，该项被误通过的概率至多 $\delta$。对每个预定目标分别成立，不能看完结果再挑有利协议。拆分定序在相关工作中已有先例。[实现](../scripts/run_pact_ab_refinement_suite.py#L145) · [Pareto Testing](https://arxiv.org/pdf/2210.07913#page=5)
+
+## 5. 成本、比较与复现
+
+1. 同一 scorer、候选池、前缀、风险目标、验证器与计费规则配对。终层预算 $K$ 的 TPCS 也可在 $j<K$ 用 $(W_1(j)+K-j)/(K+m)$ 早拒。生成 token、验证器调用与 GPU 时间、端到端时延各自报告。
+2. 上凹包络保留 `ABSTAIN_0=(0,0)`，按成本递增，去掉弱支配点，`cross >= -1e-12` 时弹出中间点。超过最大可达覆盖时，等覆盖节省记 NA。测试点构造的包络是事后描述。要部署混合策略，应在测试前固定混合概率并认证整体策略，或同时认证组成策略。独立于输入的混合，其风险按各臂混合概率乘覆盖率加权。
+3. v3 区间条件于当前校准集和观察到的插值权重。新增复核在每次题组 bootstrap 中重建包络与插值权重，仍条件于当前校准。跨校准波动另用独立重复或嵌套重采样描述，临界档和不光滑前沿用固定策略的单独验证作主推断。无证时分列回退率和零成本。
+4. 主线运行入口是 `scripts/` 中的策略张量与评测代码。下列命令均在实验仓根目录执行。首两条回放仅依赖已存 P1、140-New 和 B3 参数。Hard-201 需要本地 Track 1 OOF 元数据与分数，可用 `--meta` 和 `--scores` 指定。原报告再生成命令会写结果及协议文件，应在隔离副本中使用。
+
+```powershell
+.\.venv\Scripts\python.exe -B scripts/audit_pact_pr80.py
+.\.venv\Scripts\python.exe -B -W ignore::SyntaxWarning scripts/audit_pact_pr80.py --permutations
+.\.venv\Scripts\python.exe -B -W ignore::SyntaxWarning scripts/audit_pact_pr80.py --hard201
+.\.venv\Scripts\python.exe -B -m pytest -q -p no:cacheprovider
+```
+
+原协议复现入口见 [实验仓 README](../README.md) 与 [报告和命令](PR80_AUDIT_PACT.md)。执行时遵守 Track 1 / T5 门禁、锁定记录与只读基线要求。

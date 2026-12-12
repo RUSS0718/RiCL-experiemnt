@@ -45,7 +45,9 @@ from scripts.run_pact_p0_frontier import (
     K_LEVELS,
     LTT_DELTA,
     MAX_GRID_POINTS,
+    _data_independent_fixed_grid,
     _interpolate_isocost_ref,
+    _matched_cov_tok_diff,
     _monotone_upper_concave_hull,
 )
 from scripts.run_pact_stage0_redteam import (
@@ -246,11 +248,12 @@ def _build_base_permutations(ds: dict[str, Any], *, n_perms: int, seed: int) -> 
             a4, b4 = a_tr[:4], b_tr[:4]
             pa_row.append(a4)
             pb_row.append(b4)
+            interleaved = [a4[0], b4[0], a4[1], b4[1], a4[2], b4[2], a4[3], b4[3]]
             k_slices = {
-                2: [a4[0], b4[0]],
-                4: a4[:2] + b4[:2],
-                6: a4[:3] + b4[:3],
-                8: a4[:4] + b4[:4],
+                2: interleaved[:2],
+                4: interleaved[:4],
+                6: interleaved[:6],
+                8: interleaved[:8],
             }
             for k_sz, k_tr in k_slices.items():
                 c_rows[k_sz].append(ensure_canonical_answers(k_tr))
@@ -281,11 +284,12 @@ def _extract_prefix_row_fast(
     include_veccisc: bool,
 ) -> dict[str, Any]:
     """Extract causal statistics across K in {2, 4, 6, 8} from pre-clustered slices."""
+    interleaved = [a_k4[0], b_k4[0], a_k4[1], b_k4[1], a_k4[2], b_k4[2], a_k4[3], b_k4[3]]
     k_slices = {
-        2: [a_k4[0], b_k4[0]],
-        4: a_k4[:2] + b_k4[:2],
-        6: a_k4[:3] + b_k4[:3],
-        8: a_k4[:4] + b_k4[:4],
+        2: interleaved[:2],
+        4: interleaved[:4],
+        6: interleaved[:6],
+        8: interleaved[:8],
     }
 
     # Tier-1 agreement check
@@ -523,6 +527,7 @@ def _build_primary_specs() -> list[dict[str, Any]]:
     specs.append({"name": "CertPACT_248_m1.0", "kind": "coupled_248", "m": 1.0, "prune": "none"})
     for m_val in M_SWEEP_VALS:
         specs.append({"name": f"CertPACT_Tri248_m{m_val}", "kind": "coupled_248", "m": m_val, "prune": "cluster"})
+    specs.append({"name": "CertPACT_Tri248Strict_m1.0", "kind": "coupled_248", "m": 1.0, "prune": "strict"})
 
     # Topology variants at m=1.0 (unpruned + exact pruned)
     specs.append({"name": "CertPACT_28_m1.0", "kind": "coupled_28", "m": 1.0, "prune": "none"})
@@ -544,6 +549,7 @@ def _build_mv_specs() -> list[dict[str, Any]]:
     specs.append({"name": "CertPACT_248_m0.0", "kind": "coupled_248", "m": 0.0, "prune": "none"})
     specs.append({"name": "CertPACT_248_m1.0", "kind": "coupled_248", "m": 1.0, "prune": "none"})
     specs.append({"name": "CertPACT_Tri248_m1.0", "kind": "coupled_248", "m": 1.0, "prune": "cluster"})
+    specs.append({"name": "CertPACT_Tri248Strict_m1.0", "kind": "coupled_248", "m": 1.0, "prune": "strict"})
     specs.append({"name": "CertRISCAdd_248_m0.0", "kind": "coupled_risc_add_248", "m": 0.0, "prune": "none"})
     specs.append({"name": "CertRISCAdd_248_m1.0", "kind": "coupled_risc_add_248", "m": 1.0, "prune": "none"})
     specs.append({"name": "CertRISCAdd_Tri248_m1.0", "kind": "coupled_risc_add_248", "m": 1.0, "prune": "exact"})
@@ -582,6 +588,7 @@ def _prepare_strategy_tensors(spec: dict[str, Any], c: dict[str, Any]) -> dict[s
             pc = c[f"uval{k}"]
         return {
             "mode": "static",
+            "score_upper_bound": float(k) / (float(k) + float(spec.get("m", 0.0))) if kind == "fixed_risc_tpcs" else 1.0,
             "has": has,
             "corr": corr,
             "conf": conf,
@@ -605,6 +612,7 @@ def _prepare_strategy_tensors(spec: dict[str, Any], c: dict[str, Any]) -> dict[s
         k_end = np.where(t1, 2.0, np.where(t2, 4.0, 8.0))
         return {
             "mode": "static",
+            "score_upper_bound": 8.0 / (8.0 + m),
             "has": has,
             "corr": corr,
             "conf": conf,
@@ -630,6 +638,7 @@ def _prepare_strategy_tensors(spec: dict[str, Any], c: dict[str, Any]) -> dict[s
         ub4 = c["ra_ub4_248_m1"] if prune == "exact" else inf_pos
         return {
             "mode": "seq248",
+            "score_upper_bound": 8.0 / (8.0 + m),
             "can1": can1,
             "s2": s2,
             "y2": c["ra2_corr"],
@@ -667,6 +676,7 @@ def _prepare_strategy_tensors(spec: dict[str, Any], c: dict[str, Any]) -> dict[s
     if kind == "coupled_28":
         return {
             "mode": "seq28",
+            "score_upper_bound": 8.0 / (8.0 + m),
             "can1": can1,
             "s2": s2,
             "y2": c["corr2"],
@@ -686,6 +696,7 @@ def _prepare_strategy_tensors(spec: dict[str, Any], c: dict[str, Any]) -> dict[s
     if kind == "coupled_248":
         return {
             "mode": "seq248",
+            "score_upper_bound": 8.0 / (8.0 + m),
             "can1": can1,
             "s2": s2,
             "y2": c["corr2"],
@@ -712,6 +723,7 @@ def _prepare_strategy_tensors(spec: dict[str, Any], c: dict[str, Any]) -> dict[s
     if kind == "coupled_2468":
         return {
             "mode": "seq2468",
+            "score_upper_bound": 8.0 / (8.0 + m),
             "can1": can1,
             "s2": s2,
             "y2": c["corr2"],
@@ -889,21 +901,9 @@ def _eval_policy_batch(
 
 
 def _candidate_thresholds(pt: dict[str, Any], d_i: int, pos: np.ndarray | slice) -> np.ndarray:
-    """Collect up to MAX_GRID_POINTS exact float64 order-statistic thresholds."""
-    if pt["mode"] == "static":
-        vals = pt["conf"][d_i, pos][pt["has"][d_i, pos]]
-    else:
-        parts = [sc[d_i, pos][msk[d_i, pos]] for msk, sc in pt["pool_arrs"]]
-        nonempty = [p for p in parts if len(p) > 0]
-        vals = np.concatenate(nonempty) if nonempty else np.asarray([], dtype=np.float64)
-    vals = vals[np.isfinite(vals)]
-    if len(vals) == 0:
-        return np.asarray([], dtype=np.float64)
-    uniq = np.unique(vals)
-    if MAX_GRID_POINTS > 0 and len(uniq) > MAX_GRID_POINTS:
-        idx = np.rint(np.linspace(0.0, float(len(uniq) - 1), MAX_GRID_POINTS)).astype(np.int64)
-        uniq = np.unique(uniq[idx])
-    return uniq
+    """Return strictly data-independent fixed LTT grid scaled only by known policy upper bound."""
+    _ = (d_i, pos)
+    return _data_independent_fixed_grid(float(pt.get("score_upper_bound", 1.0)), MAX_GRID_POINTS)
 
 
 def _calibrate_all_alphas_once(
@@ -1087,6 +1087,13 @@ def _evaluate_dataset_tierA(
             for hname, members in hull_families.items()
         }
 
+        zero_boot = np.zeros(n_boot, dtype=np.float64)
+
+        def _get_h(nm: str) -> tuple[float, float, np.ndarray, np.ndarray]:
+            if nm == "ABSTAIN_0":
+                return 0.0, 0.0, zero_boot, zero_boot
+            return st_map[nm]["mean_coverage"], st_map[nm]["avg_tok"], boot_cov[alpha][nm], boot_tok[alpha][nm]
+
         iso_comparisons: dict[str, Any] = {}
         for fn in compare_strats:
             if fn not in st_map:
@@ -1096,18 +1103,25 @@ def _evaluate_dataset_tierA(
             entry: dict[str, Any] = {}
             for hname, hull in hulls.items():
                 h_lo, h_hi, h_w, _ = _interpolate_isocost_ref(c_tok, hull)
-                ref_cov_obs = (1.0 - h_w) * st_map[h_lo]["mean_coverage"] + h_w * st_map[h_hi]["mean_coverage"]
-                ref_cov_b = (1.0 - h_w) * boot_cov[alpha][h_lo] + h_w * boot_cov[alpha][h_hi]
-                ref_tok_b = (1.0 - h_w) * boot_tok[alpha][h_lo] + h_w * boot_tok[alpha][h_hi]
+                c1, t1, bc1, bt1 = _get_h(h_lo)
+                c2, t2, bc2, bt2 = _get_h(h_hi)
+                ref_cov_obs = (1.0 - h_w) * c1 + h_w * c2
+                ref_tok_obs = (1.0 - h_w) * t1 + h_w * t2
+                ref_cov_b = (1.0 - h_w) * bc1 + h_w * bc2
+                ref_tok_b = (1.0 - h_w) * bt1 + h_w * bt2
+                mc_info = _matched_cov_tok_diff(c_cov, hull, target_tok=c_tok)
                 entry[f"vs_{hname}"] = {
                     "ref_bracket": f"{h_lo}*{1.0 - h_w:.2f}+{h_hi}*{h_w:.2f}",
                     "ref_cov": round(ref_cov_obs, 5),
                     "delta_coverage": _summarize_bootstrap_diff(c_cov - ref_cov_obs, boot_cov[alpha][fn] - ref_cov_b, n_boot),
                     "delta_tokens": _summarize_bootstrap_diff(
-                        c_tok - ((1.0 - h_w) * st_map[h_lo]["avg_tok"] + h_w * st_map[h_hi]["avg_tok"]),
+                        c_tok - ref_tok_obs,
                         boot_tok[alpha][fn] - ref_tok_b,
                         n_boot,
                     ),
+                    "matched_cov_risc_tok": mc_info["risc_tok_at_cov"],
+                    "tok_saving_frac": mc_info["tok_saving_frac"],
+                    "exceeds_max_hull_cov": mc_info["exceeds_max_hull_cov"],
                 }
             # Direct delta vs CertPACT_Tri248_m1.0 (especially for CertRISCAdd)
             if "CertPACT_Tri248_m1.0" in st_map and fn != "CertPACT_Tri248_m1.0":
@@ -1734,6 +1748,7 @@ def main() -> None:
     prim_specs = _build_primary_specs()
     prim_audit_pairs = (
         ("CertPACT_248_m1.0", "CertPACT_Tri248_m1.0"),
+        ("CertPACT_248_m1.0", "CertPACT_Tri248Strict_m1.0"),
         ("CertPACT_248_m0.0", "CertPACT_Tri248_m0.0"),
         ("CertPACT_28_m1.0", "CertPACT_Tri28_m1.0"),
         ("CertPACT_2468_m1.0", "CertPACT_Tri2468_m1.0"),
@@ -1749,6 +1764,7 @@ def main() -> None:
     }
     prim_compare = [
         "CertPACT_Tri248_m1.0",
+        "CertPACT_Tri248Strict_m1.0",
         "CertRISCAdd_Tri248_m1.0",
         "CertPACT_Tri28_m1.0",
         "CertPACT_Tri2468_m1.0",
@@ -1788,13 +1804,14 @@ def main() -> None:
     mv_specs = _build_mv_specs()
     mv_audit_pairs = (
         ("CertPACT_248_m1.0", "CertPACT_Tri248_m1.0"),
+        ("CertPACT_248_m1.0", "CertPACT_Tri248Strict_m1.0"),
         ("CertRISCAdd_248_m1.0", "CertRISCAdd_Tri248_m1.0"),
     )
     mv_hull_fams = {
         "risc_add_hull": [f"RISC_Add_K{k}" for k in K_LEVELS],
         "risc_tpcs_hull": [f"RISC_TPCS_K{k}" for k in K_LEVELS],
     }
-    mv_compare = ["CertPACT_Tri248_m1.0", "CertRISCAdd_Tri248_m1.0"]
+    mv_compare = ["CertPACT_Tri248_m1.0", "CertPACT_Tri248Strict_m1.0", "CertRISCAdd_Tri248_m1.0"]
     mv_plan: list[tuple[str, tuple[str, ...], str]] = [
         ("p_zs_Qwen25Math7B", ALL_8_DATASETS, "p_zs"),
         ("RF_7B_mean", ("Hard-201", "BeyondAIME-100", "BlindDeepMath-100", "frozen200", "Blind2026-90"), "RF_7B_mean"),

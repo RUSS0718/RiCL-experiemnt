@@ -101,11 +101,12 @@ def _extract_k_stats(k_traces: list[dict[str, Any]], sfn: Any) -> tuple[Any, flo
 
 
 def _extract_full_prefix_row(a_k4: list[dict[str, Any]], b_k4: list[dict[str, Any]], sfn: Any, *, has_lat: bool) -> dict[str, Any]:
-    """Extract all causal sufficient statistics across K in {2, 4, 6, 8} for one (perm, problem)."""
-    k2 = [a_k4[0], b_k4[0]]
-    k4 = a_k4[:2] + b_k4[:2]
-    k6 = a_k4[:3] + b_k4[:3]
-    k8 = a_k4[:4] + b_k4[:4]
+    """Extract all causal sufficient statistics across K in {2, 4, 6, 8} in strict arrival prefix order."""
+    interleaved = [a_k4[0], b_k4[0], a_k4[1], b_k4[1], a_k4[2], b_k4[2], a_k4[3], b_k4[3]]
+    k2 = interleaved[:2]
+    k4 = interleaved[:4]
+    k6 = interleaved[:6]
+    k8 = interleaved[:8]
 
     # Tier-1 agreement check (for Decoupled baseline & T1 agreement gate)
     c2 = ensure_canonical_answers(k2)
@@ -280,6 +281,7 @@ def _prepare_strategy_tensors(spec: dict[str, Any], c: dict[str, Any]) -> dict[s
             conf = _shrink(c[f"tpcs{k}"], k, m)
         return {
             "mode": "static",
+            "score_upper_bound": float(k) / (float(k) + m) if kind == "fixed_risc_tpcs" else 1.0,
             "has": has,
             "corr": corr,
             "conf": conf,
@@ -301,6 +303,7 @@ def _prepare_strategy_tensors(spec: dict[str, Any], c: dict[str, Any]) -> dict[s
         k_end = np.where(t1, 2.0, np.where(t2, 4.0, 8.0))
         return {
             "mode": "static",
+            "score_upper_bound": 8.0 / (8.0 + m),
             "has": has,
             "corr": corr,
             "conf": conf,
@@ -320,6 +323,7 @@ def _prepare_strategy_tensors(spec: dict[str, Any], c: dict[str, Any]) -> dict[s
         s8 = _shrink(c["ra8_conf"], 8, m)
         return {
             "mode": "seq248",
+            "score_upper_bound": 8.0 / (8.0 + m),
             "can1": can1,
             "s2": s2,
             "y2": c["ra2_corr"],
@@ -354,6 +358,7 @@ def _prepare_strategy_tensors(spec: dict[str, Any], c: dict[str, Any]) -> dict[s
     if kind == "coupled_248":
         return {
             "mode": "seq248",
+            "score_upper_bound": 8.0 / (8.0 + m),
             "can1": can1,
             "s2": s2,
             "y2": c["corr2"],
@@ -377,6 +382,7 @@ def _prepare_strategy_tensors(spec: dict[str, Any], c: dict[str, Any]) -> dict[s
     if kind == "coupled_2468":
         return {
             "mode": "seq2468",
+            "score_upper_bound": 8.0 / (8.0 + m),
             "can1": can1,
             "s2": s2,
             "y2": c["corr2"],
@@ -511,23 +517,22 @@ def _eval_policy_batch(
     return acc, corr, tok, lat, pruned, k_end
 
 
-def _candidate_thresholds(pt: dict[str, Any], d_i: int, pos: np.ndarray | slice) -> np.ndarray:
-    """Collect up to MAX_GRID_POINTS exact float64 order-statistic thresholds (scaling-invariant)."""
-    if pt["mode"] == "static":
-        vals = pt["conf"][d_i, pos][pt["has"][d_i, pos]]
-    else:
-        parts = [sc[d_i, pos][msk[d_i, pos]] for msk, sc in pt["pool_arrs"]]
-        nonempty = [p for p in parts if len(p) > 0]
-        vals = np.concatenate(nonempty) if nonempty else np.asarray([], dtype=np.float64)
+def _data_independent_fixed_grid(u_max: float = 1.0, n_points: int = MAX_GRID_POINTS) -> np.ndarray:
+    """Deterministic data-independent LTT threshold grid on [0.05*U_max, 0.995*U_max].
 
-    vals = vals[np.isfinite(vals)]
-    if len(vals) == 0:
-        return np.asarray([], dtype=np.float64)
-    uniq = np.unique(vals)
-    if MAX_GRID_POINTS > 0 and len(uniq) > MAX_GRID_POINTS:
-        idx = np.rint(np.linspace(0.0, float(len(uniq) - 1), MAX_GRID_POINTS)).astype(np.int64)
-        uniq = np.unique(uniq[idx])
-    return uniq
+    Because U_max = K_max / (K_max + m) is known a priori solely from the policy
+    definition (independent of any calibration or evaluation data), Bonferroni FWER
+    control over this fixed hypothesis set is strictly finite-sample valid.
+    """
+    ub = max(1e-6, float(u_max))
+    n_pts = max(1, int(n_points))
+    return np.round(np.linspace(0.05 * ub, 0.995 * ub, n_pts), 6)
+
+
+def _candidate_thresholds(pt: dict[str, Any], d_i: int, pos: np.ndarray | slice) -> np.ndarray:
+    """Return strictly data-independent fixed LTT grid scaled only by known policy upper bound."""
+    _ = (d_i, pos)
+    return _data_independent_fixed_grid(float(pt.get("score_upper_bound", 1.0)), MAX_GRID_POINTS)
 
 
 def _calibrate_all_alphas_once(
@@ -536,7 +541,7 @@ def _calibrate_all_alphas_once(
     pos: np.ndarray | slice,
     alphas: tuple[float, ...],
 ) -> dict[float, float]:
-    """Calibrate LTT threshold once across all target risks for a single (perm, slice)."""
+    """Calibrate LTT threshold once across all target risks using strictly data-independent fixed grid."""
     cands = _candidate_thresholds(pt, d_i, pos)
     if len(cands) == 0:
         return {a: 1.01 for a in alphas}
@@ -567,19 +572,32 @@ def _calibrate_all_alphas_once(
 # ---------------------------------------------------------------------------
 
 
-def _monotone_upper_concave_hull(points: list[tuple[str, float, float]]) -> list[tuple[str, float, float]]:
-    """Build monotone non-decreasing upper concave envelope over (name, cost, coverage) points."""
-    pts = sorted(points, key=lambda x: (x[1], -x[2]))
+def _monotone_upper_concave_hull(
+    points: list[tuple[str, float, float]],
+    *,
+    include_zero_abstain: bool = True,
+) -> list[tuple[str, float, float]]:
+    """Build monotone non-decreasing upper concave envelope over (name, cost, coverage) points.
+
+    With x1 < x2 < x3, concavity requires slope(P1->P2) > slope(P1->P3), i.e.,
+    cross = (x2 - x1)*(y3 - y1) - (y2 - y1)*(x3 - x1) < 0. Hence interior point P2 is
+    dominated (lies on or below the chord P1-P3) and popped whenever cross >= -1e-12.
+    Optionally includes the always-feasible zero-cost abstention vertex ("ABSTAIN_0", 0.0, 0.0).
+    """
+    pts_in = list(points)
+    if include_zero_abstain and not any(abs(c) < 1e-9 and abs(v) < 1e-9 for _, c, v in pts_in):
+        pts_in.append(("ABSTAIN_0", 0.0, 0.0))
+    pts = sorted(pts_in, key=lambda x: (x[1], -x[2]))
     # Enforce monotone non-decreasing value along increasing cost first (free disposal)
     mono: list[tuple[str, float, float]] = []
     best_v = -1.0
     for nm, c_val, v_val in pts:
-        if v_val >= best_v - 1e-12:
-            if mono and abs(c_val - mono[-1][1]) < 1e-9:
-                mono[-1] = (nm, c_val, v_val)
-            else:
-                mono.append((nm, c_val, v_val))
-            best_v = v_val
+        if mono and abs(c_val - mono[-1][1]) < 1e-9:
+            # Already sorted by descending value for equal cost; keep highest value only
+            continue
+        if v_val > best_v + 1e-12 or not mono:
+            mono.append((nm, c_val, v_val))
+            best_v = max(best_v, v_val)
     hull: list[tuple[str, float, float]] = []
     for p in mono:
         while len(hull) >= 2:
@@ -587,7 +605,7 @@ def _monotone_upper_concave_hull(points: list[tuple[str, float, float]]) -> list
             _, x2, y2 = hull[-1]
             _, x3, y3 = p
             cross = (x2 - x1) * (y3 - y1) - (y2 - y1) * (x3 - x1)
-            if cross <= 1e-12:
+            if cross >= -1e-12:
                 hull.pop()
             else:
                 break
@@ -611,23 +629,43 @@ def _interpolate_isocost_ref(
     return hull[-1][0], hull[-1][0], 0.0, hull[-1][2]
 
 
-def _matched_cov_tok_diff(target_cov: float, hull: list[tuple[str, float, float]]) -> dict[str, Any]:
-    """Compare token budget vs convexified frontier achieving target_cov (if reachable)."""
-    if target_cov < hull[0][2] - 1e-12 or target_cov > hull[-1][2] + 1e-12:
-        return {"reachable": False, "risc_tok_at_cov": None, "tok_saving_frac": None}
+def _matched_cov_tok_diff(
+    target_cov: float,
+    hull: list[tuple[str, float, float]],
+    *,
+    target_tok: float | None = None,
+) -> dict[str, Any]:
+    """Compare token budget vs convexified upper concave frontier achieving target_cov."""
+    max_cov = hull[-1][2]
+    if target_cov > max_cov + 1e-12:
+        return {"reachable": False, "exceeds_max_hull_cov": True, "risc_tok_at_cov": None, "tok_saving_frac": None}
+    if target_cov < hull[0][2] - 1e-12:
+        return {"reachable": False, "exceeds_max_hull_cov": False, "risc_tok_at_cov": None, "tok_saving_frac": None}
     if abs(target_cov - hull[0][2]) <= 1e-9:
-        return {"reachable": True, "risc_tok_at_cov": hull[0][1], "tok_saving_frac": 0.0}
-    for i in range(len(hull) - 1):
-        _, x1, y1 = hull[i]
-        _, x2, y2 = hull[i + 1]
-        if y1 - 1e-9 <= target_cov <= y2 + 1e-9:
-            if abs(y2 - y1) < 1e-12:
-                req_tok = x1
-            else:
-                frac = max(0.0, min(1.0, (target_cov - y1) / (y2 - y1)))
-                req_tok = x1 + frac * (x2 - x1)
-            return {"reachable": True, "risc_tok_at_cov": req_tok}
-    return {"reachable": False, "risc_tok_at_cov": None}
+        req_tok = hull[0][1]
+    else:
+        req_tok = None
+        for i in range(len(hull) - 1):
+            _, x1, y1 = hull[i]
+            _, x2, y2 = hull[i + 1]
+            if y1 - 1e-9 <= target_cov <= y2 + 1e-9:
+                if abs(y2 - y1) < 1e-12:
+                    req_tok = x1
+                else:
+                    frac = max(0.0, min(1.0, (target_cov - y1) / (y2 - y1)))
+                    req_tok = x1 + frac * (x2 - x1)
+                break
+    if req_tok is None:
+        return {"reachable": False, "exceeds_max_hull_cov": False, "risc_tok_at_cov": None, "tok_saving_frac": None}
+    save_frac = None
+    if target_tok is not None and req_tok > 1e-9:
+        save_frac = round((float(req_tok) - float(target_tok)) / float(req_tok), 4)
+    return {
+        "reachable": True,
+        "exceeds_max_hull_cov": False,
+        "risc_tok_at_cov": round(float(req_tok), 1),
+        "tok_saving_frac": save_frac,
+    }
 
 
 # ---------------------------------------------------------------------------
@@ -797,6 +835,13 @@ def _run_p0_dataset(
         add_hull = _monotone_upper_concave_hull(add_pts)
         tpcs_hull = _monotone_upper_concave_hull(tpcs_pts)
 
+        zero_boot = np.zeros(n_boot, dtype=np.float64)
+
+        def _get_cov_tok_boot(nm: str) -> tuple[float, float, np.ndarray, np.ndarray]:
+            if nm == "ABSTAIN_0":
+                return 0.0, 0.0, zero_boot, zero_boot
+            return st_map[nm]["mean_coverage"], st_map[nm]["avg_tok"], boot_cov[alpha][nm], boot_tok[alpha][nm]
+
         iso_comparisons: dict[str, Any] = {}
         for fn in focus_strats:
             c_tok = st_map[fn]["avg_tok"]
@@ -804,15 +849,21 @@ def _run_p0_dataset(
 
             # 1) vs RISC_Add upper concave hull
             a_lo, a_hi, a_w, _ = _interpolate_isocost_ref(c_tok, add_hull)
-            ref_a_cov_obs = (1.0 - a_w) * st_map[a_lo]["mean_coverage"] + a_w * st_map[a_hi]["mean_coverage"]
-            ref_a_cov_b = (1.0 - a_w) * boot_cov[alpha][a_lo] + a_w * boot_cov[alpha][a_hi]
-            ref_a_tok_b = (1.0 - a_w) * boot_tok[alpha][a_lo] + a_w * boot_tok[alpha][a_hi]
-            mc_add = _matched_cov_tok_diff(c_cov, add_hull)
+            c1, t1, bc1, bt1 = _get_cov_tok_boot(a_lo)
+            c2, t2, bc2, bt2 = _get_cov_tok_boot(a_hi)
+            ref_a_cov_obs = (1.0 - a_w) * c1 + a_w * c2
+            ref_a_tok_obs = (1.0 - a_w) * t1 + a_w * t2
+            ref_a_cov_b = (1.0 - a_w) * bc1 + a_w * bc2
+            ref_a_tok_b = (1.0 - a_w) * bt1 + a_w * bt2
+            mc_add = _matched_cov_tok_diff(c_cov, add_hull, target_tok=c_tok)
 
             # 2) vs RISC_TPCS upper concave hull
             t_lo, t_hi, t_w, _ = _interpolate_isocost_ref(c_tok, tpcs_hull)
-            ref_t_cov_obs = (1.0 - t_w) * st_map[t_lo]["mean_coverage"] + t_w * st_map[t_hi]["mean_coverage"]
-            ref_t_cov_b = (1.0 - t_w) * boot_cov[alpha][t_lo] + t_w * boot_cov[alpha][t_hi]
+            tc1, _, tbc1, _ = _get_cov_tok_boot(t_lo)
+            tc2, _, tbc2, _ = _get_cov_tok_boot(t_hi)
+            ref_t_cov_obs = (1.0 - t_w) * tc1 + t_w * tc2
+            ref_t_cov_b = (1.0 - t_w) * tbc1 + t_w * tbc2
+            mc_tpcs = _matched_cov_tok_diff(c_cov, tpcs_hull, target_tok=c_tok)
 
             # 3) vs RISC_Add_K4 direct
             vs_add_k4 = _summarize_bootstrap_diff(
@@ -827,19 +878,24 @@ def _run_p0_dataset(
                     "ref_cov": round(ref_a_cov_obs, 5),
                     "delta_coverage": _summarize_bootstrap_diff(c_cov - ref_a_cov_obs, boot_cov[alpha][fn] - ref_a_cov_b, n_boot),
                     "delta_tokens": _summarize_bootstrap_diff(
-                        c_tok - ((1.0 - a_w) * st_map[a_lo]["avg_tok"] + a_w * st_map[a_hi]["avg_tok"]),
+                        c_tok - ref_a_tok_obs,
                         boot_tok[alpha][fn] - ref_a_tok_b,
                         n_boot,
                     ),
-                    "matched_cov_risc_tok": None if mc_add["risc_tok_at_cov"] is None else round(float(mc_add["risc_tok_at_cov"]), 1),
+                    "matched_cov_risc_tok": mc_add["risc_tok_at_cov"],
                     "tok_saving_at_matched_cov": None
                     if mc_add["risc_tok_at_cov"] is None
                     else round((c_tok - float(mc_add["risc_tok_at_cov"])) / max(1.0, float(mc_add["risc_tok_at_cov"])), 4),
+                    "tok_saving_frac": mc_add["tok_saving_frac"],
+                    "exceeds_max_hull_cov": mc_add["exceeds_max_hull_cov"],
                 },
                 "vs_risc_tpcs_hull": {
                     "ref_bracket": f"{t_lo}*{1.0 - t_w:.2f}+{t_hi}*{t_w:.2f}",
                     "ref_cov": round(ref_t_cov_obs, 5),
                     "delta_coverage": _summarize_bootstrap_diff(c_cov - ref_t_cov_obs, boot_cov[alpha][fn] - ref_t_cov_b, n_boot),
+                    "matched_cov_risc_tok": mc_tpcs["risc_tok_at_cov"],
+                    "tok_saving_frac": mc_tpcs["tok_saving_frac"],
+                    "exceeds_max_hull_cov": mc_tpcs["exceeds_max_hull_cov"],
                 },
                 "vs_risc_add_k4": {
                     "delta_coverage": vs_add_k4,

@@ -603,3 +603,124 @@ def test_streaming_logitz_causal_invariance_and_downward_guard() -> None:
     adapted_low = al_low.adapt_config(base_cfg)
     assert adapted_low.tier1_tau < base_cfg.tier1_tau
     assert adapted_low.tier2_abort_tau is not None and adapted_low.tier2_abort_tau < base_cfg.tier2_abort_tau
+
+
+def test_monotone_upper_concave_hull_invariants() -> None:
+    """Upper concave hull must keep concave vertices, pop dominated convex vertices, and dominate all input points."""
+    from scripts.run_pact_p0_frontier import _interpolate_isocost_ref, _matched_cov_tok_diff, _monotone_upper_concave_hull
+
+    # Concave interior point (4, 0.8) lies strictly above chord (2, 0.2)-(8, 0.9) and MUST be retained
+    hull_conc = _monotone_upper_concave_hull([("K2", 2.0, 0.2), ("K4", 4.0, 0.8), ("K8", 8.0, 0.9)], include_zero_abstain=False)
+    assert [nm for nm, _, _ in hull_conc] == ["K2", "K4", "K8"]
+    _, _, _, cov_at_4 = _interpolate_isocost_ref(4.0, hull_conc)
+    assert cov_at_4 == pytest.approx(0.8, abs=1e-12)
+
+    # Convex interior point (4, 0.3) lies strictly below chord (2, 0.2)-(8, 0.9) and MUST be popped
+    hull_conv = _monotone_upper_concave_hull([("K2", 2.0, 0.2), ("K4", 4.0, 0.3), ("K8", 8.0, 0.9)], include_zero_abstain=False)
+    assert [nm for nm, _, _ in hull_conv] == ["K2", "K8"]
+    _, _, _, cov_interp_4 = _interpolate_isocost_ref(4.0, hull_conv)
+    assert cov_interp_4 == pytest.approx(0.2 + (2.0 / 6.0) * 0.7, abs=1e-12)
+
+    # Free abstention anchor (0, 0) must dominate a zero-coverage K2 when K4 > 0
+    hull_zero = _monotone_upper_concave_hull([("K2", 30.0, 0.0), ("K4", 60.0, 0.5), ("K8", 120.0, 0.7)], include_zero_abstain=True)
+    assert [nm for nm, _, _ in hull_zero] == ["ABSTAIN_0", "K4", "K8"]
+    _, _, _, cov_at_30 = _interpolate_isocost_ref(30.0, hull_zero)
+    assert cov_at_30 == pytest.approx(0.25, abs=1e-12)
+
+    # Matched-coverage token saving helper
+    mc = _matched_cov_tok_diff(0.6, hull_zero, target_tok=72.0)
+    assert mc["reachable"] and not mc["exceeds_max_hull_cov"]
+    assert mc["risc_tok_at_cov"] == pytest.approx(90.0, abs=1e-6)
+    assert mc["tok_saving_frac"] == pytest.approx(0.2, abs=1e-4)
+    mc_hi = _matched_cov_tok_diff(0.75, hull_zero, target_tok=80.0)
+    assert not mc_hi["reachable"] and mc_hi["exceeds_max_hull_cov"]
+
+    # Randomized invariant audit (200 trials): every input point lies on/below hull and slopes are non-increasing
+    rng = random.Random(202612)
+    for _ in range(200):
+        pts = [(f"P{i}", rng.uniform(1.0, 100.0), rng.uniform(0.0, 1.0)) for i in range(6)]
+        for inc_zero in (False, True):
+            h = _monotone_upper_concave_hull(pts, include_zero_abstain=inc_zero)
+            # Check strict monotonicity in cost and non-decreasing coverage
+            for j in range(len(h) - 1):
+                assert h[j + 1][1] > h[j][1] + 1e-12
+                assert h[j + 1][2] >= h[j][2] - 1e-12
+            # Check concave non-increasing slopes
+            slopes = [(h[j + 1][2] - h[j][2]) / (h[j + 1][1] - h[j][1]) for j in range(len(h) - 1)]
+            for j in range(len(slopes) - 1):
+                assert slopes[j] >= slopes[j + 1] - 1e-10
+            # Check upper-envelope domination over every input point
+            for _, cx, cy in pts:
+                _, _, _, hy = _interpolate_isocost_ref(cx, h)
+                assert hy >= cy - 1e-10
+
+
+def test_data_independent_fixed_grid_and_sequential_prefix_clustering() -> None:
+    """LTT grid must be strictly independent of calibration data; sequential clustering must preserve prefix labels."""
+    from ricl_experiment.pact import ensure_canonical_answers
+    from scripts.run_pact_p0_frontier import _candidate_thresholds, _data_independent_fixed_grid
+
+    g_std = _data_independent_fixed_grid(1.0, 40)
+    g_m1 = _data_independent_fixed_grid(8.0 / 9.0, 40)
+    assert len(g_std) == 40 and len(g_m1) == 40
+    assert g_std[0] > 0.0 and g_std[-1] < 1.0
+    assert g_m1[-1] < 8.0 / 9.0
+
+    # Grid depends only on policy score_upper_bound, never on calibration scores
+    pt_a = {"mode": "static", "score_upper_bound": 8.0 / 9.0, "conf": np.zeros((1, 5)), "has": np.ones((1, 5), dtype=bool)}
+    pt_b = {"mode": "static", "score_upper_bound": 8.0 / 9.0, "conf": np.ones((1, 5)) * 0.77, "has": np.ones((1, 5), dtype=bool)}
+    assert np.array_equal(_candidate_thresholds(pt_a, 0, slice(None)), _candidate_thresholds(pt_b, 0, slice(None)))
+
+    # Strict arrival-order prefix nesting [a0, b0, a1, b1, a2, b2, a3, b3] preserves prefix clusters identically
+    rng = random.Random(77)
+    ans_pool = ["42", r"\frac{84}{2}", "42.0", "17", "17.000", r"\sqrt{4}", "2", "99", None]
+    for _ in range(100):
+        seq = [_make_trace("q", i, rng.choice(ans_pool), False) for i in range(8)]
+        c2 = ensure_canonical_answers(seq[:2])
+        c4 = ensure_canonical_answers(seq[:4])
+        c6 = ensure_canonical_answers(seq[:6])
+        c8 = ensure_canonical_answers(seq[:8])
+        assert c4[:2] == c2
+        assert c6[:4] == c4
+        assert c8[:6] == c6
+
+
+def test_split_fst_strict_no_peek_and_synthetic_fwer_control() -> None:
+    """Split_FST_Fixed40 must not peek at test_pos for ordering and must control finite-sample FWER <= delta."""
+    from scripts.run_pact_ab_refinement_suite import _calibrate_protocol, _split_pilot_test_indices
+
+    rng = np.random.default_rng(2026)
+    n_trials = 250
+    n_cal = 120
+    alpha = 0.15
+    delta = 0.10
+    # Construct synthetic problem where true selective risk at EVERY threshold is strictly > alpha (e.g. 0.22)
+    # Under H0 (risk > alpha everywhere), FWER = P(any threshold selected) must be <= delta (up to MC noise).
+    false_accept_trials = 0
+    gids = [f"g{i}" for i in range(n_cal)]
+    cal_pos = np.arange(n_cal, dtype=np.int64)
+    pilot_test = _split_pilot_test_indices(gids, cal_pos, pilot_frac=0.25)
+    assert len(set(pilot_test[0].tolist()) & set(pilot_test[1].tolist())) == 0
+
+    for _ in range(n_trials):
+        scores = rng.uniform(0.1, 0.99, size=(1, n_cal))
+        # Constant true error rate 0.24 > alpha=0.15 independent of score -> every tau violates risk <= 0.15
+        corr = rng.random(size=(1, n_cal)) >= 0.24
+        pt = {
+            "mode": "static",
+            "score_upper_bound": 1.0,
+            "has": np.ones((1, n_cal), dtype=bool),
+            "corr": corr,
+            "conf": scores,
+            "tok": np.ones((1, n_cal)),
+            "lat": np.ones((1, n_cal)),
+            "prm": np.ones((1, n_cal)),
+            "k_end": np.ones((1, n_cal)),
+        }
+        thr = _calibrate_protocol(pt, 0, cal_pos, (alpha,), protocol="Split_FST_Fixed40", delta=delta, pilot_test_split=pilot_test)
+        if thr[alpha] <= 1.0:
+            false_accept_trials += 1
+
+    emp_fwer = false_accept_trials / float(n_trials)
+    # True FWER <= 0.10; 4-sigma upper bound for Binomial(250, 0.10) is ~0.175
+    assert emp_fwer <= 0.16, f"Split_FST_Fixed40 FWER exceeded tolerance under global null: {emp_fwer:.4f}"

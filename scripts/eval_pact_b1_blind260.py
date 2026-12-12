@@ -137,6 +137,7 @@ def _eval_one_suite(ds_name: str, ds: dict[str, Any], *, n_perms: int, n_boot: i
     specs = _build_primary_specs()
     audit_pairs = (
         ("CertPACT_248_m1.0", "CertPACT_Tri248_m1.0"),
+        ("CertPACT_248_m1.0", "CertPACT_Tri248Strict_m1.0"),
         ("CertPACT_248_m0.0", "CertPACT_Tri248_m0.0"),
         ("CertPACT_28_m1.0", "CertPACT_Tri28_m1.0"),
         ("CertPACT_2468_m1.0", "CertPACT_Tri2468_m1.0"),
@@ -160,7 +161,13 @@ def _eval_one_suite(ds_name: str, ds: dict[str, Any], *, n_perms: int, n_boot: i
         did_alphas=B1_ABL_ALPHAS,
         audit_pairs=audit_pairs,
         hull_families=hull_fams,
-        compare_strats=["CertPACT_Tri248_m1.0", "CertRISCAdd_Tri248_m1.0", "CertPACT_Tri28_m1.0", "CertPACT_Tri2468_m1.0"],
+        compare_strats=[
+            "CertPACT_Tri248_m1.0",
+            "CertPACT_Tri248Strict_m1.0",
+            "CertRISCAdd_Tri248_m1.0",
+            "CertPACT_Tri28_m1.0",
+            "CertPACT_Tri2468_m1.0",
+        ],
     )
     profile = _summarize_pool_profile(ds, vc)
     return {"pool_profile": profile, "eval": res}

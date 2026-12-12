@@ -1,12 +1,12 @@
 {
-  "utc_timestamp": "2026-12-10T12:15:27.242229+00:00",
-  "git_head_at_lock": "3fae8468ba170d8e38bf8ac2980e2e4badd17c9b",
+  "utc_timestamp": "2026-12-12T02:51:38.207481+00:00",
+  "git_head_at_lock": "ede4356a15a9f2cb4963f1b6a017607188657728",
   "selection_dataset": "Hard-201 (exclusively; external datasets untouched in selection)",
   "selection_rule": "max mean_delta_iso_add across alpha={0.05,0.08,0.10,0.15} subject to risk_control_rate>=0.98; prefer 3-tier Tri248 and lower token on <0.5pp near-ties",
   "locked_method": {
-    "name": "CertPACT_Tri248_m1.0",
-    "routing_tiers": "2->4->8",
-    "bayesian_shrinkage_m": 1.0,
+    "name": "CertPACT_Tri2468_m0.5",
+    "routing_tiers": "2->4->6->8",
+    "bayesian_shrinkage_m": 0.5,
     "score_formula": "s_k = (k / (k + m)) * TPCS_k = W_1(k) / (k + m)",
     "early_abstain_pruning": "exact_algebraic_futility_pruning: ub_cluster(k) = (W_1(k) + (8 - k)) / (8 + m) < tau -> early abstain at tier k",
     "strict_fallback_bound": "ub_strict(k) = (sum_v_ret(k) + (8 - k)) / (8 + m)",
@@ -55,62 +55,62 @@
       "max_tau": 1.01
     },
     "0.10": {
-      "mean_tau": 0.9199,
+      "mean_tau": 0.9264,
       "q75_tau": 1.01,
-      "min_tau": 0.6917,
+      "min_tau": 0.754,
       "max_tau": 1.01
     },
     "0.12": {
-      "mean_tau": 0.419,
-      "q75_tau": 0.4255,
-      "min_tau": 0.3733,
-      "max_tau": 0.706
+      "mean_tau": 0.4569,
+      "q75_tau": 0.4576,
+      "min_tau": 0.3891,
+      "max_tau": 1.01
     },
     "0.15": {
-      "mean_tau": 0.2989,
-      "q75_tau": 0.314,
-      "min_tau": 0.2502,
-      "max_tau": 0.3826
+      "mean_tau": 0.3255,
+      "q75_tau": 0.3435,
+      "min_tau": 0.2523,
+      "max_tau": 0.4119
     },
     "0.20": {
-      "mean_tau": 0.188,
-      "q75_tau": 0.1992,
-      "min_tau": 0.1471,
-      "max_tau": 0.2435
+      "mean_tau": 0.2028,
+      "q75_tau": 0.2295,
+      "min_tau": 0.1611,
+      "max_tau": 0.2523
     }
   },
   "hard201_candidate_scorecard": {
     "CertPACT_Tri248_m0.5": {
       "min_ctrl_rate_sel": 0.99,
-      "mean_cov_sel": 0.31631,
-      "mean_tok_sel": 49949.9,
-      "mean_delta_iso_add": 0.02354,
-      "mean_delta_iso_tpcs": 0.01482,
+      "mean_cov_sel": 0.32065,
+      "mean_tok_sel": 49870.8,
+      "mean_delta_iso_add": 0.0208,
+      "mean_delta_iso_tpcs": 0.01301,
       "passes_ctrl_gate": true
     },
     "CertPACT_Tri248_m1.0": {
       "min_ctrl_rate_sel": 0.99,
-      "mean_cov_sel": 0.32782,
-      "mean_tok_sel": 51929.2,
-      "mean_delta_iso_add": 0.03,
-      "mean_delta_iso_tpcs": 0.02137,
+      "mean_cov_sel": 0.32384,
+      "mean_tok_sel": 51487.4,
+      "mean_delta_iso_add": 0.02014,
+      "mean_delta_iso_tpcs": 0.01111,
       "passes_ctrl_gate": true
     },
     "CertPACT_Tri2468_m0.5": {
-      "min_ctrl_rate_sel": 0.99,
-      "mean_cov_sel": 0.31782,
-      "mean_tok_sel": 47376.2,
-      "mean_delta_iso_add": 0.02931,
-      "mean_delta_iso_tpcs": 0.02097,
+      "min_ctrl_rate_sel": 0.98,
+      "mean_cov_sel": 0.32383,
+      "mean_tok_sel": 47522.8,
+      "mean_delta_iso_add": 0.02899,
+      "mean_delta_iso_tpcs": 0.02196,
       "passes_ctrl_gate": true
     },
     "CertPACT_Tri2468_m1.0": {
-      "min_ctrl_rate_sel": 0.97,
-      "mean_cov_sel": 0.33703,
-      "mean_tok_sel": 50130.6,
-      "mean_delta_iso_add": 0.04192,
-      "mean_delta_iso_tpcs": 0.03361,
-      "passes_ctrl_gate": false
+      "min_ctrl_rate_sel": 0.98,
+      "mean_cov_sel": 0.33334,
+      "mean_tok_sel": 49578.6,
+      "mean_delta_iso_add": 0.03317,
+      "mean_delta_iso_tpcs": 0.02431,
+      "passes_ctrl_gate": true
     }
   }
 }

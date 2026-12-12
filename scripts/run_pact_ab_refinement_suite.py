@@ -23,6 +23,7 @@ os.environ.setdefault("MKL_NUM_THREADS", "1")
 
 import argparse
 import collections
+import hashlib
 import heapq
 import json
 import math
@@ -47,7 +48,9 @@ from scripts.run_pact_p0_frontier import (
     ALL_8_DATASETS,
     K_LEVELS,
     MAX_GRID_POINTS,
+    _data_independent_fixed_grid,
     _interpolate_isocost_ref,
+    _matched_cov_tok_diff,
     _monotone_upper_concave_hull,
 )
 from scripts.run_pact_stage0_redteam import (
@@ -128,6 +131,17 @@ def _order_stat_grid(vals: np.ndarray, max_pts: int) -> np.ndarray:
     return uniq
 
 
+def _split_pilot_test_indices(gids: list[str], cal_pos: np.ndarray, *, pilot_frac: float = 0.25) -> tuple[np.ndarray, np.ndarray]:
+    """Deterministically partition calibration group IDs into disjoint pilot (ordering) and test (FST) slices."""
+    uniq_g = sorted({gids[int(i)] for i in cal_pos})
+    scored = sorted(uniq_g, key=lambda g: hashlib.sha256(f"{g}|split_fst_pilot_v1".encode("utf-8")).hexdigest())
+    n_pilot_g = max(1, min(len(scored) - 1, int(round(len(scored) * pilot_frac))))
+    pilot_set = set(scored[:n_pilot_g])
+    pilot_pos = np.asarray([int(i) for i in cal_pos if gids[int(i)] in pilot_set], dtype=np.int64)
+    test_pos = np.asarray([int(i) for i in cal_pos if gids[int(i)] not in pilot_set], dtype=np.int64)
+    return pilot_pos, test_pos
+
+
 def _calibrate_protocol(
     pt: dict[str, Any],
     d_i: int,
@@ -136,8 +150,10 @@ def _calibrate_protocol(
     *,
     protocol: str,
     delta: float = 0.10,
+    pilot_test_split: tuple[np.ndarray, np.ndarray] | None = None,
 ) -> dict[float, float]:
-    """Calibrate thresholds under Bonf_OS40, Bonf_Fixed48, or FST_Fixed48."""
+    """Calibrate thresholds under Bonf_Fixed40, Bonf_OS40 (legacy), FST_Naive_NoSkip, or Split_FST_Fixed40."""
+    u_max = float(pt.get("score_upper_bound", 1.0))
     if protocol == "Bonf_OS40":
         if pt["mode"] == "static":
             vals = pt["conf"][d_i, cal_pos][pt["has"][d_i, cal_pos]]
@@ -149,9 +165,59 @@ def _calibrate_protocol(
         if len(cands) == 0:
             return {a: 1.01 for a in alphas}
         alpha_per_test = round(max(1e-6, delta / len(cands)), 12)
-    elif protocol in ("Bonf_Fixed48", "FST_Fixed48"):
-        cands = FIXED_GRID_DESC
-        alpha_per_test = round(max(1e-6, delta if protocol == "FST_Fixed48" else delta / len(cands)), 12)
+    elif protocol == "Bonf_Fixed40":
+        cands = _data_independent_fixed_grid(u_max, MAX_GRID_POINTS)
+        alpha_per_test = round(max(1e-6, delta / len(cands)), 12)
+    elif protocol == "FST_Naive_NoSkip":
+        # Strictly descending from data-independent grid top; NEVER skips empty cells (illustrates cold-start trap)
+        cands = _data_independent_fixed_grid(u_max, MAX_GRID_POINTS)[::-1].copy()
+        alpha_per_test = round(max(1e-6, delta), 12)
+    elif protocol == "Split_FST_Fixed40":
+        # Strictly valid FST: use disjoint pilot slice to pick warm-start ordering, run no-skip FST on independent test slice
+        if pilot_test_split is None:
+            raise ValueError("Split_FST_Fixed40 requires pilot_test_split=(pilot_pos, test_pos)")
+        pilot_pos, test_pos = pilot_test_split
+        cands_desc = _data_independent_fixed_grid(u_max, MAX_GRID_POINTS)[::-1].copy()
+        # Step 1: pilot-only statistics to determine warm-start index (zero peek at test_pos)
+        p_acc, p_corr, _, _, _, _, _ = _eval_policy_batch(pt, d_i, pilot_pos, cands_desc)
+        p_na = np.sum(p_acc, axis=1)
+        p_ne = np.sum(p_acc & (~p_corr), axis=1)
+        p_risk = np.where(p_na > 0, p_ne / np.maximum(1, p_na), 1.0)
+        # Step 2: independent test-slice Clopper-Pearson UCB at full level delta (no Bonferroni divisor)
+        t_acc, t_corr, _, _, _, _, _ = _eval_policy_batch(pt, d_i, test_pos, cands_desc)
+        t_na = np.sum(t_acc, axis=1)
+        t_ne = np.sum(t_acc & (~t_corr), axis=1)
+        t_ucb = np.asarray(
+            [
+                _clopper_pearson_upper_cached(int(ne), int(na), delta) if na > 0 else 1.0
+                for ne, na in zip(t_ne, t_na)
+            ],
+            dtype=np.float64,
+        )
+        n_test = max(1, len(test_pos))
+        out_s: dict[float, float] = {}
+        for a in alphas:
+            # Estimate minimum accepted fraction needed on test_pos so zero-error CP UCB <= a
+            min_n_zero = math.ceil(math.log(max(1e-12, delta)) / math.log(max(1e-12, 1.0 - a))) if a < 0.999 else 1
+            min_frac = min(0.95, (min_n_zero / float(n_test)) * 1.15)
+            min_pilot_na = max(2, int(math.ceil(min_frac * len(pilot_pos))))
+            # Find highest threshold (smallest idx in descending grid) with enough pilot mass & safe pilot risk
+            safe_warm = np.flatnonzero((p_na >= min_pilot_na) & (p_risk <= 0.85 * a))
+            if len(safe_warm) == 0:
+                safe_warm = np.flatnonzero(p_na >= min_pilot_na)
+            start_idx = int(safe_warm[0]) if len(safe_warm) > 0 else (len(cands_desc) - 1)
+            # Fixed sequence determined SOLELY by pilot_pos: start_idx, start_idx+1, ... (strictly no skip on test_pos!)
+            best_idx = -1
+            best_nacc = -1
+            for idx in range(start_idx, len(cands_desc)):
+                na_t = int(t_na[idx])
+                if na_t == 0 or t_ucb[idx] > a:
+                    break
+                if na_t >= best_nacc:
+                    best_nacc = na_t
+                    best_idx = idx
+            out_s[a] = 1.01 if best_idx < 0 else float(cands_desc[best_idx])
+        return out_s
     else:
         raise ValueError(f"Unknown protocol: {protocol!r}")
 
@@ -167,36 +233,29 @@ def _calibrate_protocol(
     )
 
     out: dict[float, float] = {}
-    if protocol in ("Bonf_OS40", "Bonf_Fixed48"):
+    if protocol in ("Bonf_OS40", "Bonf_Fixed40"):
         for a in alphas:
             valid = np.flatnonzero((n_acc_vec > 0) & (ucb_vec <= a))
             out[a] = 1.01 if len(valid) == 0 else float(cands[int(valid[np.argmax(n_acc_vec[valid])])])
         return out
 
-    # FST_Fixed48: walk descending FIXED_GRID_DESC, skip empty head, stop at first UCB > alpha
+    # FST_Naive_NoSkip: strict fixed sequence from top of grid, stops immediately at first na==0 or ucb>a
     for a in alphas:
         best_idx = -1
         best_nacc = -1
-        started = False
         for idx in range(len(cands)):
             na = int(n_acc_vec[idx])
-            if na == 0:
-                if started:
-                    break
-                continue
-            started = True
-            if ucb_vec[idx] <= a:
-                if na >= best_nacc:
-                    best_nacc = na
-                    best_idx = idx
-            else:
+            if na == 0 or ucb_vec[idx] > a:
                 break
+            if na >= best_nacc:
+                best_nacc = na
+                best_idx = idx
         out[a] = 1.01 if best_idx < 0 else float(cands[best_idx])
     return out
 
 
 # ---------------------------------------------------------------------------
-# Section A1: LTT Protocol Comparison (Bonf_OS40 vs Bonf_Fixed48 vs FST_Fixed48)
+# Section A1: LTT Protocol Comparison (Bonf_Fixed40 vs Bonf_OS40 vs FST_Naive vs Split_FST)
 # ---------------------------------------------------------------------------
 
 
@@ -211,14 +270,16 @@ def _run_a1_protocol_suite(
     specs = [sp for sp in _build_primary_specs() if sp["name"] in hull_names or sp["name"] == "CertPACT_Tri248_m1.0"]
 
     out: dict[str, Any] = {}
+    zero_boot = np.zeros(n_boot, dtype=np.float64)
     for ds_name, alphas in A1_ALPHA_GRID.items():
         vc = caches[ds_name]
         cal_pos, eval_pos, eval_item_w, eval_tot_w = _split_eval_setup(vc["gids"], n_boot=n_boot, seed=seed)
+        pilot_test = _split_pilot_test_indices(vc["gids"], cal_pos, pilot_frac=0.25)
         n_eval = max(1, len(eval_pos))
         tensors = {sp["name"]: _prepare_strategy_tensors(sp, vc) for sp in specs}
 
         proto_res: dict[str, Any] = {}
-        for proto in ("Bonf_OS40", "Bonf_Fixed48", "FST_Fixed48"):
+        for proto in ("Bonf_Fixed40", "Bonf_OS40", "FST_Naive_NoSkip", "Split_FST_Fixed40"):
             obs_store: dict[float, dict[str, dict[str, Any]]] = {a: {} for a in alphas}
             boot_cov: dict[float, dict[str, np.ndarray]] = {a: {} for a in alphas}
             for sn, pt in tensors.items():
@@ -228,7 +289,14 @@ def _run_a1_protocol_suite(
                 tok_by_a = {a: [] for a in alphas}
                 bcov_by_a = {a: np.zeros(n_boot, dtype=np.float64) for a in alphas}
                 for d_i in range(n_perms):
-                    thr_map = _calibrate_protocol(pt, d_i, cal_pos, alphas, protocol=proto)
+                    thr_map = _calibrate_protocol(
+                        pt,
+                        d_i,
+                        cal_pos,
+                        alphas,
+                        protocol=proto,
+                        pilot_test_split=pilot_test,
+                    )
                     taus_vec = np.asarray([thr_map[a] for a in alphas], dtype=np.float64)
                     ev_acc, ev_corr, ev_tok, _, _, _, _ = _eval_policy_batch(pt, d_i, eval_pos, taus_vec)
                     n_acc = np.sum(ev_acc, axis=1).astype(np.float64)
@@ -265,8 +333,12 @@ def _run_a1_protocol_suite(
                 ):
                     hull = _monotone_upper_concave_hull([(m_nm, st[m_nm]["avg_tok"], st[m_nm]["mean_coverage"]) for m_nm in members])
                     h_lo, h_hi, h_w, _ = _interpolate_isocost_ref(cp["avg_tok"], hull)
-                    ref_obs = (1.0 - h_w) * st[h_lo]["mean_coverage"] + h_w * st[h_hi]["mean_coverage"]
-                    ref_b = (1.0 - h_w) * boot_cov[a][h_lo] + h_w * boot_cov[a][h_hi]
+                    c1 = 0.0 if h_lo == "ABSTAIN_0" else st[h_lo]["mean_coverage"]
+                    c2 = 0.0 if h_hi == "ABSTAIN_0" else st[h_hi]["mean_coverage"]
+                    b1 = zero_boot if h_lo == "ABSTAIN_0" else boot_cov[a][h_lo]
+                    b2 = zero_boot if h_hi == "ABSTAIN_0" else boot_cov[a][h_hi]
+                    ref_obs = (1.0 - h_w) * c1 + h_w * c2
+                    ref_b = (1.0 - h_w) * b1 + h_w * b2
                     comp[h_key] = _summarize_bootstrap_diff(cp["mean_coverage"] - ref_obs, boot_cov[a]["CertPACT_Tri248_m1.0"] - ref_b, n_boot)
                 by_alpha[ak] = {"certpact": cp, **comp}
             proto_res[proto] = by_alpha
@@ -295,8 +367,9 @@ def _build_risc_add_ub_matrix(
     for d_i in range(n_perms):
         for p_i in range(n_prob):
             a4, b4 = pa[d_i][p_i], pb[d_i][p_i]
+            interleaved = [a4[0], b4[0], a4[1], b4[1], a4[2], b4[2], a4[3], b4[3]]
             for k_cur, fks, ub_map in ((2, (4, 8), ub2_by_m), (4, (8,), ub4_by_m)):
-                k_tr = a4[: k_cur // 2] + b4[: k_cur // 2]
+                k_tr = interleaved[:k_cur]
                 cans = cbk[k_cur][d_i][p_i]
                 cs_map: dict[str, list[float]] = collections.defaultdict(list)
                 for tr, c in zip(k_tr, cans):
@@ -335,6 +408,7 @@ def _make_joint_branch_tensors(
         ub2, ub4 = ra_ubs[m]
         base_ra = {
             "mode": "seq248",
+            "score_upper_bound": 8.0 / (8.0 + m),
             "can1": can1,
             "s2": s2,
             "y2": vc["ra2_corr"],
@@ -370,15 +444,13 @@ def _select_joint_param(
     max_per_branch: int,
     delta: float = 0.10,
 ) -> dict[float, tuple[str, float, float]]:
-    """Jointly certify (score, m, tau) inside calibration slice with global Bonferroni penalty."""
+    """Jointly certify (score, m, tau) inside calibration slice with strictly data-independent fixed grids."""
     grid_by_b: dict[tuple[str, float], np.ndarray] = {}
     tot_cands = 0
     for br in branches:
         pt = branch_tensors[br]
-        parts = [sc[d_i, cal_pos][msk[d_i, cal_pos]] for msk, sc in pt["pool_arrs"]]
-        nonempty = [p for p in parts if len(p) > 0]
-        vals = np.concatenate(nonempty) if nonempty else np.asarray([], dtype=np.float64)
-        grid = _order_stat_grid(vals, max_per_branch)
+        u_max = float(pt.get("score_upper_bound", 8.0 / (8.0 + float(br[1]))))
+        grid = _data_independent_fixed_grid(u_max, max_per_branch)
         grid_by_b[br] = grid
         tot_cands += len(grid)
 
@@ -454,7 +526,7 @@ def _run_a2_joint_suite(
             cov_b, risk_b, ctrl_b, tok_b = ({a: [] for a in alphas} for _ in range(4))
             bcov_b = {a: np.zeros(n_boot, dtype=np.float64) for a in alphas}
             for d_i in range(n_perms):
-                thr = _calibrate_protocol(pt, d_i, cal_pos, alphas, protocol="Bonf_OS40")
+                thr = _calibrate_protocol(pt, d_i, cal_pos, alphas, protocol="Bonf_Fixed40")
                 taus_vec = np.asarray([thr[a] for a in alphas], dtype=np.float64)
                 ev_acc, ev_corr, ev_tok, _, _, _, _ = _eval_policy_batch(pt, d_i, eval_pos, taus_vec)
                 na = np.sum(ev_acc, axis=1).astype(np.float64)
@@ -539,6 +611,7 @@ def _run_a2_joint_suite(
             }
 
         by_alpha: dict[str, Any] = {}
+        zero_boot = np.zeros(n_boot, dtype=np.float64)
         for a in alphas:
             ak = f"{a:.2f}"
             st = obs_base[a]
@@ -560,8 +633,12 @@ def _run_a2_joint_suite(
                 e: dict[str, Any] = {"stats": s_obs}
                 for hname, hull in hulls.items():
                     h_lo, h_hi, h_w, _ = _interpolate_isocost_ref(s_obs["avg_tok"], hull)
-                    ref_obs = (1.0 - h_w) * st[h_lo]["mean_coverage"] + h_w * st[h_hi]["mean_coverage"]
-                    ref_b = (1.0 - h_w) * boot_base[a][h_lo] + h_w * boot_base[a][h_hi]
+                    c1 = 0.0 if h_lo == "ABSTAIN_0" else st[h_lo]["mean_coverage"]
+                    c2 = 0.0 if h_hi == "ABSTAIN_0" else st[h_hi]["mean_coverage"]
+                    b1 = zero_boot if h_lo == "ABSTAIN_0" else boot_base[a][h_lo]
+                    b2 = zero_boot if h_hi == "ABSTAIN_0" else boot_base[a][h_hi]
+                    ref_obs = (1.0 - h_w) * c1 + h_w * c2
+                    ref_b = (1.0 - h_w) * b1 + h_w * b2
                     e[hname] = _summarize_bootstrap_diff(s_obs["mean_coverage"] - ref_obs, s_boot - ref_b, n_boot)
                 if sname != "CertPACT_Tri248_m1.0":
                     e["vs_CertPACT_Tri248_m1.0"] = _summarize_bootstrap_diff(
@@ -595,7 +672,12 @@ def _build_homo_cache(
     shape = (n_perms, len(pids))
     k_levels_h = (1, 2, 4)
 
-    cache: dict[str, Any] = {"pids": pids, "gids": gids}
+    cache: dict[str, Any] = {
+        "pids": pids,
+        "gids": gids,
+        "ra_ub1_124_m1": np.zeros(shape, dtype=np.float64),
+        "ra_ub2_124_m1": np.zeros(shape, dtype=np.float64),
+    }
     for k in k_levels_h:
         for nm in (f"has{k}", f"corr{k}", f"ra{k}_has", f"ra{k}_corr"):
             cache[nm] = np.zeros(shape, dtype=bool)
@@ -625,6 +707,7 @@ def _build_homo_cache(
 
                 if not valid_pairs:
                     ra_has, ra_corr, ra_conf = False, False, 0.0
+                    counts_and_sums: list[tuple[int, float]] = []
                 else:
                     cs_map: dict[str, list[float]] = collections.defaultdict(list)
                     corr_map: dict[str, bool] = {}
@@ -635,6 +718,7 @@ def _build_homo_cache(
                     ra_has = True
                     ra_corr = bool(corr_map[winner])
                     ra_conf = 0.5 * (len(win_vals) / float(k)) + 0.5 * (sum(win_vals) / max(1, len(win_vals)))
+                    counts_and_sums = [(len(vs), sum(vs)) for vs in cs_map.values()]
 
                 cache[f"has{k}"][d_i, p_i] = has_ans
                 cache[f"corr{k}"][d_i, p_i] = corr
@@ -644,6 +728,10 @@ def _build_homo_cache(
                 cache[f"ra{k}_has"][d_i, p_i] = ra_has
                 cache[f"ra{k}_corr"][d_i, p_i] = ra_corr
                 cache[f"ra{k}_conf"][d_i, p_i] = float(ra_conf)
+                if k == 1:
+                    cache["ra_ub1_124_m1"][d_i, p_i] = _compute_risc_add_ub(counts_and_sums, 1, (2, 4), 1.0)
+                elif k == 2:
+                    cache["ra_ub2_124_m1"][d_i, p_i] = _compute_risc_add_ub(counts_and_sums, 2, (4,), 1.0)
     return cache
 
 
@@ -658,7 +746,7 @@ def _eval_homo124_batch(
     prune: bool = True,
     k_fixed: int = 2,
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
-    """Evaluate fixed-K (K in {1,2,4}) or sequential 1->2->4 homogeneous policy."""
+    """Evaluate fixed-K (K in {1,2,4}) or sequential 1->2->4 homogeneous policy (TPCS / Strict / RISC_Add)."""
     t_col = taus[:, None]
     if mode in ("fixed_risc_add", "fixed_risc_tpcs"):
         has = c[f"ra{k_fixed}_has" if mode == "fixed_risc_add" else f"has{k_fixed}"][d_i, pos][None, :]
@@ -668,16 +756,29 @@ def _eval_homo124_batch(
         acc = has & (conf >= t_col)
         return acc, acc & corr, tok, np.zeros_like(acc)
 
-    has1, y1, s1, tok1 = c["has1"][d_i, pos][None, :], c["corr1"][d_i, pos][None, :], _shrink(c["tpcs1"][d_i, pos][None, :], 1, m), c["tok1"][d_i, pos][None, :]
-    has2, y2, s2, tok2 = c["has2"][d_i, pos][None, :], c["corr2"][d_i, pos][None, :], _shrink(c["tpcs2"][d_i, pos][None, :], 2, m), c["tok2"][d_i, pos][None, :]
-    has4, y4, s4, tok4 = c["has4"][d_i, pos][None, :], c["corr4"][d_i, pos][None, :], _shrink(c["tpcs4"][d_i, pos][None, :], 4, m), c["tok4"][d_i, pos][None, :]
-
-    if prune:
-        ub1 = (1.0 * c["tpcs1"][d_i, pos][None, :] + 3.0) / (4.0 + m)
-        ub2 = (2.0 * c["tpcs2"][d_i, pos][None, :] + 2.0) / (4.0 + m)
+    if mode == "seq124_risc_add":
+        has1, y1, s1, tok1 = c["ra1_has"][d_i, pos][None, :], c["ra1_corr"][d_i, pos][None, :], _shrink(c["ra1_conf"][d_i, pos][None, :], 1, m), c["tok1"][d_i, pos][None, :]
+        has2, y2, s2, tok2 = c["ra2_has"][d_i, pos][None, :], c["ra2_corr"][d_i, pos][None, :], _shrink(c["ra2_conf"][d_i, pos][None, :], 2, m), c["tok2"][d_i, pos][None, :]
+        has4, y4, s4, tok4 = c["ra4_has"][d_i, pos][None, :], c["ra4_corr"][d_i, pos][None, :], _shrink(c["ra4_conf"][d_i, pos][None, :], 4, m), c["tok4"][d_i, pos][None, :]
+        if prune:
+            ub1 = c["ra_ub1_124_m1"][d_i, pos][None, :]
+            ub2 = c["ra_ub2_124_m1"][d_i, pos][None, :]
+        else:
+            ub1 = np.full_like(s1, 2.0)
+            ub2 = np.full_like(s2, 2.0)
     else:
-        ub1 = np.full_like(s1, 2.0)
-        ub2 = np.full_like(s2, 2.0)
+        has1, y1, s1, tok1 = c["has1"][d_i, pos][None, :], c["corr1"][d_i, pos][None, :], _shrink(c["tpcs1"][d_i, pos][None, :], 1, m), c["tok1"][d_i, pos][None, :]
+        has2, y2, s2, tok2 = c["has2"][d_i, pos][None, :], c["corr2"][d_i, pos][None, :], _shrink(c["tpcs2"][d_i, pos][None, :], 2, m), c["tok2"][d_i, pos][None, :]
+        has4, y4, s4, tok4 = c["has4"][d_i, pos][None, :], c["corr4"][d_i, pos][None, :], _shrink(c["tpcs4"][d_i, pos][None, :], 4, m), c["tok4"][d_i, pos][None, :]
+        if prune and mode == "seq124_strict":
+            ub1 = (c["sumv1"][d_i, pos][None, :] + 3.0) / (4.0 + m)
+            ub2 = (c["sumv2"][d_i, pos][None, :] + 2.0) / (4.0 + m)
+        elif prune:
+            ub1 = (1.0 * c["tpcs1"][d_i, pos][None, :] + 3.0) / (4.0 + m)
+            ub2 = (2.0 * c["tpcs2"][d_i, pos][None, :] + 2.0) / (4.0 + m)
+        else:
+            ub1 = np.full_like(s1, 2.0)
+            ub2 = np.full_like(s2, 2.0)
 
     acc1 = has1 & (s1 >= t_col)
     pru1 = (~acc1) & (ub1 < t_col - PRUNE_EPS)
@@ -707,16 +808,9 @@ def _cal_homo(
     k_fixed: int = 2,
     delta: float = 0.10,
 ) -> dict[float, float]:
-    if mode == "fixed_risc_add":
-        vals = c[f"ra{k_fixed}_conf"][d_i, cal_pos][c[f"ra{k_fixed}_has"][d_i, cal_pos]]
-    elif mode == "fixed_risc_tpcs":
-        vals = c[f"tpcs{k_fixed}"][d_i, cal_pos][c[f"has{k_fixed}"][d_i, cal_pos]]
-    else:
-        parts = [_shrink(c[f"tpcs{k}"][d_i, cal_pos], k, m)[c[f"has{k}"][d_i, cal_pos]] for k in (1, 2, 4)]
-        vals = np.concatenate([p for p in parts if len(p) > 0])
-    cands = _order_stat_grid(vals, MAX_GRID_POINTS)
-    if len(cands) == 0:
-        return {a: 1.01 for a in alphas}
+    """Calibrate homogeneous policy over strictly data-independent fixed M=40 grid."""
+    u_max = 1.0 if mode in ("fixed_risc_add", "fixed_risc_tpcs") else (4.0 / (4.0 + float(m)))
+    cands = _data_independent_fixed_grid(u_max, MAX_GRID_POINTS)
     apt = round(max(1e-6, delta / len(cands)), 12)
     acc_m, corr_m, _, _ = _eval_homo124_batch(c, d_i, cal_pos, cands, mode=mode, m=m, prune=prune, k_fixed=k_fixed)
     na = np.sum(acc_m, axis=1)
@@ -745,10 +839,15 @@ def _run_b2_homogeneous_suite(
             ("CertPACT_Homo124_m0.0", "seq124", 0.0, False, 4),
             ("CertPACT_Homo124_Unp_m1.0", "seq124", 1.0, False, 4),
             ("CertPACT_Homo124_m1.0", "seq124", 1.0, True, 4),
+            ("CertPACT_Homo124Strict_m1.0", "seq124_strict", 1.0, True, 4),
+            ("CertRISCAdd_Homo124_m0.0", "seq124_risc_add", 0.0, False, 4),
+            ("CertRISCAdd_Homo124_Unp_m1.0", "seq124_risc_add", 1.0, False, 4),
+            ("CertRISCAdd_Homo124_m1.0", "seq124_risc_add", 1.0, True, 4),
         ]
     )
 
     out: dict[str, Any] = {}
+    zero_boot = np.zeros(n_boot, dtype=np.float64)
     for ds_name, alphas in targets.items():
         ds = ds_map[ds_name]
         fam_out: dict[str, Any] = {}
@@ -759,8 +858,15 @@ def _run_b2_homogeneous_suite(
 
             obs: dict[float, dict[str, dict[str, Any]]] = {a: {} for a in alphas}
             boot_c: dict[float, dict[str, np.ndarray]] = {a: {} for a in alphas}
-            masks_acc: dict[str, dict[float, list[np.ndarray]]] = {nm: {a: [] for a in alphas} for nm in ("CertPACT_Homo124_Unp_m1.0", "CertPACT_Homo124_m1.0")}
-            masks_corr: dict[str, dict[float, list[np.ndarray]]] = {nm: {a: [] for a in alphas} for nm in ("CertPACT_Homo124_Unp_m1.0", "CertPACT_Homo124_m1.0")}
+            audit_names = (
+                "CertPACT_Homo124_Unp_m1.0",
+                "CertPACT_Homo124_m1.0",
+                "CertPACT_Homo124Strict_m1.0",
+                "CertRISCAdd_Homo124_Unp_m1.0",
+                "CertRISCAdd_Homo124_m1.0",
+            )
+            masks_acc: dict[str, dict[float, list[np.ndarray]]] = {nm: {a: [] for a in alphas} for nm in audit_names}
+            masks_corr: dict[str, dict[float, list[np.ndarray]]] = {nm: {a: [] for a in alphas} for nm in audit_names}
 
             for sn, mode, m_val, pru, kf in homo_specs:
                 cb, rb, crb, tb, pb = ({a: [] for a in alphas} for _ in range(5))
@@ -793,40 +899,75 @@ def _run_b2_homogeneous_suite(
                     }
                     boot_c[a][sn] = bcb[a] * inv_p
 
-            acc_diff = sum(
-                int(np.sum(masks_acc["CertPACT_Homo124_Unp_m1.0"][a][d_i] != masks_acc["CertPACT_Homo124_m1.0"][a][d_i]))
-                for a in alphas
-                for d_i in range(n_perms)
-            )
-            corr_diff = sum(
-                int(np.sum(masks_corr["CertPACT_Homo124_Unp_m1.0"][a][d_i] != masks_corr["CertPACT_Homo124_m1.0"][a][d_i]))
-                for a in alphas
-                for d_i in range(n_perms)
-            )
-            assert acc_diff == 0 and corr_diff == 0, f"Homo pruning mismatch {ds_name} {fam_lbl}: {acc_diff}/{corr_diff}"
+            pruning_audits: dict[str, Any] = {}
+            for unp_nm, pru_nm in (
+                ("CertPACT_Homo124_Unp_m1.0", "CertPACT_Homo124_m1.0"),
+                ("CertPACT_Homo124_Unp_m1.0", "CertPACT_Homo124Strict_m1.0"),
+                ("CertRISCAdd_Homo124_Unp_m1.0", "CertRISCAdd_Homo124_m1.0"),
+            ):
+                ad = sum(int(np.sum(masks_acc[unp_nm][a][d_i] != masks_acc[pru_nm][a][d_i])) for a in alphas for d_i in range(n_perms))
+                cd = sum(int(np.sum(masks_corr[unp_nm][a][d_i] != masks_corr[pru_nm][a][d_i])) for a in alphas for d_i in range(n_perms))
+                assert ad == 0 and cd == 0, f"Homo pruning mismatch {ds_name} {fam_lbl} {pru_nm}: {ad}/{cd}"
+                pruning_audits[pru_nm] = {"acc": ad, "corr": cd, "violation_rate": 0.0}
 
             by_a: dict[str, Any] = {}
             for a in alphas:
                 ak = f"{a:.2f}"
                 st = obs[a]
                 cp = st["CertPACT_Homo124_m1.0"]
-                comp = {}
-                for h_nm, mems in (
-                    ("vs_homo_risc_add_hull", ["RISC_Add_Homo_K1", "RISC_Add_Homo_K2", "RISC_Add_Homo_K4"]),
-                    ("vs_homo_risc_tpcs_hull", ["RISC_TPCS_Homo_K1", "RISC_TPCS_Homo_K2", "RISC_TPCS_Homo_K4"]),
-                ):
-                    hull = _monotone_upper_concave_hull([(m_nm, st[m_nm]["avg_tok"], st[m_nm]["mean_coverage"]) for m_nm in mems])
-                    h_lo, h_hi, h_w, _ = _interpolate_isocost_ref(cp["avg_tok"], hull)
-                    ref_obs = (1.0 - h_w) * st[h_lo]["mean_coverage"] + h_w * st[h_hi]["mean_coverage"]
-                    ref_b = (1.0 - h_w) * boot_c[a][h_lo] + h_w * boot_c[a][h_hi]
-                    comp[h_nm] = _summarize_bootstrap_diff(cp["mean_coverage"] - ref_obs, boot_c[a]["CertPACT_Homo124_m1.0"] - ref_b, n_boot)
+                cra = st["CertRISCAdd_Homo124_m1.0"]
+                hulls = {
+                    "add": _monotone_upper_concave_hull([(m_nm, st[m_nm]["avg_tok"], st[m_nm]["mean_coverage"]) for m_nm in ("RISC_Add_Homo_K1", "RISC_Add_Homo_K2", "RISC_Add_Homo_K4")]),
+                    "tpcs": _monotone_upper_concave_hull([(m_nm, st[m_nm]["avg_tok"], st[m_nm]["mean_coverage"]) for m_nm in ("RISC_TPCS_Homo_K1", "RISC_TPCS_Homo_K2", "RISC_TPCS_Homo_K4")]),
+                }
+
+                def _cmp_hull(sname: str, hull: list[tuple[str, float, float]]) -> tuple[dict[str, Any], dict[str, Any]]:
+                    sc_o = st[sname]
+                    h_lo, h_hi, h_w, _ = _interpolate_isocost_ref(sc_o["avg_tok"], hull)
+                    c1 = 0.0 if h_lo == "ABSTAIN_0" else st[h_lo]["mean_coverage"]
+                    c2 = 0.0 if h_hi == "ABSTAIN_0" else st[h_hi]["mean_coverage"]
+                    b1 = zero_boot if h_lo == "ABSTAIN_0" else boot_c[a][h_lo]
+                    b2 = zero_boot if h_hi == "ABSTAIN_0" else boot_c[a][h_hi]
+                    ref_obs = (1.0 - h_w) * c1 + h_w * c2
+                    ref_b = (1.0 - h_w) * b1 + h_w * b2
+                    dc = _summarize_bootstrap_diff(sc_o["mean_coverage"] - ref_obs, boot_c[a][sname] - ref_b, n_boot)
+                    mc = _matched_cov_tok_diff(sc_o["mean_coverage"], hull, target_tok=sc_o["avg_tok"])
+                    return dc, mc
+
+                dc_p_add, mc_p_add = _cmp_hull("CertPACT_Homo124_m1.0", hulls["add"])
+                dc_p_tpcs, mc_p_tpcs = _cmp_hull("CertPACT_Homo124_m1.0", hulls["tpcs"])
+                dc_ra_add, mc_ra_add = _cmp_hull("CertRISCAdd_Homo124_m1.0", hulls["add"])
                 m_gain = _summarize_bootstrap_diff(
                     cp["mean_coverage"] - st["CertPACT_Homo124_m0.0"]["mean_coverage"],
                     boot_c[a]["CertPACT_Homo124_m1.0"] - boot_c[a]["CertPACT_Homo124_m0.0"],
                     n_boot,
                 )
-                by_a[ak] = {"m1.0": cp, "m0.0": st["CertPACT_Homo124_m0.0"], "m1_minus_m0": m_gain, **comp}
-            fam_out[fam_lbl] = {"pruning_mismatch": {"acc": acc_diff, "corr": corr_diff, "violation_rate": 0.0}, "by_alpha": by_a}
+                m_gain_ra = _summarize_bootstrap_diff(
+                    cra["mean_coverage"] - st["CertRISCAdd_Homo124_m0.0"]["mean_coverage"],
+                    boot_c[a]["CertRISCAdd_Homo124_m1.0"] - boot_c[a]["CertRISCAdd_Homo124_m0.0"],
+                    n_boot,
+                )
+                by_a[ak] = {
+                    "strategies": st,
+                    "m1.0": cp,
+                    "m1.0_strict": st["CertPACT_Homo124Strict_m1.0"],
+                    "m0.0": st["CertPACT_Homo124_m0.0"],
+                    "m1_minus_m0": m_gain,
+                    "vs_homo_risc_add_hull": dc_p_add,
+                    "vs_homo_risc_tpcs_hull": dc_p_tpcs,
+                    "matched_cov_vs_add": mc_p_add,
+                    "matched_cov_vs_tpcs": mc_p_tpcs,
+                    "cert_risc_add_m1.0": cra,
+                    "cert_risc_add_m0.0": st["CertRISCAdd_Homo124_m0.0"],
+                    "cert_risc_add_m1_minus_m0": m_gain_ra,
+                    "cert_risc_add_vs_add_hull": dc_ra_add,
+                    "cert_risc_add_matched_cov": mc_ra_add,
+                }
+            fam_out[fam_lbl] = {
+                "pruning_mismatch": pruning_audits["CertPACT_Homo124_m1.0"],
+                "pruning_audits": pruning_audits,
+                "by_alpha": by_a,
+            }
         out[ds_name] = fam_out
     return out
 
@@ -852,6 +993,7 @@ def _run_b3_delta_suite(
     hull_names = [f"RISC_Add_K{k}" for k in K_LEVELS] + [f"RISC_TPCS_K{k}" for k in K_LEVELS]
     specs = [sp for sp in _build_primary_specs() if sp["name"] in hull_names or sp["name"] == "CertPACT_Tri248_m1.0"]
     out: dict[str, Any] = {}
+    zero_boot = np.zeros(n_boot, dtype=np.float64)
     for ds_name, alphas in targets.items():
         vc = caches[ds_name]
         cal_pos, eval_pos, eval_item_w, eval_tot_w = _split_eval_setup(vc["gids"], n_boot=n_boot, seed=seed)
@@ -866,7 +1008,7 @@ def _run_b3_delta_suite(
                 cb, rb, crb, tb = ({a: [] for a in alphas} for _ in range(4))
                 bcb = {a: np.zeros(n_boot, dtype=np.float64) for a in alphas}
                 for d_i in range(n_perms):
-                    thr = _calibrate_protocol(pt, d_i, cal_pos, alphas, protocol="Bonf_OS40", delta=delta)
+                    thr = _calibrate_protocol(pt, d_i, cal_pos, alphas, protocol="Bonf_Fixed40", delta=delta)
                     taus_vec = np.asarray([thr[a] for a in alphas], dtype=np.float64)
                     ev_acc, ev_corr, ev_tok, _, _, _, _ = _eval_policy_batch(pt, d_i, eval_pos, taus_vec)
                     na = np.sum(ev_acc, axis=1).astype(np.float64)
@@ -894,8 +1036,12 @@ def _run_b3_delta_suite(
                 cp = st["CertPACT_Tri248_m1.0"]
                 hull = _monotone_upper_concave_hull([(f"RISC_Add_K{k}", st[f"RISC_Add_K{k}"]["avg_tok"], st[f"RISC_Add_K{k}"]["mean_coverage"]) for k in K_LEVELS])
                 h_lo, h_hi, h_w, _ = _interpolate_isocost_ref(cp["avg_tok"], hull)
-                ref_obs = (1.0 - h_w) * st[h_lo]["mean_coverage"] + h_w * st[h_hi]["mean_coverage"]
-                ref_b = (1.0 - h_w) * boot_c[a][h_lo] + h_w * boot_c[a][h_hi]
+                c1 = 0.0 if h_lo == "ABSTAIN_0" else st[h_lo]["mean_coverage"]
+                c2 = 0.0 if h_hi == "ABSTAIN_0" else st[h_hi]["mean_coverage"]
+                b1 = zero_boot if h_lo == "ABSTAIN_0" else boot_c[a][h_lo]
+                b2 = zero_boot if h_hi == "ABSTAIN_0" else boot_c[a][h_hi]
+                ref_obs = (1.0 - h_w) * c1 + h_w * c2
+                ref_b = (1.0 - h_w) * b1 + h_w * b2
                 by_a[ak] = {
                     "certpact": cp,
                     "vs_risc_add_hull": _summarize_bootstrap_diff(cp["mean_coverage"] - ref_obs, boot_c[a]["CertPACT_Tri248_m1.0"] - ref_b, n_boot),
@@ -1091,21 +1237,21 @@ def _render_markdown(rep: dict[str, Any]) -> str:
         "",
         f"- **评测口径**：`n_perms={rep['n_perms']}`, `n_boot={rep['n_boot']}`, `seed={rep['seed']}`, `0` API / `0` GPU, 耗时 `{rep['elapsed_s']}s`",
         "",
-        "## A1. LTT 校准协议公平对比（`Bonf_OS40` vs `Bonf_Fixed48` vs `FST_Fixed48`）",
+        "## A1. LTT 校准协议公平对比（`Bonf_Fixed40` vs `Bonf_OS40`[legacy] vs `FST_Naive_NoSkip` vs `Split_FST_Fixed40`）",
         "",
-        "| Dataset | α | `Bonf_OS40` (Cov/Ctrl/ΔIsoAdd) | `Bonf_Fixed48` (Cov/Ctrl/ΔIsoAdd) | `FST_Fixed48` (Cov/Ctrl/ΔIsoAdd) |",
-        "| :--- | :---: | :--- | :--- | :--- |",
+        "| Dataset | α | `Bonf_Fixed40` (Cov/Ctrl/ΔIsoAdd) | `Bonf_OS40`[legacy] (Cov/Ctrl/ΔIsoAdd) | `FST_Naive_NoSkip` (Cov/Ctrl/ΔIsoAdd) | `Split_FST_Fixed40` (Cov/Ctrl/ΔIsoAdd) |",
+        "| :--- | :---: | :--- | :--- | :--- | :--- |",
     ]
     for ds_name, alphas in A1_ALPHA_GRID.items():
         pr = rep["A1_protocols"][ds_name]
         for a in alphas:
             ak = f"{a:.2f}"
             cols = []
-            for pnm in ("Bonf_OS40", "Bonf_Fixed48", "FST_Fixed48"):
+            for pnm in ("Bonf_Fixed40", "Bonf_OS40", "FST_Naive_NoSkip", "Split_FST_Fixed40"):
                 b = pr[pnm][ak]
                 cp = b["certpact"]
                 cols.append(f"{cp['mean_coverage']*100:.1f}% / {cp['risk_control_rate']*100:.0f}% / {_fmt_d(b['vs_risc_add_hull'])}")
-            lines.append(f"| {ds_name} | {ak} | {cols[0]} | {cols[1]} | {cols[2]} |")
+            lines.append(f"| {ds_name} | {ak} | {cols[0]} | {cols[1]} | {cols[2]} | {cols[3]} |")
 
     lines.extend([
         "",
@@ -1164,20 +1310,25 @@ def _render_markdown(rep: dict[str, Any]) -> str:
         "",
         "## B2. 单模型同构对照组（`Homo 1->2->4` on `DS-only` & `Q38-only`）",
         "",
-        "| Dataset | Family | α | `Homo124_m1.0` (Cov/Ctrl/Tok) | `Homo_m0.0` Cov | `m1−m0` | vs `Homo_RISC_Add_Hull` | vs `Homo_RISC_TPCS_Hull` |",
-        "| :--- | :---: | :---: | :--- | :---: | :--- | :--- | :--- |",
+        "| Dataset | Family | α | `Homo124_m1.0` (Cov/Ctrl/Tok) | `Homo_m0.0` Cov | `m1−m0` | vs `Homo_RISC_TPCS_Hull` | `CertRISCAdd_Homo` vs `Homo_RISC_Add_Hull` | TokSave(TPCS/Add) |",
+        "| :--- | :---: | :---: | :--- | :---: | :--- | :--- | :--- | :---: |",
     ])
     for ds_name, fam_map in rep["B2_homogeneous"].items():
         for flbl, fblk in fam_map.items():
             for ak, blk in fblk["by_alpha"].items():
                 m1 = blk["m1.0"]
+                mc_t = blk["matched_cov_vs_tpcs"]
+                mc_a = blk["cert_risc_add_matched_cov"]
+                ts_t = ">maxK" if mc_t["exceeds_max_hull_cov"] else ("—" if mc_t["tok_saving_frac"] is None else f"{mc_t['tok_saving_frac']*100:+.1f}%")
+                ts_a = ">maxK" if mc_a["exceeds_max_hull_cov"] else ("—" if mc_a["tok_saving_frac"] is None else f"{mc_a['tok_saving_frac']*100:+.1f}%")
                 lines.append(
                     f"| {ds_name} | {flbl} | {ak} "
                     f"| {m1['mean_coverage']*100:.1f}% / {m1['risk_control_rate']*100:.0f}% / {m1['avg_tok']:,.0f} "
                     f"| {blk['m0.0']['mean_coverage']*100:.1f}% "
                     f"| {_fmt_d(blk['m1_minus_m0'])} "
-                    f"| {_fmt_d(blk['vs_homo_risc_add_hull'])} "
-                    f"| {_fmt_d(blk['vs_homo_risc_tpcs_hull'])} |"
+                    f"| {_fmt_d(blk['vs_homo_risc_tpcs_hull'])} "
+                    f"| {_fmt_d(blk['cert_risc_add_vs_add_hull'])} "
+                    f"| {ts_t} / {ts_a} |"
                 )
 
     lines.extend([

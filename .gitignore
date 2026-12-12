@@ -13,3 +13,6 @@ __pycache__/
 /artifacts/
 *.safetensors
 results/wodag_v2_checkpoints/kaggle_*/
+*_prm_inputs.json.gz
+results/pact_wp14_*/pools/
+results/pact_wp14_*/collection_status*.json

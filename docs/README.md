@@ -1,6 +1,6 @@
 # PACT Documentation & Result Index
 
-All documentation in this repository reflects the single active **PACT v3** mainline (*Escalate When Necessary, Prune When Futile: Risk-Controlled Adaptive Test-Time Scaling for LLM Reasoning*).
+`PACT v4 (WP-16)` · *Who Wins, and Should We Answer? Exact Stopping and Risk-Controlled Adaptive Sampling for LLM Reasoning*
 
 ---
 
@@ -8,20 +8,24 @@ All documentation in this repository reflects the single active **PACT v3** main
 
 | Document | Scope |
 | :--- | :--- |
-| **[PAPER_STORY_PACT.md](PAPER_STORY_PACT.md)** | Full ACL paper narrative, problem framing after RISC, claim–evidence ledger, E1–E3 mechanism findings, and honest boundary/limitation notes. |
-| **[METHOD_ALIGNMENT_PACT.md](METHOD_ALIGNMENT_PACT.md)** | Formal statements and proofs/derivations for Lemma 1 + Theorem 1 (Universal Exact Futility Pruning & Corollaries 1a–1c), Theorem 2 ($\text{Beta}(0,m)$ shrinkage & DoF–Power trade-off), Remark 3 (Selective-Risk FST Cold-Start Trap & `Split_FST_Fixed40`), upper concave hull specification, and data-independent `Fixed40` LTT protocol. |
+| **[PAPER_STORY_PACT.md](PAPER_STORY_PACT.md)** | Main paper thesis (winner lock vs. selective acceptance decoupling), abstract, WP-16 empirical ledger, literature boundaries & 3-step deployment rule. |
+| **[METHOD_ALIGNMENT_PACT.md](METHOD_ALIGNMENT_PACT.md)** | Formal theorems (`Lemma 1`, `Theorem 1`, `Corollaries 1a–1d`, `Propositions 2–4`), `WP-16-v1` symmetric protocol, `Split_FST_Fixed40`, upper concave hull & `P2-A/B` predictors. |
+| **[PR80_AUDIT_PACT.md](PR80_AUDIT_PACT.md)** | Complete Issue #81 → WP-16 audit closure, provenance & portable cache manifest, historical table counts, pathwise replays & confirmatory design summary. |
 
 ---
 
-## 2. Verified PACT v3 Experiment Reports
+## 2. Experiment Suites & Results
 
 | Suite | Report | Summary |
 | :--- | :--- | :--- |
-| **Mechanism Suite (E1–E3)** | [results/pact_mechanism_suite/PACT_MECHANISM_SUITE_REPORT.md](../results/pact_mechanism_suite/PACT_MECHANISM_SUITE_REPORT.md) | 1-DoF vs. 3-DoF DoF–Power (`+11.7pp ~ +85.5pp`), top-tail contamination (`73%–100% → 0%`), stopping-time risk stratification, and B3 v2 live matched-coverage / retry-billing / outlier audit. |
-| **P0 Frontier** | [results/pact_p0_frontier/PACT_P0_FRONTIER_REPORT.md](../results/pact_p0_frontier/PACT_P0_FRONTIER_REPORT.md) | Core datasets (`Hard-201`, `Track2-Frozen200`, `GPQA`, `BeyondAIME`) under corrected upper concave hull and `Bonf_Fixed40`. |
-| **P1 BlindOmniCert-120** | [results/pact_p1_blind120/PACT_P1_BLIND120_REPORT.md](../results/pact_p1_blind120/PACT_P1_BLIND120_REPORT.md) | Zero-shot frozen blind evaluation on `BlindOmniCert-120`. |
-| **B1 BlindOmniCert-260** | [results/pact_b1_blind260/PACT_B1_BLIND260_REPORT.md](../results/pact_b1_blind260/PACT_B1_BLIND260_REPORT.md) | Expanded `BlindOmniCert-260` and newly collected `140-New` split (including assumption-free `Strict` pruning). |
-| **Tier-A Stress Suite** | [results/pact_tierA_stress/PACT_TIERA_STRESS_REPORT.md](../results/pact_tierA_stress/PACT_TIERA_STRESS_REPORT.md) | Cross-verifier (`Raw Qwen Math PRM`, `Adapted LoRA-PRM`, `ReasonFlux`, `Llama`), score-agnostic (`TPCS`, `RISC-Add`, `Strict`), and `BlindMath-220` stress test. |
-| **A/B Refinement Suite** | [results/pact_ab_refinement/PACT_AB_REFINEMENT_REPORT.md](../results/pact_ab_refinement/PACT_AB_REFINEMENT_REPORT.md) | A1 (`Bonf_Fixed40` / `FST_Naive_NoSkip` / `Split_FST_Fixed40`), A2 (score-agnostic & joint selection), B2 (homogeneous `1→2→4` scaling on DS-only & Q38-only), B3 ($\delta$-sensitivity & concurrency sim). |
-| **B3 v2 Online Throughput** | [results/pact_b3_v2_batch_throughput/PACT_B3_V2_REPORT.md](../results/pact_b3_v2_batch_throughput/PACT_B3_V2_REPORT.md) | Live 3-arm concurrent online evaluation (`Fixed-K4` / `CertPACT` / `Fixed-K8`, 30 blind Omni-MATH problems, 8 concurrent slots). |
-| **Read-Only Baseline** | [results/track2-frozen200/](../results/track2-frozen200/) | Protected frozen 200-problem dual-model baseline archive (do not modify). |
+| **WP-16 Confirmatory Suite (Primary)** | [results/pact_wp16/PACT_WP16_REPORT.md](../results/pact_wp16/PACT_WP16_REPORT.md) | Full `P0-A` (1,109 dedup + lock), `P0-B` (110,240 checks `0` mismatch + net GPU cost), `P0-C` (joint `M=80` symmetric + 3-axis orthogonal), `P1` (modern `ESC/ASC/ReASC/DualThr` LTT), `P2` (LODO predictors & 378-scenario selector). |
+| **WP-16 Budget & Queue Ablation** | [results/pact_wp16/PACT_WP16_MODERN_BUDGET_QUEUE_REPORT.md](../results/pact_wp16/PACT_WP16_MODERN_BUDGET_QUEUE_REPORT.md) | 6-arm unified LTT comparison under `0.55x–0.85x` token caps + discrete-event synchronization-barrier ablation over 36 live `K=8` traces. |
+| **B3 v3 5-Arm Live Concurrency** | [results/pact_b3_v3_randomized_live/PACT_B3_V3_5ARM_REPORT.md](../results/pact_b3_v3_randomized_live/PACT_B3_V3_5ARM_REPORT.md) | Completed 36-problem Double-Latin-Square live run across `C ∈ {4,8}` (`Full-PACT`, `Exact-Stop`, `ReASC_LTT`, `DualThr_LTT`, `Fixed-K8`, `180` evaluations, `0` errors). |
+| **Mechanism Suite (E1–E3)** | [results/pact_mechanism_suite/PACT_MECHANISM_SUITE_REPORT.md](../results/pact_mechanism_suite/PACT_MECHANISM_SUITE_REPORT.md) | Candidate grid degrees of freedom, tail diagnostics, stopping depth & post-hoc live reconciliation. |
+| **P0 Frontier** | [results/pact_p0_frontier/PACT_P0_FRONTIER_REPORT.md](../results/pact_p0_frontier/PACT_P0_FRONTIER_REPORT.md) | Core datasets under monotone upper concave hull & `Bonf_Fixed40` (with `--overwrite-lock` protection). |
+| **P1 BlindOmniCert-120** | [results/pact_p1_blind120/PACT_P1_BLIND120_REPORT.md](../results/pact_p1_blind120/PACT_P1_BLIND120_REPORT.md) | Grouped 60/60 evaluation & zero-cost uncertified fallback baseline. |
+| **B1 BlindOmniCert-260** | [results/pact_b1_blind260/PACT_B1_BLIND260_REPORT.md](../results/pact_b1_blind260/PACT_B1_BLIND260_REPORT.md) | Expanded `BlindOmniCert-260` & `B1_New140` evaluation with `Strict` bounds. |
+| **Tier-A Stress Suite** | [results/pact_tierA_stress/PACT_TIERA_STRESS_REPORT.md](../results/pact_tierA_stress/PACT_TIERA_STRESS_REPORT.md) | Cross-verifier (`Raw Qwen Math PRM`, `LoRA-PRM`, `ReasonFlux`, `Llama`), score-agnostic & `BlindMath-220` stress evaluation. |
+| **A/B Refinement Suite** | [results/pact_ab_refinement/PACT_AB_REFINEMENT_REPORT.md](../results/pact_ab_refinement/PACT_AB_REFINEMENT_REPORT.md) | `Split_FST_Fixed40`, score-agnostic extensions, homogeneous `1→2→4` scaling & $\delta$ sensitivity. |
+| **B3 v2 Online Throughput** | [results/pact_b3_v2_batch_throughput/PACT_B3_V2_REPORT.md](../results/pact_b3_v2_batch_throughput/PACT_B3_V2_REPORT.md) | Live 30-problem 8-slot 3-arm execution (`Fixed-K4` / `CertPACT` / `Fixed-K8`). |
+| **Read-Only Baseline** | [results/track2-frozen200/](../results/track2-frozen200/) | Protected frozen 200-problem baseline archive (immutable). |

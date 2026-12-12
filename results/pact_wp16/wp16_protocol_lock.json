@@ -1,0 +1,93 @@
+{
+  "protocol_version": "WP-16-v1",
+  "utc_timestamp": "2026-12-12T04:53:06.627707+00:00",
+  "git_head_at_lock": "0e1c397c81521fafd1ddeec0c1bb704fe025a9df",
+  "immutable_rule": "Do not overwrite once created; confirmatory endpoints & baselines are locked prior to evaluation.",
+  "source_cohorts": [
+    "Hard-201",
+    "frozen200",
+    "GPQA-Diamond",
+    "fresh2025",
+    "BlindDeepMath-100",
+    "Blind2026-90",
+    "P1_Blind120",
+    "B1_New140"
+  ],
+  "math_pooled_cohorts": [
+    "Hard-201",
+    "frozen200",
+    "fresh2025",
+    "BlindDeepMath-100",
+    "Blind2026-90",
+    "P1_Blind120",
+    "B1_New140"
+  ],
+  "extension_cohorts": [
+    "DS_GLM_frozen200",
+    "Llama_frozen200",
+    "BeyondAIME-100"
+  ],
+  "primary_pairings": {
+    "heterogeneous_248": {
+      "adaptive": "CertPACT_Tri248_m1.0",
+      "symmetric_baseline": "ExactStop_Terminal_K8_m1.0",
+      "checkpoints": [
+        2,
+        4,
+        8
+      ],
+      "shrink_m": 1.0
+    },
+    "heterogeneous_2468": {
+      "adaptive": "CertPACT_Tri2468_m1.0",
+      "symmetric_baseline": "ExactStop_Terminal_K8_2468_m1.0",
+      "checkpoints": [
+        2,
+        4,
+        6,
+        8
+      ],
+      "shrink_m": 1.0
+    },
+    "homogeneous_124": {
+      "adaptive": "CertPACT_Homo124_m1.0",
+      "symmetric_baseline": "ExactStop_Homo_K4_m1.0",
+      "checkpoints": [
+        1,
+        2,
+        4
+      ],
+      "shrink_m": 1.0
+    }
+  },
+  "risk_calibration_contract": {
+    "split_rule": "SHA-256 question_group_id 50/50 split",
+    "candidate_grid": "Bonf_Fixed40 (strictly data-independent fixed linspace over [0.05*U_max, 0.995*U_max])",
+    "fwer_delta": 0.1,
+    "joint_bonferroni_M": 80,
+    "single_arm_bonferroni_M": 40,
+    "primary_alpha": 0.1,
+    "secondary_alphas": [
+      0.08,
+      0.12,
+      0.15,
+      0.2
+    ],
+    "budget_caps_fraction_of_full_k": [
+      0.55,
+      0.65,
+      0.75,
+      0.85
+    ],
+    "uncertified_fallback": "zero_generation_cost_both_arms",
+    "zero_accept_risk_reporting": "null (NA); never substitute 0.0 for 0/0",
+    "primary_endpoint": "100 * paired_delta_Pr(A=1 & Y_hat=Y) with 95% group bootstrap CI (2000 resamples)"
+  },
+  "hard201_portable_oof_cache_sha256": {
+    "gate0a_meta.jsonl": "538c687aa72248b8f9d46bf4bbc0b3e5cac97f26215ae91a916fc9f335acfde7",
+    "gate0a_scores.jsonl": "cb45d8d8c187ad70a8f9a85781e2d8f2b1763ef7511385ba6a01967cfeb39803",
+    "stage2b_oof5_scores.jsonl": "8620b49d2a7c23a105cc1e4eb84fae438bb3af95aec412338d6ad1bd77b4a212",
+    "stage2b_protocol1_scores.jsonl": "b61b270fb3a12dcdb3a4f2f5d7fd22ac9465a7b90152a6abb0935c23fcd514a0",
+    "folds_5.json": "ec5fb80025fe9ab63c7866a97fa96a8666c4dbaf32a7cab9a9e24e6a0449ba1d"
+  }
+}

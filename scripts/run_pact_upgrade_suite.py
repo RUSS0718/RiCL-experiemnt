@@ -67,8 +67,22 @@ from ricl_experiment.pact import (
 )
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-GATE0A_DIR = Path(r"C:\Users\CQX\.gemini\antigravity\brain\4e03578d-f0c5-421b-8ad8-ef7aaa95a2bf\scratch\gate0a_autodl")
-STAGE2_DIR = Path(r"C:\Users\CQX\.gemini\antigravity\brain\4e03578d-f0c5-421b-8ad8-ef7aaa95a2bf\scratch\stage2_prm")
+PORTABLE_HARD201_CACHE_DIR = REPO_ROOT / "results" / "pact_wp16" / "hard201_oof_cache"
+LEGACY_GATE0A_DIR = Path(r"C:\Users\CQX\.gemini\antigravity\brain\4e03578d-f0c5-421b-8ad8-ef7aaa95a2bf\scratch\gate0a_autodl")
+LEGACY_STAGE2_DIR = Path(r"C:\Users\CQX\.gemini\antigravity\brain\4e03578d-f0c5-421b-8ad8-ef7aaa95a2bf\scratch\stage2_prm")
+
+
+def _resolve_cache_dir(env_key: str, legacy_dir: Path, required_file: str) -> Path:
+    env_val = os.environ.get(env_key, "").strip()
+    if env_val:
+        return Path(env_val)
+    if (PORTABLE_HARD201_CACHE_DIR / required_file).is_file():
+        return PORTABLE_HARD201_CACHE_DIR
+    return legacy_dir
+
+
+GATE0A_DIR = _resolve_cache_dir("PACT_GATE0A_DIR", LEGACY_GATE0A_DIR, "gate0a_meta.jsonl")
+STAGE2_DIR = _resolve_cache_dir("PACT_STAGE2_DIR", LEGACY_STAGE2_DIR, "stage2b_oof5_scores.jsonl")
 DS1017_DIR = Path(r"D:\project\RiCL_experiment\artifacts\care_study\pools\deepseek-v4_1-flash-1017")
 PHASE0_DIR = REPO_ROOT / "results" / "wodag_v2_phase0"
 TRACK2_DIR = REPO_ROOT / "results" / "wodag_v2_track2"

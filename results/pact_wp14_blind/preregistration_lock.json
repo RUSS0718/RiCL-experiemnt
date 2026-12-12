@@ -1,0 +1,50 @@
+{
+  "utc_timestamp": "2026-12-09T08:09:40.638409+00:00",
+  "git_head_before_collection": "9cbbf1e656115810c61f260e5b91f0fd445e806f",
+  "primary_method": "PACT-1Pass",
+  "verifier": "p_adapt (Qwen2.5-Math-PRM-7B + lora_full310_ep1, single BF16 forward pass)",
+  "lora_checkpoint_sha256": {
+    "adapter_model.safetensors": "af8239b2ecc60aee9db3d2d2b6accc97cdc9f08a263f72f8011637d2cd8c9687",
+    "adapter_config.json": "668b7e2586316df454bafd823fb32795fc0671e6bd804bd42fb8f5a31c2914ee"
+  },
+  "routing_config": {
+    "mode": "2to4to8",
+    "tier1_tau": 0.5,
+    "tier2_tau": 0.5,
+    "tier2_min_votes": 3,
+    "support_variant": "full_tpcs"
+  },
+  "secondary_cost_tau_preregistered": 0.3,
+  "global_platt_hard201": {
+    "slope": 4.58477925,
+    "intercept": -0.76607048
+  },
+  "modelswitch_external_weights_hard201": {
+    "DS": 0.7861,
+    "Q38": 0.7973
+  },
+  "preregistered_metrics": [
+    "acc",
+    "aurc",
+    "eaurc",
+    "risk_at_80",
+    "ece_raw",
+    "ece_global_platt",
+    "fc_esr",
+    "three_way_early_stop_decomposition",
+    "cost_at_matched_risk_avg_tok_and_e2e_usd_and_e2e_lat"
+  ],
+  "comparison_baselines": [
+    "PACT_Dual",
+    "Fixed_K4_K8_p_adapt_Dual_RF",
+    "B_NoGate_VerVote",
+    "ModelSwitch_Weighted",
+    "ModelSwitch_p_adapt_VoteOnly",
+    "ModelSwitch_p_adapt_GateVote",
+    "ReasonFlux_1.5B",
+    "ReasonFlux_7B",
+    "ESC",
+    "ASC",
+    "Ungated_SC"
+  ]
+}

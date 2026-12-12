@@ -1,0 +1,53 @@
+{
+  "utc_timestamp": "2026-12-10T12:22:15.739441+00:00",
+  "dataset_name": "BlindOmniCert-120",
+  "source_snapshot": "D:\\project\\RiCL_experiment\\data\\snapshots\\omni_math-test.json",
+  "total_problems": 120,
+  "per_source": {
+    "omni_50_55": 40,
+    "omni_60_65": 40,
+    "omni_70_75": 40
+  },
+  "clean_candidates_available_per_band": {
+    "omni_50_55": 1007,
+    "omni_60_65": 116,
+    "omni_70_75": 138
+  },
+  "rejected_exact_or_near_dup_count": 196,
+  "overlap_count_with_all_existing": 0,
+  "max_5gram_jaccard_kept": 0.4375,
+  "dedup_checked_files": [
+    {
+      "path": "D:\\project\\RiCL_experiment\\data\\track3-hard310\\problems.jsonl",
+      "n_rows": 310
+    },
+    {
+      "path": "D:\\project\\RiCL-woDAG-v2\\results\\track2-frozen200\\dataset\\problems.jsonl",
+      "n_rows": 200
+    },
+    {
+      "path": "D:\\project\\RiCL-woDAG-v2\\results\\wodag_v2_phase4\\fresh2025\\dataset\\problems.jsonl",
+      "n_rows": 60
+    },
+    {
+      "path": "D:\\project\\RiCL-woDAG-v2\\results\\wodag_v2_phase4\\gpqa_diamond\\dataset\\problems.jsonl",
+      "n_rows": 198
+    },
+    {
+      "path": "D:\\project\\RiCL-woDAG-v2\\results\\pact_wp14_blind\\dataset\\problems.jsonl",
+      "n_rows": 112
+    },
+    {
+      "path": "D:\\project\\RiCL-woDAG-v2\\results\\pact_wp14_deepmath100\\dataset\\problems.jsonl",
+      "n_rows": 100
+    },
+    {
+      "path": "D:\\project\\RiCL-woDAG-v2\\results\\pact_wp14_probe\\probe_problems.jsonl",
+      "n_rows": 12
+    }
+  ],
+  "preregistration_lock_ref": "D:\\project\\RiCL-woDAG-v2\\results\\pact_p0_frontier\\preregistration_lock_certified_pact.json",
+  "preregistration_lock_sha256": "982ef90959bd5aef238557c176715f5a8e9824f33e45989beb3fb6ec62349623",
+  "problems_sha256": "bdb714995fd444346045a41c67383cc2816e7091cebe23406b96aabde15054d2",
+  "answer_key_sha256": "ed42b948eca8d5cbcae4d58437d8ac086c4668afcbee5954e573e3bc7e979f81"
+}

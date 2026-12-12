@@ -1,0 +1,16 @@
+{
+  "run_name": "lora_no_a25_ep1",
+  "exclude_source": "aime_2025",
+  "n_traces": 2486,
+  "n_groups": 558,
+  "n_question_groups": 279,
+  "trainable_params": 53225986,
+  "total_params": 7136700932,
+  "train_loss_mean": 0.9969,
+  "train_elapsed_s": 1628.49,
+  "total_elapsed_s": 1646.88,
+  "peak_vram_gb": 24.81,
+  "gpu_name": "NVIDIA GeForce RTX 4080 SUPER",
+  "dtype": "bfloat16",
+  "attn_impl": "sdpa"
+}

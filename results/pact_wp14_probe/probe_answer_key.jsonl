@@ -1,0 +1,12 @@
+{"problem_id": "probe_omni_80_85__0", "question_group_id": "probe:4ba0e2f20205b6b5", "reference_answer": "a=0"}
+{"problem_id": "probe_omni_80_85__1", "question_group_id": "probe:12e28b9c15020521", "reference_answer": "8"}
+{"problem_id": "probe_omni_80_85__2", "question_group_id": "probe:3af2c8d970ebdf6a", "reference_answer": "\\text{Proven}"}
+{"problem_id": "probe_omni_85_plus__0", "question_group_id": "probe:b1017e3ded6b12e7", "reference_answer": "f(n) = cn"}
+{"problem_id": "probe_omni_85_plus__1", "question_group_id": "probe:7329843e6864ed6e", "reference_answer": "n + v_p(n!)"}
+{"problem_id": "probe_omni_85_plus__2", "question_group_id": "probe:3fb80be6ea7210bf", "reference_answer": "\\text{No}"}
+{"problem_id": "probe_deepmath_80_85__0", "question_group_id": "probe:af5b69a081f2f1bb", "reference_answer": "Yes"}
+{"problem_id": "probe_deepmath_80_85__1", "question_group_id": "probe:b67e351a000ef3f1", "reference_answer": "Yes"}
+{"problem_id": "probe_deepmath_80_85__2", "question_group_id": "probe:d65de63975a3d5ab", "reference_answer": "\\dfrac{\\pi}{2e}"}
+{"problem_id": "probe_deepmath_85_plus__0", "question_group_id": "probe:d11714eb75254645", "reference_answer": "3"}
+{"problem_id": "probe_deepmath_85_plus__1", "question_group_id": "probe:91ef0d80025eae49", "reference_answer": "2t"}
+{"problem_id": "probe_deepmath_85_plus__2", "question_group_id": "probe:1a9f9e061783e2b0", "reference_answer": "Yes"}

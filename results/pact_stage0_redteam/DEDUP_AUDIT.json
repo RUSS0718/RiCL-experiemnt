@@ -1,0 +1,136 @@
+{
+  "lora_full310_ep1_train_pool": {
+    "inputs_file": "C:\\Users\\CQX\\.gemini\\antigravity\\brain\\4e03578d-f0c5-421b-8ad8-ef7aaa95a2bf\\scratch\\gate0a_autodl\\gate0a_inputs.json.gz",
+    "n_train_problems": 310,
+    "n_train_traces": 2761,
+    "n_train_question_groups": 310,
+    "matches_hard310_pids_exact": true
+  },
+  "internal_track1_eval_notes": {
+    "Hard-201": "Scored with 5-fold group-isolated OOF (stage2b_oof5_scores.jsonl), 201 problems subset of 310 Track-1 pool.",
+    "BeyondAIME-100": "Scored with Protocol 1 exclude-beyondaime checkpoint (stage2b_protocol1_scores.jsonl, Train!=beyondaime)."
+  },
+  "external_eval_overlap_audit": {
+    "frozen200": {
+      "problems_file": "D:\\project\\RiCL-woDAG-v2\\results\\track2-frozen200\\dataset\\problems.jsonl",
+      "n_eval_problems": 200,
+      "scoring_checkpoint": "lora_full310_ep1",
+      "n_train_problems_for_ckpt": 310,
+      "overlap_problem_ids": 0,
+      "overlap_question_group_ids": 0,
+      "exact_ws_text_matches": 0,
+      "exact_alnum_text_matches": 0,
+      "near_dup_5gram_ge_085": 0,
+      "max_char5gram_jaccard": 0.8193,
+      "hits_detail": {
+        "pid_hits": [],
+        "gid_hits": [],
+        "exact_ws": [],
+        "exact_alnum": [],
+        "near_5g": []
+      },
+      "clean_zero_overlap": true
+    },
+    "DS_GLM_frozen200": {
+      "problems_file": "D:\\project\\RiCL-woDAG-v2\\results\\track2-frozen200\\dataset\\problems.jsonl",
+      "n_eval_problems": 200,
+      "scoring_checkpoint": "lora_full310_ep1",
+      "n_train_problems_for_ckpt": 310,
+      "overlap_problem_ids": 0,
+      "overlap_question_group_ids": 0,
+      "exact_ws_text_matches": 0,
+      "exact_alnum_text_matches": 0,
+      "near_dup_5gram_ge_085": 0,
+      "max_char5gram_jaccard": 0.8193,
+      "hits_detail": {
+        "pid_hits": [],
+        "gid_hits": [],
+        "exact_ws": [],
+        "exact_alnum": [],
+        "near_5g": []
+      },
+      "clean_zero_overlap": true
+    },
+    "fresh2025": {
+      "problems_file": "D:\\project\\RiCL-woDAG-v2\\results\\wodag_v2_phase4\\fresh2025\\dataset\\problems.jsonl",
+      "n_eval_problems": 60,
+      "scoring_checkpoint": "lora_no_a25_ep1",
+      "n_train_problems_for_ckpt": 280,
+      "overlap_problem_ids": 0,
+      "overlap_question_group_ids": 0,
+      "exact_ws_text_matches": 0,
+      "exact_alnum_text_matches": 0,
+      "near_dup_5gram_ge_085": 0,
+      "max_char5gram_jaccard": 0.2283,
+      "hits_detail": {
+        "pid_hits": [],
+        "gid_hits": [],
+        "exact_ws": [],
+        "exact_alnum": [],
+        "near_5g": []
+      },
+      "clean_zero_overlap": true
+    },
+    "GPQA-Diamond": {
+      "problems_file": "D:\\project\\RiCL-woDAG-v2\\results\\wodag_v2_phase4\\gpqa_diamond\\dataset\\problems.jsonl",
+      "n_eval_problems": 198,
+      "scoring_checkpoint": "lora_full310_ep1",
+      "n_train_problems_for_ckpt": 310,
+      "overlap_problem_ids": 0,
+      "overlap_question_group_ids": 0,
+      "exact_ws_text_matches": 0,
+      "exact_alnum_text_matches": 0,
+      "near_dup_5gram_ge_085": 0,
+      "max_char5gram_jaccard": 0.062,
+      "hits_detail": {
+        "pid_hits": [],
+        "gid_hits": [],
+        "exact_ws": [],
+        "exact_alnum": [],
+        "near_5g": []
+      },
+      "clean_zero_overlap": true
+    },
+    "BlindDeepMath-100": {
+      "problems_file": "D:\\project\\RiCL-woDAG-v2\\results\\pact_wp14_deepmath100\\dataset\\problems.jsonl",
+      "n_eval_problems": 100,
+      "scoring_checkpoint": "lora_full310_ep1",
+      "n_train_problems_for_ckpt": 310,
+      "overlap_problem_ids": 0,
+      "overlap_question_group_ids": 0,
+      "exact_ws_text_matches": 0,
+      "exact_alnum_text_matches": 0,
+      "near_dup_5gram_ge_085": 0,
+      "max_char5gram_jaccard": 0.1728,
+      "hits_detail": {
+        "pid_hits": [],
+        "gid_hits": [],
+        "exact_ws": [],
+        "exact_alnum": [],
+        "near_5g": []
+      },
+      "clean_zero_overlap": true
+    },
+    "Blind2026-90": {
+      "problems_file": "D:\\project\\RiCL-woDAG-v2\\results\\pact_wp14_blind\\dataset\\problems.jsonl",
+      "n_eval_problems": 112,
+      "scoring_checkpoint": "lora_full310_ep1",
+      "n_train_problems_for_ckpt": 310,
+      "overlap_problem_ids": 0,
+      "overlap_question_group_ids": 0,
+      "exact_ws_text_matches": 0,
+      "exact_alnum_text_matches": 0,
+      "near_dup_5gram_ge_085": 0,
+      "max_char5gram_jaccard": 0.2121,
+      "hits_detail": {
+        "pid_hits": [],
+        "gid_hits": [],
+        "exact_ws": [],
+        "exact_alnum": [],
+        "near_5g": []
+      },
+      "clean_zero_overlap": true
+    }
+  },
+  "all_external_clean_zero_overlap": true
+}

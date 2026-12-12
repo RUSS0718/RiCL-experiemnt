@@ -1,0 +1,141 @@
+{
+  "refreshed_key_names": [
+    "JIYUAN_1",
+    "JIYUAN_2",
+    "JIYUAN_3",
+    "API_KEY_GUO"
+  ],
+  "run_status": {
+    "DS": {
+      "ok": true,
+      "collected": 24,
+      "expected": 24,
+      "passes": 1,
+      "elapsed_s": 2263.1
+    },
+    "Q38": {
+      "ok": true,
+      "collected": 24,
+      "expected": 24,
+      "passes": 1,
+      "elapsed_s": 3776.9
+    }
+  },
+  "per_band": {
+    "omni_80_85": {
+      "DS": {
+        "n": 6,
+        "pass_at_1": 0.3333,
+        "trunc_rate": 0.6667,
+        "parse_empty_rate": 0.0,
+        "mean_total_tokens": 24007.7,
+        "mean_latency_s": 375.38
+      },
+      "Q38": {
+        "n": 6,
+        "pass_at_1": 0.6667,
+        "trunc_rate": 0.0,
+        "parse_empty_rate": 0.0,
+        "mean_total_tokens": 68499.0,
+        "mean_latency_s": 567.43
+      },
+      "pair_0_stats": {
+        "n_pairs": 3,
+        "both_wrong_rate": 0.3333,
+        "false_consensus_rate": 0.0
+      }
+    },
+    "omni_85_plus": {
+      "DS": {
+        "n": 6,
+        "pass_at_1": 0.0,
+        "trunc_rate": 0.3333,
+        "parse_empty_rate": 0.0,
+        "mean_total_tokens": 21610.5,
+        "mean_latency_s": 466.33
+      },
+      "Q38": {
+        "n": 6,
+        "pass_at_1": 0.3333,
+        "trunc_rate": 0.0,
+        "parse_empty_rate": 0.0,
+        "mean_total_tokens": 54925.5,
+        "mean_latency_s": 462.17
+      },
+      "pair_0_stats": {
+        "n_pairs": 3,
+        "both_wrong_rate": 0.6667,
+        "false_consensus_rate": 0.0
+      }
+    },
+    "deepmath_80_85": {
+      "DS": {
+        "n": 6,
+        "pass_at_1": 0.3333,
+        "trunc_rate": 0.0,
+        "parse_empty_rate": 0.0,
+        "mean_total_tokens": 2511.8,
+        "mean_latency_s": 59.11
+      },
+      "Q38": {
+        "n": 6,
+        "pass_at_1": 0.5,
+        "trunc_rate": 0.0,
+        "parse_empty_rate": 0.0,
+        "mean_total_tokens": 6993.7,
+        "mean_latency_s": 63.69
+      },
+      "pair_0_stats": {
+        "n_pairs": 3,
+        "both_wrong_rate": 0.6667,
+        "false_consensus_rate": 0.3333
+      }
+    },
+    "deepmath_85_plus": {
+      "DS": {
+        "n": 6,
+        "pass_at_1": 0.0,
+        "trunc_rate": 0.0,
+        "parse_empty_rate": 0.5,
+        "mean_total_tokens": 5733.2,
+        "mean_latency_s": 113.84
+      },
+      "Q38": {
+        "n": 6,
+        "pass_at_1": 0.0,
+        "trunc_rate": 0.0,
+        "parse_empty_rate": 0.0,
+        "mean_total_tokens": 25746.5,
+        "mean_latency_s": 236.81
+      },
+      "pair_0_stats": {
+        "n_pairs": 3,
+        "both_wrong_rate": 1.0,
+        "false_consensus_rate": 0.0
+      }
+    },
+    "OVERALL": {
+      "DS": {
+        "n": 24,
+        "pass_at_1": 0.1667,
+        "trunc_rate": 0.25,
+        "parse_empty_rate": 0.125,
+        "mean_total_tokens": 13465.8,
+        "mean_latency_s": 253.66
+      },
+      "Q38": {
+        "n": 24,
+        "pass_at_1": 0.375,
+        "trunc_rate": 0.0,
+        "parse_empty_rate": 0.0,
+        "mean_total_tokens": 39041.2,
+        "mean_latency_s": 332.52
+      },
+      "pair_0_stats": {
+        "n_pairs": 12,
+        "both_wrong_rate": 0.6667,
+        "false_consensus_rate": 0.0833
+      }
+    }
+  }
+}

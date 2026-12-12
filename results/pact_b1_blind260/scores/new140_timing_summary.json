@@ -1,0 +1,17 @@
+{
+  "gpu": "Tesla T4",
+  "dtype": "float16",
+  "placement_mode": "full_gpu",
+  "lora_sha256": "af8239b2ecc60aee9db3d2d2b6accc97cdc9f08a263f72f8011637d2cd8c9687",
+  "vram_peak_gb": 13.8,
+  "parity_probe12": {
+    "n": 12,
+    "max_abs_diff_prob": 0.006177,
+    "mean_abs_diff_prob": 0.00174,
+    "max_abs_diff_margin": 0.034667
+  },
+  "stage2b_p_adapt": {
+    "n": 1082,
+    "mean_ms": 603.1
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "base_model": "RLHFlow/Llama3.1-8B-PRM-Deepseek-Data",
+  "run_name": "lora_alt_prm_proto1_ep1",
+  "exclude_source": "beyondaime",
+  "n_traces": 1594,
+  "n_groups": 350,
+  "trainable_params": 41943040,
+  "total_params": 8072204288,
+  "train_loss_mean": 0.875,
+  "train_elapsed_s": 1191.26,
+  "peak_vram_gb": 27.4
+}

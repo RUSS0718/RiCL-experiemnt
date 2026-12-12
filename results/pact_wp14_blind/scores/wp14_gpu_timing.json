@@ -1,0 +1,61 @@
+{
+  "gpu_name": "NVIDIA GeForce RTX 4080 SUPER",
+  "dtype": "bfloat16",
+  "attn_impl": "sdpa",
+  "max_len": 4096,
+  "lora_adapter_sha256": "af8239b2ecc60aee9db3d2d2b6accc97cdc9f08a263f72f8011637d2cd8c9687",
+  "bundles": {
+    "dm100": {
+      "stage0_p_zs": {
+        "n": 785,
+        "mean_ms": 98.92,
+        "p50_ms": 93.19,
+        "p95_ms": 169.06
+      },
+      "stage2b_p_adapt": {
+        "n": 785,
+        "mean_ms": 134.14,
+        "p50_ms": 123.0,
+        "p95_ms": 242.48
+      },
+      "rf7b": {
+        "n": 785,
+        "mean_ms": 97.77,
+        "p50_ms": 93.27,
+        "p95_ms": 168.57
+      },
+      "rf15b": {
+        "n": 785,
+        "mean_ms": 25.95,
+        "p50_ms": 24.37,
+        "p95_ms": 39.2
+      }
+    },
+    "blind2026_90": {
+      "stage0_p_zs": {
+        "n": 698,
+        "mean_ms": 133.97,
+        "p50_ms": 117.78,
+        "p95_ms": 240.97
+      },
+      "stage2b_p_adapt": {
+        "n": 698,
+        "mean_ms": 187.46,
+        "p50_ms": 165.43,
+        "p95_ms": 346.95
+      },
+      "rf7b": {
+        "n": 698,
+        "mean_ms": 132.66,
+        "p50_ms": 117.6,
+        "p95_ms": 240.84
+      },
+      "rf15b": {
+        "n": 698,
+        "mean_ms": 32.69,
+        "p50_ms": 28.19,
+        "p95_ms": 55.71
+      }
+    }
+  }
+}

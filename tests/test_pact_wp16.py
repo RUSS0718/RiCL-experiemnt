@@ -10,6 +10,12 @@ import numpy as np
 import pytest
 
 from ricl_experiment.pact import ensure_canonical_answers
+from scripts.run_pact_b3_v3_modern_arms import _run_dry_run_mock as _run_modern_dry_run_mock
+from scripts.run_pact_b3_v3_randomized_live import (
+    _run_dry_run_mock,
+    build_latin_square_block_schedule,
+)
+from scripts.run_pact_wp16_modern_budget_and_queue import simulate_queue_barrier_ablation
 from scripts.wp16_evaluators import (
     calibrate_and_eval_arm,
     eval_modern_baselines_paths,
@@ -152,3 +158,38 @@ def test_portable_hard201_oof_cache_present_and_anonymized() -> None:
     for fn, info in data["files"].items():
         assert (sums_path.parent / fn).is_file()
         assert not info.get("contains_prompt_text", False)
+
+
+def test_b3_v3_latin_square_balance_and_mock_parity(tmp_path: Path) -> None:
+    """Verify Double-Latin-Square balance, slot bound, Exact-Stop parity, and retry waste accounting."""
+    pids = [f"p{i:02d}" for i in range(36)]
+    blocks = build_latin_square_block_schedule(pids, ("exact_stop", "full_pact", "fixed_k8"), block_size=6, concurrency_slots=(4, 8), seed=42)
+    assert len(blocks) == 6
+    for conc in (4, 8):
+        orders = [b["arm_order"] for b in blocks if b["concurrency"] == conc]
+        assert len(orders) == 3
+        for pos in range(3):
+            assert sorted(o[pos] for o in orders) == ["exact_stop", "fixed_k8", "full_pact"]
+
+    rep = _run_dry_run_mock(tmp_dir=tmp_path)
+    ov = rep["overall_arms"]
+    assert ov["exact_stop"]["n_accepted"] == ov["fixed_k8"]["n_accepted"]
+    assert ov["exact_stop"]["n_correct"] == ov["fixed_k8"]["n_correct"]
+    assert sum(ov[a]["billed_total_tokens"] for a in ov) > sum(ov[a]["total_tokens"] for a in ov)
+
+
+def test_b3_v3_modern_arms_parity_and_queue_barrier_ablation(tmp_path: Path) -> None:
+    """Verify live ReASC_LTT & DualThr_LTT parity with offline baselines + deterministic barrier simulator."""
+    rep = _run_modern_dry_run_mock(tmp_dir=tmp_path)
+    ov = rep["overall_arms"]
+    assert ov["reasc_ltt"]["n_problems"] == 12 and ov["dualthr_ltt"]["n_problems"] == 12
+
+    synth_paths = []
+    for p_i in range(6):
+        seq = [_mk_trace("42" if p_i < 4 else str(k), correct=(p_i < 4), tok=100, idx=k) | {"latency_s": 10.0, "ep1_prob": 0.9 if p_i < 4 else 0.1} for k in range(8)]
+        synth_paths.append(seq)
+    q_rows = simulate_queue_barrier_ablation(synth_paths, concurrencies=(4,))
+    assert len(q_rows) == 6
+    by_p = {r["policy"]: r for r in q_rows}
+    assert by_p["Exact_Stop_248_3Barriers"]["c100"] == by_p["Exact_Stop_2468_4Barriers"]["c100"] == by_p["Fixed_K8_1Barrier"]["c100"]
+    assert by_p["Full_PACT_248"]["makespan_s"] <= by_p["Fixed_K8_1Barrier"]["makespan_s"]

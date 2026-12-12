@@ -109,18 +109,21 @@ $$\mathrm{eff\_cost}(\pi) = \frac{\mathrm{tok}(\pi) + c_v\cdot \mathrm{ver\_call
 以下全部验证命令均可在实验仓根目录 `D:\project\RiCL-woDAG-v2` 零 API / 零 GPU 直接执行（`Hard-201` 自动路由至仓库自带匿名缓存 [results/pact_wp16/hard201_oof_cache/](../results/pact_wp16/hard201_oof_cache/SHA256SUMS.json)）：
 
 ```powershell
-# 1. 运行全套 72 项离线单元测试（含 6 项 WP-16 定理/反例/协议单测）
+# 1. 运行全套 74 项离线单元测试（含 8 项 WP-16 定理/反例/协议/拉丁方并发单测）
 .\.venv\Scripts\python.exe -B -m pytest -q
 
-# 2. WP-16 套件快速自检与 P0-A..P2 全量生成
+# 2. WP-16 套件快速自检、P0-A..P2 全量生成及 6 臂预算/队列消融生成
 .\.venv\Scripts\python.exe -B scripts\run_pact_wp16_suite.py --self-test
 .\.venv\Scripts\python.exe -B scripts\run_pact_wp16_suite.py --stage all
+.\.venv\Scripts\python.exe -B -W ignore::SyntaxWarning scripts\run_pact_wp16_modern_budget_and_queue.py
 
 # 3. PR #80 精确停止回放与 Hard-201 机制审计
 .\.venv\Scripts\python.exe -B scripts\audit_pact_pr80.py
 .\.venv\Scripts\python.exe -B -W ignore::SyntaxWarning scripts\audit_pact_pr80.py --permutations
 .\.venv\Scripts\python.exe -B -W ignore::SyntaxWarning scripts\audit_pact_pr80.py --hard201
 
-# 4. 在线并发随机化三臂模板干跑验证（0 付费调用）
-.\.venv\Scripts\python.exe -B scripts\run_pact_b3_v3_randomized_live.py --dry-run
+# 4. 在线并发双拉丁方及现代基线臂回环校验与五臂总账汇总（0 API 离线重算）
+.\.venv\Scripts\python.exe -B scripts\run_pact_b3_v3_randomized_live.py --dry-run-mock
+.\.venv\Scripts\python.exe -B scripts\run_pact_b3_v3_modern_arms.py --dry-run-mock
+.\.venv\Scripts\python.exe -B scripts\run_pact_b3_v3_modern_arms.py --summarize-only
 ```

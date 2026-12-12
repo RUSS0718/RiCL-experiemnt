@@ -76,11 +76,25 @@ WP-16 全部五阶段（`P0-A / P0-B / P0-C / P1 / P2`）已在隔离协议锁�
 1. **`P0-A`（防泄漏防线）**：`8` 源池 **`1,109`** 题 GID 与 SHA-256 指纹审计全部 `0` 冲突；不可变 `WP-16-v1` 锁冻结。
 2. **`P0-B`（精确停止与命题验证）**：`110,240` 次路径-阈值核对 **`0` 失配**，`m=1.0` `2→4→8` 可加性 **`0` 违背**，`m=0.5` 反例实证成立（单独节省和 `1000` vs 实测 `600`）；`RISC-Add` 跨 10 组安全界 **`0` 违背**；`Pooled-Math-911` 与 `GPQA-Diamond` 实测 `Exact-Stop` 节省 **`24.93%` / `43.74%`**，计入 GPU PRM 开销后仍净省 **`22.57%–43.61%`**。
 3. **`P0-C`（对称联合认证 `M=80` + 正交控制）**：清晰测出 `Pooled-Math-911` 上的自由预算相态（`Exact-Stop` `77.63` vs `Full-PACT` `70.18` C100 @ `0.10`）与有限预算相态（`0.65x Full` 预算下 `Full-PACT` **+18.64 / +27.41 / +30.70 C100, $p<0.001$**）；正交剥离出 `Shrink_m1` 形状优势、多重惩罚敏感性与 `Split_FST_Fixed40` 功效恢复（$\alpha=0.08$ 下 `Full-PACT` `70.18` / `Exact-Stop` `78.73`）。
-4. **`P1`（统一 LTT `M=40` 跨科学/模型/现代停止器）**：在未见科学集 `GPQA-Diamond`（`72.73 / 89.90` C100 @ `0.10/0.15`）及切换 `RF_7B / RF_1.5B` PRM 时，`Full-PACT` 与 `Exact-Stop` 稳定通过认证并战胜 `ESC_LTT / ASC_LTT / ReASC_LTT / DualThr_LTT`。
+4. **`P1`（统一 LTT `M=40` 跨科学/模型/现代停止器 + `0.55x–0.85x` 预算约束）**：在未见科学集 `GPQA-Diamond`（`72.73 / 89.90` C100 @ `0.10/0.15`）及切换 `RF_7B / RF_1.5B` PRM 时，`Full-PACT` 与 `Exact-Stop` 稳定通过认证并战胜 `ESC_LTT / ASC_LTT / ReASC_LTT / DualThr_LTT`；进一步施加 `0.55x–0.85x Full` 预算上限后（[PACT_WP16_MODERN_BUDGET_QUEUE_REPORT.md](../results/pact_wp16/PACT_WP16_MODERN_BUDGET_QUEUE_REPORT.md)），唯有 `Full-PACT` 在跨任务（`GPQA @ 0.15` `89.90 OK`）、换验证器（`RF_7B @ 0.10, 0.65x` `85.00 OK`）与同构迁移（`Homo DS @ 0.65x` `68.20 / 75.22 OK`）下全面保持认证可行并领先。
 5. **`P2`（跨域预测与部署决策）**：仅观测 `K<=4` 预测未见 `2→4→6→8` 符号成本差 `Decomp_LODO_Calib` 取得最低 **MAE `7.85 pp`**（识别 `GPQA +32.01% vs +32.50%` 与 `fresh2025 -0.68% vs -13.31%`）；`378` 情景 LODO 三选一结构化选择器 `PACT_StructuredSelector` 取得 **`0.71 pp`** 可行 C100 后悔（`Direct_Pilot_Winner` **`0.49 pp`**），大幅优于静态默认策略（`44.04–46.95 pp`）。
 
-### 5.1 外部新采集确认性样本量设计与随机化在线扩展模板（B3 v3）
-针对外部全新盲测集的未来扩展规模规划，严格二项单点功效公式给出以下独立校准容量参考（$q=0.70, r=0.05, \alpha=\delta=0.10$）：
+### 5.1 B3 v3 双拉丁方全随机五臂实机并发实测与同步屏障队列消融（已完赛 `36 × 5 = 180` 组实采）
+
+通过 [run_pact_b3_v3_randomized_live.py](../scripts/run_pact_b3_v3_randomized_live.py) 与 [run_pact_b3_v3_modern_arms.py](../scripts/run_pact_b3_v3_modern_arms.py) 在与 B3 v2 完全隔离的 36 道全新 `B1_New140` 题目（6 块、每块按 `45_50/50_55/60_65` 分层、跨 `C∈{4,8}` 配对双 3×3 拉丁方、锁定 `τ=0.6368, m=1.0`、Colab L4 BF16 LoRA-PRM `lora_sha256=af8239b2ecc6...`）上完成全部 5 臂在线实测（`task_errors=0`，详见 [PACT_B3_V3_5ARM_REPORT.md](../results/pact_b3_v3_randomized_live/PACT_B3_V3_5ARM_REPORT.md)）：
+
+| 在线策略臂 (`36` 题) | Makespan ↓ | 吞吐 (题/h) ↑ | Avg K (`调用`) | 计费总 Token (`含废料`) ↓ | 净省 vs `K8` | P50 / P95 | 覆盖 / 已答正确率 / 风险 / C100 | 失败 / 超时 / PRM GPU |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`Full-PACT (2→4→8)`** | **5,438.7s** | **23.83** | 3.39 (`122`) | **1,621,507** (`waste=0`) | **+51.30%** | **190.0s** / 1,080.8s | 80.6% / 89.66% / 10.34% / 72.22 | 0 / 0 / 41.43s |
+| **`Exact-Stop (2→4→6→8)`** | 7,796.4s | 16.62 | 6.44 (`232`) | 2,758,337 (`waste=12,438`) | +17.16% | 445.1s / 1,600.8s | 80.6% / 89.66% / 10.34% / 72.22 | 2 / 2 / 71.67s |
+| **`ReASC_LTT (2→4→8)`** | **4,327.9s** | **29.94** | 3.06 (`110`) | 1,498,755 (`waste=0`) | +54.99% | 240.9s / 931.4s | 83.3% / **90.00%** / 10.00% / **75.00** | 5 / 4 / 35.38s |
+| **`DualThr_LTT (2→4→8)`** | 4,484.6s | 28.90 | 2.94 (`106`) | 1,475,750 (`waste=0`) | +55.68% | 193.8s / **811.1s** | 83.3% / 86.67% / **13.33%** / 72.22 | 0 / 0 / 35.41s |
+| **`Fixed-K8 (Selective)`** | 6,666.7s | 19.44 | 8.00 (`288`) | 3,329,779 (`waste=0`) | +0.00% | 556.0s / 1,908.0s | 80.6% / 89.66% / 10.34% / 72.22 | 1 / 1 / 91.08s |
+
+注：`Fixed-K8` 不带选择门时的原始全答正确率（Raw Majority Acc）为 **`80.56%`**（选择门后已答正确率提升至 `89.66%`）。同步屏障离线队列消融（[PACT_WP16_MODERN_BUDGET_QUEUE_REPORT.md](../results/pact_wp16/PACT_WP16_MODERN_BUDGET_QUEUE_REPORT.md#part-b-synchronization-barrier-queue-ablation-over-recorded-live-b3-v3-k8-latencies)）进一步复盘了这 `36` 题真实 `K=8` 轨迹在 `C∈{2,4,8,16}` 下的排队演化：`Exact_Stop_2468`（`Avg K=6.17`）在 `C=2/4/8` 满批下均快于 `Fixed-K8`，而小批高频同步屏障推高尾部等待，说明 `Full-PACT` 的首层快速决议才是同时实现高吞吐与省费用的关键。
+
+### 5.2 确认性大样本容量规划表
+针对外部新采集更大规模独立验证集的样本规划，严格二项单点功效公式给出如下参考（$q=0.70, r=0.05, \alpha=\delta=0.10$）：
 
 | 独立校准题组数 $N$ | `M=40` 通过率 | `M=80` 通过率 | `M=220` 通过率 |
 | :---: | :---: | :---: | :---: |
@@ -88,18 +102,18 @@ WP-16 全部五阶段（`P0-A / P0-B / P0-C / P1 / P2`）已在隔离协议锁�
 | `750` | 92.71% | 88.70% | 81.17% |
 | `900` | 97.21% | 95.20% | 90.92% |
 
-对于在线系统级块随机交叉实测，`B3 v3` 并发模板 [run_pact_b3_v3_randomized_live.py](../scripts/run_pact_b3_v3_randomized_live.py) 已配备严格 `--dry-run` / `--confirm-spend` 预算护栏，默认干跑（`60` 题 × `3` 臂 × `{4, 8}` 并发槽，`180` 调度条）预估费用 **`$5.95`**（最坏上界 **`$8.06`**），待独立外部盲测预算确认后即可一键实采。
-
 ---
 
 ## 6. 核验入口
 
 ```powershell
 Set-Location 'D:\project\RiCL-woDAG-v2'
-.\.venv\Scripts\ruff.exe check scripts/wp16_evaluators.py scripts/wp16_experiments.py scripts/run_pact_wp16_suite.py scripts/run_pact_b3_v3_randomized_live.py tests/test_pact_wp16.py
+.\.venv\Scripts\ruff.exe check scripts/wp16_evaluators.py scripts/wp16_experiments.py scripts/run_pact_wp16_suite.py scripts/run_pact_b3_v3_randomized_live.py scripts/run_pact_b3_v3_modern_arms.py scripts/run_pact_wp16_modern_budget_and_queue.py tests/test_pact_wp16.py
 .\.venv\Scripts\python.exe -B -m pytest -q
 .\.venv\Scripts\python.exe -B scripts\run_pact_wp16_suite.py --self-test
+.\.venv\Scripts\python.exe -B -W ignore::SyntaxWarning scripts\run_pact_wp16_modern_budget_and_queue.py
+.\.venv\Scripts\python.exe -B scripts\run_pact_b3_v3_randomized_live.py --dry-run-mock
+.\.venv\Scripts\python.exe -B scripts\run_pact_b3_v3_modern_arms.py --dry-run-mock
 .\.venv\Scripts\python.exe -B scripts\audit_pact_pr80.py
 .\.venv\Scripts\python.exe -B -W ignore::SyntaxWarning scripts\audit_pact_pr80.py --hard201
-.\.venv\Scripts\python.exe -B scripts\run_pact_b3_v3_randomized_live.py --dry-run
 ```

@@ -1,0 +1,22 @@
+{
+  "block_idx": 5,
+  "concurrency": 8,
+  "problem_workers": 12,
+  "arm": "exact_stop",
+  "makespan_s": 1027.8592,
+  "max_in_flight_observed": 8,
+  "total_api_calls": 36,
+  "slot_utilization": 0.5011,
+  "prm_health": {
+    "ok": true,
+    "gpu": "NVIDIA L4",
+    "vram_total_gb": 22.03,
+    "vram_alloc_gb": 13.5,
+    "vram_peak_gb": 13.71,
+    "dtype": "bfloat16",
+    "attn_impl": "sdpa",
+    "max_len": 4096,
+    "lora_sha256": "af8239b2ecc60aee9db3d2d2b6accc97cdc9f08a263f72f8011637d2cd8c9687",
+    "total_scored": 3
+  }
+}

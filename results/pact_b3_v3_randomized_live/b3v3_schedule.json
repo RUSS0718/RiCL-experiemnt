@@ -1,0 +1,110 @@
+[
+  {
+    "block_idx": 0,
+    "concurrency": 4,
+    "problem_workers": 7,
+    "arm_order": [
+      "full_pact",
+      "exact_stop",
+      "fixed_k8"
+    ],
+    "problem_ids": [
+      "b260_omni_45_50__049",
+      "b260_omni_60_65__013",
+      "b260_omni_60_65__017",
+      "b260_omni_50_55__030",
+      "b260_omni_45_50__063",
+      "b260_omni_50_55__005"
+    ]
+  },
+  {
+    "block_idx": 1,
+    "concurrency": 8,
+    "problem_workers": 12,
+    "arm_order": [
+      "fixed_k8",
+      "full_pact",
+      "exact_stop"
+    ],
+    "problem_ids": [
+      "b260_omni_45_50__050",
+      "b260_omni_45_50__023",
+      "b260_omni_50_55__028",
+      "b260_omni_60_65__000",
+      "b260_omni_50_55__000",
+      "b260_omni_60_65__015"
+    ]
+  },
+  {
+    "block_idx": 2,
+    "concurrency": 4,
+    "problem_workers": 7,
+    "arm_order": [
+      "exact_stop",
+      "fixed_k8",
+      "full_pact"
+    ],
+    "problem_ids": [
+      "b260_omni_45_50__030",
+      "b260_omni_50_55__013",
+      "b260_omni_45_50__055",
+      "b260_omni_50_55__039",
+      "b260_omni_60_65__008",
+      "b260_omni_60_65__019"
+    ]
+  },
+  {
+    "block_idx": 3,
+    "concurrency": 8,
+    "problem_workers": 12,
+    "arm_order": [
+      "exact_stop",
+      "fixed_k8",
+      "full_pact"
+    ],
+    "problem_ids": [
+      "b260_omni_60_65__016",
+      "b260_omni_60_65__007",
+      "b260_omni_50_55__009",
+      "b260_omni_45_50__008",
+      "b260_omni_50_55__019",
+      "b260_omni_45_50__046"
+    ]
+  },
+  {
+    "block_idx": 4,
+    "concurrency": 4,
+    "problem_workers": 7,
+    "arm_order": [
+      "fixed_k8",
+      "full_pact",
+      "exact_stop"
+    ],
+    "problem_ids": [
+      "b260_omni_60_65__014",
+      "b260_omni_50_55__032",
+      "b260_omni_50_55__016",
+      "b260_omni_45_50__057",
+      "b260_omni_45_50__039",
+      "b260_omni_60_65__011"
+    ]
+  },
+  {
+    "block_idx": 5,
+    "concurrency": 8,
+    "problem_workers": 12,
+    "arm_order": [
+      "full_pact",
+      "exact_stop",
+      "fixed_k8"
+    ],
+    "problem_ids": [
+      "b260_omni_60_65__018",
+      "b260_omni_50_55__035",
+      "b260_omni_50_55__011",
+      "b260_omni_60_65__009",
+      "b260_omni_45_50__015",
+      "b260_omni_45_50__072"
+    ]
+  }
+]

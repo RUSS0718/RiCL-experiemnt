@@ -344,7 +344,7 @@ def _render_markdown(report: dict[str, Any]) -> str:
             "",
             "## 3. Hard-201 零调参迁移验证（Direct Lock Application）",
             "",
-            "| α | `CertPACT_Tri248_m1.0` Cov / Risk / Ctrl / Tok (τ) | `RISC_Add_K4` Cov / Risk / Ctrl | `RISC_TPCS_K4` Cov / Risk / Ctrl |",
+            f"| α | `{locked}` Cov / Risk / Ctrl / Tok (τ) | `RISC_Add_K4` Cov / Risk / Ctrl | `RISC_TPCS_K4` Cov / Risk / Ctrl |",
             "| :---: | :--- | :--- | :--- |",
         ]
     )

@@ -1203,6 +1203,7 @@ def main() -> None:
     parser.add_argument("--n-perms", type=int, default=100)
     parser.add_argument("--n-boot", type=int, default=2000)
     parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--overwrite-lock", action="store_true", help="Allow overwriting an existing preregistration lock JSON.")
     args = parser.parse_args()
 
     t0 = time.time()
@@ -1239,9 +1240,11 @@ def main() -> None:
         "hard201_zero_tuning_transfer": lock_res["transfer_eval"],
     }
 
-    (OUT_DIR / "preregistration_lock_certified_pact.json").write_text(
-        json.dumps(lock_res["lock_doc"], indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
-    )
+    lock_path = OUT_DIR / "preregistration_lock_certified_pact.json"
+    if args.overwrite_lock or not lock_path.exists():
+        lock_path.write_text(json.dumps(lock_res["lock_doc"], indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    else:
+        print(f"[p0-frontier] Existing lock preserved (pass --overwrite-lock to update): {lock_path}", flush=True)
     (OUT_DIR / "pact_p0_frontier_report.json").write_text(
         json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
     )

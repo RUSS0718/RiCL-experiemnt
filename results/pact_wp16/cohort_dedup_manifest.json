@@ -1,0 +1,110 @@
+{
+  "elapsed_s": 0.47,
+  "total_source_problems": 1109,
+  "total_unique_gids_across_8_sources": 1109,
+  "total_fingerprints_audited": 1109,
+  "total_with_prompt_text_audited": 1109,
+  "source_cohorts": {
+    "Hard-201": {
+      "n_problems": 201,
+      "n_unique_gids": 201,
+      "fp_audited_count": 201,
+      "text_count": 201,
+      "text_source": "local_gate0a_inputs.json.gz + hard201_prompt_fingerprints_sha256.json"
+    },
+    "frozen200": {
+      "n_problems": 200,
+      "n_unique_gids": 200,
+      "fp_audited_count": 200,
+      "text_count": 200,
+      "text_source": "results/track2-frozen200/dataset/problems.jsonl"
+    },
+    "GPQA-Diamond": {
+      "n_problems": 198,
+      "n_unique_gids": 198,
+      "fp_audited_count": 198,
+      "text_count": 198,
+      "text_source": "results/wodag_v2_phase4/gpqa_diamond/dataset/problems.jsonl"
+    },
+    "fresh2025": {
+      "n_problems": 60,
+      "n_unique_gids": 60,
+      "fp_audited_count": 60,
+      "text_count": 60,
+      "text_source": "results/wodag_v2_phase4/fresh2025/dataset/problems.jsonl"
+    },
+    "BlindDeepMath-100": {
+      "n_problems": 100,
+      "n_unique_gids": 100,
+      "fp_audited_count": 100,
+      "text_count": 100,
+      "text_source": "results/pact_wp14_deepmath100/dataset/problems.jsonl"
+    },
+    "Blind2026-90": {
+      "n_problems": 90,
+      "n_unique_gids": 90,
+      "fp_audited_count": 90,
+      "text_count": 90,
+      "text_source": "results/pact_wp14_blind/blind2026_90_problems.jsonl"
+    },
+    "P1_Blind120": {
+      "n_problems": 120,
+      "n_unique_gids": 120,
+      "fp_audited_count": 120,
+      "text_count": 120,
+      "text_source": "results/pact_p1_blind120/dataset/problems.jsonl"
+    },
+    "B1_New140": {
+      "n_problems": 140,
+      "n_unique_gids": 140,
+      "fp_audited_count": 140,
+      "text_count": 140,
+      "text_source": "results/pact_b1_blind260/dataset/new140_problems.jsonl"
+    }
+  },
+  "cross_cohort_gid_overlaps": [],
+  "cross_cohort_exact_text_matches": [],
+  "cross_cohort_near_dup_097_matches": [],
+  "within_cohort_exact_text_matches": [],
+  "within_cohort_near_dup_097_matches": [],
+  "pooled_math_exclusions": [],
+  "known_cohort_dependency_edges": [
+    {
+      "child": "BeyondAIME-100",
+      "parent": "Hard-201",
+      "relation": "strict_subset (100 of 201)",
+      "shared_gids": 100
+    },
+    {
+      "child": "DS_GLM_frozen200",
+      "parent": "frozen200",
+      "relation": "shared_questions_new_generator (GLM-5.3)",
+      "shared_gids": 200
+    },
+    {
+      "child": "Llama_frozen200",
+      "parent": "frozen200",
+      "relation": "shared_questions_new_verifier (Llama3.1-8B-PRM)",
+      "shared_gids": 200
+    },
+    {
+      "child": "BlindOmniCert-260",
+      "parent": "P1_Blind120 + B1_New140",
+      "relation": "disjoint_union (120 + 140)",
+      "shared_gids": 260
+    },
+    {
+      "child": "BlindMath-220",
+      "parent": "BlindDeepMath-100 + P1_Blind120",
+      "relation": "disjoint_union (100 + 120)",
+      "shared_gids": 220
+    },
+    {
+      "child": "B3_v2_Live30",
+      "parent": "P1_Blind120",
+      "relation": "strict_subset (15 cal + 15 eval)",
+      "shared_gids": 30
+    }
+  ],
+  "lock_git_head": "0e1c397c81521fafd1ddeec0c1bb704fe025a9df"
+}

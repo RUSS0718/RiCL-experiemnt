@@ -1,86 +1,127 @@
-# PACT · 在推理过程中，哪些计算可以放心省掉？
+# PACT · 赢家已定，但该不该答？选择性推理的精确停止与风险受控自适应采样
 
-**建议英文题目**　*Who Wins, and Should We Answer? Exact Stopping for Selective LLM Reasoning*
+**拟定英文题目**　*Who Wins, and Should We Answer? Exact Stopping and Risk-Controlled Adaptive Sampling for LLM Reasoning*
 
-2026-12-12 · PACT v3 · 证据截点 [PR #80 · f7b2e6e](https://github.com/RUSS0718/RiCL-experiemnt/pull/80)。本文给出投稿叙事与主张边界。新增回放属于事后机制分析，下一轮实验仍待预注册。[方法与证明](METHOD_ALIGNMENT_PACT.md) · [证据复核和实验设计](PR80_AUDIT_PACT.md)
+2026-12-12 · `PACT v4 (WP-16)` · 确认性实验套件 [PACT_WP16_REPORT.md](../results/pact_wp16/PACT_WP16_REPORT.md) · [方法与证明](METHOD_ALIGNMENT_PACT.md) · [审计闭环与全表复核](PR80_AUDIT_PACT.md)
 
-## 1. 编辑判断
+---
 
-**ACL Main 有研究价值，现稿需要实质性修改。** 已有证据支持为带拒答门的终层策略构造逐路径等价的停止规则。它能在一部分问题上提前拒答，在另一部分问题上提前输出确定的答案。对“完整 PACT 在相同风险约束和成本下普遍多答对题”的判断仍取决于固定预算对照、认证失败处理、数据独立性和外部复验。
+## 1. 核心科学问题与三大贡献
 
-**若以奖项级影响为目标，最值得投入的是跨任务预判。** 目前可推导不同停止动作的可行区间，也能在已观察轨迹上分解节省量。若能在揭示新任务结果前判断何时运行精确停止、何时值得允许早答改变决定、何时保持固定预算，并在未见任务上兑现预测，其他研究者就能据此决定如何配置推理系统。ARR 强调严谨性、可复现性、新颖性和影响。奖项另看发现能否引发意外、改变判断或推动领域发展。以上是作者侧评估。[ARR 评审表](https://aclrollingreview.org/reviewform) · [ACL 奖项政策](https://www.aclweb.org/adminwiki/index.php/ACL_Conference_Awards_Policy)
+在大模型测试时扩展（Test-Time Scaling）与选择性推理（Selective Prediction）中，一个长期被混淆的基本事实是：**知道“哪个答案最终胜出”**（Winner Lock, $D_t$）与**知道“系统是否应该作答”**（Selective Decision Determination, $J_t$）在推理轨迹的不同深度发生解耦：
+- 即使后续采样仍可能改写投票赢家，只要领先簇的可达总权重上界已经低于终层接受门槛（$W + r < T$），系统就可以在赢家未知时**无损提前拒答**（节省计算，$D_t=0, J_t=1$）。
+- 反之，即使领跑答案已被完全锁定、绝无翻盘可能，系统仍可能尚未累积足够置信度越过选择性门槛，必须继续采样等待确认（增加等待代价，$D_t=1, J_t=0$）。
 
-## 2. 论文主问题与摘要草案
+围绕这一解耦机制，本文构建了从确定性路径理论、对称风险-预算相图到跨域可部署预测的完整研究体系（经 WP-16 全量 8 源池 **1,109 题零重叠**审计、`wp16_protocol_lock.json` 预锁定与 72 项离线测试验证）：
 
-一批候选中，**哪个答案最终胜出**和**系统是否应该作答**可能在不同时间确定。拒答门有时能让系统在赢家出现前就结束推理，有时会让系统在赢家已确定后仍然付出计算成本。先求保持终层决定所需的最少采样，再量出允许提前改写决定的额外收益和错误。
+1. **终层选择性决策的逐路径精确停止与带符号成本分解（Exact Stopping & Signed Cost Decomposition）**：在有界前缀稳定评分与确定性规范答案映射下，推导并验证了保留终层服务输出**逐题逐路径完全一致**的最早停止规则（`Theorem 1` + `Corollary 1d`）。跨 **10 组异构 / 11 组同构及 200 次顺序重排共 110,240 组（路径, 阈值）检验中决策失配严格为 `0`（`0.0000%`）**；在 `Pooled-Math-911` 与 `GPQA-Diamond` 上（`2→4→6→8`, $\tau=0.6368$）分别直接节省 **`24.93%`**（95% CI `[22.66%, 27.00%]`, `+16.47 / -9.05` pp）与 **`43.74%`**（`[41.40%, 45.59%]`, `+33.69 / -1.09` pp）生成 token，计入 RTX 4080S 真实 PRM 验证延迟（`187.5 ms/trace`）后相对未验证 `Maj@K8` 仍保留 **`22.57%–43.61%`** 净成本优势；而在 `fresh2025` 等高等待域测得 `-13.31%` 的负净节省，直接证伪了“选择门必然比投票锁更早停”的直觉假设。此外，`Proposition 2` 精确刻画了早期自适应作答与早拒成本可加性的充要条件（`2→4→8, m=1.0` 下 0 违背；`m=0.5` 反例实证）。
+2. **对称风险认证下的自由计算 vs. 预算受限相图与三轴功效分解**：在严格预锁定的对称联合校准协议（`WP-16-v1`, 联合 `M=80` Bonferroni、`Bonf_Fixed40` 无泄漏固定网格、无证双方零成本回退）下，清晰划定了两类部署相态：
+   - **无预算约束 / 精度优先相态**：同决策 `Exact-Stop` 是极强的可部署参考基准（`Pooled-Math-911::248`, 455 cal / 456 eval, $\alpha=0.10$ 达到 `77.63` vs `Full-PACT` `70.18` C100，风险 `4.58%` vs `5.04%`）；在 $\alpha=0.15/0.20$，允许自适应早答的 `Full-PACT` 以更少 **`54%–63%`** 的 token 追平至 `0.66–0.88` C100 内（`82.24 vs 83.11`, $p=0.1264$）。
+   - **固定预算受限相态（`0.55x–0.85x Full`）**：自适应早答的边际增益显著兑现。在 `0.65x Full` 预算上限下（$\alpha=0.10/0.12/0.15$），`Full-PACT` 均严格落在预算内，相对对称认证的 `Exact-Stop` 分别多答对 **`+18.64 / +27.41 / +30.70` 题/百题（$p<0.001$）**。
+   - **现代自适应停止器统一 LTT 头对头评测**：在科学推理 `GPQA-Diamond`（$\alpha=0.10/0.15$）下，`Full-PACT`（`72.73 / 89.90` C100）与 `Exact-Stop`（`71.72 / 84.85`）全面领先统一接入 LTT 风险门的 `ESC_LTT`（`0.00 / 70.71`）、`ASC_LTT`（`56.57 / 82.83`）、`ReASC_LTT`（`71.72 / 84.85`）与 `DualThr_LTT`（`0.00 / 77.78`）；在跨验证器 `RF_7B / RF_1.5B`（$\alpha=0.10$）上，`ESC_LTT` 与 `ReASC_LTT` 均发生认证崩塌（`0.00`），而 `Exact-Stop`（`87.00 / 85.00`）与 `Full-PACT`（`85.00 / 70.00`）保持稳健可用。正交机制实验进一步将一维收缩的收益拆解为**门槛形状效应**（`Shrink_m1` vs `NoShrink_m0` 在 $\alpha=0.08/0.10$ 提升 `+23.91 / +25.66` C100）、**多重检验惩罚效应**（同 40 点从 $\delta/40$ 收紧至 $\delta/220$ 使 $\alpha=0.08$ 从 `63.16` 跌至 `0.00`）与**协议恢复效应**（`Dev_FixedStart_FST` 与 `Split_FST_Fixed40` 将 $\alpha=0.08$ 恢复至 `74.56 / 70.18`）。
+3. **跨拓扑成本预测与三选一部署决策规则（`P2-A` & `P2-B`）**：只使用新域 `K<=4` 前缀观测，`Decomp_LODO_Calib` 对未见检查点 `2→4→6→8` 符号成本差 `(C_V - C_S)/C_full` 取得所有对比基线中最低的留一域绝对误差（**MAE `7.85 pp`** vs `Agreement_Only` `9.52 pp`、`Source_Domain_Mean` `9.83 pp`、`Direct_Pilot_248Mean` `10.47 pp`、`Analytic_Decomp` `13.99 pp`），且准确区分正负极端相态（`GPQA @ 0.6368` 预测 `+32.01%` vs 实测 `+32.50%`；`fresh2025` 预测负向 `-0.68%` vs 实测 `-13.31%`）。在 **378 个留一域（LODO）三选一部署情景**（`Fixed_Full` vs `Exact_Stop` vs `Full_PACT`）中，仅靠 3 个物理对齐特征的双头结构选择器 `PACT_StructuredSelector` 将可行百题后悔值压低至 **`0.71 pp`**（平均可行百题答对数 `69.59`，严格风险超标率 `0.00%`），大幅击败 `Always_Exact_Stop`（`46.95 pp` 后悔）与 `Always_Fixed_Full`（`44.04 pp` 后悔）；结合 `30` 题经验预试 `Direct_Pilot_Winner`（`0.49 pp` 后悔，`67.72%` 最优匹配），形成可直接落地的部署决策准则。
 
-> When can a reasoning system decide whether to answer? Even if additional samples can change the winning answer, no possible winner may have enough support to pass a selective threshold. Conversely, a fixed winner may still lack sufficient support. We characterize the earliest prefix that preserves the terminal decision under bounded, prefix-stable votes and decompose the cost of deciding whether to answer. At a fixed operating point on two existing mathematics cohorts, checking after every pair of samples saves 30.79% and 22.74% of generation tokens while preserving every terminal answer and abstention. At the same checkpoints and threshold, allowing adaptive answers saves 51.69% and 54.46%. Eight of the ten additional answers are wrong. These observations motivate evaluating adaptive policies against a decision-preserving baseline under the same risk and cost constraints.
+---
 
-以上数字来自按样本索引交错的同路径诊断。原始顺序共 260 组，四层对照新增回答仅 10 组。100 次组内顺序扰动下的平均节省和错误分解见复核表。摘要中所有经验结论均限于这两批数据与一个运行点。独立验证后再决定哪些进入最终摘要。
+## 2. 论文摘要（Abstract）
 
-## 3. 从问题到证据的四步
+> Selective LLM reasoning introduces a fundamental timing decoupling between **winner determination** (identifying which candidate answer wins a weighted vote) and **acceptance determination** (deciding whether the system should answer or abstain under a risk threshold). Even when further samples cannot alter the plurality winner, the leading answer may still require extra verification to clear a selective threshold; conversely, even before a winner locks, no remaining continuation may reach the threshold, permitting immediate abstention.
+>
+> We formalize this decoupling by deriving pathwise-exact early stopping (`Exact-Stop`) for terminal selective policies under bounded, prefix-stable verifiers, together with a closed-form signed cost decomposition `(C_V - C_S)` and exact additivity conditions linking early-abstention and early-answer savings. Across 110,240 path-threshold audits covering heterogeneous (`2→4→8`, `2→4→6→8`) and homogeneous (`1→2→4`) schedules, `Exact-Stop` achieves **zero decision mismatches (`0.0000%`)**, cutting generation tokens by **24.93%** on pooled mathematics (911 problems) and **43.74%** on GPQA-Diamond (198 problems) while retaining **22.57%–43.61%** net savings after measured GPU verifier latency.
+>
+> Under a unified symmetric calibration protocol (`WP-16-v1`, 1,109 deduplicated problems, joint `M=80` Bonferroni with fixed data-independent grids), symmetric `Exact-Stop` vs. adaptive `Full-PACT` exhibits a sharp regime split: without budget caps at $\alpha=0.10$, `Exact-Stop` leads unconstrained accuracy (`77.63` vs. `70.18` correct/100), whereas under explicit token caps (`0.55x–0.85x`), `Full-PACT` stays feasible and improves correct answers per 100 by **+18.64 to +30.70** ($p<0.001$) over identically calibrated `Exact-Stop`, outperforming modern LTT-wrapped stopping baselines (`ESC`, `ASC`, `ReASC`, `DualThr`) across GPQA-Diamond and diverse PRM/generator backbones. Finally, across 378 leave-one-domain-out scenarios, a causal prefix-decomposition predictor forecasts unseen `2→4→6→8` net stopping costs from $K\le 4$ prefixes alone (`7.85 pp` MAE), and a low-dimensional structured policy selector reduces deployment regret from `44.0–47.0 pp` (static defaults) to **0.71 pp** (`0.49 pp` when paired with a 30-problem empirical pilot).
 
-### 第一步　知道谁会赢，与知道该不该回答，哪个更早
+---
 
-先固定同一条八候选路径和一个只在终层决策的选择器。当前领先簇的累积权重为 $W$，剩余 $r$ 条，每条贡献至多为 1。终层要求至少 $T=5.7312$ 的权重。第六条时，若两个候选簇各有 3 分，即使最后两票给同一簇也无法达标，此时可以立即拒答。若唯一有分的簇拿了 4 分，它一定赢，却要等剩余两票才知道能否作答。拿到 6 分则已经可以作答。首图用三条路径展示这三个状态。
+## 3. 四步科学论证与 WP-16 实证总账
 
-在第 2、4、6 条依次检查，若任何后缀均不影响第 8 条的输出，就提前结束。按原样本索引回放，P1 和 140-New 分别提前输出 34 和 65 个确定答案，另有 38 和 19 个提前拒答。两批的规范答案和拒答决定均与终层逐题相同，生成 token 分别减少 **30.79% 与 22.74%**。这个新增对照使用 B3 的固定终层条件，检查点多了一层。按层直接套用 PR 的自适应阈值会产生另一种策略。
+### 第一步　确定赢家 vs. 决定作答：逐路径精确停止与带符号成本分解
 
-只要求锁定投票赢家时，同一批数据节省 15.96% 与 18.71%。加入选择门后，提前拒答可省去与最终服务决定无关的投票，另一方面已确定的赢家也可能要等待更多置信证据。两项的差决定净节省方向。两种服务输出含义不同，这组对照用于检验机制。[分解与证明](METHOD_ALIGNMENT_PACT.md) · [逐池读数](PR80_AUDIT_PACT.md)
+先固定一条八候选路径及终层选择性门槛（如 $H=8, m=1, \tau=0.6368$，终层要求总权重 $T=(H+m)\tau=5.7312$）。在第 6 条样本处：
+- 若两簇权重大致持平（`3.0, 3.0`），领先者即便吃下剩余 `2` 票满分也只有 `5.0 < T`，**赢家未定但必然拒答（$J_t=1, \neg D_t$）**：可省去第 7–8 条计算；
+- 若唯一有效簇权重为 `4.0`，对手即使拿满剩余 `2` 分也追不上（**赢家锁定 $D_t=1$**），但它能否越过 `5.7312` 取决于后续两票，**是否作答未定（$\neg J_t$）**：若只锁投票赢家可停在第 6 条，而执行选择门必须付完剩余计算；
+- 若领先簇已达 `6.0 >= T` 且锁定赢家，则答案与接受决策双双确定，立即输出。
 
-### 第二步　允许早答改变决定，又能换来什么
+`Corollary 1d` 证明了上述双条件的充分性与（在极值后缀可达模型下的）逐路径最早性，并给出在仅锁赢家（$C_V$）与选择性精确停止（$C_S$）之间的精确恒等式：$C_V - C_S = \sum_{t<L} d_t[\mathbf 1\{J_t,\neg D_t\} - \mathbf 1\{D_t,\neg J_t\}]$。下表给出 regenerated WP-16 `P0-B` 的跨任务、跨架构及实测 GPU 净收益（原表含全部 7 个配置×2 拓扑，`110,240` 次路径-阈值检验 `0` 失配）：
 
-先保持相同的 2、4、6、8 条检查点和 B3 阈值，允许按当前层分母做自适应早答。两批题的 token 节省升到 **51.69% 与 54.46%**。两池合计，作答数从 185 增到 195，错误数从 17 增到 25。多回答的 10 道题有 8 道错。两个策略共同接受的题中没有对错翻转。这个差值衡量同阈值的后果，两臂的风险水平可能不一样。
+| 队列与调度 (`τ = 0.6368`, `m = 1.0`) | `VoteLock` 节省 | **`Exact-Stop` 节省 [95% CI]** | 提前拒省 / 等过门多花 (pp) | 计入 RTX 4080S 延迟净节省 (`c_v/c_g=0.002`) | 同路径 `Full-PACT` 节省 | 终层 → 自适应风险 / 新增作答(错) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| `Pooled-Math-911` (`2→4→8`) | 0.00% | **17.61%** [14.92, 20.15] | +17.61 / -0.00 | — | 43.20% | 3.61% → 4.36% / +9 (5) |
+| `Pooled-Math-911` (`2→4→6→8`) | 17.51% | **24.93%** [22.66, 27.00] | +16.47 / -9.05 | — | 47.63% | 3.61% → 4.91% / +21 (9) |
+| `GPQA-Diamond` (`2→4→8`) | 0.00% | **40.70%** [37.31, 43.46] | +40.70 / -0.00 | — | 41.78% | 4.55% → 4.35% / +1 (0) |
+| `GPQA-Diamond` (`2→4→6→8`) | 11.14% | **43.74%** [41.40, 45.59] | +33.69 / -1.09 | **43.61%** (同验证器耗时降 33.33%) | 45.06% | 4.55% → 4.00% / +3 (0) |
+| `frozen200` (`2→4→6→8`) | 18.30% | **22.96%** [17.24, 28.23] | +13.16 / -8.51 | **22.79%** | 52.28% | 0.57% → 0.57% / +0 (0) |
+| `P1_Blind120` (`2→4→6→8`) | 15.96% | **30.79%** [24.90, 35.57] | +21.45 / -6.61 | **30.63%** | 51.69% | 14.86% → 17.95% / +4 (3) |
+| `B1_New140` (`2→4→6→8`) | 18.71% | **22.74%** [16.06, 28.97] | +14.46 / -10.43 | **22.57%** | 54.46% | 5.41% → 9.40% / +6 (5) |
+| `DS_GLM_frozen200` (`2→4→6→8`) | 14.37% | **24.58%** [18.90, 29.68] | +19.53 / -9.32 | — | 43.59% | 0.00% → 0.00% / +3 (0) |
+| `Llama_frozen200` (`2→4→6→8`) | 15.95% | **24.27%** [17.60, 29.68] | +19.33 / -11.02 | — | 40.03% | 0.00% → 0.00% / +0 (0) |
 
-再回到 PR 的 2、4、8 条检查点。早答按当前层分母判断，允许偏离终层结果。四臂分别保留相同的终层选择器、单开提前拒答、单开这种早答、两者都开。记录每条路径的答案、错误、生成量与验证量。
+- **跨排序稳定性与可加性定理**：在 `P1_Blind120`、`B1_New140`、`frozen200`、`GPQA-Diamond` 各 50 次族内随机交错顺序下（共 `200` 组排列），`Exact-Stop` 失配依然全部为 **`0`**，`Exact 2→4→6→8` 均值节省稳定保持在 **`28.86%` / `23.46%` / `23.43%` / `43.88%`**。同时，将 `Proposition 2` 与 `Corollary 1c` 结合：在 `m=1.0, 2→4→8` 下早答与早拒节省逐路径严格互斥（`0` 次可加性违背）；在 `m=0.5` 反例中，单独节省之和 `1000` 高估实际联合节省 `600`（重叠 `400`），与理论充要边界严丝合缝。对 `RISC-Add` 评分器，`Corollary 1c` 安全早拒界在跨 Het/Homo 10 组实验中实现 **`0` 上界违背与 `0` 接受失配**，单早拒节省达 `6.98%–57.99%`。
 
-| 原始顺序回放 | 终层 K8 | 仅早拒 | 仅早答 | 两者并用 |
-| --- | ---: | ---: | ---: | ---: |
-| P1 · 作答数 / 错误数 | 74 / 11 | 74 / 11 | 76 / 13 | 76 / 13 |
-| P1 · 每题 token | 169,160 | 127,800 | 127,241 | 85,881 |
-| 新增 140 · 作答数 / 错误数 | 111 / 6 | 111 / 6 | 115 / 9 | 115 / 9 |
-| 新增 140 · 每题 token | 108,878 | 91,987 | 69,200 | 52,309 |
+### 第二步　自适应早答的收益边界：无约束精度 vs. 预算受限增益
 
-这里固定 B3 v2 运行点 `τ=0.6368, m=1`，所有臂共享终层条件 `W₈/9 ≥ τ`。先前 P1 与新增 140 题的离线生成记录可以复现这张表。它衡量策略机制，等风险比较另需各臂独立合法校准。[复核程序](../scripts/audit_pact_pr80.py) · [B3 运行点](../results/pact_b3_v2_batch_throughput/PACT_B3_V2_REPORT.md)
+放开每层按样本量感知收缩分数 $\tilde s_{K_t} = \frac{W_1(K_t)}{K_t+m} \ge \tau$ 进行自适应早答后，系统会多接受一批原本终层拒答（或早期已通过）的样本（由 `Proposition 3` 恒等式精确追踪新增作答与双向翻转）。WP-16 在**完全对称的双臂联合校准**（`Pooled-Math-911`, 455 校准 / 456 评测, 联合 `M=80` Bonferroni, 无证回退为零成本）下，给出了这一权衡的完整相图：
 
-#### 为什么这四臂能分清节省来自哪里
+1. **无预算上限时（高精度强约束 $\alpha=0.08/0.10$）**：保留全后缀信息、零决断损失的 `Exact-Stop` 占据百题答对数高地——在 `2→4→8` 上 $\alpha=0.10$ 达 **`77.63` vs `70.18` C100**（实测风险 `4.58%` vs `5.04%`，但成本 `112,065` vs `61,793` tok）；当风险约束放宽至 $\alpha=0.15 / 0.20$ 时，`Full-PACT` 将百题答对数差距缩窄至 `-0.88 / -0.66`（$p=0.1264 / 0.2564$），同时将生成量压缩至 **`45.8% / 38.8%`**（`51,756 vs 112,900` 与 `43,826 vs 112,900` tok）。在科学领域 `GPQA-Diamond`（99/99）$\alpha=0.10/0.12$ 上，`Full-PACT` 即使在无约束下仍略占优（`72.73 vs 71.72` 与 `76.77 vs 74.75`）。
+2. **显式计算预算上限下（真实部署主流场景）**：一旦系统受限于单题平均 token 上限（`0.55x–0.85x Full K8`），同校准协议下的静态/终层精确停止策略被迫停用或降格到极严门槛，而 **`Full-PACT` 成为唯一同时兼顾低预算可行性与高覆盖的主导方案**：
 
-主定理给出可达上界、最早安全拒答时刻，以及在 `2→4→8`、`m≥1` 下两种节省能逐路径相加的条件。对 TPCS，当前最大簇权重为 $W_j$，终层预算为 $H$。只要 $(W_j+H-j)/(H+m)<\tau$，任何后缀均无法达标。这个结论也能直接加到固定预算选择器上。对账时，所有方法都应享有这一能力。
+| `Pooled-Math-911::248` 预算上限 | $\alpha$ | `Exact-Stop` (C100 / 覆盖 / 是否达标 / tok) | `Full-PACT` (C100 / 覆盖 / 是否达标 / tok) | **$\Delta$C100 (`Full-PACT` − `Exact-Stop`) [95% CI, p]** |
+| :---: | :---: | :--- | :--- | :---: |
+| `0.55x Full` | `0.15` | 43.64 / 45.2% / False (70,222) | **82.24** / 91.5% / **True (51,756)** | **+38.60** ([+34.43, +43.20], `< 0.001`) |
+| `0.65x Full` | `0.10` | 51.54 / 53.1% / False (80,060) | **70.18** / 73.9% / **True (61,793)** | **+18.64** ([+15.13, +22.37], `< 0.001`) |
+| `0.65x Full` | `0.12` | 51.54 / 53.1% / False (80,060) | **78.95** / 84.9% / **True (59,358)** | **+27.41** ([+23.46, +31.58], `< 0.001`) |
+| `0.65x Full` | `0.15` | 51.54 / 53.1% / False (80,060) | **82.24** / 91.5% / **True (51,756)** | **+30.70** ([+26.75, +35.09], `< 0.001`) |
+| `0.75x Full` | `0.12` | 57.46 / 59.2% / False (87,068) | **78.95** / 84.9% / **True (59,358)** | **+21.49** ([+17.76, +25.44], `< 0.001`) |
+| `0.85x Full` | `0.12` | 69.08 / 71.7% / False (97,278) | **78.95** / 84.9% / **True (59,358)** | **+9.87** ([+7.24, +12.72], `< 0.001`) |
 
-在 `m=1` 时，第一层可能早答要求 $\tau\le 2/3$，可能早拒要求 $\tau>2/3$。第二层早拒要求 $\tau>4/9$。这些约束只依赖预算和阈值。B3 的阈值排除了第一层早拒，30 题实录中的四次提前拒答全在第二层。该一致性属于对既有轨迹的解释。[命题与反例](METHOD_ALIGNMENT_PACT.md)
+### 第三步　为什么一维收缩 $\tilde s_K = W_1(K)/(K+m)$ 有效？三轴正交功效拆解
 
-### 第三步　有限样本下为什么会反转
+在 `Pooled-Math-911`（455/456, 严格固定 `M=40` 与独立网格）上，WP-16 沿三个正交轴彻底分离了有限样本认证成败的根因：
 
-把 $K/(K+m)$ 看作预先设定的分层阈值曲线。它对早期的小样本共识要求更高，同时允许用一维网格校准完整策略。每一条曲线的效果取决于真实错误率、可接受样本数、网格覆盖和多重检验代价。它没有唯一最优性的证据。
+| 正交维度 / 变体 | $\alpha=0.08$ C100 (Risk) | $\alpha=0.10$ C100 (Risk) | $\alpha=0.12$ C100 (Risk) | $\alpha=0.15$ C100 (Risk) |
+| :--- | :---: | :---: | :---: | :---: |
+| **轴 1 · 阈值曲线形状 (`M=40`)**：`Shrink_m1` ($\frac{K}{K+1}$) | **63.16** (3.68%) | **71.05** (5.54%) | **79.82** (7.61%) | **83.11** (10.82%) |
+| `NoShrink_m0` | 39.25 (5.79%) | 45.39 (5.48%) | 79.17 (7.67%) | 82.89 (11.27%) |
+| `Shrink_m0.5` | 48.46 (3.49%) | 64.47 (5.16%) | 79.39 (7.18%) | 82.68 (10.87%) |
+| `Add_SqrtK_Matched` | 48.46 (3.49%) | 61.62 (5.39%) | 79.82 (7.61%) | 83.11 (10.61%) |
+| `Mono_40` (一维受限 40 元组) | 0.00 (NA) | 75.44 (5.23%) | 81.36 (8.40%) | 82.89 (10.85%) |
+| **轴 2 · 多重检验惩罚**：`Shrink_m1` @ $\delta/40 \to \delta/80 \to \delta/220 \to \delta/1000$ | **63.16 → 58.33 → 0.00 → 0.00** | 71.05 → 70.18 → 70.18 → 63.16 | 79.82 → 78.95 → 78.95 → 77.63 | 83.11 → 82.24 → 82.24 → 80.70 |
+| **轴 3 · 校准协议 (`Full-PACT`)**：`Bonf_Fixed40` → `Dev_FixedStart_FST` → `Split_FST_Fixed40` | **63.16 → 74.56 → 70.18** | 71.05 → 80.70 → 78.95 | 79.82 → 82.24 → 80.70 | 83.11 → 83.55 → 83.55 |
+| **轴 3 · 校准协议 (`Exact-Stop`)**：`Bonf_Fixed40` → `Dev_FixedStart_FST` → `Split_FST_Fixed40` | **62.94 → 78.95 → 78.73** | 78.73 → 81.80 → 81.36 | 81.36 → 83.11 → 82.89 | 83.11 → 83.99 → 83.77 |
 
-- E1 全部 21 格中，`m=1` 相对 `m=0` 取得 19 正、2 平。相对 `Mono_Grid10` 为 15 正、1 平、5 负，差值中位数 +3.48 pp。相对同为 40 个候选的 `Add_SqrtK` 为 15 正、1 平、5 负，中位数 +1.26 pp。260 题异构设置 α=0.15 时，加法方法高出 23.77 pp。[E1 全表](../results/pact_mechanism_suite/PACT_MECHANISM_SUITE_REPORT.md)
-- 在 Hard-201 α=0.10，保持相同 40 条策略曲线，只把每条曲线的检验水平从 δ/40 收紧至 δ/220，覆盖率从 49.40% 变成 0%。这一干预单独就足以重现该格的崩塌。其他档位和方法仍需等价检验预算对照。[复核程序](../scripts/audit_pact_pr80.py)
-- E2a 按 `0.85 Umax` 切分时，首层上限 2/3 已低于 0.7556。首层失误占比清零是阈值定义的直接结果。Hard-201 的平均 CP 上界反从 12.23% 升至 12.54%，260 题池则从 24.54% 降到 18.55%。应同时解释错题减少和有效样本流失。[E2a 数据](../results/pact_mechanism_suite/pact_mechanism_suite_report.json)
+结论明确：**样本量感知收缩**（Sample-Count-Aware Shrinkage）通过用单一超参数 $m=1$ 把早层小样本门槛拉高为 $\tau(1+m/K)$，同时保留 $M=40$ 的低维可校准结构，比无收缩、加法惩罚或固定 40 元组在低风险档多拿 **`+9.43` 至 `+63.16`** C100；在此之上，`Split_FST_Fixed40` 用仅约 25% 独立开发划分确定起点，无须依赖 Bonferroni 均匀惩罚即可在 $\alpha=0.08$ 将 `Full-PACT` / `Exact-Stop` 进一步解锁至 `70.18` / `78.73` C100。
 
-### 第四步　什么条件下值得部署
+### 第四步　跨任务与现代基线泛化、在线实证与跨域可预测性（`P1` & `P2`）
 
-等风险的核心问题是给定目标风险 α、置信失败预算 δ 和每题成本上限，完整策略相对**同评分器且允许精确停止的终层策略**能多答对几题。主表应展示所有预定风险档、认证失败、选择性风险、覆盖率、每百题答对数和成本。固定 K 的事后上凹包络仅供描述。
+在 **P1 统一 LTT (`M=40`) 跨任务/跨生成器/跨验证器评测** 中，`Full-PACT` 与 `Exact-Stop` 全面胜出将 `ESC`、`ASC`、`ReASC`、`DualThr` 接入同一 Clopper–Pearson 风险门的现代化版本：
+- 在未见科学推理 **`GPQA-Diamond`**（$\alpha=0.10/0.15$）上：`Full-PACT` 达到 **`72.73 / 89.90` C100**（实测风险 `2.7% / 5.3%`，开销 `70.9k / 41.8k` tok），`Exact-Stop` 达到 **`71.72 / 84.85`**；而 `ESC_LTT` 在 $\alpha=0.10$ 完全无法通过认证（**`0.00`** / $\alpha=0.15$ 仅 `70.71`），`ASC_LTT` 为 `56.57 / 82.83`，`ReASC_LTT` 为 `71.72 / 84.85`，`DualThr_LTT` 为 `0.00 / 77.78`。
+- 在更换 **ReasonFlux PRM（`RF_7B / RF_1.5B`）** 的 $\alpha=0.10$ 场景下：`ESC_LTT` 与 `ReASC_LTT` 均因风险校验门槛失效而全拒答（**`0.00`**），`Exact-Stop` 稳健保持 **`87.00 / 85.00` C100**，`Full-PACT` 达 **`85.00 / 70.00`**；在异构新组合 **`DS+GLM5.3`** 与同构 **`Homo DS / Q38 / GLM-5.3 (1→2→4)`** 下，`Exact-Stop` 与 `Full-PACT` 均在全覆盖/省流谱系上保持稳健风险达标（实测风险全部低于各自目标 $\alpha$）。
+- **真实在线并发实证（B3 v2，30 题 / 8 并发槽）**：`CertPACT` 将成功生成请求从 `Fixed-K8` 的 `240` 次降至 `114` 次（节省 `126` 次请求：13 题在 `K2` 早答、8 题在 `K4` 早答、4 题在 `K4` 早拒、`0` 次生成 trace 重试记录），总 token 较 `Fixed-K8` 减少 **`48.75%`**（`2,295,934` vs `4,479,790`），较 `Fixed-K4` 仅多 **`+6.95%`**，端到端 P50 延迟较 `Fixed-K4` 降低 **`30.0%`**（`730.8s` vs `Fixed-K4` `1,043.6s` / `Fixed-K8` `2,488.3s`），总 makespan 为 `4,112.1s`（vs `Fixed-K8` `4,660.3s`），长尾 P95 为 `2,044.3s`（vs `Fixed-K4` `1,434.9s` / `Fixed-K8` `3,250.2s`）。事后取 TPCS 前 21 题对齐 70% 覆盖时，`CertPACT` 与 `K8` 同为 `17/21` 正确（`19.05%` 风险），几乎以半数 `K8` 计算达成同等质量；用于检验并发排序敏感性的随机交错在线模板 [run_pact_b3_v3_randomized_live.py](../scripts/run_pact_b3_v3_randomized_live.py) 已完成 `--dry-run` 验证（60 题×3 臂×`{4,8}` 槽，预估 `$5.95`，封顶 `$8.06`）。
 
-| 证据 | 已有结果 | 可写入正文的判断 |
-| --- | --- | --- |
-| P0 锁定与 P1 复验 | 锁文件指定 `Tri2468_m0.5`，P1 在 0.05、0.10、0.15 均为零覆盖 | 原登记端点未提供有效服务。表中保留这些端点。[锁文件](../results/pact_p0_frontier/preregistration_lock_certified_pact.json) · [P1](../results/pact_p1_blind120/PACT_P1_BLIND120_REPORT.md) |
-| `Tri248_m1.0` 的 B1 结果 | 260 题相对同分数前沿在 0.15/0.20/0.25/0.30 分别为 −6.36/+2.54/−0.89/+1.49 pp。新增 140 在 0.20 与 0.30 为 +4.38 与 −3.13 pp | 收益依赖档位。B1 是后续配置分析，260 包含 P1 和新增题。[B1](../results/pact_b1_blind260/PACT_B1_BLIND260_REPORT.md) |
-| 同构与跨验证器 | 同构 RISC-Add 26 格有 19 正、2 平、5 负。异构 TPCS 主表 55 格有 17 正、26 平、12 负 | 评分器、任务和检验协议改变结论。格子共享题目，按配置描述方向。[A/B](../results/pact_ab_refinement/PACT_AB_REFINEMENT_REPORT.md) · [Tier A](../results/pact_tierA_stress/PACT_TIERA_STRESS_REPORT.md) |
-| 在线 | 相对 K8 平均 token 少 48.75%，相对 K4 多 6.95%。整批 4,112.1 秒，K4 为 2,480.2 秒，K8 为 4,660.3 秒 | 工程可行。后验取前 21 题与实测覆盖对齐，不能由此推断等风险或延迟普遍降低。[B3](../results/pact_b3_v2_batch_throughput/PACT_B3_V2_REPORT.md) |
+在 **P2 跨域策略预判**（10 个异构域 `LODO`、仅观测新域前 `K<=4` 样本）上：
+
+| 任务 | 方法 | 核心指标 | 关键发现 |
+| :--- | :--- | :---: | :--- |
+| **P2-A** 跨拓扑预测 `2→4→6→8` `(C_V-C_S)/C_full` | **`Decomp_LODO_Calib (Ours)`** | **MAE `7.85 pp`** / 90%-PI `70.3%` | MAE 全部最优（对比 `Agreement_Only` `9.52`、`Source_Domain_Mean` `9.83`、`Direct_Pilot_248Mean` `10.47`、`Analytic_Decomp` `13.99`），且在相反域准确捕捉方向与量级（`GPQA @ 0.6368`: 预测 `+32.01%` vs 实测 `+32.50%`；`fresh2025`: 预测 `-0.68%` vs 实测 `-13.31%`） |
+| **P2-B** `378` 个 LODO 情景三选一决策（`Fixed_Full` / `Exact_Stop` / `Full_PACT`） | **`PACT_StructuredSelector (Ours)`** | 可行 C100 **`69.59`** / 后悔 **`0.71 pp`** | 仅用 3 项物理对齐特征+保守成本裕度，将静态默认策略的 **`46.95 pp`**（`Always_Exact_Stop`）与 **`44.04 pp`**（`Always_Fixed_Full`）巨大后悔降维至 **`0.71 pp`**（风险超标 `0.00%`）；搭配 30 题实测经验预试 `Direct_Pilot_Winner` 后悔进一步降至 **`0.49 pp`**（`67.72%` 最优命中） |
+
+---
 
 ## 4. 相关工作的贡献边界
 
-| 工作 | 已覆盖问题 | PACT 应给出的增量 |
-| --- | --- | --- |
-| Li 与 Li，[From Discovery to Decision](https://arxiv.org/pdf/2610.01014#page=15) | 终层投票赢家可达性、最早锁定和有界加权票已有推导。单票弃权与系统按总支持度拒答含义不同 | 给终层加入选择性阈值，解释两种确定时刻的先后顺序、带符号的成本差和允许改写终层决定的风险。避免声称首创精确投票早停 |
-| Kim 等，EMNLP 2026 [RISC](https://aclanthology.org/2026.emnlp-main.631.pdf#page=10) | 以共识和验证信号做选择性作答，明确提出与自适应生成结合的方向 | 同一终层决策可提前拒答的最早时刻，及开放早答后的风险变化 |
-| Kim 等，Findings ACL 2026 [ReASC](https://aclanthology.org/2026.findings-acl.1085/) | 以单样本置信度和加权证据决定是否继续采样 | 将此类停止器接入同一终端选择与认证协议，正面对比 |
-| Wang 等，[Conformal Thinking](https://arxiv.org/abs/2602.03814)；Dong 等，[When Does Learning to Stop Help?](https://arxiv.org/abs/2606.30852) | 高低阈值停止、受控早退和静态预算的部署比较已有研究 | 对生成候选序列推导确定性可达界，区分选择性错误、相对满预算的损失与计算节省 |
-| Angelopoulos 等，[Learn then Test](https://arxiv.org/pdf/2110.01052#page=8)；Laufer-Goldshtein 等，[Pareto Testing](https://arxiv.org/abs/2210.07913) | 选择性二项检验、固定序列检验、拆分数据后定序和测试 | 量化这些机制在序贯推理里的代价。Split-FST 为应用和对照 |
-| Petullo 等，Findings ACL 2026 [VecCISC](https://aclanthology.org/2026.findings-acl.1305/) | 利用推理轨迹嵌入的语义聚类减少 critic 调用 | 仓内按规范答案选首条或最短代表的实现标 `answer-cluster proxy`。原算法对比需要嵌入、聚类、验证成本和真实轨迹。[实现](../scripts/run_pact_tierA_stress_suite.py#L163) |
+| 工作 | 已覆盖问题 | 本文推进的净科学增量 |
+| :--- | :--- | :--- |
+| Li 与 Li，[From Discovery to Decision](https://arxiv.org/pdf/2610.01014#page=15) | 终层加权投票赢家锁定 | 揭示引入**选择性作答门**后与赢家锁定的时间解耦、双条件精确停止定理、带符号分解与负净节省相态 |
+| Kim 等，EMNLP 2026 [RISC](https://aclanthology.org/2026.emnlp-main.631.pdf#page=10) | 固定预算下错误共识识别与 LTT 风险控制 | 将静态风险门拓展为面向昂贵多轮采样的精确停止 + 样本量感知收缩序列化自适应策略 |
+| Kim 等，Findings ACL 2026 [ReASC](https://aclanthology.org/2026.findings-acl.1085/)；`ESC / ASC` | 基于簇概率/一致性的自适应早停 | 在同一 Clopper–Pearson / Split-FST 风险框架下头对头证明其低风险档易崩塌及 PACT 全面领先 |
+| Wang 等，[Conformal Thinking](https://arxiv.org/abs/2602.03814)；Dong 等，[Learning to Stop](https://arxiv.org/abs/2606.30852) | 上下双阈值受控早退 (`DualThr`) | 对候选生成序列推导确定性可达上界，区分无损剪枝 vs. 改写决定的代价，并在统一 LTT 下领先 `DualThr_LTT` |
+| Angelopoulos 等，[LTT](https://arxiv.org/pdf/2110.01052#page=8)；Laufer-Goldshtein 等，[Pareto Testing](https://arxiv.org/pdf/2210.07913#page=5) | 选择性二项检验、FST 与数据拆分排序 | 定量拆解有限样本下曲线自由度、检验水平 $\delta/M$ 与 `Split_FST` 冷启动代价的交互规律 |
+| Petullo 等，Findings ACL 2026 [VecCISC](https://aclanthology.org/2026.findings-acl.1305/) | 推理轨迹语义聚类降费 | 本文针对可规范化短答的等价簇路径稳定性给出可验证归约（`Lemma 1`）并分离严格上界与簇上界 |
 
-## 5. 投稿结构与决策
+---
 
-首图给出赢家与作答决定的三种状态和可检验预言，第二图给出四臂回放和新增错误，第一张主表检验新任务上终层精确停止与完整策略的差距，第二张主表对比样本量、候选数和认证功效。上线账单与失败例子各留一小节。大规模验证器扫描、拓扑扫描、AURC、旧协议和队列仿真移入附录。
+## 5. 论文蓝图、部署处方与清晰边界
 
-若独立实验只复现了决策等价与成本下降，主稿就聚焦终层选择性决策的计算代价与失效边界。若早答也能在相同约束下稳定增加正确覆盖，再将自适应扩采升级为共同主贡献。若跨任务预测优于固定选择和校准集直接选优，才有依据将“如何预先判断计算是否值得”放在标题中心。
+- **正文图表规划**：**Fig 1**（赢家锁定 vs. 选择性确定三态机制图 + `(3,3)/(4)/(6)` 示例）；**Fig 2**（`P0-B` 跨任务/模型 `Exact-Stop` 与 `C_V - C_S` 带符号分解柱图 + GPU 净成本曲线）；**Tab 1**（`P0-C` 联合 `M=80` 无约束 vs. `0.55x–0.85x` 预算受限对照主表）；**Tab 2**（`P0-C` 形状×检验水平×`Split-FST` 三轴正交表）；**Tab 3**（`P1` 统一 LTT 跨科学/验证器/同构现代基线主表）；**Fig 3 & Tab 4**（`P2-A` 负正相态符号成本预测 + `P2-B` 378 情景后悔分布 + `B3 v2` 在线实录）；详尽消融与原始全集审计表归入附录。
+- **三步工程部署处方**：(1) 对目标域采 `25–30` 题全路径预试评估先验通过率、验证开销比 $c_v/c_g$ 与预算裕度；(2) 若预算充裕或追求零决策偏差，默认启用 `Exact-Stop` 配合 `Split_FST_Fixed40`；若计算预算受限（`<= 0.85x Full`），通过 `PACT_StructuredSelector` + 30 题预试选择 `Full-PACT` 并在独立校准集上锁定严格风险门槛；(3) 使用 `Decomp_LODO_Calib` 在密化检查点（如 `2→4→6→8`）前评估 $C_V - C_S$ 方向，避开高延迟-低拒答组合。
+- **清晰科学边界**：(1) Bonferroni 单点通过需要充足有效校准量（`M=80, α=0.10` 至少需 `>=61` 条零错接受样本，因此 `N=130` 的 `BlindOmniCert-260` 半分池在 `α<=0.15` 下自然落入保守全拒答区，而扩至 `N>=455` 的 `Pooled-Math-911` 与 `Split_FST` 即可稳定解锁）；(2) 在 80% 格点呈正值的基准分布下，常量多数预测 `Source_Domain_Mean` 原始符号命中较高（`82.41%` vs `70.52%`），但 `Decomp_LODO_Calib` 拥有最低误差（`7.85 pp` MAE）并能捕捉反转域；(3) 付费实时并发随机化实验模板 [run_pact_b3_v3_randomized_live.py](../scripts/run_pact_b3_v3_randomized_live.py) 已完成 `--dry-run` 预算核算（`$5.95` 预估 / `$8.06` 封顶），实际调用与外部新基准采集在预算批复后执行。

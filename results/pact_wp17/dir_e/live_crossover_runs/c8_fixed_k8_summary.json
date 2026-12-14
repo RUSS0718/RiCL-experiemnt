@@ -1,0 +1,20 @@
+{
+  "arm_id": "c8_fixed_k8",
+  "policy": "Fixed_K8",
+  "scheduler": "ProblemAsync_SlotSteal",
+  "concurrency": 8,
+  "n_problems": 24,
+  "wall_s": 4129.74,
+  "prob_per_hr": 20.92,
+  "vc_per_hr": 15.69,
+  "slot_utilization_pct": 92.64,
+  "api_calls": 192,
+  "total_tokens": 2604767,
+  "retry_waste_tokens": 0,
+  "billed_tokens": 2604767,
+  "n_accepted": 18,
+  "n_correct": 18,
+  "c100": 75.0,
+  "sojourn_p50_s": 1894.5,
+  "sojourn_p95_s": 3615.0
+}

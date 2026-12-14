@@ -29,8 +29,9 @@ import threading
 import time
 import urllib.error
 import urllib.request
+from collections.abc import Callable
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any
 
 STEP_SEP = "<extra_0>"
 QWEN_REPO = "Qwen/Qwen2.5-Math-PRM-7B"
@@ -157,8 +158,10 @@ class _LivePrmEngine:
             lat = (time.perf_counter() - ts) * 1000.0
             self.total_scored += 1
 
-        sc = [max(1e-6, min(1.0 - 1e-6, float(x))) for x in probs]
         m_last = float(margins[-1])
+        if not (math.isfinite(m_last) and all(math.isfinite(float(x)) for x in probs)):
+            raise RuntimeError(f"Non-finite PRM logits for {trace_key or 'trace'}: margin={m_last}")
+        sc = [max(1e-6, min(1.0 - 1e-6, float(x))) for x in probs]
         ep1_prob = round(1.0 / (1.0 + math.exp(-max(-40.0, min(40.0, m_last)))), 6)
         row: dict[str, Any] = {
             "prm_min": round(min(sc), 6),
@@ -237,7 +240,7 @@ def _make_handler(
                 length = int(self.headers.get("Content-Length") or "0")
                 raw = self.rfile.read(length)
                 payload = json.loads(raw.decode("utf-8"))
-            except Exception as exc:
+            except Exception as exc:  # noqa: BLE001
                 self._send_json(400, {"ok": False, "error": f"Invalid JSON: {exc}"})
                 return
 
@@ -277,7 +280,7 @@ def _make_handler(
                     bool(payload.get("skip_prm", False)),
                 )
                 self._send_json(200, {"ok": True, **res})
-            except Exception as exc:
+            except Exception as exc:  # noqa: BLE001
                 self._send_json(500, {"ok": False, "error": str(exc)})
 
     return _Handler
@@ -288,7 +291,7 @@ def _get_attn_impl() -> str:
         import flash_attn  # noqa: F401
 
         return "flash_attention_2"
-    except Exception:
+    except ImportError:
         return "sdpa"
 
 
@@ -362,6 +365,9 @@ def _score_batch_file(
             lat = (time.perf_counter() - ts) * 1000.0
             lats.append(lat)
 
+            m_last = float(margins[-1])
+            if not (math.isfinite(m_last) and all(math.isfinite(float(x)) for x in probs)):
+                raise RuntimeError(f"Non-finite PRM logits for {tk}: margin={m_last}")
             sc = [max(1e-6, min(1.0 - 1e-6, float(x))) for x in probs]
             row: dict[str, Any] = {
                 "trace_key": tk,
@@ -377,7 +383,6 @@ def _score_batch_file(
                 "latency_ms": round(lat, 2),
             }
             if is_s2b:
-                m_last = float(margins[-1])
                 row["ep1_prob"] = round(1.0 / (1.0 + math.exp(-max(-40.0, min(40.0, m_last)))), 6)
                 row["ep1_margin"] = round(m_last, 6)
             fout.write(json.dumps(row) + "\n")
@@ -488,6 +493,7 @@ def main() -> None:
     parser.add_argument("--input-gz", type=Path, default=Path("/content/blind120_prm_inputs.json.gz"))
     parser.add_argument("--out-dir", type=Path, default=Path("/content/scores"))
     parser.add_argument("--prefix", default="blind120")
+    parser.add_argument("--stage2b-only", action="store_true", help="Skip base stage0 pass and run only LoRA stage2b scoring")
     args = parser.parse_args()
 
     if args.self_test:
@@ -496,7 +502,7 @@ def main() -> None:
 
     import torch
     from peft import PeftModel
-    from transformers import AutoModel, AutoTokenizer
+    from transformers import AutoConfig, AutoModel, AutoTokenizer
 
     weights_p = args.lora_dir / "adapter_model.safetensors"
     if not weights_p.exists():
@@ -508,16 +514,27 @@ def main() -> None:
     qwen_dir = _resolve_model_dir(args.models_root / "Qwen2.5-Math-PRM-7B", QWEN_REPO)
     print(f"[colab-prm] Loading {QWEN_REPO} on {gpu_name} (attn={attn_impl}, max_len={args.max_len})...", flush=True)
     tok = AutoTokenizer.from_pretrained(qwen_dir, trust_remote_code=True)
+    cfg = AutoConfig.from_pretrained(qwen_dir, trust_remote_code=True)
+    if getattr(cfg, "pad_token_id", None) is None:
+        cfg.pad_token_id = tok.pad_token_id if tok.pad_token_id is not None else getattr(cfg, "eos_token_id", 151643)
     base_model = AutoModel.from_pretrained(
-        qwen_dir, torch_dtype=torch.bfloat16, attn_implementation=attn_impl, trust_remote_code=True
+        qwen_dir, config=cfg, torch_dtype=torch.bfloat16, attn_implementation=attn_impl, trust_remote_code=True
     ).cuda().eval()
 
     if args.mode == "batch":
         args.out_dir.mkdir(parents=True, exist_ok=True)
-        s0_stat = _score_batch_file(
-            base_model, tok, args.input_gz, args.out_dir / f"{args.prefix}_stage0_scores.jsonl", max_len=args.max_len, is_s2b=False
-        )
+        s0_stat = None
+        if not args.stage2b_only:
+            s0_stat = _score_batch_file(
+                base_model, tok, args.input_gz, args.out_dir / f"{args.prefix}_stage0_scores.jsonl", max_len=args.max_len, is_s2b=False
+            )
         s2b_model = PeftModel.from_pretrained(base_model, str(args.lora_dir)).cuda().eval()
+        engine = _LivePrmEngine(model=s2b_model, tok=tok, max_len=args.max_len, lora_sha256=lora_sha, attn_impl=attn_impl, gpu_name=gpu_name)
+        g_sc = engine.score_one(problem="Find x: 2x=4.", steps=["Divide by 2: x=2.", "\\boxed{2}"], trace_key="sanity_good")
+        b_sc = engine.score_one(problem="Find x: 2x=4.", steps=["Multiply by 2: x=8.", "\\boxed{8}"], trace_key="sanity_bad")
+        if not (math.isfinite(g_sc["ep1_margin"]) and math.isfinite(b_sc["ep1_margin"]) and g_sc["ep1_margin"] > b_sc["ep1_margin"]):
+            raise RuntimeError(f"Batch PRM sanity check failed (possible NaN/transformers mismatch): good={g_sc} bad={b_sc}")
+        print(f"[colab-prm] Sanity OK: good_m={g_sc['ep1_margin']:.3f} bad_m={b_sc['ep1_margin']:.3f}", flush=True)
         s2b_stat = _score_batch_file(
             s2b_model, tok, args.input_gz, args.out_dir / f"{args.prefix}_stage2b_scores.jsonl", max_len=args.max_len, is_s2b=True
         )

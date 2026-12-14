@@ -1,0 +1,97 @@
+{
+  "description": "Portable anonymized Hard-201 OOF metadata & PRM scores (zero problem prompt text)",
+  "files": {
+    "gate0a_meta.jsonl": {
+      "sha256": "538c687aa72248b8f9d46bf4bbc0b3e5cac97f26215ae91a916fc9f335acfde7",
+      "bytes": 1030424,
+      "rows": 2908,
+      "keys": [
+        "cohort",
+        "correct",
+        "difficulty_tag",
+        "extracted_answer",
+        "in_dev52",
+        "is_length_truncated",
+        "problem_id",
+        "question_group_id",
+        "sample_idx",
+        "skip_prm",
+        "source",
+        "total_tokens",
+        "trace_key"
+      ],
+      "contains_prompt_text": false,
+      "unique_gids": 310
+    },
+    "gate0a_scores.jsonl": {
+      "sha256": "cb45d8d8c187ad70a8f9a85781e2d8f2b1763ef7511385ba6a01967cfeb39803",
+      "bytes": 909074,
+      "rows": 2761,
+      "keys": [
+        "n_steps",
+        "n_tokens",
+        "prm_geo",
+        "prm_last",
+        "prm_mean",
+        "prm_min",
+        "prm_prod",
+        "step_scores",
+        "token_truncated",
+        "trace_key"
+      ],
+      "contains_prompt_text": false,
+      "unique_gids": 0
+    },
+    "stage2b_oof5_scores.jsonl": {
+      "sha256": "8620b49d2a7c23a105cc1e4eb84fae438bb3af95aec412338d6ad1bd77b4a212",
+      "bytes": 791382,
+      "rows": 2761,
+      "keys": [
+        "cohort",
+        "correct",
+        "ep1_margin",
+        "ep1_prob",
+        "ep2_margin",
+        "ep2_prob",
+        "fold",
+        "problem_id",
+        "question_group_id",
+        "source",
+        "trace_key"
+      ],
+      "contains_prompt_text": false,
+      "unique_gids": 309,
+      "fold_counts": {
+        "0": 576,
+        "1": 546,
+        "2": 594,
+        "3": 500,
+        "4": 545
+      }
+    },
+    "stage2b_protocol1_scores.jsonl": {
+      "sha256": "b61b270fb3a12dcdb3a4f2f5d7fd22ac9465a7b90152a6abb0935c23fcd514a0",
+      "bytes": 326636,
+      "rows": 1167,
+      "keys": [
+        "cohort",
+        "correct",
+        "ep1_margin",
+        "ep1_prob",
+        "ep2_margin",
+        "ep2_prob",
+        "problem_id",
+        "question_group_id",
+        "source",
+        "trace_key"
+      ],
+      "contains_prompt_text": false,
+      "unique_gids": 100
+    },
+    "folds_5.json": {
+      "sha256": "ec5fb80025fe9ab63c7866a97fa96a8666c4dbaf32a7cab9a9e24e6a0449ba1d",
+      "bytes": 9513,
+      "entries": 310
+    }
+  }
+}

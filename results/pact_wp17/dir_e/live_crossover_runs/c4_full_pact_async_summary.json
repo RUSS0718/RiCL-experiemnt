@@ -1,0 +1,20 @@
+{
+  "arm_id": "c4_full_pact_async",
+  "policy": "Full_PACT",
+  "scheduler": "ProblemAsync_SlotSteal",
+  "concurrency": 4,
+  "n_problems": 12,
+  "wall_s": 2473.11,
+  "prob_per_hr": 17.47,
+  "vc_per_hr": 16.01,
+  "slot_utilization_pct": 45.81,
+  "api_calls": 26,
+  "total_tokens": 315420,
+  "retry_waste_tokens": 0,
+  "billed_tokens": 315420,
+  "n_accepted": 11,
+  "n_correct": 11,
+  "c100": 91.67,
+  "sojourn_p50_s": 392.4,
+  "sojourn_p95_s": 1451.9
+}

@@ -1,0 +1,533 @@
+{
+  "utc": "2026-12-14T07:56:14.995381+00:00",
+  "forecasts": [
+    {
+      "cohort": "B1_New140",
+      "ood_group": "math_main",
+      "tau": 0.45,
+      "pred_signed_diff_pp": 2.99,
+      "pi90": [
+        -9.49,
+        15.46
+      ],
+      "true_signed_diff_pp": 3.28
+    },
+    {
+      "cohort": "B1_New140",
+      "ood_group": "math_main",
+      "tau": 0.55,
+      "pred_signed_diff_pp": 3.06,
+      "pi90": [
+        -9.41,
+        15.54
+      ],
+      "true_signed_diff_pp": 4.1
+    },
+    {
+      "cohort": "B1_New140",
+      "ood_group": "math_main",
+      "tau": 0.6368,
+      "pred_signed_diff_pp": 3.63,
+      "pi90": [
+        -8.85,
+        16.11
+      ],
+      "true_signed_diff_pp": 4.03
+    },
+    {
+      "cohort": "B1_New140",
+      "ood_group": "math_main",
+      "tau": 0.72,
+      "pred_signed_diff_pp": 4.09,
+      "pi90": [
+        -8.39,
+        16.57
+      ],
+      "true_signed_diff_pp": 0.64
+    },
+    {
+      "cohort": "Blind2026-90",
+      "ood_group": "math_main",
+      "tau": 0.45,
+      "pred_signed_diff_pp": 2.21,
+      "pi90": [
+        -10.39,
+        14.81
+      ],
+      "true_signed_diff_pp": -5.0
+    },
+    {
+      "cohort": "Blind2026-90",
+      "ood_group": "math_main",
+      "tau": 0.55,
+      "pred_signed_diff_pp": 1.86,
+      "pi90": [
+        -10.74,
+        14.46
+      ],
+      "true_signed_diff_pp": -7.63
+    },
+    {
+      "cohort": "Blind2026-90",
+      "ood_group": "math_main",
+      "tau": 0.6368,
+      "pred_signed_diff_pp": 5.8,
+      "pi90": [
+        -6.79,
+        18.4
+      ],
+      "true_signed_diff_pp": 0.76
+    },
+    {
+      "cohort": "Blind2026-90",
+      "ood_group": "math_main",
+      "tau": 0.72,
+      "pred_signed_diff_pp": 12.67,
+      "pi90": [
+        0.08,
+        25.27
+      ],
+      "true_signed_diff_pp": 12.14
+    },
+    {
+      "cohort": "BlindDeepMath-100",
+      "ood_group": "math_main",
+      "tau": 0.45,
+      "pred_signed_diff_pp": 19.28,
+      "pi90": [
+        12.14,
+        26.41
+      ],
+      "true_signed_diff_pp": 3.05
+    },
+    {
+      "cohort": "BlindDeepMath-100",
+      "ood_group": "math_main",
+      "tau": 0.55,
+      "pred_signed_diff_pp": 27.56,
+      "pi90": [
+        20.42,
+        34.69
+      ],
+      "true_signed_diff_pp": 13.11
+    },
+    {
+      "cohort": "BlindDeepMath-100",
+      "ood_group": "math_main",
+      "tau": 0.6368,
+      "pred_signed_diff_pp": 35.58,
+      "pi90": [
+        28.44,
+        42.72
+      ],
+      "true_signed_diff_pp": 20.88
+    },
+    {
+      "cohort": "BlindDeepMath-100",
+      "ood_group": "math_main",
+      "tau": 0.72,
+      "pred_signed_diff_pp": 45.78,
+      "pi90": [
+        38.64,
+        52.91
+      ],
+      "true_signed_diff_pp": 30.49
+    },
+    {
+      "cohort": "DS_GLM_frozen200",
+      "ood_group": "cross_gen",
+      "tau": 0.45,
+      "pred_signed_diff_pp": 3.72,
+      "pi90": [
+        -10.42,
+        17.87
+      ],
+      "true_signed_diff_pp": 8.61
+    },
+    {
+      "cohort": "DS_GLM_frozen200",
+      "ood_group": "cross_gen",
+      "tau": 0.55,
+      "pred_signed_diff_pp": 2.92,
+      "pi90": [
+        -11.23,
+        17.06
+      ],
+      "true_signed_diff_pp": 10.18
+    },
+    {
+      "cohort": "DS_GLM_frozen200",
+      "ood_group": "cross_gen",
+      "tau": 0.6368,
+      "pred_signed_diff_pp": 1.39,
+      "pi90": [
+        -12.75,
+        15.54
+      ],
+      "true_signed_diff_pp": 10.21
+    },
+    {
+      "cohort": "DS_GLM_frozen200",
+      "ood_group": "cross_gen",
+      "tau": 0.72,
+      "pred_signed_diff_pp": 7.3,
+      "pi90": [
+        -6.85,
+        21.44
+      ],
+      "true_signed_diff_pp": 20.08
+    },
+    {
+      "cohort": "GPQA-Diamond",
+      "ood_group": "science_task",
+      "tau": 0.45,
+      "pred_signed_diff_pp": 5.32,
+      "pi90": [
+        -5.07,
+        15.72
+      ],
+      "true_signed_diff_pp": 3.53
+    },
+    {
+      "cohort": "GPQA-Diamond",
+      "ood_group": "science_task",
+      "tau": 0.55,
+      "pred_signed_diff_pp": 10.62,
+      "pi90": [
+        0.22,
+        21.02
+      ],
+      "true_signed_diff_pp": 19.2
+    },
+    {
+      "cohort": "GPQA-Diamond",
+      "ood_group": "science_task",
+      "tau": 0.6368,
+      "pred_signed_diff_pp": 18.64,
+      "pi90": [
+        8.24,
+        29.04
+      ],
+      "true_signed_diff_pp": 32.6
+    },
+    {
+      "cohort": "GPQA-Diamond",
+      "ood_group": "science_task",
+      "tau": 0.72,
+      "pred_signed_diff_pp": 27.71,
+      "pi90": [
+        17.31,
+        38.11
+      ],
+      "true_signed_diff_pp": 43.0
+    },
+    {
+      "cohort": "Hard-201",
+      "ood_group": "math_main",
+      "tau": 0.45,
+      "pred_signed_diff_pp": 5.37,
+      "pi90": [
+        -5.45,
+        16.19
+      ],
+      "true_signed_diff_pp": 3.22
+    },
+    {
+      "cohort": "Hard-201",
+      "ood_group": "math_main",
+      "tau": 0.55,
+      "pred_signed_diff_pp": 7.48,
+      "pi90": [
+        -3.34,
+        18.31
+      ],
+      "true_signed_diff_pp": 7.1
+    },
+    {
+      "cohort": "Hard-201",
+      "ood_group": "math_main",
+      "tau": 0.6368,
+      "pred_signed_diff_pp": 9.22,
+      "pi90": [
+        -1.6,
+        20.04
+      ],
+      "true_signed_diff_pp": 9.69
+    },
+    {
+      "cohort": "Hard-201",
+      "ood_group": "math_main",
+      "tau": 0.72,
+      "pred_signed_diff_pp": 20.79,
+      "pi90": [
+        9.96,
+        31.61
+      ],
+      "true_signed_diff_pp": 16.81
+    },
+    {
+      "cohort": "Llama_frozen200",
+      "ood_group": "cross_ver",
+      "tau": 0.45,
+      "pred_signed_diff_pp": 0.77,
+      "pi90": [
+        -13.38,
+        14.92
+      ],
+      "true_signed_diff_pp": 2.38
+    },
+    {
+      "cohort": "Llama_frozen200",
+      "ood_group": "cross_ver",
+      "tau": 0.55,
+      "pred_signed_diff_pp": 0.33,
+      "pi90": [
+        -13.82,
+        14.47
+      ],
+      "true_signed_diff_pp": 6.01
+    },
+    {
+      "cohort": "Llama_frozen200",
+      "ood_group": "cross_ver",
+      "tau": 0.6368,
+      "pred_signed_diff_pp": -0.52,
+      "pi90": [
+        -14.66,
+        13.63
+      ],
+      "true_signed_diff_pp": 8.32
+    },
+    {
+      "cohort": "Llama_frozen200",
+      "ood_group": "cross_ver",
+      "tau": 0.72,
+      "pred_signed_diff_pp": 4.93,
+      "pi90": [
+        -9.22,
+        19.07
+      ],
+      "true_signed_diff_pp": 16.49
+    },
+    {
+      "cohort": "P1_Blind120",
+      "ood_group": "math_main",
+      "tau": 0.45,
+      "pred_signed_diff_pp": 2.83,
+      "pi90": [
+        -9.81,
+        15.47
+      ],
+      "true_signed_diff_pp": 1.59
+    },
+    {
+      "cohort": "P1_Blind120",
+      "ood_group": "math_main",
+      "tau": 0.55,
+      "pred_signed_diff_pp": 4.92,
+      "pi90": [
+        -7.72,
+        17.56
+      ],
+      "true_signed_diff_pp": 10.19
+    },
+    {
+      "cohort": "P1_Blind120",
+      "ood_group": "math_main",
+      "tau": 0.6368,
+      "pred_signed_diff_pp": 7.39,
+      "pi90": [
+        -5.25,
+        20.03
+      ],
+      "true_signed_diff_pp": 14.83
+    },
+    {
+      "cohort": "P1_Blind120",
+      "ood_group": "math_main",
+      "tau": 0.72,
+      "pred_signed_diff_pp": 10.86,
+      "pi90": [
+        -1.78,
+        23.5
+      ],
+      "true_signed_diff_pp": 14.82
+    },
+    {
+      "cohort": "fresh2025",
+      "ood_group": "math_main",
+      "tau": 0.45,
+      "pred_signed_diff_pp": 2.07,
+      "pi90": [
+        -5.88,
+        10.02
+      ],
+      "true_signed_diff_pp": -4.87
+    },
+    {
+      "cohort": "fresh2025",
+      "ood_group": "math_main",
+      "tau": 0.55,
+      "pred_signed_diff_pp": 1.16,
+      "pi90": [
+        -6.79,
+        9.11
+      ],
+      "true_signed_diff_pp": -7.16
+    },
+    {
+      "cohort": "fresh2025",
+      "ood_group": "math_main",
+      "tau": 0.6368,
+      "pred_signed_diff_pp": -0.58,
+      "pi90": [
+        -8.53,
+        7.37
+      ],
+      "true_signed_diff_pp": -13.57
+    },
+    {
+      "cohort": "fresh2025",
+      "ood_group": "math_main",
+      "tau": 0.72,
+      "pred_signed_diff_pp": 1.16,
+      "pi90": [
+        -6.79,
+        9.11
+      ],
+      "true_signed_diff_pp": -15.29
+    },
+    {
+      "cohort": "frozen200",
+      "ood_group": "math_main",
+      "tau": 0.45,
+      "pred_signed_diff_pp": 0.69,
+      "pi90": [
+        -13.46,
+        14.84
+      ],
+      "true_signed_diff_pp": 1.48
+    },
+    {
+      "cohort": "frozen200",
+      "ood_group": "math_main",
+      "tau": 0.55,
+      "pred_signed_diff_pp": -0.02,
+      "pi90": [
+        -14.17,
+        14.12
+      ],
+      "true_signed_diff_pp": 6.56
+    },
+    {
+      "cohort": "frozen200",
+      "ood_group": "math_main",
+      "tau": 0.6368,
+      "pred_signed_diff_pp": -2.5,
+      "pi90": [
+        -16.64,
+        11.65
+      ],
+      "true_signed_diff_pp": 4.65
+    },
+    {
+      "cohort": "frozen200",
+      "ood_group": "math_main",
+      "tau": 0.72,
+      "pred_signed_diff_pp": -2.23,
+      "pi90": [
+        -16.38,
+        11.92
+      ],
+      "true_signed_diff_pp": 4.7
+    },
+    {
+      "cohort": "frozen200_RF15B",
+      "ood_group": "cross_ver",
+      "tau": 0.45,
+      "pred_signed_diff_pp": -0.13,
+      "pi90": [
+        -14.28,
+        14.01
+      ],
+      "true_signed_diff_pp": -1.44
+    },
+    {
+      "cohort": "frozen200_RF15B",
+      "ood_group": "cross_ver",
+      "tau": 0.55,
+      "pred_signed_diff_pp": -1.35,
+      "pi90": [
+        -15.5,
+        12.79
+      ],
+      "true_signed_diff_pp": 2.97
+    },
+    {
+      "cohort": "frozen200_RF15B",
+      "ood_group": "cross_ver",
+      "tau": 0.6368,
+      "pred_signed_diff_pp": 3.16,
+      "pi90": [
+        -10.98,
+        17.31
+      ],
+      "true_signed_diff_pp": 10.54
+    },
+    {
+      "cohort": "frozen200_RF15B",
+      "ood_group": "cross_ver",
+      "tau": 0.72,
+      "pred_signed_diff_pp": 13.02,
+      "pi90": [
+        -1.13,
+        27.17
+      ],
+      "true_signed_diff_pp": 23.23
+    },
+    {
+      "cohort": "frozen200_RF7B",
+      "ood_group": "cross_ver",
+      "tau": 0.45,
+      "pred_signed_diff_pp": 0.14,
+      "pi90": [
+        -14.01,
+        14.28
+      ],
+      "true_signed_diff_pp": -0.73
+    },
+    {
+      "cohort": "frozen200_RF7B",
+      "ood_group": "cross_ver",
+      "tau": 0.55,
+      "pred_signed_diff_pp": 0.35,
+      "pi90": [
+        -13.8,
+        14.49
+      ],
+      "true_signed_diff_pp": -0.78
+    },
+    {
+      "cohort": "frozen200_RF7B",
+      "ood_group": "cross_ver",
+      "tau": 0.6368,
+      "pred_signed_diff_pp": -0.26,
+      "pi90": [
+        -14.41,
+        13.88
+      ],
+      "true_signed_diff_pp": 2.69
+    },
+    {
+      "cohort": "frozen200_RF7B",
+      "ood_group": "cross_ver",
+      "tau": 0.72,
+      "pred_signed_diff_pp": -4.12,
+      "pi90": [
+        -18.27,
+        10.02
+      ],
+      "true_signed_diff_pp": -1.38
+    }
+  ]
+}

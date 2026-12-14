@@ -1,0 +1,200 @@
+{"problem_id": "Homogeneous_Qwen36_35B__0000", "question_group_id": "omni_math:test:01508", "task_type": "math", "reference_answer": "\\frac{1}{11}"}
+{"problem_id": "Homogeneous_Qwen36_35B__0001", "question_group_id": "omni_math:test:03499", "task_type": "math", "reference_answer": "\\$ 10.50"}
+{"problem_id": "Homogeneous_Qwen36_35B__0002", "question_group_id": "omni_math:test:01594", "task_type": "math", "reference_answer": "n=6, 66, 946"}
+{"problem_id": "Homogeneous_Qwen36_35B__0003", "question_group_id": "omni_math:test:01920", "task_type": "math", "reference_answer": "(12,2)"}
+{"problem_id": "Homogeneous_Qwen36_35B__0004", "question_group_id": "omni_math:test:03433", "task_type": "math", "reference_answer": "\\$16.56"}
+{"problem_id": "Homogeneous_Qwen36_35B__0005", "question_group_id": "omni_math:test:01976", "task_type": "math", "reference_answer": "86^{\\circ}"}
+{"problem_id": "Homogeneous_Qwen36_35B__0006", "question_group_id": "omni_math:test:01541", "task_type": "math", "reference_answer": "\\frac{7}{25}"}
+{"problem_id": "Homogeneous_Qwen36_35B__0007", "question_group_id": "omni_math:test:02272", "task_type": "math", "reference_answer": "\\frac{7}{72}"}
+{"problem_id": "Homogeneous_Qwen36_35B__0008", "question_group_id": "omni_math:test:02506", "task_type": "math", "reference_answer": "\\frac{108}{665}"}
+{"problem_id": "Homogeneous_Qwen36_35B__0009", "question_group_id": "omni_math:test:01825", "task_type": "math", "reference_answer": "3 \\sqrt{3}"}
+{"problem_id": "Homogeneous_Qwen36_35B__0010", "question_group_id": "omni_math:test:03295", "task_type": "math", "reference_answer": "\\[ k \\neq 1 \\]"}
+{"problem_id": "Homogeneous_Qwen36_35B__0011", "question_group_id": "omni_math:test:00643", "task_type": "math", "reference_answer": "\\frac{9}{10}"}
+{"problem_id": "Homogeneous_Qwen36_35B__0012", "question_group_id": "omni_math:test:03621", "task_type": "math", "reference_answer": "2047"}
+{"problem_id": "Homogeneous_Qwen36_35B__0013", "question_group_id": "omni_math:test:02068", "task_type": "math", "reference_answer": "\\frac{409}{125}"}
+{"problem_id": "Homogeneous_Qwen36_35B__0014", "question_group_id": "omni_math:test:01542", "task_type": "math", "reference_answer": "13"}
+{"problem_id": "Homogeneous_Qwen36_35B__0015", "question_group_id": "omni_math:test:03615", "task_type": "math", "reference_answer": "0"}
+{"problem_id": "Homogeneous_Qwen36_35B__0016", "question_group_id": "omni_math:test:01839", "task_type": "math", "reference_answer": "\\frac{17}{3}"}
+{"problem_id": "Homogeneous_Qwen36_35B__0017", "question_group_id": "omni_math:test:03628", "task_type": "math", "reference_answer": "0.5"}
+{"problem_id": "Homogeneous_Qwen36_35B__0018", "question_group_id": "omni_math:test:02333", "task_type": "math", "reference_answer": "22"}
+{"problem_id": "Homogeneous_Qwen36_35B__0019", "question_group_id": "omni_math:test:01872", "task_type": "math", "reference_answer": "113"}
+{"problem_id": "Homogeneous_Qwen36_35B__0020", "question_group_id": "omni_math:test:02233", "task_type": "math", "reference_answer": "314"}
+{"problem_id": "Homogeneous_Qwen36_35B__0021", "question_group_id": "omni_math:test:02078", "task_type": "math", "reference_answer": "12^{\\circ}"}
+{"problem_id": "Homogeneous_Qwen36_35B__0022", "question_group_id": "omni_math:test:00894", "task_type": "math", "reference_answer": "1/2"}
+{"problem_id": "Homogeneous_Qwen36_35B__0023", "question_group_id": "omni_math:test:02358", "task_type": "math", "reference_answer": "10"}
+{"problem_id": "Homogeneous_Qwen36_35B__0024", "question_group_id": "omni_math:test:02182", "task_type": "math", "reference_answer": "2592"}
+{"problem_id": "Homogeneous_Qwen36_35B__0025", "question_group_id": "omni_math:test:00813", "task_type": "math", "reference_answer": "84"}
+{"problem_id": "Homogeneous_Qwen36_35B__0026", "question_group_id": "omni_math:test:00120", "task_type": "math", "reference_answer": "199"}
+{"problem_id": "Homogeneous_Qwen36_35B__0027", "question_group_id": "omni_math:test:02206", "task_type": "math", "reference_answer": "100"}
+{"problem_id": "Homogeneous_Qwen36_35B__0028", "question_group_id": "omni_math:test:01713", "task_type": "math", "reference_answer": "335"}
+{"problem_id": "Homogeneous_Qwen36_35B__0029", "question_group_id": "omni_math:test:01638", "task_type": "math", "reference_answer": "222"}
+{"problem_id": "Homogeneous_Qwen36_35B__0030", "question_group_id": "omni_math:test:03509", "task_type": "math", "reference_answer": "\\frac{1}{25}"}
+{"problem_id": "Homogeneous_Qwen36_35B__0031", "question_group_id": "omni_math:test:00567", "task_type": "math", "reference_answer": "\\frac{n(n+1)}{2}"}
+{"problem_id": "Homogeneous_Qwen36_35B__0032", "question_group_id": "omni_math:test:01712", "task_type": "math", "reference_answer": "16 k^{4 / 19}"}
+{"problem_id": "Homogeneous_Qwen36_35B__0033", "question_group_id": "omni_math:test:01150", "task_type": "math", "reference_answer": "\\frac{462}{5}"}
+{"problem_id": "Homogeneous_Qwen36_35B__0034", "question_group_id": "omni_math:test:00073", "task_type": "math", "reference_answer": "3822"}
+{"problem_id": "Homogeneous_Qwen36_35B__0035", "question_group_id": "omni_math:test:02144", "task_type": "math", "reference_answer": "\\frac{35}{36}"}
+{"problem_id": "Homogeneous_Qwen36_35B__0036", "question_group_id": "omni_math:test:02081", "task_type": "math", "reference_answer": "23"}
+{"problem_id": "Homogeneous_Qwen36_35B__0037", "question_group_id": "omni_math:test:03785", "task_type": "math", "reference_answer": "2^{2022} - 1"}
+{"problem_id": "Homogeneous_Qwen36_35B__0038", "question_group_id": "omni_math:test:00959", "task_type": "math", "reference_answer": "\\frac{1}{8}"}
+{"problem_id": "Homogeneous_Qwen36_35B__0039", "question_group_id": "omni_math:test:02421", "task_type": "math", "reference_answer": "7 yellow coins"}
+{"problem_id": "Homogeneous_Qwen36_35B__0040", "question_group_id": "omni_math:test:02360", "task_type": "math", "reference_answer": "(4,0,-1)"}
+{"problem_id": "Homogeneous_Qwen36_35B__0041", "question_group_id": "omni_math:test:02669", "task_type": "math", "reference_answer": "2018"}
+{"problem_id": "Homogeneous_Qwen36_35B__0042", "question_group_id": "omni_math:test:03575", "task_type": "math", "reference_answer": "197"}
+{"problem_id": "Homogeneous_Qwen36_35B__0043", "question_group_id": "omni_math:test:00979", "task_type": "math", "reference_answer": "1007"}
+{"problem_id": "Homogeneous_Qwen36_35B__0044", "question_group_id": "omni_math:test:02676", "task_type": "math", "reference_answer": "240"}
+{"problem_id": "Homogeneous_Qwen36_35B__0045", "question_group_id": "omni_math:test:04159", "task_type": "math", "reference_answer": "\\boxed{987^2+1597^2}"}
+{"problem_id": "Homogeneous_Qwen36_35B__0046", "question_group_id": "omni_math:test:00687", "task_type": "math", "reference_answer": "\\frac{2}{15}"}
+{"problem_id": "Homogeneous_Qwen36_35B__0047", "question_group_id": "omni_math:test:02411", "task_type": "math", "reference_answer": "\\frac{20}{3}"}
+{"problem_id": "Homogeneous_Qwen36_35B__0048", "question_group_id": "omni_math:test:03307", "task_type": "math", "reference_answer": "429"}
+{"problem_id": "Homogeneous_Qwen36_35B__0049", "question_group_id": "omni_math:test:01163", "task_type": "math", "reference_answer": "\\frac{1}{9}"}
+{"problem_id": "Homogeneous_Qwen36_35B__0050", "question_group_id": "omni_math:test:04109", "task_type": "math", "reference_answer": "f(x)=\\frac1x"}
+{"problem_id": "Homogeneous_Qwen36_35B__0051", "question_group_id": "omni_math:test:02373", "task_type": "math", "reference_answer": "12"}
+{"problem_id": "Homogeneous_Qwen36_35B__0052", "question_group_id": "omni_math:test:00777", "task_type": "math", "reference_answer": "\\frac{3 \\sqrt{11}}{2}"}
+{"problem_id": "Homogeneous_Qwen36_35B__0053", "question_group_id": "omni_math:test:02135", "task_type": "math", "reference_answer": "780"}
+{"problem_id": "Homogeneous_Qwen36_35B__0054", "question_group_id": "omni_math:test:04135", "task_type": "math", "reference_answer": "n=1,2"}
+{"problem_id": "Homogeneous_Qwen36_35B__0055", "question_group_id": "omni_math:test:02224", "task_type": "math", "reference_answer": "630"}
+{"problem_id": "Homogeneous_Qwen36_35B__0056", "question_group_id": "omni_math:test:00734", "task_type": "math", "reference_answer": "\\sqrt{10}"}
+{"problem_id": "Homogeneous_Qwen36_35B__0057", "question_group_id": "omni_math:test:03171", "task_type": "math", "reference_answer": "\\frac{\\pi^2}{16}"}
+{"problem_id": "Homogeneous_Qwen36_35B__0058", "question_group_id": "omni_math:test:00403", "task_type": "math", "reference_answer": "(0,0)"}
+{"problem_id": "Homogeneous_Qwen36_35B__0059", "question_group_id": "omni_math:test:00767", "task_type": "math", "reference_answer": "\\binom{109}{10}"}
+{"problem_id": "Homogeneous_Qwen36_35B__0060", "question_group_id": "omni_math:test:02524", "task_type": "math", "reference_answer": "177100"}
+{"problem_id": "Homogeneous_Qwen36_35B__0061", "question_group_id": "omni_math:test:02427", "task_type": "math", "reference_answer": "199 \\pi"}
+{"problem_id": "Homogeneous_Qwen36_35B__0062", "question_group_id": "omni_math:test:01217", "task_type": "math", "reference_answer": "-49"}
+{"problem_id": "Homogeneous_Qwen36_35B__0063", "question_group_id": "omni_math:test:02176", "task_type": "math", "reference_answer": "10"}
+{"problem_id": "Homogeneous_Qwen36_35B__0064", "question_group_id": "omni_math:test:03488", "task_type": "math", "reference_answer": "14"}
+{"problem_id": "Homogeneous_Qwen36_35B__0065", "question_group_id": "omni_math:test:00006", "task_type": "math", "reference_answer": "2042222"}
+{"problem_id": "Homogeneous_Qwen36_35B__0066", "question_group_id": "omni_math:test:02303", "task_type": "math", "reference_answer": "\\frac{41}{81}"}
+{"problem_id": "Homogeneous_Qwen36_35B__0067", "question_group_id": "omni_math:test:01908", "task_type": "math", "reference_answer": "\\sqrt{2}"}
+{"problem_id": "Homogeneous_Qwen36_35B__0068", "question_group_id": "omni_math:test:00936", "task_type": "math", "reference_answer": "75"}
+{"problem_id": "Homogeneous_Qwen36_35B__0069", "question_group_id": "omni_math:test:02770", "task_type": "math", "reference_answer": "80"}
+{"problem_id": "Homogeneous_Qwen36_35B__0070", "question_group_id": "omni_math:test:01620", "task_type": "math", "reference_answer": "\\sqrt[6]{3}"}
+{"problem_id": "Homogeneous_Qwen36_35B__0071", "question_group_id": "omni_math:test:02634", "task_type": "math", "reference_answer": "1015080877"}
+{"problem_id": "Homogeneous_Qwen36_35B__0072", "question_group_id": "omni_math:test:02672", "task_type": "math", "reference_answer": "15"}
+{"problem_id": "Homogeneous_Qwen36_35B__0073", "question_group_id": "omni_math:test:00131", "task_type": "math", "reference_answer": "\\(\\boxed{337}\\)"}
+{"problem_id": "Homogeneous_Qwen36_35B__0074", "question_group_id": "omni_math:test:00443", "task_type": "math", "reference_answer": "1006"}
+{"problem_id": "Homogeneous_Qwen36_35B__0075", "question_group_id": "omni_math:test:03394", "task_type": "math", "reference_answer": "4"}
+{"problem_id": "Homogeneous_Qwen36_35B__0076", "question_group_id": "omni_math:test:02018", "task_type": "math", "reference_answer": "\\frac{17+7 \\sqrt{5}}{2}"}
+{"problem_id": "Homogeneous_Qwen36_35B__0077", "question_group_id": "omni_math:test:04088", "task_type": "math", "reference_answer": "\\frac{721480000}{27}"}
+{"problem_id": "Homogeneous_Qwen36_35B__0078", "question_group_id": "omni_math:test:02707", "task_type": "math", "reference_answer": "2"}
+{"problem_id": "Homogeneous_Qwen36_35B__0079", "question_group_id": "omni_math:test:00889", "task_type": "math", "reference_answer": "\\frac{2046 \\pi}{2047}"}
+{"problem_id": "Homogeneous_Qwen36_35B__0080", "question_group_id": "omni_math:test:04021", "task_type": "math", "reference_answer": "1"}
+{"problem_id": "Homogeneous_Qwen36_35B__0081", "question_group_id": "omni_math:test:03629", "task_type": "math", "reference_answer": "2025"}
+{"problem_id": "Homogeneous_Qwen36_35B__0082", "question_group_id": "omni_math:test:01204", "task_type": "math", "reference_answer": "116"}
+{"problem_id": "Homogeneous_Qwen36_35B__0083", "question_group_id": "omni_math:test:01071", "task_type": "math", "reference_answer": "116"}
+{"problem_id": "Homogeneous_Qwen36_35B__0084", "question_group_id": "omni_math:test:02710", "task_type": "math", "reference_answer": "-150"}
+{"problem_id": "Homogeneous_Qwen36_35B__0085", "question_group_id": "omni_math:test:00616", "task_type": "math", "reference_answer": "2007+\\frac{\\pi}{2}"}
+{"problem_id": "Homogeneous_Qwen36_35B__0086", "question_group_id": "omni_math:test:01657", "task_type": "math", "reference_answer": "\\frac{1}{2}"}
+{"problem_id": "Homogeneous_Qwen36_35B__0087", "question_group_id": "omni_math:test:04022", "task_type": "math", "reference_answer": "$n\\le6$"}
+{"problem_id": "Homogeneous_Qwen36_35B__0088", "question_group_id": "omni_math:test:02311", "task_type": "math", "reference_answer": "15"}
+{"problem_id": "Homogeneous_Qwen36_35B__0089", "question_group_id": "omni_math:test:00343", "task_type": "math", "reference_answer": "\\prod_{i=1}^n a_i"}
+{"problem_id": "Homogeneous_Qwen36_35B__0090", "question_group_id": "omni_math:test:02647", "task_type": "math", "reference_answer": "2539"}
+{"problem_id": "Homogeneous_Qwen36_35B__0091", "question_group_id": "omni_math:test:01704", "task_type": "math", "reference_answer": "1"}
+{"problem_id": "Homogeneous_Qwen36_35B__0092", "question_group_id": "omni_math:test:02956", "task_type": "math", "reference_answer": "2"}
+{"problem_id": "Homogeneous_Qwen36_35B__0093", "question_group_id": "omni_math:test:01899", "task_type": "math", "reference_answer": "\\frac{1}{4}"}
+{"problem_id": "Homogeneous_Qwen36_35B__0094", "question_group_id": "omni_math:test:01364", "task_type": "math", "reference_answer": "\\frac{7}{2}"}
+{"problem_id": "Homogeneous_Qwen36_35B__0095", "question_group_id": "omni_math:test:01438", "task_type": "math", "reference_answer": "22"}
+{"problem_id": "Homogeneous_Qwen36_35B__0096", "question_group_id": "omni_math:test:01040", "task_type": "math", "reference_answer": "28"}
+{"problem_id": "Homogeneous_Qwen36_35B__0097", "question_group_id": "omni_math:test:00127", "task_type": "math", "reference_answer": "3n"}
+{"problem_id": "Homogeneous_Qwen36_35B__0098", "question_group_id": "omni_math:test:02958", "task_type": "math", "reference_answer": "8"}
+{"problem_id": "Homogeneous_Qwen36_35B__0099", "question_group_id": "omni_math:test:00833", "task_type": "math", "reference_answer": "2021"}
+{"problem_id": "Homogeneous_Qwen36_35B__0100", "question_group_id": "omni_math:test:01980", "task_type": "math", "reference_answer": "7295"}
+{"problem_id": "Homogeneous_Qwen36_35B__0101", "question_group_id": "omni_math:test:03424", "task_type": "math", "reference_answer": "5"}
+{"problem_id": "Homogeneous_Qwen36_35B__0102", "question_group_id": "omni_math:test:03724", "task_type": "math", "reference_answer": "n \\geq 13"}
+{"problem_id": "Homogeneous_Qwen36_35B__0103", "question_group_id": "omni_math:test:02392", "task_type": "math", "reference_answer": "15612"}
+{"problem_id": "Homogeneous_Qwen36_35B__0104", "question_group_id": "omni_math:test:01216", "task_type": "math", "reference_answer": "43"}
+{"problem_id": "Homogeneous_Qwen36_35B__0105", "question_group_id": "omni_math:test:01506", "task_type": "math", "reference_answer": "14034"}
+{"problem_id": "Homogeneous_Qwen36_35B__0106", "question_group_id": "omni_math:test:02264", "task_type": "math", "reference_answer": "42648"}
+{"problem_id": "Homogeneous_Qwen36_35B__0107", "question_group_id": "omni_math:test:03443", "task_type": "math", "reference_answer": "16"}
+{"problem_id": "Homogeneous_Qwen36_35B__0108", "question_group_id": "omni_math:test:00744", "task_type": "math", "reference_answer": "18 \\pi"}
+{"problem_id": "Homogeneous_Qwen36_35B__0109", "question_group_id": "omni_math:test:03056", "task_type": "math", "reference_answer": "\\frac{7}{12}"}
+{"problem_id": "Homogeneous_Qwen36_35B__0110", "question_group_id": "omni_math:test:03170", "task_type": "math", "reference_answer": "\\frac{n+1}{3}"}
+{"problem_id": "Homogeneous_Qwen36_35B__0111", "question_group_id": "omni_math:test:01647", "task_type": "math", "reference_answer": "6"}
+{"problem_id": "Homogeneous_Qwen36_35B__0112", "question_group_id": "omni_math:test:03698", "task_type": "math", "reference_answer": "(0,1,1)"}
+{"problem_id": "Homogeneous_Qwen36_35B__0113", "question_group_id": "omni_math:test:01248", "task_type": "math", "reference_answer": "\\frac{1}{2062300}"}
+{"problem_id": "Homogeneous_Qwen36_35B__0114", "question_group_id": "omni_math:test:00666", "task_type": "math", "reference_answer": "\\pi / 2"}
+{"problem_id": "Homogeneous_Qwen36_35B__0115", "question_group_id": "omni_math:test:02749", "task_type": "math", "reference_answer": "20"}
+{"problem_id": "Homogeneous_Qwen36_35B__0116", "question_group_id": "omni_math:test:02530", "task_type": "math", "reference_answer": "\\frac{27}{35}"}
+{"problem_id": "Homogeneous_Qwen36_35B__0117", "question_group_id": "omni_math:test:03257", "task_type": "math", "reference_answer": "2^k"}
+{"problem_id": "Homogeneous_Qwen36_35B__0118", "question_group_id": "omni_math:test:00957", "task_type": "math", "reference_answer": "4"}
+{"problem_id": "Homogeneous_Qwen36_35B__0119", "question_group_id": "omni_math:test:01370", "task_type": "math", "reference_answer": "\\frac{5151}{50}"}
+{"problem_id": "Homogeneous_Qwen36_35B__0120", "question_group_id": "omni_math:test:00536", "task_type": "math", "reference_answer": "\\frac{3-\\sqrt{3}}{3}"}
+{"problem_id": "Homogeneous_Qwen36_35B__0121", "question_group_id": "omni_math:test:02554", "task_type": "math", "reference_answer": "360864"}
+{"problem_id": "Homogeneous_Qwen36_35B__0122", "question_group_id": "omni_math:test:01523", "task_type": "math", "reference_answer": "\\sqrt{10}"}
+{"problem_id": "Homogeneous_Qwen36_35B__0123", "question_group_id": "omni_math:test:01674", "task_type": "math", "reference_answer": "2014"}
+{"problem_id": "Homogeneous_Qwen36_35B__0124", "question_group_id": "omni_math:test:03330", "task_type": "math", "reference_answer": "0.2937156494680644"}
+{"problem_id": "Homogeneous_Qwen36_35B__0125", "question_group_id": "omni_math:test:00661", "task_type": "math", "reference_answer": "3 \\sqrt{3} / 2"}
+{"problem_id": "Homogeneous_Qwen36_35B__0126", "question_group_id": "omni_math:test:04082", "task_type": "math", "reference_answer": "f(x) = 2x"}
+{"problem_id": "Homogeneous_Qwen36_35B__0127", "question_group_id": "omni_math:test:03013", "task_type": "math", "reference_answer": "144"}
+{"problem_id": "Homogeneous_Qwen36_35B__0128", "question_group_id": "omni_math:test:03944", "task_type": "math", "reference_answer": "$f(x)=0$"}
+{"problem_id": "Homogeneous_Qwen36_35B__0129", "question_group_id": "omni_math:test:03658", "task_type": "math", "reference_answer": "(0, 0, 0)"}
+{"problem_id": "Homogeneous_Qwen36_35B__0130", "question_group_id": "omni_math:test:02374", "task_type": "math", "reference_answer": "2^{2013}-6036"}
+{"problem_id": "Homogeneous_Qwen36_35B__0131", "question_group_id": "omni_math:test:01412", "task_type": "math", "reference_answer": "31480"}
+{"problem_id": "Homogeneous_Qwen36_35B__0132", "question_group_id": "omni_math:test:03200", "task_type": "math", "reference_answer": "19"}
+{"problem_id": "Homogeneous_Qwen36_35B__0133", "question_group_id": "omni_math:test:02225", "task_type": "math", "reference_answer": "16 \\sqrt[4]{3}"}
+{"problem_id": "Homogeneous_Qwen36_35B__0134", "question_group_id": "omni_math:test:00069", "task_type": "math", "reference_answer": "1, 3, 5"}
+{"problem_id": "Homogeneous_Qwen36_35B__0135", "question_group_id": "omni_math:test:03004", "task_type": "math", "reference_answer": "10^{2}"}
+{"problem_id": "Homogeneous_Qwen36_35B__0136", "question_group_id": "omni_math:test:01837", "task_type": "math", "reference_answer": "144"}
+{"problem_id": "Homogeneous_Qwen36_35B__0137", "question_group_id": "omni_math:test:01381", "task_type": "math", "reference_answer": "126"}
+{"problem_id": "Homogeneous_Qwen36_35B__0138", "question_group_id": "omni_math:test:01280", "task_type": "math", "reference_answer": "1232"}
+{"problem_id": "Homogeneous_Qwen36_35B__0139", "question_group_id": "omni_math:test:02304", "task_type": "math", "reference_answer": "2486"}
+{"problem_id": "Homogeneous_Qwen36_35B__0140", "question_group_id": "omni_math:test:01577", "task_type": "math", "reference_answer": "682"}
+{"problem_id": "Homogeneous_Qwen36_35B__0141", "question_group_id": "omni_math:test:02156", "task_type": "math", "reference_answer": "148"}
+{"problem_id": "Homogeneous_Qwen36_35B__0142", "question_group_id": "omni_math:test:00438", "task_type": "math", "reference_answer": "\\[ 128 \\]"}
+{"problem_id": "Homogeneous_Qwen36_35B__0143", "question_group_id": "omni_math:test:02205", "task_type": "math", "reference_answer": "-4"}
+{"problem_id": "Homogeneous_Qwen36_35B__0144", "question_group_id": "omni_math:test:02040", "task_type": "math", "reference_answer": "78"}
+{"problem_id": "Homogeneous_Qwen36_35B__0145", "question_group_id": "omni_math:test:01154", "task_type": "math", "reference_answer": "\\frac{4}{9}"}
+{"problem_id": "Homogeneous_Qwen36_35B__0146", "question_group_id": "omni_math:test:03774", "task_type": "math", "reference_answer": "75^\\circ"}
+{"problem_id": "Homogeneous_Qwen36_35B__0147", "question_group_id": "omni_math:test:02641", "task_type": "math", "reference_answer": "7"}
+{"problem_id": "Homogeneous_Qwen36_35B__0148", "question_group_id": "omni_math:test:01987", "task_type": "math", "reference_answer": "2731"}
+{"problem_id": "Homogeneous_Qwen36_35B__0149", "question_group_id": "omni_math:test:02914", "task_type": "math", "reference_answer": "17"}
+{"problem_id": "Homogeneous_Qwen36_35B__0150", "question_group_id": "omni_math:test:00179", "task_type": "math", "reference_answer": "\\boxed{1700}"}
+{"problem_id": "Homogeneous_Qwen36_35B__0151", "question_group_id": "omni_math:test:00529", "task_type": "math", "reference_answer": "264"}
+{"problem_id": "Homogeneous_Qwen36_35B__0152", "question_group_id": "omni_math:test:03023", "task_type": "math", "reference_answer": "9"}
+{"problem_id": "Homogeneous_Qwen36_35B__0153", "question_group_id": "omni_math:test:01192", "task_type": "math", "reference_answer": "3384"}
+{"problem_id": "Homogeneous_Qwen36_35B__0154", "question_group_id": "omni_math:test:01460", "task_type": "math", "reference_answer": "\\frac{25}{49}"}
+{"problem_id": "Homogeneous_Qwen36_35B__0155", "question_group_id": "omni_math:test:03139", "task_type": "math", "reference_answer": "9"}
+{"problem_id": "Homogeneous_Qwen36_35B__0156", "question_group_id": "omni_math:test:01010", "task_type": "math", "reference_answer": "3"}
+{"problem_id": "Homogeneous_Qwen36_35B__0157", "question_group_id": "omni_math:test:00022", "task_type": "math", "reference_answer": "\\sqrt{3}"}
+{"problem_id": "Homogeneous_Qwen36_35B__0158", "question_group_id": "omni_math:test:00385", "task_type": "math", "reference_answer": "1"}
+{"problem_id": "Homogeneous_Qwen36_35B__0159", "question_group_id": "omni_math:test:01608", "task_type": "math", "reference_answer": "3\\sqrt{2}"}
+{"problem_id": "Homogeneous_Qwen36_35B__0160", "question_group_id": "omni_math:test:02002", "task_type": "math", "reference_answer": "8117"}
+{"problem_id": "Homogeneous_Qwen36_35B__0161", "question_group_id": "omni_math:test:00427", "task_type": "math", "reference_answer": "100"}
+{"problem_id": "Homogeneous_Qwen36_35B__0162", "question_group_id": "omni_math:test:03940", "task_type": "math", "reference_answer": "$(7, 1), (1, 7), (22,22)$"}
+{"problem_id": "Homogeneous_Qwen36_35B__0163", "question_group_id": "omni_math:test:02062", "task_type": "math", "reference_answer": "\\frac{54+9 \\sqrt{3}}{8}"}
+{"problem_id": "Homogeneous_Qwen36_35B__0164", "question_group_id": "omni_math:test:03106", "task_type": "math", "reference_answer": "199776"}
+{"problem_id": "Homogeneous_Qwen36_35B__0165", "question_group_id": "omni_math:test:03188", "task_type": "math", "reference_answer": "61917364224"}
+{"problem_id": "Homogeneous_Qwen36_35B__0166", "question_group_id": "omni_math:test:01130", "task_type": "math", "reference_answer": "1953"}
+{"problem_id": "Homogeneous_Qwen36_35B__0167", "question_group_id": "omni_math:test:02929", "task_type": "math", "reference_answer": "10"}
+{"problem_id": "Homogeneous_Qwen36_35B__0168", "question_group_id": "omni_math:test:01619", "task_type": "math", "reference_answer": "\\frac{131}{10}"}
+{"problem_id": "Homogeneous_Qwen36_35B__0169", "question_group_id": "omni_math:test:03422", "task_type": "math", "reference_answer": "4^{7}"}
+{"problem_id": "Homogeneous_Qwen36_35B__0170", "question_group_id": "omni_math:test:03850", "task_type": "math", "reference_answer": "2^{n-1}(2^{n-1} + 1)"}
+{"problem_id": "Homogeneous_Qwen36_35B__0171", "question_group_id": "omni_math:test:00668", "task_type": "math", "reference_answer": "41"}
+{"problem_id": "Homogeneous_Qwen36_35B__0172", "question_group_id": "omni_math:test:01940", "task_type": "math", "reference_answer": "\\frac{3 \\pi}{4}"}
+{"problem_id": "Homogeneous_Qwen36_35B__0173", "question_group_id": "omni_math:test:04071", "task_type": "math", "reference_answer": "P(x,y)=(x-2y)(x+y)^{n-1}"}
+{"problem_id": "Homogeneous_Qwen36_35B__0174", "question_group_id": "omni_math:test:00859", "task_type": "math", "reference_answer": "11"}
+{"problem_id": "Homogeneous_Qwen36_35B__0175", "question_group_id": "omni_math:test:02664", "task_type": "math", "reference_answer": "4180"}
+{"problem_id": "Homogeneous_Qwen36_35B__0176", "question_group_id": "omni_math:test:01187", "task_type": "math", "reference_answer": "\\frac{8825}{201}"}
+{"problem_id": "Homogeneous_Qwen36_35B__0177", "question_group_id": "omni_math:test:01247", "task_type": "math", "reference_answer": "250"}
+{"problem_id": "Homogeneous_Qwen36_35B__0178", "question_group_id": "omni_math:test:02104", "task_type": "math", "reference_answer": "974"}
+{"problem_id": "Homogeneous_Qwen36_35B__0179", "question_group_id": "omni_math:test:02518", "task_type": "math", "reference_answer": "15"}
+{"problem_id": "Homogeneous_Qwen36_35B__0180", "question_group_id": "omni_math:test:00181", "task_type": "math", "reference_answer": "2"}
+{"problem_id": "Homogeneous_Qwen36_35B__0181", "question_group_id": "omni_math:test:01011", "task_type": "math", "reference_answer": "10"}
+{"problem_id": "Homogeneous_Qwen36_35B__0182", "question_group_id": "omni_math:test:02301", "task_type": "math", "reference_answer": "408"}
+{"problem_id": "Homogeneous_Qwen36_35B__0183", "question_group_id": "omni_math:test:03360", "task_type": "math", "reference_answer": "\\frac{122}{41}"}
+{"problem_id": "Homogeneous_Qwen36_35B__0184", "question_group_id": "omni_math:test:03280", "task_type": "math", "reference_answer": "8"}
+{"problem_id": "Homogeneous_Qwen36_35B__0185", "question_group_id": "omni_math:test:00770", "task_type": "math", "reference_answer": "\\sqrt{59}-3"}
+{"problem_id": "Homogeneous_Qwen36_35B__0186", "question_group_id": "omni_math:test:03337", "task_type": "math", "reference_answer": "1"}
+{"problem_id": "Homogeneous_Qwen36_35B__0187", "question_group_id": "omni_math:test:03876", "task_type": "math", "reference_answer": "1988"}
+{"problem_id": "Homogeneous_Qwen36_35B__0188", "question_group_id": "omni_math:test:04216", "task_type": "math", "reference_answer": "n \\in \\{1, 3\\}"}
+{"problem_id": "Homogeneous_Qwen36_35B__0189", "question_group_id": "omni_math:test:00119", "task_type": "math", "reference_answer": "1"}
+{"problem_id": "Homogeneous_Qwen36_35B__0190", "question_group_id": "omni_math:test:03157", "task_type": "math", "reference_answer": "20"}
+{"problem_id": "Homogeneous_Qwen36_35B__0191", "question_group_id": "omni_math:test:01653", "task_type": "math", "reference_answer": "40"}
+{"problem_id": "Homogeneous_Qwen36_35B__0192", "question_group_id": "omni_math:test:02969", "task_type": "math", "reference_answer": "1010"}
+{"problem_id": "Homogeneous_Qwen36_35B__0193", "question_group_id": "omni_math:test:00898", "task_type": "math", "reference_answer": "7303"}
+{"problem_id": "Homogeneous_Qwen36_35B__0194", "question_group_id": "omni_math:test:00694", "task_type": "math", "reference_answer": "\\frac{\\sqrt{6}}{7}"}
+{"problem_id": "Homogeneous_Qwen36_35B__0195", "question_group_id": "omni_math:test:02769", "task_type": "math", "reference_answer": "82"}
+{"problem_id": "Homogeneous_Qwen36_35B__0196", "question_group_id": "omni_math:test:00475", "task_type": "math", "reference_answer": "144"}
+{"problem_id": "Homogeneous_Qwen36_35B__0197", "question_group_id": "omni_math:test:01617", "task_type": "math", "reference_answer": "n=6"}
+{"problem_id": "Homogeneous_Qwen36_35B__0198", "question_group_id": "omni_math:test:02735", "task_type": "math", "reference_answer": "9"}
+{"problem_id": "Homogeneous_Qwen36_35B__0199", "question_group_id": "omni_math:test:01016", "task_type": "math", "reference_answer": "240"}

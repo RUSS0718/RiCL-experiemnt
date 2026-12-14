@@ -1,0 +1,605 @@
+{
+  "utc": "2026-12-14T07:53:04.896931+00:00",
+  "predictions": [
+    {
+      "cohort": "Hard-201",
+      "tau": 0.35,
+      "term_cov": 0.7811,
+      "true_net_diff_pp": 1.7,
+      "pred_Cov_Only": 3.7,
+      "pred_Cov_Agree_Len": -2.05,
+      "pred_Prefix_Decomp_K4": -0.3,
+      "pred_Combined_Decomp_Cov": 0.8
+    },
+    {
+      "cohort": "Hard-201",
+      "tau": 0.45,
+      "term_cov": 0.7164,
+      "true_net_diff_pp": 3.22,
+      "pred_Cov_Only": 6.45,
+      "pred_Cov_Agree_Len": 2.61,
+      "pred_Prefix_Decomp_K4": 4.45,
+      "pred_Combined_Decomp_Cov": 4.91
+    },
+    {
+      "cohort": "Hard-201",
+      "tau": 0.55,
+      "term_cov": 0.6517,
+      "true_net_diff_pp": 7.1,
+      "pred_Cov_Only": 9.26,
+      "pred_Cov_Agree_Len": 7.27,
+      "pred_Prefix_Decomp_K4": 8.39,
+      "pred_Combined_Decomp_Cov": 8.56
+    },
+    {
+      "cohort": "Hard-201",
+      "tau": 0.6368,
+      "term_cov": 0.5771,
+      "true_net_diff_pp": 9.69,
+      "pred_Cov_Only": 12.56,
+      "pred_Cov_Agree_Len": 12.0,
+      "pred_Prefix_Decomp_K4": 10.92,
+      "pred_Combined_Decomp_Cov": 11.21
+    },
+    {
+      "cohort": "Hard-201",
+      "tau": 0.72,
+      "term_cov": 0.4527,
+      "true_net_diff_pp": 16.81,
+      "pred_Cov_Only": 18.23,
+      "pred_Cov_Agree_Len": 18.46,
+      "pred_Prefix_Decomp_K4": 20.5,
+      "pred_Combined_Decomp_Cov": 21.05
+    },
+    {
+      "cohort": "Hard-201",
+      "tau": 0.8,
+      "term_cov": 0.3582,
+      "true_net_diff_pp": 31.12,
+      "pred_Cov_Only": 22.68,
+      "pred_Cov_Agree_Len": 23.76,
+      "pred_Prefix_Decomp_K4": 34.91,
+      "pred_Combined_Decomp_Cov": 35.36
+    },
+    {
+      "cohort": "frozen200",
+      "tau": 0.35,
+      "term_cov": 0.94,
+      "true_net_diff_pp": -0.82,
+      "pred_Cov_Only": -6.82,
+      "pred_Cov_Agree_Len": -11.52,
+      "pred_Prefix_Decomp_K4": 0.59,
+      "pred_Combined_Decomp_Cov": -1.24
+    },
+    {
+      "cohort": "frozen200",
+      "tau": 0.45,
+      "term_cov": 0.915,
+      "true_net_diff_pp": 1.48,
+      "pred_Cov_Only": -5.71,
+      "pred_Cov_Agree_Len": -8.66,
+      "pred_Prefix_Decomp_K4": 1.27,
+      "pred_Combined_Decomp_Cov": -0.52
+    },
+    {
+      "cohort": "frozen200",
+      "tau": 0.55,
+      "term_cov": 0.89,
+      "true_net_diff_pp": 6.56,
+      "pred_Cov_Only": -4.6,
+      "pred_Cov_Agree_Len": -5.81,
+      "pred_Prefix_Decomp_K4": 0.67,
+      "pred_Combined_Decomp_Cov": -1.23
+    },
+    {
+      "cohort": "frozen200",
+      "tau": 0.6368,
+      "term_cov": 0.875,
+      "true_net_diff_pp": 4.65,
+      "pred_Cov_Only": -3.92,
+      "pred_Cov_Agree_Len": -3.62,
+      "pred_Prefix_Decomp_K4": -2.57,
+      "pred_Combined_Decomp_Cov": -4.3
+    },
+    {
+      "cohort": "frozen200",
+      "tau": 0.72,
+      "term_cov": 0.835,
+      "true_net_diff_pp": 4.7,
+      "pred_Cov_Only": -2.11,
+      "pred_Cov_Agree_Len": -0.41,
+      "pred_Prefix_Decomp_K4": -2.54,
+      "pred_Combined_Decomp_Cov": -4.1
+    },
+    {
+      "cohort": "frozen200",
+      "tau": 0.8,
+      "term_cov": 0.705,
+      "true_net_diff_pp": 14.81,
+      "pred_Cov_Only": 3.92,
+      "pred_Cov_Agree_Len": 6.6,
+      "pred_Prefix_Decomp_K4": 5.62,
+      "pred_Combined_Decomp_Cov": 4.56
+    },
+    {
+      "cohort": "GPQA-Diamond",
+      "tau": 0.35,
+      "term_cov": 0.5707,
+      "true_net_diff_pp": -0.94,
+      "pred_Cov_Only": 13.65,
+      "pred_Cov_Agree_Len": 6.28,
+      "pred_Prefix_Decomp_K4": -4.98,
+      "pred_Combined_Decomp_Cov": -4.7
+    },
+    {
+      "cohort": "GPQA-Diamond",
+      "tau": 0.45,
+      "term_cov": 0.399,
+      "true_net_diff_pp": 3.53,
+      "pred_Cov_Only": 21.33,
+      "pred_Cov_Agree_Len": 13.82,
+      "pred_Prefix_Decomp_K4": 5.26,
+      "pred_Combined_Decomp_Cov": 3.03
+    },
+    {
+      "cohort": "GPQA-Diamond",
+      "tau": 0.55,
+      "term_cov": 0.2374,
+      "true_net_diff_pp": 19.2,
+      "pred_Cov_Only": 28.48,
+      "pred_Cov_Agree_Len": 21.03,
+      "pred_Prefix_Decomp_K4": 17.03,
+      "pred_Combined_Decomp_Cov": 14.33
+    },
+    {
+      "cohort": "GPQA-Diamond",
+      "tau": 0.6368,
+      "term_cov": 0.1111,
+      "true_net_diff_pp": 32.6,
+      "pred_Cov_Only": 34.0,
+      "pred_Cov_Agree_Len": 26.84,
+      "pred_Prefix_Decomp_K4": 29.49,
+      "pred_Combined_Decomp_Cov": 26.66
+    },
+    {
+      "cohort": "GPQA-Diamond",
+      "tau": 0.72,
+      "term_cov": 0.0354,
+      "true_net_diff_pp": 43.0,
+      "pred_Cov_Only": 37.29,
+      "pred_Cov_Agree_Len": 30.94,
+      "pred_Prefix_Decomp_K4": 40.4,
+      "pred_Combined_Decomp_Cov": 37.41
+    },
+    {
+      "cohort": "GPQA-Diamond",
+      "tau": 0.8,
+      "term_cov": 0.0,
+      "true_net_diff_pp": 61.85,
+      "pred_Cov_Only": 38.82,
+      "pred_Cov_Agree_Len": 33.67,
+      "pred_Prefix_Decomp_K4": 64.88,
+      "pred_Combined_Decomp_Cov": 60.95
+    },
+    {
+      "cohort": "fresh2025",
+      "tau": 0.35,
+      "term_cov": 0.9833,
+      "true_net_diff_pp": -0.77,
+      "pred_Cov_Only": -3.02,
+      "pred_Cov_Agree_Len": -10.43,
+      "pred_Prefix_Decomp_K4": 1.3,
+      "pred_Combined_Decomp_Cov": 0.64
+    },
+    {
+      "cohort": "fresh2025",
+      "tau": 0.45,
+      "term_cov": 0.9833,
+      "true_net_diff_pp": -4.87,
+      "pred_Cov_Only": -3.02,
+      "pred_Cov_Agree_Len": -7.09,
+      "pred_Prefix_Decomp_K4": 3.44,
+      "pred_Combined_Decomp_Cov": 2.76
+    },
+    {
+      "cohort": "fresh2025",
+      "tau": 0.55,
+      "term_cov": 0.9333,
+      "true_net_diff_pp": -7.16,
+      "pred_Cov_Only": -1.21,
+      "pred_Cov_Agree_Len": -2.13,
+      "pred_Prefix_Decomp_K4": 2.27,
+      "pred_Combined_Decomp_Cov": 1.78
+    },
+    {
+      "cohort": "fresh2025",
+      "tau": 0.6368,
+      "term_cov": 0.8667,
+      "true_net_diff_pp": -13.57,
+      "pred_Cov_Only": 1.27,
+      "pred_Cov_Agree_Len": 2.94,
+      "pred_Prefix_Decomp_K4": -0.53,
+      "pred_Combined_Decomp_Cov": -0.72
+    },
+    {
+      "cohort": "fresh2025",
+      "tau": 0.72,
+      "term_cov": 0.8,
+      "true_net_diff_pp": -15.29,
+      "pred_Cov_Only": 3.84,
+      "pred_Cov_Agree_Len": 7.89,
+      "pred_Prefix_Decomp_K4": 2.4,
+      "pred_Combined_Decomp_Cov": 2.36
+    },
+    {
+      "cohort": "fresh2025",
+      "tau": 0.8,
+      "term_cov": 0.6167,
+      "true_net_diff_pp": 4.06,
+      "pred_Cov_Only": 11.32,
+      "pred_Cov_Agree_Len": 16.55,
+      "pred_Prefix_Decomp_K4": 14.83,
+      "pred_Combined_Decomp_Cov": 14.89
+    },
+    {
+      "cohort": "BlindDeepMath-100",
+      "tau": 0.35,
+      "term_cov": 0.67,
+      "true_net_diff_pp": 2.65,
+      "pred_Cov_Only": 8.69,
+      "pred_Cov_Agree_Len": 16.8,
+      "pred_Prefix_Decomp_K4": -0.48,
+      "pred_Combined_Decomp_Cov": 2.38
+    },
+    {
+      "cohort": "BlindDeepMath-100",
+      "tau": 0.45,
+      "term_cov": 0.6,
+      "true_net_diff_pp": 3.05,
+      "pred_Cov_Only": 11.76,
+      "pred_Cov_Agree_Len": 21.27,
+      "pred_Prefix_Decomp_K4": 7.09,
+      "pred_Combined_Decomp_Cov": 8.75
+    },
+    {
+      "cohort": "BlindDeepMath-100",
+      "tau": 0.55,
+      "term_cov": 0.49,
+      "true_net_diff_pp": 13.11,
+      "pred_Cov_Only": 16.65,
+      "pred_Cov_Agree_Len": 27.34,
+      "pred_Prefix_Decomp_K4": 16.89,
+      "pred_Combined_Decomp_Cov": 17.45
+    },
+    {
+      "cohort": "BlindDeepMath-100",
+      "tau": 0.6368,
+      "term_cov": 0.4,
+      "true_net_diff_pp": 20.88,
+      "pred_Cov_Only": 20.7,
+      "pred_Cov_Agree_Len": 32.39,
+      "pred_Prefix_Decomp_K4": 25.49,
+      "pred_Combined_Decomp_Cov": 25.86
+    },
+    {
+      "cohort": "BlindDeepMath-100",
+      "tau": 0.72,
+      "term_cov": 0.22,
+      "true_net_diff_pp": 30.49,
+      "pred_Cov_Only": 28.97,
+      "pred_Cov_Agree_Len": 40.96,
+      "pred_Prefix_Decomp_K4": 36.44,
+      "pred_Combined_Decomp_Cov": 37.1
+    },
+    {
+      "cohort": "BlindDeepMath-100",
+      "tau": 0.8,
+      "term_cov": 0.03,
+      "true_net_diff_pp": 51.08,
+      "pred_Cov_Only": 37.93,
+      "pred_Cov_Agree_Len": 49.88,
+      "pred_Prefix_Decomp_K4": 55.14,
+      "pred_Combined_Decomp_Cov": 56.16
+    },
+    {
+      "cohort": "Blind2026-90",
+      "tau": 0.35,
+      "term_cov": 0.9,
+      "true_net_diff_pp": -3.26,
+      "pred_Cov_Only": -1.13,
+      "pred_Cov_Agree_Len": -7.1,
+      "pred_Prefix_Decomp_K4": -0.14,
+      "pred_Combined_Decomp_Cov": -1.0
+    },
+    {
+      "cohort": "Blind2026-90",
+      "tau": 0.45,
+      "term_cov": 0.8111,
+      "true_net_diff_pp": -5.0,
+      "pred_Cov_Only": 2.93,
+      "pred_Cov_Agree_Len": -1.33,
+      "pred_Prefix_Decomp_K4": -1.59,
+      "pred_Combined_Decomp_Cov": -1.74
+    },
+    {
+      "cohort": "Blind2026-90",
+      "tau": 0.55,
+      "term_cov": 0.6667,
+      "true_net_diff_pp": -7.63,
+      "pred_Cov_Only": 9.7,
+      "pred_Cov_Agree_Len": 6.7,
+      "pred_Prefix_Decomp_K4": -2.26,
+      "pred_Combined_Decomp_Cov": -1.1
+    },
+    {
+      "cohort": "Blind2026-90",
+      "tau": 0.6368,
+      "term_cov": 0.4667,
+      "true_net_diff_pp": 0.76,
+      "pred_Cov_Only": 19.44,
+      "pred_Cov_Agree_Len": 16.7,
+      "pred_Prefix_Decomp_K4": 5.45,
+      "pred_Combined_Decomp_Cov": 8.07
+    },
+    {
+      "cohort": "Blind2026-90",
+      "tau": 0.72,
+      "term_cov": 0.2333,
+      "true_net_diff_pp": 12.14,
+      "pred_Cov_Only": 31.34,
+      "pred_Cov_Agree_Len": 27.98,
+      "pred_Prefix_Decomp_K4": 17.73,
+      "pred_Combined_Decomp_Cov": 21.7
+    },
+    {
+      "cohort": "Blind2026-90",
+      "tau": 0.8,
+      "term_cov": 0.0556,
+      "true_net_diff_pp": 33.54,
+      "pred_Cov_Only": 40.81,
+      "pred_Cov_Agree_Len": 36.93,
+      "pred_Prefix_Decomp_K4": 37.88,
+      "pred_Combined_Decomp_Cov": 41.38
+    },
+    {
+      "cohort": "P1_Blind120",
+      "tau": 0.35,
+      "term_cov": 0.825,
+      "true_net_diff_pp": -1.88,
+      "pred_Cov_Only": 1.68,
+      "pred_Cov_Agree_Len": -8.65,
+      "pred_Prefix_Decomp_K4": 0.94,
+      "pred_Combined_Decomp_Cov": 3.96
+    },
+    {
+      "cohort": "P1_Blind120",
+      "tau": 0.45,
+      "term_cov": 0.7333,
+      "true_net_diff_pp": 1.59,
+      "pred_Cov_Only": 5.4,
+      "pred_Cov_Agree_Len": -3.13,
+      "pred_Prefix_Decomp_K4": 2.71,
+      "pred_Combined_Decomp_Cov": 5.81
+    },
+    {
+      "cohort": "P1_Blind120",
+      "tau": 0.55,
+      "term_cov": 0.6833,
+      "true_net_diff_pp": 10.19,
+      "pred_Cov_Only": 7.49,
+      "pred_Cov_Agree_Len": 0.81,
+      "pred_Prefix_Decomp_K4": 7.37,
+      "pred_Combined_Decomp_Cov": 9.24
+    },
+    {
+      "cohort": "P1_Blind120",
+      "tau": 0.6368,
+      "term_cov": 0.6167,
+      "true_net_diff_pp": 14.83,
+      "pred_Cov_Only": 10.35,
+      "pred_Cov_Agree_Len": 5.11,
+      "pred_Prefix_Decomp_K4": 11.16,
+      "pred_Combined_Decomp_Cov": 12.8
+    },
+    {
+      "cohort": "P1_Blind120",
+      "tau": 0.72,
+      "term_cov": 0.5333,
+      "true_net_diff_pp": 14.82,
+      "pred_Cov_Only": 14.04,
+      "pred_Cov_Agree_Len": 9.97,
+      "pred_Prefix_Decomp_K4": 17.01,
+      "pred_Combined_Decomp_Cov": 18.62
+    },
+    {
+      "cohort": "P1_Blind120",
+      "tau": 0.8,
+      "term_cov": 0.4417,
+      "true_net_diff_pp": 30.86,
+      "pred_Cov_Only": 18.23,
+      "pred_Cov_Agree_Len": 15.09,
+      "pred_Prefix_Decomp_K4": 32.51,
+      "pred_Combined_Decomp_Cov": 34.1
+    },
+    {
+      "cohort": "B1_New140",
+      "tau": 0.35,
+      "term_cov": 0.9143,
+      "true_net_diff_pp": -0.43,
+      "pred_Cov_Only": -2.35,
+      "pred_Cov_Agree_Len": -6.82,
+      "pred_Prefix_Decomp_K4": 0.8,
+      "pred_Combined_Decomp_Cov": 0.37
+    },
+    {
+      "cohort": "B1_New140",
+      "tau": 0.45,
+      "term_cov": 0.8643,
+      "true_net_diff_pp": 3.28,
+      "pred_Cov_Only": -0.27,
+      "pred_Cov_Agree_Len": -2.47,
+      "pred_Prefix_Decomp_K4": 2.44,
+      "pred_Combined_Decomp_Cov": 2.19
+    },
+    {
+      "cohort": "B1_New140",
+      "tau": 0.55,
+      "term_cov": 0.8429,
+      "true_net_diff_pp": 4.1,
+      "pred_Cov_Only": 0.64,
+      "pred_Cov_Agree_Len": 0.82,
+      "pred_Prefix_Decomp_K4": 2.75,
+      "pred_Combined_Decomp_Cov": 2.3
+    },
+    {
+      "cohort": "B1_New140",
+      "tau": 0.6368,
+      "term_cov": 0.7929,
+      "true_net_diff_pp": 4.03,
+      "pred_Cov_Only": 2.77,
+      "pred_Cov_Agree_Len": 4.83,
+      "pred_Prefix_Decomp_K4": 3.25,
+      "pred_Combined_Decomp_Cov": 2.85
+    },
+    {
+      "cohort": "B1_New140",
+      "tau": 0.72,
+      "term_cov": 0.7143,
+      "true_net_diff_pp": 0.64,
+      "pred_Cov_Only": 6.19,
+      "pred_Cov_Agree_Len": 9.81,
+      "pred_Prefix_Decomp_K4": 3.8,
+      "pred_Combined_Decomp_Cov": 3.81
+    },
+    {
+      "cohort": "B1_New140",
+      "tau": 0.8,
+      "term_cov": 0.65,
+      "true_net_diff_pp": 16.69,
+      "pred_Cov_Only": 9.04,
+      "pred_Cov_Agree_Len": 14.18,
+      "pred_Prefix_Decomp_K4": 16.84,
+      "pred_Combined_Decomp_Cov": 16.51
+    },
+    {
+      "cohort": "DS_GLM_frozen200",
+      "tau": 0.35,
+      "term_cov": 0.89,
+      "true_net_diff_pp": 4.92,
+      "pred_Cov_Only": -4.6,
+      "pred_Cov_Agree_Len": -4.97,
+      "pred_Prefix_Decomp_K4": 1.82,
+      "pred_Combined_Decomp_Cov": 1.64
+    },
+    {
+      "cohort": "DS_GLM_frozen200",
+      "tau": 0.45,
+      "term_cov": 0.845,
+      "true_net_diff_pp": 8.61,
+      "pred_Cov_Only": -2.56,
+      "pred_Cov_Agree_Len": -1.25,
+      "pred_Prefix_Decomp_K4": 2.43,
+      "pred_Combined_Decomp_Cov": 2.31
+    },
+    {
+      "cohort": "DS_GLM_frozen200",
+      "tau": 0.55,
+      "term_cov": 0.81,
+      "true_net_diff_pp": 10.18,
+      "pred_Cov_Only": -0.97,
+      "pred_Cov_Agree_Len": 2.04,
+      "pred_Prefix_Decomp_K4": 2.0,
+      "pred_Combined_Decomp_Cov": 1.7
+    },
+    {
+      "cohort": "DS_GLM_frozen200",
+      "tau": 0.6368,
+      "term_cov": 0.77,
+      "true_net_diff_pp": 10.21,
+      "pred_Cov_Only": 0.88,
+      "pred_Cov_Agree_Len": 5.3,
+      "pred_Prefix_Decomp_K4": 0.16,
+      "pred_Combined_Decomp_Cov": 0.04
+    },
+    {
+      "cohort": "DS_GLM_frozen200",
+      "tau": 0.72,
+      "term_cov": 0.595,
+      "true_net_diff_pp": 20.08,
+      "pred_Cov_Only": 9.17,
+      "pred_Cov_Agree_Len": 14.3,
+      "pred_Prefix_Decomp_K4": 6.47,
+      "pred_Combined_Decomp_Cov": 7.16
+    },
+    {
+      "cohort": "DS_GLM_frozen200",
+      "tau": 0.8,
+      "term_cov": 0.385,
+      "true_net_diff_pp": 37.37,
+      "pred_Cov_Only": 19.62,
+      "pred_Cov_Agree_Len": 24.75,
+      "pred_Prefix_Decomp_K4": 20.1,
+      "pred_Combined_Decomp_Cov": 21.5
+    },
+    {
+      "cohort": "Llama_frozen200",
+      "tau": 0.35,
+      "term_cov": 0.9,
+      "true_net_diff_pp": 0.83,
+      "pred_Cov_Only": -5.04,
+      "pred_Cov_Agree_Len": -9.8,
+      "pred_Prefix_Decomp_K4": 0.12,
+      "pred_Combined_Decomp_Cov": -1.38
+    },
+    {
+      "cohort": "Llama_frozen200",
+      "tau": 0.45,
+      "term_cov": 0.85,
+      "true_net_diff_pp": 2.38,
+      "pred_Cov_Only": -2.79,
+      "pred_Cov_Agree_Len": -5.87,
+      "pred_Prefix_Decomp_K4": -0.11,
+      "pred_Combined_Decomp_Cov": -1.41
+    },
+    {
+      "cohort": "Llama_frozen200",
+      "tau": 0.55,
+      "term_cov": 0.78,
+      "true_net_diff_pp": 6.01,
+      "pred_Cov_Only": 0.42,
+      "pred_Cov_Agree_Len": -1.08,
+      "pred_Prefix_Decomp_K4": 0.05,
+      "pred_Combined_Decomp_Cov": -1.28
+    },
+    {
+      "cohort": "Llama_frozen200",
+      "tau": 0.6368,
+      "term_cov": 0.73,
+      "true_net_diff_pp": 8.32,
+      "pred_Cov_Only": 2.74,
+      "pred_Cov_Agree_Len": 2.62,
+      "pred_Prefix_Decomp_K4": -1.04,
+      "pred_Combined_Decomp_Cov": -2.14
+    },
+    {
+      "cohort": "Llama_frozen200",
+      "tau": 0.72,
+      "term_cov": 0.6,
+      "true_net_diff_pp": 16.49,
+      "pred_Cov_Only": 8.93,
+      "pred_Cov_Agree_Len": 9.68,
+      "pred_Prefix_Decomp_K4": 5.15,
+      "pred_Combined_Decomp_Cov": 4.56
+    },
+    {
+      "cohort": "Llama_frozen200",
+      "tau": 0.8,
+      "term_cov": 0.29,
+      "true_net_diff_pp": 36.58,
+      "pred_Cov_Only": 24.52,
+      "pred_Cov_Agree_Len": 24.43,
+      "pred_Prefix_Decomp_K4": 19.34,
+      "pred_Combined_Decomp_Cov": 20.2
+    }
+  ]
+}

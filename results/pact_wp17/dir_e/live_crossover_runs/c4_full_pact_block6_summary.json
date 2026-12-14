@@ -1,0 +1,20 @@
+{
+  "arm_id": "c4_full_pact_block6",
+  "policy": "Full_PACT",
+  "scheduler": "TierSync_Block6",
+  "concurrency": 4,
+  "n_problems": 12,
+  "wall_s": 2964.03,
+  "prob_per_hr": 14.57,
+  "vc_per_hr": 13.36,
+  "slot_utilization_pct": 50.81,
+  "api_calls": 32,
+  "total_tokens": 483619,
+  "retry_waste_tokens": 0,
+  "billed_tokens": 483619,
+  "n_accepted": 11,
+  "n_correct": 11,
+  "c100": 91.67,
+  "sojourn_p50_s": 247.5,
+  "sojourn_p95_s": 1653.7
+}

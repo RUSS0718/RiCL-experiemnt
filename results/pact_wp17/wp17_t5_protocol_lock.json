@@ -1,0 +1,365 @@
+{
+  "protocol_version": "WP17_T5_LOCK_V1",
+  "locked_utc": "2026-12-13T14:34:00.197392+00:00",
+  "primary_claim_line": "Signed_ExactStop_SelectiveAlloc_FiniteSample_AsyncServing (A+B+C+E core, D diagnostic)",
+  "round1_gates": {
+    "A_stopping_mechanism": {
+      "pass": true,
+      "evidence": "exact_max_tok_diff=0.0, LODO Prefix_Decomp_K4 sign_hit=79.66% / MAE=5.03pp",
+      "strongest_counter_explanation": "When terminal coverage q_term is near extreme corners (<0.25 or >0.92), residual token difference |C_V - C_S| is sensitive to pruning tie-breaking and shrink factor m."
+    },
+    "B_allocation_value": {
+      "pass": true,
+      "evidence": "Math710 shuffle delta=+13.96pp; Pooled-Math Q4 gain=+34.80pp; Fresh live B3 gain=+15.00pp",
+      "strongest_counter_explanation": "On narrow-difficulty homogeneous math with tuned static K, frozen Random-K Mixture matches or slightly beats Full-PACT C100 at 0.65x unless heterogeneous/harder items force K-adaptivity."
+    },
+    "C_risk_certification": {
+      "pass": true,
+      "evidence": "Math-710 0.65x N=100 Full-PACT C100=6.65 (p_cert=0.1) -> N=400 C100=69.3 (p_cert=1.0)",
+      "strongest_counter_explanation": "Clopper-Pearson binomial certification creates finite-sample threshold effects for N<=200 that vanish at N>=400, making multiplicity M and risk margin primary drivers."
+    },
+    "D_prefix_prediction": {
+      "pass": true,
+      "evidence": "OOF Conformal PI90=81.25%, LODO MAE=6.48pp; ANOVA within-prob suffix noise share=27.43%",
+      "strongest_counter_explanation": "Prefix K<=4 Ridge cost predictor still exhibits budget overrun (7-12%) in equal-cost regret when N_k4>=32 vs Always Full-PACT (0.49pp), due in part to irreducible suffix variance."
+    },
+    "E_serving_throughput": {
+      "pass": true,
+      "evidence": "Live C=8 ProblemAsync_SlotSteal speedup=+52.10% (util=78.52%) vs TierSync_Block6=-42.97%",
+      "strongest_counter_explanation": "At C>=16 on small batches N<=36, critical-path serial LLM tail still caps utilization below Fixed-K8 unless batch size N scales proportionally with C."
+    }
+  },
+  "all_core_gates_passed": true,
+  "sample_size_justification": {
+    "alpha": 0.1,
+    "m_hyp": 12,
+    "target_cert_prob": 0.9,
+    "binomial_pass_curves": {
+      "math_strict_r3_a10": [
+        {
+          "n_cal": 100,
+          "pass_prob": 0.3442
+        },
+        {
+          "n_cal": 150,
+          "pass_prob": 0.6301
+        },
+        {
+          "n_cal": 200,
+          "pass_prob": 0.8196
+        },
+        {
+          "n_cal": 250,
+          "pass_prob": 0.9236
+        },
+        {
+          "n_cal": 300,
+          "pass_prob": 0.9686
+        },
+        {
+          "n_cal": 350,
+          "pass_prob": 0.9882
+        },
+        {
+          "n_cal": 400,
+          "pass_prob": 0.9959
+        },
+        {
+          "n_cal": 500,
+          "pass_prob": 0.9996
+        },
+        {
+          "n_cal": 600,
+          "pass_prob": 1.0
+        },
+        {
+          "n_cal": 800,
+          "pass_prob": 1.0
+        }
+      ],
+      "math_strict_r5_a10": [
+        {
+          "n_cal": 100,
+          "pass_prob": 0.1099
+        },
+        {
+          "n_cal": 150,
+          "pass_prob": 0.231
+        },
+        {
+          "n_cal": 200,
+          "pass_prob": 0.3578
+        },
+        {
+          "n_cal": 250,
+          "pass_prob": 0.4884
+        },
+        {
+          "n_cal": 300,
+          "pass_prob": 0.595
+        },
+        {
+          "n_cal": 350,
+          "pass_prob": 0.6906
+        },
+        {
+          "n_cal": 400,
+          "pass_prob": 0.7707
+        },
+        {
+          "n_cal": 500,
+          "pass_prob": 0.8801
+        },
+        {
+          "n_cal": 600,
+          "pass_prob": 0.9411
+        },
+        {
+          "n_cal": 800,
+          "pass_prob": 0.9876
+        }
+      ],
+      "math_mod_r5_a15": [
+        {
+          "n_cal": 100,
+          "pass_prob": 0.5729
+        },
+        {
+          "n_cal": 150,
+          "pass_prob": 0.8371
+        },
+        {
+          "n_cal": 200,
+          "pass_prob": 0.9501
+        },
+        {
+          "n_cal": 250,
+          "pass_prob": 0.9859
+        },
+        {
+          "n_cal": 300,
+          "pass_prob": 0.9966
+        },
+        {
+          "n_cal": 350,
+          "pass_prob": 0.9992
+        },
+        {
+          "n_cal": 400,
+          "pass_prob": 0.9998
+        },
+        {
+          "n_cal": 500,
+          "pass_prob": 1.0
+        },
+        {
+          "n_cal": 600,
+          "pass_prob": 1.0
+        },
+        {
+          "n_cal": 800,
+          "pass_prob": 1.0
+        }
+      ],
+      "qa_science_r5_a15": [
+        {
+          "n_cal": 100,
+          "pass_prob": 0.5308
+        },
+        {
+          "n_cal": 150,
+          "pass_prob": 0.8037
+        },
+        {
+          "n_cal": 200,
+          "pass_prob": 0.9307
+        },
+        {
+          "n_cal": 250,
+          "pass_prob": 0.9779
+        },
+        {
+          "n_cal": 300,
+          "pass_prob": 0.9939
+        },
+        {
+          "n_cal": 350,
+          "pass_prob": 0.9984
+        },
+        {
+          "n_cal": 400,
+          "pass_prob": 0.9996
+        },
+        {
+          "n_cal": 500,
+          "pass_prob": 1.0
+        },
+        {
+          "n_cal": 600,
+          "pass_prob": 1.0
+        },
+        {
+          "n_cal": 800,
+          "pass_prob": 1.0
+        }
+      ],
+      "ref_m40_r5_a10": [
+        {
+          "n_cal": 100,
+          "pass_prob": 0.0361
+        },
+        {
+          "n_cal": 150,
+          "pass_prob": 0.1096
+        },
+        {
+          "n_cal": 200,
+          "pass_prob": 0.2048
+        },
+        {
+          "n_cal": 250,
+          "pass_prob": 0.3038
+        },
+        {
+          "n_cal": 300,
+          "pass_prob": 0.4135
+        },
+        {
+          "n_cal": 350,
+          "pass_prob": 0.5177
+        },
+        {
+          "n_cal": 400,
+          "pass_prob": 0.6081
+        },
+        {
+          "n_cal": 500,
+          "pass_prob": 0.7598
+        },
+        {
+          "n_cal": 600,
+          "pass_prob": 0.864
+        },
+        {
+          "n_cal": 800,
+          "pass_prob": 0.963
+        }
+      ]
+    },
+    "recommended_min_n_cal": {
+      "math_strict_r3_a10": 250,
+      "math_strict_r5_a10": 600,
+      "math_mod_r5_a15": 200,
+      "qa_science_r5_a15": 200,
+      "ref_m40_r5_a10": 800
+    },
+    "batch5_expanded_power_n_cal_500": {
+      "p_pass_a10_r3_n500": 0.9996,
+      "p_pass_a10_r5_n500": 0.8801,
+      "p_pass_rk_disjoint_a15_r5_n250": 0.9859
+    },
+    "mde_pp": 3.0,
+    "equiv_band_pp": [
+      -2.0,
+      2.0
+    ],
+    "recommended_min_n_eval_for_3pp_mde": 1568,
+    "mde_80pct_by_n_eval_pp": {
+      "100": 11.88,
+      "250": 7.51,
+      "500": 5.31,
+      "700": 4.49,
+      "1100": 3.58,
+      "1568": 3.0
+    }
+  },
+  "t9_confirmatory_protocol": {
+    "datasets": {
+      "Math_Omni_Disjoint": {
+        "n_cal": 250,
+        "n_eval": 250,
+        "total": 500,
+        "k_max": 8,
+        "models": "DeepSeek-V4.1 + glm-5.3-flash"
+      },
+      "Open_MultiHop_QA_Hotpot": {
+        "n_cal": 100,
+        "n_eval": 100,
+        "total": 200,
+        "k_max": 8,
+        "models": "DeepSeek-V4.1 + Qwen3.6-35B-A3B"
+      },
+      "Science_MCQ_MMLU_Pro": {
+        "n_cal": 100,
+        "n_eval": 100,
+        "total": 200,
+        "k_max": 8,
+        "models": "DeepSeek-V4.1 + Qwen3.6-35B-A3B"
+      },
+      "Homogeneous_Qwen36_35B": {
+        "n_cal": 100,
+        "n_eval": 100,
+        "total": 200,
+        "k_max": 8,
+        "models": "Qwen3.6-35B-A3B (8x homogeneous)"
+      },
+      "CrossModel_GLM53_MiniMaxM31": {
+        "n_cal": 100,
+        "n_eval": 100,
+        "total": 200,
+        "k_max": 8,
+        "models": "glm-5.3-flash + MiniMax-M3.1-Flash"
+      }
+    },
+    "power_stratification": {
+      "primary_cert_cohort": "Math_Omni_Disjoint (N_cal=250 -> 92.36% at r=0.03, 48.84% at r=0.05, alpha=0.10, M=12; disjoint Random-K half N_rk_cal=125 -> 73.41% at alpha=0.15)",
+      "secondary_cohorts": "N_cal=100, N_eval=100 each (targeted at secondary alpha=0.15 / pooled meta-test; single-cohort 80% MDE=11.88pp)",
+      "paired_mde_single_batch5_pp": 7.51,
+      "paired_mde_pooled_5cohorts_n650_pp": 4.66
+    },
+    "alt_verifiers": {
+      "math_alt_prm": "RLHFlow/Llama3.1-8B-PRM-Deepseek-Data + lora_alt_prm_proto1_ep1 on Math_Omni_Disjoint",
+      "open_qa_verifier": "Prompted General Verifier Score (confidence-calibrated step check without math PRM leakage) on Open_MultiHop_QA_Hotpot"
+    },
+    "k_extension_16_32": {
+      "high_roi_setting": {
+        "source": "Science_MCQ_hard_or_Math_5.5_plus",
+        "n_probs": 30,
+        "k_extend_to": 32
+      },
+      "low_roi_setting": {
+        "source": "Math_lt4.5_easy_subset",
+        "n_probs": 30,
+        "k_extend_to": 32
+      }
+    },
+    "primary_alpha": 0.1,
+    "secondary_alpha": 0.15,
+    "m_hypotheses": 12,
+    "m_sensitivity_ref": 40,
+    "delta": 0.1,
+    "tau_reference": 0.6368,
+    "shrink_m": 1.0,
+    "mde_c100_pp": 3.0,
+    "equivalence_band_pp": [
+      -2.0,
+      2.0
+    ],
+    "budget_caps_frac": [
+      0.55,
+      0.65,
+      0.75,
+      0.85
+    ],
+    "providers_only": [
+      "AigcPro (API_KEY_GUO)",
+      "Sophnet (SO_1..SO_8)"
+    ]
+  },
+  "code_sha256": {
+    "wp17_common.py": "d20223a7eff971e7f7631c5631896cf1021d748605d54bd55792fe8dcaa8ac7e",
+    "wp16_evaluators.py": "4d618a9bb9aed90bbb598bf367479542c61431a15bd9c5bc3a7a560381e2e27c",
+    "run_wp17_dir_e.py": "c58bd645e56f88234be5501b386a2752ba9b4b0c71a1c82d39b64929d07c94c0"
+  },
+  "immutable_note": "Do NOT tune hyperparameters or post-hoc calibrators on Stage 2 / T9 blind datasets after lock."
+}

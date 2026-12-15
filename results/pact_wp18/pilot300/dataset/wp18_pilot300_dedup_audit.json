@@ -1,0 +1,77 @@
+{
+  "utc_timestamp": "2026-12-14T16:40:33.393211+00:00",
+  "tier1_gold_scalar_total": 2296,
+  "pilot_n": 300,
+  "reserve_n": 1996,
+  "blocklist_unique_gids": 2652,
+  "blocklist_unique_fps": 2652,
+  "blocklist_indexed_norms": 2652,
+  "pilot_blocklist_fp_gid_overlap": 0,
+  "pilot_blocklist_near_dup_097_overlap": 0,
+  "pilot_internal_near_dup_097_overlap": 0,
+  "pilot_vs_reserve_fp_overlap": 0,
+  "pilot_vs_reserve_gid_overlap": 0,
+  "pilot_self_equiv_failures": 0,
+  "pilot_non_tier1_count": 0,
+  "quota_summary": {
+    "tier1_available_by_source": {
+      "math500": 329,
+      "olympiadbench": 385,
+      "omni_short": 1582
+    },
+    "pilot_source_quotas": {
+      "math500": 43,
+      "olympiadbench": 50,
+      "omni_short": 207
+    },
+    "pilot_stratum_quotas": {
+      "math500": {
+        "1": 5,
+        "2": 8,
+        "3": 11,
+        "4": 13,
+        "5": 6
+      },
+      "olympiadbench": {
+        "Algebra": 17,
+        "Combinatorics": 11,
+        "Geometry": 11,
+        "Number Theory": 11
+      },
+      "omni_short": {
+        "4.0-5.0": 66,
+        "5.0-5.5": 62,
+        "5.5-6.5": 3,
+        "6.5-7.5": 1,
+        "<4.0": 73,
+        ">=7.5": 2
+      }
+    },
+    "tier1_stratum_available": {
+      "math500": {
+        "1": 35,
+        "2": 63,
+        "3": 84,
+        "4": 98,
+        "5": 49
+      },
+      "olympiadbench": {
+        "Algebra": 131,
+        "Combinatorics": 83,
+        "Geometry": 89,
+        "Number Theory": 82
+      },
+      "omni_short": {
+        "4.0-5.0": 508,
+        "5.0-5.5": 475,
+        "5.5-6.5": 24,
+        "6.5-7.5": 5,
+        "<4.0": 558,
+        ">=7.5": 12
+      }
+    }
+  },
+  "pilot_problems_sha256": "fcaba58b0064d5f2a18baad0243d4056e8892143c04db5dfd2a6c126e5fcd8be",
+  "pilot_answer_key_sha256": "692bd730212579ef911dbe7704cac1af773bfea0368d48bff2bd907f11a924f2",
+  "pilot_reserve_sha256": "e27107a5f33b48cc1db28bd3af5092551bcd6e3df6a9c4ab7c66d5496729e4fe"
+}

@@ -1,0 +1,52 @@
+{
+  "protocol_version": "WP18_ROUND1_1_P1_LOCK_V1",
+  "utc_timestamp": "2026-12-14T13:45:33.383149+00:00",
+  "git_head": "110ca3eda8f23fea5e52c311f9ead40e226a1394",
+  "verifier_model": "DeepSeek-V4.1-Flash",
+  "reasoning_effort": "low",
+  "temperature": 0.0,
+  "allow_answer_revision": false,
+  "max_output_tokens": 8192,
+  "max_reasoning_chars": 48000,
+  "arms": [
+    "V_Cand_Draft",
+    "V_Cand_Only",
+    "Blind_Solve_SameBudget"
+  ],
+  "pool_counts": {
+    "total_candidate_items": 72,
+    "wrong_items": 36,
+    "wrong_unique_gids": 36,
+    "wrong_round1_clean73": 18,
+    "wrong_crossmodel_verified": 18,
+    "correct_items": 36,
+    "correct_unique_gids": 36,
+    "r1_layer_b_J_covered": 8,
+    "unique_blind_problems": 55,
+    "planned_total_calls": 199
+  },
+  "pool_sha256": "45f0d1d36ee620b73b9d73f73037507e9655716eea68df38930917eb5c9482f1",
+  "cost_table_usd": {
+    "models_per_1m_tokens": {
+      "GLM-5.3-Flash": {
+        "input": 0.12,
+        "output": 0.42
+      },
+      "MiniMax-M3.1-Flash": {
+        "input": 0.15,
+        "output": 0.6
+      },
+      "DeepSeek-V4.1-Flash": {
+        "input": 0.3,
+        "output": 1.2
+      }
+    },
+    "prm_gpu_usd_per_hour": 0.8,
+    "prm_gpu_usd_per_second": 0.00022222222222222223,
+    "notes": "Unified frozen billing schedule (track1.py public USD rates + $0.80/h GPU reference rate)."
+  },
+  "preflight_gate": {
+    "min_completion_rate_pct": 95.0,
+    "max_zero_usage": 0
+  }
+}

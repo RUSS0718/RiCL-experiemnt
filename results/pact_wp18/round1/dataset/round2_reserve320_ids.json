@@ -1,0 +1,1931 @@
+{
+  "n_reserved": 320,
+  "quotas": {
+    "<4.5": 96,
+    "4.5-5.5": 144,
+    "5.5-6.5": 32,
+    ">=6.5": 48
+  },
+  "items": [
+    {
+      "question_group_id": "omni_math:test:02867",
+      "difficulty_band": "<4.5",
+      "difficulty": 2.0,
+      "fingerprint": "dfb499084112e186416b599dd3e3802765b7a00990119aa0e6ffc9da71ddb65e"
+    },
+    {
+      "question_group_id": "omni_math:test:02930",
+      "difficulty_band": "<4.5",
+      "difficulty": 1.0,
+      "fingerprint": "a3de554719dd107d492bfa39aca9a2c0569e0f43f3d67ab6eec4ff06d81154a5"
+    },
+    {
+      "question_group_id": "omni_math:test:02478",
+      "difficulty_band": "<4.5",
+      "difficulty": 3.5,
+      "fingerprint": "e4396fe583e50bfa579a9f918ab1b6c8ccf09f65ff16885d4d81a95a39700596"
+    },
+    {
+      "question_group_id": "omni_math:test:00553",
+      "difficulty_band": "<4.5",
+      "difficulty": 4.0,
+      "fingerprint": "a60757d8374442dfbc3804cf4f78968b9e64e00abf62c5539f3cf5dcc5bd7729"
+    },
+    {
+      "question_group_id": "omni_math:test:02711",
+      "difficulty_band": "<4.5",
+      "difficulty": 2.0,
+      "fingerprint": "ee11ec5dda75cf7d21ac6325d8b45134a7f7179cd4db032b2cce18df2626eeb7"
+    },
+    {
+      "question_group_id": "omni_math:test:02910",
+      "difficulty_band": "<4.5",
+      "difficulty": 2.0,
+      "fingerprint": "5e9b87e5ebba5fb2b38d5cdafbb02e2f551746371c6fc410e82968fa9030e417"
+    },
+    {
+      "question_group_id": "omni_math:test:01952",
+      "difficulty_band": "<4.5",
+      "difficulty": 3.5,
+      "fingerprint": "dabcd30f511477dfd060666aaec4ce42e227941e073b5c96ca8221e3a52fc40a"
+    },
+    {
+      "question_group_id": "omni_math:test:00816",
+      "difficulty_band": "<4.5",
+      "difficulty": 4.0,
+      "fingerprint": "0fc66eabf985be47627051b1908f738dd0ea2ce999d440f5a2a00e06aa948d33"
+    },
+    {
+      "question_group_id": "omni_math:test:02845",
+      "difficulty_band": "<4.5",
+      "difficulty": 2.5,
+      "fingerprint": "6143239b7cb06570b3057ff4d648a4b34e965223b4c74a6cc52ba69e2dfc6928"
+    },
+    {
+      "question_group_id": "omni_math:test:02122",
+      "difficulty_band": "<4.5",
+      "difficulty": 4.0,
+      "fingerprint": "bcf40fd94438ad5ac06bc084b4239548b843d5805c2c38a03982bf0d432cfefa"
+    },
+    {
+      "question_group_id": "omni_math:test:02882",
+      "difficulty_band": "<4.5",
+      "difficulty": 2.0,
+      "fingerprint": "e06ac9630ca3eccb86db0dab110b5fe07fe499897b11919b24b099df1bde1ec8"
+    },
+    {
+      "question_group_id": "omni_math:test:02907",
+      "difficulty_band": "<4.5",
+      "difficulty": 2.0,
+      "fingerprint": "edde77aef3eb768055eb07fc6a48ab540d228404b0ff75c9edbcbd8292a71f94"
+    },
+    {
+      "question_group_id": "omni_math:test:03044",
+      "difficulty_band": "<4.5",
+      "difficulty": 2.5,
+      "fingerprint": "9da87c78052ad9bbad765c73cbcbb678316499acd8ba5dd7fca722c231b4ca53"
+    },
+    {
+      "question_group_id": "omni_math:test:03050",
+      "difficulty_band": "<4.5",
+      "difficulty": 1.0,
+      "fingerprint": "68cc52bb8a3eab18dbf67742726b08028c5428e801cb452a4522ac4e5a4f49b4"
+    },
+    {
+      "question_group_id": "omni_math:test:02721",
+      "difficulty_band": "<4.5",
+      "difficulty": 1.5,
+      "fingerprint": "9640a1b5aa8b5524035158a1b4af0ddaa7fb16a3d4e6ca97ade1d8e014652027"
+    },
+    {
+      "question_group_id": "omni_math:test:03086",
+      "difficulty_band": "<4.5",
+      "difficulty": 2.5,
+      "fingerprint": "9c257e44dd73f01f9d07a71b97c67ec44a61b886910d3cfa1e6eac7ab6fc3103"
+    },
+    {
+      "question_group_id": "omni_math:test:01220",
+      "difficulty_band": "<4.5",
+      "difficulty": 4.0,
+      "fingerprint": "e208d2bcc4f3f9cf7c08d5e54c818e265e178380dadc12695bc8f1e8534f79f6"
+    },
+    {
+      "question_group_id": "omni_math:test:02946",
+      "difficulty_band": "<4.5",
+      "difficulty": 2.5,
+      "fingerprint": "20e1e3dd7757b4081d44224a08162c16a77f044bd254d34cbe132bf33c651d9d"
+    },
+    {
+      "question_group_id": "omni_math:test:01292",
+      "difficulty_band": "<4.5",
+      "difficulty": 3.0,
+      "fingerprint": "c41b32e42c3a38817ce20fa731477eed83ed430ca7068c8af111235697280e7a"
+    },
+    {
+      "question_group_id": "omni_math:test:00678",
+      "difficulty_band": "<4.5",
+      "difficulty": 4.0,
+      "fingerprint": "f9219020d9df6a0987e78749dce8a5ce0dbc3743960e0fd7009db5c6b7c1e897"
+    },
+    {
+      "question_group_id": "omni_math:test:02727",
+      "difficulty_band": "<4.5",
+      "difficulty": 2.0,
+      "fingerprint": "a97514bac459ee17816c09c7522a24a30c60ce9e5918ddc77ca7bae18c18ab4c"
+    },
+    {
+      "question_group_id": "omni_math:test:02667",
+      "difficulty_band": "<4.5",
+      "difficulty": 1.5,
+      "fingerprint": "e01d9c471faeac3da58af84753fb459523468a7f2b3ec8b2b6a5fc8e4cf0631a"
+    },
+    {
+      "question_group_id": "omni_math:test:02677",
+      "difficulty_band": "<4.5",
+      "difficulty": 1.0,
+      "fingerprint": "49c8c0075b77487baa390203cf2c09eecf968c6eb8c6b70fce379fafb350c124"
+    },
+    {
+      "question_group_id": "omni_math:test:01534",
+      "difficulty_band": "<4.5",
+      "difficulty": 3.5,
+      "fingerprint": "07c7b7c67f50f3bddc34c0aa509dc44388e564a0bef19892baff7285150d0edf"
+    },
+    {
+      "question_group_id": "omni_math:test:02010",
+      "difficulty_band": "<4.5",
+      "difficulty": 4.0,
+      "fingerprint": "b5143a9db083e060460b3466392de19658d2d5ae8d59ddc7e72a727ea5c5c953"
+    },
+    {
+      "question_group_id": "omni_math:test:00776",
+      "difficulty_band": "<4.5",
+      "difficulty": 4.0,
+      "fingerprint": "e2a7b91399978da32bc92a0758f5b9405c35cd27e43ca50f8bd4536010a4678a"
+    },
+    {
+      "question_group_id": "omni_math:test:01052",
+      "difficulty_band": "<4.5",
+      "difficulty": 4.0,
+      "fingerprint": "cbba3b01881813d665e5150f4f528f9ed33be491b39bec47a7ff7909dd453217"
+    },
+    {
+      "question_group_id": "omni_math:test:02871",
+      "difficulty_band": "<4.5",
+      "difficulty": 1.5,
+      "fingerprint": "7e640adfea344a141614de8994015b8a1a75b9f748ac1472bf3f83b1a0363dcd"
+    },
+    {
+      "question_group_id": "omni_math:test:01038",
+      "difficulty_band": "<4.5",
+      "difficulty": 4.0,
+      "fingerprint": "48d6bb887bbd217f994d8692634580c1c82c1935fc67988cc9085878b4409dfd"
+    },
+    {
+      "question_group_id": "omni_math:test:02758",
+      "difficulty_band": "<4.5",
+      "difficulty": 2.5,
+      "fingerprint": "abc732a54081261d08aba95812ab21660b20cb14b4ed4e87c51fb124b3fee19c"
+    },
+    {
+      "question_group_id": "omni_math:test:03080",
+      "difficulty_band": "<4.5",
+      "difficulty": 2.5,
+      "fingerprint": "7edc68dc1019c6e0c519afcdded8a13566378992e51a27f4a81790b29825ef8e"
+    },
+    {
+      "question_group_id": "omni_math:test:01966",
+      "difficulty_band": "<4.5",
+      "difficulty": 4.0,
+      "fingerprint": "488221f606c4faeb55a37ef683118de8ded1c3e73ddb719e5c5d5ae16f3798d3"
+    },
+    {
+      "question_group_id": "omni_math:test:02994",
+      "difficulty_band": "<4.5",
+      "difficulty": 1.5,
+      "fingerprint": "60318c741e5673dd983c4fb2d37c10752cda83a0b0497703b3412460d18ff46c"
+    },
+    {
+      "question_group_id": "omni_math:test:03438",
+      "difficulty_band": "<4.5",
+      "difficulty": 1.5,
+      "fingerprint": "fa907dc07ae0b8787a5a2c3485e14c2abed5b88bc0bac80d53553e6fb41c100f"
+    },
+    {
+      "question_group_id": "omni_math:test:02628",
+      "difficulty_band": "<4.5",
+      "difficulty": 3.5,
+      "fingerprint": "ae505d0458b1618dfcc53888865ab00db12f4e5e825d3993ce2a7ac2eb02f94c"
+    },
+    {
+      "question_group_id": "omni_math:test:03528",
+      "difficulty_band": "<4.5",
+      "difficulty": 1.5,
+      "fingerprint": "d5634e55e1448a215675be9bcb7f35b4b778ed25cb8ce84fe222fd31cef2dc0b"
+    },
+    {
+      "question_group_id": "omni_math:test:00637",
+      "difficulty_band": "<4.5",
+      "difficulty": 3.5,
+      "fingerprint": "7bc90f9294e49677092770f43a39c78032cb8b185a216654c6e1e7ec44cd511b"
+    },
+    {
+      "question_group_id": "omni_math:test:02771",
+      "difficulty_band": "<4.5",
+      "difficulty": 1.0,
+      "fingerprint": "44cfa937beb93968d14005409e0690e293b852e8f70927138e17c1328d66c57d"
+    },
+    {
+      "question_group_id": "omni_math:test:03413",
+      "difficulty_band": "<4.5",
+      "difficulty": 2.0,
+      "fingerprint": "3c406c853f6dff7698b077dcbacc1054b5a9f0cd3f6d9fcb2c7d326756e74569"
+    },
+    {
+      "question_group_id": "omni_math:test:00680",
+      "difficulty_band": "<4.5",
+      "difficulty": 4.0,
+      "fingerprint": "e027f7c0f4d294d56003d33518df03747e1dd45fdd8493000bfd3c617c3700cc"
+    },
+    {
+      "question_group_id": "omni_math:test:00478",
+      "difficulty_band": "<4.5",
+      "difficulty": 4.0,
+      "fingerprint": "bc4fdd5645b575094c7271c9e951304a5ce7b3de6885e2dd35896ec091460007"
+    },
+    {
+      "question_group_id": "omni_math:test:03129",
+      "difficulty_band": "<4.5",
+      "difficulty": 1.5,
+      "fingerprint": "560d1b557b2cdc5659109c8a99b80dad61e675ccce1202196109a065c8a2a35d"
+    },
+    {
+      "question_group_id": "omni_math:test:01140",
+      "difficulty_band": "<4.5",
+      "difficulty": 4.0,
+      "fingerprint": "d0316a0327af996e40391405b6bb031c91fa1c6549cff93eb1f81613c68e0f85"
+    },
+    {
+      "question_group_id": "omni_math:test:02611",
+      "difficulty_band": "<4.5",
+      "difficulty": 3.5,
+      "fingerprint": "2f538bfd864700323f800f5f575c731129f1d1980124ace65024bda1f450e246"
+    },
+    {
+      "question_group_id": "omni_math:test:03465",
+      "difficulty_band": "<4.5",
+      "difficulty": 1.5,
+      "fingerprint": "86b6d3b20ecfd28185cbfb19a26e753ae644538ec5cc6a6299fa1f348141f881"
+    },
+    {
+      "question_group_id": "omni_math:test:03402",
+      "difficulty_band": "<4.5",
+      "difficulty": 2.5,
+      "fingerprint": "66054d3a5c647656048fc638a13058ec2f16e61ca04f882d207f1a4b262c5bd7"
+    },
+    {
+      "question_group_id": "omni_math:test:01295",
+      "difficulty_band": "<4.5",
+      "difficulty": 4.0,
+      "fingerprint": "8987bb51984681f5c958eb250e58079982caa9a1ac0a135a2341f3ce8da97f08"
+    },
+    {
+      "question_group_id": "omni_math:test:02990",
+      "difficulty_band": "<4.5",
+      "difficulty": 2.0,
+      "fingerprint": "fe38102431f7c6ec09b62460b6befe123cd26e03f9ec898f2cb6c3438e5736c3"
+    },
+    {
+      "question_group_id": "omni_math:test:00742",
+      "difficulty_band": "<4.5",
+      "difficulty": 3.5,
+      "fingerprint": "cbe71a8c6ebd6402eb5782f96b294fa8e6c4551c77d186b503e3b3df983e1f92"
+    },
+    {
+      "question_group_id": "omni_math:test:02439",
+      "difficulty_band": "<4.5",
+      "difficulty": 4.0,
+      "fingerprint": "d067472487345a503f1a53f9960c90775383c14dcf39fbc7fac3c51e8621e5e4"
+    },
+    {
+      "question_group_id": "omni_math:test:02569",
+      "difficulty_band": "<4.5",
+      "difficulty": 4.0,
+      "fingerprint": "f245ade478b9a894f08002dbc9ef55d425d0b87c7f3eda2cdbcfdb05fedc8489"
+    },
+    {
+      "question_group_id": "omni_math:test:03275",
+      "difficulty_band": "<4.5",
+      "difficulty": 2.5,
+      "fingerprint": "4f80d3666cc43b6859198b3d52338f516a5bdd068f0a970d757bf5a89632e7cd"
+    },
+    {
+      "question_group_id": "omni_math:test:03093",
+      "difficulty_band": "<4.5",
+      "difficulty": 2.0,
+      "fingerprint": "68b1c7173a7940818184a63dda815906696d01f9ffe26d40b6592f96654127f7"
+    },
+    {
+      "question_group_id": "omni_math:test:03356",
+      "difficulty_band": "<4.5",
+      "difficulty": 3.5,
+      "fingerprint": "2d3554164cfcc2cc2452dcacfcd3da33c011a04b32e3f2faeb9072afc0023980"
+    },
+    {
+      "question_group_id": "omni_math:test:02768",
+      "difficulty_band": "<4.5",
+      "difficulty": 1.0,
+      "fingerprint": "b3f872d6e654851a919ee9a106f335c48b581edf5b6bf0ed0b908d7e7d321e7d"
+    },
+    {
+      "question_group_id": "omni_math:test:02276",
+      "difficulty_band": "<4.5",
+      "difficulty": 4.0,
+      "fingerprint": "72abf46bf3e3383d2edf260273bc40e22dea84cce494e0ff6d2277ac3498ff83"
+    },
+    {
+      "question_group_id": "omni_math:test:02012",
+      "difficulty_band": "<4.5",
+      "difficulty": 4.0,
+      "fingerprint": "1586ca5cf1934864bc5d4d1c5938f5d239435c14b615545b5bc63c53aa43055d"
+    },
+    {
+      "question_group_id": "omni_math:test:02938",
+      "difficulty_band": "<4.5",
+      "difficulty": 1.0,
+      "fingerprint": "0b7a3c5a26a0f8dd93916d702f1f7538e7b1d82e85fde9b44e6aeb3ed1385ade"
+    },
+    {
+      "question_group_id": "omni_math:test:02943",
+      "difficulty_band": "<4.5",
+      "difficulty": 1.0,
+      "fingerprint": "30908b6528753e36eb83667e2184bc75fd93134d44dca8f3d2a2079342ae822c"
+    },
+    {
+      "question_group_id": "omni_math:test:00607",
+      "difficulty_band": "<4.5",
+      "difficulty": 3.5,
+      "fingerprint": "be354b4b903953a088651dbd14950825f9af3ea2a5423417aade52f450292817"
+    },
+    {
+      "question_group_id": "omni_math:test:03548",
+      "difficulty_band": "<4.5",
+      "difficulty": 3.0,
+      "fingerprint": "5c30d9f2195c3e4088dcb7f817fd3c4c67656b88d51edf5023d5882602963b07"
+    },
+    {
+      "question_group_id": "omni_math:test:02572",
+      "difficulty_band": "<4.5",
+      "difficulty": 4.0,
+      "fingerprint": "569535a985a3752e96802d4766d91ce1d60247c04ac40e63f7a238fb1eca0dae"
+    },
+    {
+      "question_group_id": "omni_math:test:02681",
+      "difficulty_band": "<4.5",
+      "difficulty": 2.0,
+      "fingerprint": "139765136a606eec465f14fa427b908a4485564ae6a8c4a8fa44b9cacfe94545"
+    },
+    {
+      "question_group_id": "omni_math:test:02234",
+      "difficulty_band": "<4.5",
+      "difficulty": 4.0,
+      "fingerprint": "bef8a817e8ce1c3e0438eec34eae9f06274466c7d3e726dc9fe6dad5ee296843"
+    },
+    {
+      "question_group_id": "omni_math:test:00409",
+      "difficulty_band": "<4.5",
+      "difficulty": 3.5,
+      "fingerprint": "2ede4e538b76e2b85c0275c03004d2b85e454cf5ca0ceef827de9b07b8bca56d"
+    },
+    {
+      "question_group_id": "omni_math:test:02199",
+      "difficulty_band": "<4.5",
+      "difficulty": 4.0,
+      "fingerprint": "f2d62472751b57fb8e4006e0d0749fd6772ea21273d5a73ff8d778b1fe3dd581"
+    },
+    {
+      "question_group_id": "omni_math:test:02789",
+      "difficulty_band": "<4.5",
+      "difficulty": 2.0,
+      "fingerprint": "afeb09ef56430753e3927ef371b2830d61fb2d630276cca503c117f318518b0e"
+    },
+    {
+      "question_group_id": "omni_math:test:01921",
+      "difficulty_band": "<4.5",
+      "difficulty": 3.5,
+      "fingerprint": "48af1cc3f8bd675776d6bdbab168e69e9e04ea13bdcf8b7b366aa582a20176be"
+    },
+    {
+      "question_group_id": "omni_math:test:02957",
+      "difficulty_band": "<4.5",
+      "difficulty": 1.0,
+      "fingerprint": "6fddb4dd8fac2703cdaf48adb198c2c72e833e5876d987331e30495e72506148"
+    },
+    {
+      "question_group_id": "omni_math:test:03097",
+      "difficulty_band": "<4.5",
+      "difficulty": 1.5,
+      "fingerprint": "2d4126749a0e228d6b5e79ed60053acf619da48ef93546f485f9543eabfa4ebc"
+    },
+    {
+      "question_group_id": "omni_math:test:03494",
+      "difficulty_band": "<4.5",
+      "difficulty": 2.0,
+      "fingerprint": "47c7662259f6895454d2376444abbc37e88d5bef19f4a5998f74cd84b4917325"
+    },
+    {
+      "question_group_id": "omni_math:test:02114",
+      "difficulty_band": "<4.5",
+      "difficulty": 4.0,
+      "fingerprint": "9b55c8c93216b5d00ea81714ecfd8ea7be3ea9f3774a6b65d7cd16a2a6f1c8ae"
+    },
+    {
+      "question_group_id": "omni_math:test:02890",
+      "difficulty_band": "<4.5",
+      "difficulty": 1.0,
+      "fingerprint": "66cb77068b7a5d3102b98f0b58f57a83d55d5e43448980daa27297623106a7e4"
+    },
+    {
+      "question_group_id": "omni_math:test:02137",
+      "difficulty_band": "<4.5",
+      "difficulty": 4.0,
+      "fingerprint": "b1dc9a36629c4b3ba82d2349e70350f137e35b7ff4568935ae7180f979e95bbf"
+    },
+    {
+      "question_group_id": "omni_math:test:00809",
+      "difficulty_band": "<4.5",
+      "difficulty": 4.0,
+      "fingerprint": "61a880d49dd277b02d21566e84e997fbe5222627f7ea4990e905ff6ce7f8f759"
+    },
+    {
+      "question_group_id": "omni_math:test:02118",
+      "difficulty_band": "<4.5",
+      "difficulty": 4.0,
+      "fingerprint": "326e9b4b22aa68f0ad57d4b565d030e0adc3c8a201cf24bc7f34d6b95c40cd8e"
+    },
+    {
+      "question_group_id": "omni_math:test:03019",
+      "difficulty_band": "<4.5",
+      "difficulty": 2.5,
+      "fingerprint": "1cde078d26c80bac8d127cf57b42373d87231a0ea70bd234ac5040ef58e21bef"
+    },
+    {
+      "question_group_id": "omni_math:test:02979",
+      "difficulty_band": "<4.5",
+      "difficulty": 2.5,
+      "fingerprint": "c9e985eeafbe2e1d0b518b5d0bec3a975b404ee6a49773a67bb75773c7ceba70"
+    },
+    {
+      "question_group_id": "omni_math:test:00910",
+      "difficulty_band": "<4.5",
+      "difficulty": 4.0,
+      "fingerprint": "a2c0fb35f229ca78b0b99ca7a3fefb6e767bd5bbd321f457bf26a3aa937cd7c6"
+    },
+    {
+      "question_group_id": "omni_math:test:02852",
+      "difficulty_band": "<4.5",
+      "difficulty": 2.5,
+      "fingerprint": "20b7db72f83d5e881f3648ff00d05d1d0f8259f1e73b089a3812dea657e10df6"
+    },
+    {
+      "question_group_id": "omni_math:test:03260",
+      "difficulty_band": "<4.5",
+      "difficulty": 2.0,
+      "fingerprint": "2e6e39b25ee94e0c78323b8fd8f675b104e7e60609104147d9a8c48991c9a1e9"
+    },
+    {
+      "question_group_id": "omni_math:test:03523",
+      "difficulty_band": "<4.5",
+      "difficulty": 2.5,
+      "fingerprint": "6013923652f90232bf748fe1003db8253f52114acf1a0bd2000c9aaca1994994"
+    },
+    {
+      "question_group_id": "omni_math:test:03447",
+      "difficulty_band": "<4.5",
+      "difficulty": 1.5,
+      "fingerprint": "e2ae996291a799dc6453ae4133f1b962a97949c3dd14147ef2053e78fcf5bf58"
+    },
+    {
+      "question_group_id": "omni_math:test:02972",
+      "difficulty_band": "<4.5",
+      "difficulty": 2.0,
+      "fingerprint": "08658398fc4857da8fe40dffb2407b1a5e3a39bcc9b7bfd631920ea0a7551142"
+    },
+    {
+      "question_group_id": "omni_math:test:03083",
+      "difficulty_band": "<4.5",
+      "difficulty": 1.5,
+      "fingerprint": "bd1b9485b314a4b92866c05c2542b8f81b1a1a19ae148e6c4ff667597f0433f0"
+    },
+    {
+      "question_group_id": "omni_math:test:02201",
+      "difficulty_band": "<4.5",
+      "difficulty": 4.0,
+      "fingerprint": "8c8071110997667fd18a71dacbc6764f7b18972aada2c37a3191832d90b09f3b"
+    },
+    {
+      "question_group_id": "omni_math:test:02251",
+      "difficulty_band": "<4.5",
+      "difficulty": 4.0,
+      "fingerprint": "e5d7d69b535a2daa3b2948bd57c1a7a3ef98670f928a7567b32ab62f9cc13a6d"
+    },
+    {
+      "question_group_id": "omni_math:test:01269",
+      "difficulty_band": "<4.5",
+      "difficulty": 4.0,
+      "fingerprint": "9733cee6864123391a88195509a311b64885abaedf8909035ea07e2cb865352a"
+    },
+    {
+      "question_group_id": "omni_math:test:02964",
+      "difficulty_band": "<4.5",
+      "difficulty": 2.0,
+      "fingerprint": "6c96537b729ebcb38cbabd1960eb9280a06e0cafe9f3d814c2d74e514aca67f3"
+    },
+    {
+      "question_group_id": "omni_math:test:02833",
+      "difficulty_band": "<4.5",
+      "difficulty": 1.5,
+      "fingerprint": "5b307943e6cb48bb2e90193dfd8b823ee26b95d52a27908dbad1e62e4a5d8e9d"
+    },
+    {
+      "question_group_id": "omni_math:test:03009",
+      "difficulty_band": "<4.5",
+      "difficulty": 1.5,
+      "fingerprint": "ad516d517b5dd365eae52981b393a7e9cab85f168c165e34983ae30de25692c6"
+    },
+    {
+      "question_group_id": "omni_math:test:03432",
+      "difficulty_band": "<4.5",
+      "difficulty": 2.0,
+      "fingerprint": "a048fe9b8e138e9daabd2420b1fc1098a13492b95c46c22f55005da08a160dae"
+    },
+    {
+      "question_group_id": "omni_math:test:02792",
+      "difficulty_band": "<4.5",
+      "difficulty": 1.5,
+      "fingerprint": "7389aa2767c7bc35a03f9c26f894377428825756bfc1ab7d4c5ad38cead4fd96"
+    },
+    {
+      "question_group_id": "omni_math:test:00651",
+      "difficulty_band": "<4.5",
+      "difficulty": 3.5,
+      "fingerprint": "0d110fac98dc521e8887eb6883eaa7a0eaafbd57a0077ba47ffb179300e30ed8"
+    },
+    {
+      "question_group_id": "omni_math:test:01293",
+      "difficulty_band": "<4.5",
+      "difficulty": 4.0,
+      "fingerprint": "818492f448cd38e3757221554064245e132646d75a56fd0033feb1a67a363419"
+    },
+    {
+      "question_group_id": "omni_math:test:03032",
+      "difficulty_band": "<4.5",
+      "difficulty": 2.0,
+      "fingerprint": "51a03e418444c515d3780ae6a5dd6fe5a33321a46113af41ff56f6ebfc758c4e"
+    },
+    {
+      "question_group_id": "omni_math:test:03892",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 5.0,
+      "fingerprint": "86b968c0759a367f0958f197ac2769d94c874bae6a9dcd99c63bde5069254177"
+    },
+    {
+      "question_group_id": "omni_math:test:01512",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 4.5,
+      "fingerprint": "8f78b045916261847b1ed865b55d4a9d0c63198ddb17df1a2779f47a8c66e861"
+    },
+    {
+      "question_group_id": "omni_math:test:03333",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 4.5,
+      "fingerprint": "476512062a004162b5e45c0dd9155bd28b4ed0aff05487d5d0de49f42265a640"
+    },
+    {
+      "question_group_id": "omni_math:test:00749",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 5.0,
+      "fingerprint": "8e8226e40d4151c2d6eeb5008dbf576d80f39e7aa75ae86ab71566c9a609af90"
+    },
+    {
+      "question_group_id": "omni_math:test:00170",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 5.0,
+      "fingerprint": "e053da8e24aba335c23e36e7a01d4dfcd487613d8eb01633bbbc47d02813d42d"
+    },
+    {
+      "question_group_id": "omni_math:test:00899",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 5.0,
+      "fingerprint": "643767b9118860f099af2382697c42218bd6b73109ab8870052441cd9a7febfb"
+    },
+    {
+      "question_group_id": "omni_math:test:01601",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 5.25,
+      "fingerprint": "ac12839dc055610c36232752cc1483babae989dae3d8e2672289097d5de4b7b1"
+    },
+    {
+      "question_group_id": "omni_math:test:02594",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 5.0,
+      "fingerprint": "bffc3b9ea9a7f895ce1040c48acbcfe61fb6969321f91aa80113439151e0039a"
+    },
+    {
+      "question_group_id": "omni_math:test:00801",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 5.0,
+      "fingerprint": "286f28621bc57910e22c76b4f753afbe56a85698b1b2916ec75156de8564b71a"
+    },
+    {
+      "question_group_id": "omni_math:test:00701",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 5.0,
+      "fingerprint": "3a2222f7ac41131e9a1e058cd03415bdfad8eb06d087a314e20a1b89935c1915"
+    },
+    {
+      "question_group_id": "omni_math:test:01166",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 5.0,
+      "fingerprint": "ac940571ad75e94ba648b85f87450c697f18d9a5902c6f5a60d3316108a08b0f"
+    },
+    {
+      "question_group_id": "omni_math:test:01772",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 5.0,
+      "fingerprint": "9c95f18c4106d05fcdce20400bf885cf18e5a5acf88d7c3af0af6534f7ee1360"
+    },
+    {
+      "question_group_id": "omni_math:test:01777",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 4.5,
+      "fingerprint": "5f821b3eff281e10202cadf276ff0998171feab84254ffff90941f68cbd9ce1e"
+    },
+    {
+      "question_group_id": "omni_math:test:01989",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 5.0,
+      "fingerprint": "a86bf247a3c1b17add00b5fa4a746d571b0e146f58171c3e73ded3e3dd992f34"
+    },
+    {
+      "question_group_id": "omni_math:test:02510",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 5.25,
+      "fingerprint": "ffb42faa86c4816af779e2019305fe8190c3f92e4e11af7636c2cd612b741406"
+    },
+    {
+      "question_group_id": "omni_math:test:01587",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 5.0,
+      "fingerprint": "c9537cb57c510859da172fc4269d44aceef1ce3d416852bc36daaeb6daad269a"
+    },
+    {
+      "question_group_id": "omni_math:test:03862",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 5.0,
+      "fingerprint": "fd72e777fab9590b87dd35135fbfe54807fa3bcc32cc350559bca72313f9dc66"
+    },
+    {
+      "question_group_id": "omni_math:test:01409",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 5.0,
+      "fingerprint": "443fbdb843d679fb39cf6c6ed3b81f25334ffcaff97f60ae6b9ab649a8f41d10"
+    },
+    {
+      "question_group_id": "omni_math:test:01609",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 5.0,
+      "fingerprint": "af5e0c5353ea2ad1ab12e0a153e0a43b5335448b9167785bcfedd5f274359aa1"
+    },
+    {
+      "question_group_id": "omni_math:test:00459",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 4.5,
+      "fingerprint": "1052a4167c88e936e05739c7ed8101ef9b2d8e3644c2b873b57c90c204aab645"
+    },
+    {
+      "question_group_id": "omni_math:test:02070",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 5.0,
+      "fingerprint": "3bb367b81dac35a5b5958b2140a114ac6a120b5a21bf80c1c7de59ede204126a"
+    },
+    {
+      "question_group_id": "omni_math:test:02203",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 5.0,
+      "fingerprint": "0de323e8cd3d93a5efd346c5cea9ca9d1aa934b70ac450e86dcfca5ed17e285b"
+    },
+    {
+      "question_group_id": "omni_math:test:00448",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 5.0,
+      "fingerprint": "2e21d87dcc4cc21654892feb6a290f1803abd54aad17f45a3c1d38a958186cc9"
+    },
+    {
+      "question_group_id": "omni_math:test:01301",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 5.0,
+      "fingerprint": "6ea82d5c3b562ebe5d3d72c48949a872f9d3ba0769a171b663db91d27f407ce4"
+    },
+    {
+      "question_group_id": "omni_math:test:04276",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 5.0,
+      "fingerprint": "402d00ea6d790cf57a3a5eabd414f534e49cc1182897819fbe2e3a506d085334"
+    },
+    {
+      "question_group_id": "omni_math:test:02175",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 5.0,
+      "fingerprint": "c393a1cc3fb330877b36cd874f1d3150d75e7bd5c601d9b908d9fc6169f461cd"
+    },
+    {
+      "question_group_id": "omni_math:test:01868",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 5.25,
+      "fingerprint": "622b41893761ce6730e595affa3f553c230725b634f4c39bbee622e7fb8ca2b9"
+    },
+    {
+      "question_group_id": "omni_math:test:03753",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 5.0,
+      "fingerprint": "a78eff7b88c3942c129eea0c9e91208b032afc10fea26e811aaaf35357e0a23e"
+    },
+    {
+      "question_group_id": "omni_math:test:01882",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 4.5,
+      "fingerprint": "592c19249d81f00d5462f7e71327be778df04d7cd102084f37a01b8f5b7a2648"
+    },
+    {
+      "question_group_id": "omni_math:test:01336",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 5.0,
+      "fingerprint": "1ca3aa3afd83d22b406553e204ebe02d55b26c136cd8682e02ec33c08325b0ae"
+    },
+    {
+      "question_group_id": "omni_math:test:00559",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 4.5,
+      "fingerprint": "2bd3423aca353e70f877245ccac499b617c108a4960832b23b578268b2eedb8b"
+    },
+    {
+      "question_group_id": "omni_math:test:01906",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 5.0,
+      "fingerprint": "e7d4d771c6914a505127afb60d8fbbd94b591d4ddeb0d1da5a1b4e5ffa1e71ba"
+    },
+    {
+      "question_group_id": "omni_math:test:00585",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 5.0,
+      "fingerprint": "9f735e462daccb74b9638c073035ab61efdb3c51161f6712b6b57eb3a89c1265"
+    },
+    {
+      "question_group_id": "omni_math:test:01774",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 5.0,
+      "fingerprint": "ff06871b462f177b65854b6e1f8215916a4247f1e4ea93bda029e5625c312eb1"
+    },
+    {
+      "question_group_id": "omni_math:test:01322",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 5.0,
+      "fingerprint": "59d68dd7f7b0ad7d63816e09892f261e474a460d96c65d9561a43000d86bb6ea"
+    },
+    {
+      "question_group_id": "omni_math:test:01310",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 5.0,
+      "fingerprint": "2b642478a1d6a46ac1bc1a35949f982e950ca847315570fc91d61e0895f53faf"
+    },
+    {
+      "question_group_id": "omni_math:test:01009",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 5.0,
+      "fingerprint": "8bf35fe48508fd6e78a428cea2f1eb1585aa2879e0cd6e8b678a3c21a9d73d29"
+    },
+    {
+      "question_group_id": "omni_math:test:01313",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 4.5,
+      "fingerprint": "71dda168375cbeb5b5707b119ea67c8bac222661c52817e1621894cd7567a866"
+    },
+    {
+      "question_group_id": "omni_math:test:01941",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 5.0,
+      "fingerprint": "c559fb59fefecda5bf634ff10ff3686913a4965efd746493890f9477a83eded6"
+    },
+    {
+      "question_group_id": "omni_math:test:00757",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 5.25,
+      "fingerprint": "ba16b0153a22069b60fa766baf00d3e244d51ab4d286feaa40b54b65e76401e4"
+    },
+    {
+      "question_group_id": "omni_math:test:02476",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 4.5,
+      "fingerprint": "6edcc15f25abfa7c53acf5535d779cf848587a7e7e7c146ab07170cef70c93e6"
+    },
+    {
+      "question_group_id": "omni_math:test:00895",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 4.5,
+      "fingerprint": "3867cb973b11b78f57c7379380c94d02042d0e3df10043daa37389e16e14396c"
+    },
+    {
+      "question_group_id": "omni_math:test:00916",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 5.0,
+      "fingerprint": "b41701829d13207a0bc7bf9d9cce1f9cf26ca786561ab0a49d87b9c97f30e0c4"
+    },
+    {
+      "question_group_id": "omni_math:test:01275",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 5.0,
+      "fingerprint": "5b4469b575074b77bd2d7954266e742611588bebfc3077c1ae01d588663a6528"
+    },
+    {
+      "question_group_id": "omni_math:test:00822",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 5.0,
+      "fingerprint": "a246eaa21eb2a426429c0da607e3a0f3c80c5790fbc2788ec5f71036d73a132b"
+    },
+    {
+      "question_group_id": "omni_math:test:02570",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 5.0,
+      "fingerprint": "c470ff6bd59b2793ec52386cd5f057cdb6b914cb78d5a32c8243ac43ce41a9d3"
+    },
+    {
+      "question_group_id": "omni_math:test:01811",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 4.75,
+      "fingerprint": "84fabb96f144c6e7e559f3d6b1dae11197b7659b80c2fd3e318922d15d7b93a5"
+    },
+    {
+      "question_group_id": "omni_math:test:01142",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 5.0,
+      "fingerprint": "8ab175d5f887574cc42c96427c8f0c9e8732f2358d7ac8ccf804bbab02352a68"
+    },
+    {
+      "question_group_id": "omni_math:test:01109",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 5.0,
+      "fingerprint": "e29ff36dcb7b94f08d44c87beed0002ac83cab56dc25fadee91b95dac9095990"
+    },
+    {
+      "question_group_id": "omni_math:test:00849",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 5.25,
+      "fingerprint": "e33d88306b85eba715d20cc160b5e8ed26db4521c87e7d123a806befe118bff1"
+    },
+    {
+      "question_group_id": "omni_math:test:01889",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 5.25,
+      "fingerprint": "798df80c40f86f99b47348355ce7efeb35bce3eeb4f390ca56996c1265ed5212"
+    },
+    {
+      "question_group_id": "omni_math:test:01902",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 4.5,
+      "fingerprint": "87f4f12a9f7e7f36ac0b51cd5b3225720e2d5791e5207ab64a51034575895a2f"
+    },
+    {
+      "question_group_id": "omni_math:test:00753",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 5.0,
+      "fingerprint": "e18686b3b9eb883060d0bfadb3373bfebc4cc543cef2924e52123d58acb7bf9f"
+    },
+    {
+      "question_group_id": "omni_math:test:02482",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 5.25,
+      "fingerprint": "327f48113ec97dd8e59ea849703eb2bb7c04c5d766fbecff666e9b95bb6235fe"
+    },
+    {
+      "question_group_id": "omni_math:test:01768",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 5.0,
+      "fingerprint": "51f43fc57bfdb635b21242914b1344f64beb8b50464add657873fa0e4bdff9c1"
+    },
+    {
+      "question_group_id": "omni_math:test:01281",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 4.5,
+      "fingerprint": "09532ad1c74cead7c66221f855c1668506f2e1e7f590768b5c239e7cc90a80ff"
+    },
+    {
+      "question_group_id": "omni_math:test:02639",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 5.0,
+      "fingerprint": "1c3686b182f596d8dd11246f874408f0afb3cb19701fc59b786ba2d12cd3534d"
+    },
+    {
+      "question_group_id": "omni_math:test:01250",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 5.0,
+      "fingerprint": "d335cdc04c98b795bf53e433a524d5ecba5da6500aff9a94073f5f6c20668998"
+    },
+    {
+      "question_group_id": "omni_math:test:00662",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 5.0,
+      "fingerprint": "13762dedb732ea44cb85f231ee52294b669ac876713dc7c47b0edda1a2875699"
+    },
+    {
+      "question_group_id": "omni_math:test:02397",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 5.0,
+      "fingerprint": "54d1a71b07bee025bd3d684df2f4b15ce8cb811a3f6495fee39cea871f0dc2f8"
+    },
+    {
+      "question_group_id": "omni_math:test:00855",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 5.25,
+      "fingerprint": "4476f55f787856a0cddd3d02ec7357ad5a0579e322e6d57691136b7274c49b41"
+    },
+    {
+      "question_group_id": "omni_math:test:01743",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 5.0,
+      "fingerprint": "3369cfbf5ed47244bbbadbb4bb733601d884628c33e5a4b4cd83b746652e881e"
+    },
+    {
+      "question_group_id": "omni_math:test:00576",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 5.25,
+      "fingerprint": "03b5cf639aeda2d0e63b652f2b7bea8aec574169cad5418c5c5f5dfd65266942"
+    },
+    {
+      "question_group_id": "omni_math:test:02362",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 5.0,
+      "fingerprint": "3e849f09a5922b1ce61a0367ecb6a1fa94a72ed84a55516876cd81d3bf57d13f"
+    },
+    {
+      "question_group_id": "omni_math:test:00779",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 5.0,
+      "fingerprint": "2ba828c343b830465b8dc498c75918eabb1ddad9d713ab1504236fa8935c8ad7"
+    },
+    {
+      "question_group_id": "omni_math:test:01848",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 4.5,
+      "fingerprint": "373e1459ea16a599359cd63b2a383055d258ea91787f67f123759229ef097f6f"
+    },
+    {
+      "question_group_id": "omni_math:test:04114",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 5.0,
+      "fingerprint": "5e5c8432569949de7ba8f75cefa8c9591b2a35acfbe9fd1221ce6ea6f77e2989"
+    },
+    {
+      "question_group_id": "omni_math:test:00906",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 5.0,
+      "fingerprint": "66be71fee1d1d5e2530d645b16635ed9d3a00921605e4e11debac09437c0ed6e"
+    },
+    {
+      "question_group_id": "omni_math:test:03678",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 5.0,
+      "fingerprint": "ba63f32be20a30091b7faa29b6da864c1683cc9fc9d2da09b05b41a3d8aed719"
+    },
+    {
+      "question_group_id": "omni_math:test:00541",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 5.0,
+      "fingerprint": "d416cfc359879d390f831f64e702eaa08942e86a801da696248aea5a1cb7d259"
+    },
+    {
+      "question_group_id": "omni_math:test:02115",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 4.5,
+      "fingerprint": "42956f6eb83465ecec721870f9d64078c21908137db308e73325a314e504c5c5"
+    },
+    {
+      "question_group_id": "omni_math:test:03707",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 5.0,
+      "fingerprint": "ec32e13d63b3a683b3d989a97ae4429aa4775d3e3ea1b0f4a7dd8a3413bd7424"
+    },
+    {
+      "question_group_id": "omni_math:test:02024",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 4.5,
+      "fingerprint": "6103f5d93e3bd506ffd3f0d9e055407f230f8f25c762c8ef7366df1f240c9c34"
+    },
+    {
+      "question_group_id": "omni_math:test:02312",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 4.5,
+      "fingerprint": "21a883022e3ea26c7d6bdfeb55e0eb8b48b6a8e08192ff5c8984fe014677f8ce"
+    },
+    {
+      "question_group_id": "omni_math:test:03723",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 5.0,
+      "fingerprint": "c2a747d373ae532288e05c202c855b925a334837477dafb1d749027db9dee07d"
+    },
+    {
+      "question_group_id": "omni_math:test:00726",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 5.0,
+      "fingerprint": "73f772cd56d78a6534e8970f97702196c83154d4ff59e9c59d44b9078cd1f7aa"
+    },
+    {
+      "question_group_id": "omni_math:test:01856",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 4.5,
+      "fingerprint": "9e3928cd6327c0e4555b4ecda2333d9b5fba7904d849fe7c8adba241201788b3"
+    },
+    {
+      "question_group_id": "omni_math:test:01522",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 5.25,
+      "fingerprint": "20247a8a9790aaaacdda870f44e5ed9cd5fbcd727fd3bd28f47d3678a1f8e987"
+    },
+    {
+      "question_group_id": "omni_math:test:00407",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 4.5,
+      "fingerprint": "5d9af7732c6213f6696f5aa29c0b69d04b6ddc9183b0a99643a101965fdb5e20"
+    },
+    {
+      "question_group_id": "omni_math:test:01909",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 4.5,
+      "fingerprint": "990b6b9b287731808d0f7db1994bfe5b17be0a5510ba7d6a15cf39939754edaf"
+    },
+    {
+      "question_group_id": "omni_math:test:04198",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 5.0,
+      "fingerprint": "2914f40fcb0b8478df81ee307912f943baea41e913c2998762609a6891b77622"
+    },
+    {
+      "question_group_id": "omni_math:test:00550",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 4.5,
+      "fingerprint": "62467deed37ad3c8bd3993232998c8211828c95f2649c77acf9594801fce8c39"
+    },
+    {
+      "question_group_id": "omni_math:test:03368",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 4.5,
+      "fingerprint": "a1eb4ae59017bc7991096bdb06b80c9c4a86f8f2b89d3994007275bd7adbb294"
+    },
+    {
+      "question_group_id": "omni_math:test:00866",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 4.5,
+      "fingerprint": "079a7b3205a22f8c5b30ddded33d7278c725d788dd962d7a71bcccbe0fb605d9"
+    },
+    {
+      "question_group_id": "omni_math:test:01263",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 5.0,
+      "fingerprint": "c1c6ac99991482e3e27a7a7e3dd063ba7173699c0cf86dba8ab13489d268245a"
+    },
+    {
+      "question_group_id": "omni_math:test:00610",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 4.5,
+      "fingerprint": "50994d41ef3bb540ae8ff29b9c7b1cf905eff363255a654c77e3c6034c90e6f8"
+    },
+    {
+      "question_group_id": "omni_math:test:00969",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 5.0,
+      "fingerprint": "a3f0696909349134c06a310d4cb4b059bc78bc31ca203a7420910a73d82b0873"
+    },
+    {
+      "question_group_id": "omni_math:test:03639",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 5.0,
+      "fingerprint": "37d732bf64f91c40fe73633c37fc5b023b4fef4a4fe2957bba056d98cd58eb0f"
+    },
+    {
+      "question_group_id": "omni_math:test:00650",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 5.25,
+      "fingerprint": "38f72dcea851fe687348babc89b273ef55e0c42f85ee04b03fa9b49559663743"
+    },
+    {
+      "question_group_id": "omni_math:test:00530",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 5.0,
+      "fingerprint": "02a25fa575b8e8d9ea9dfb6f39ac061ccee28ce49c60c80db16d80b2d61f355f"
+    },
+    {
+      "question_group_id": "omni_math:test:00885",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 5.0,
+      "fingerprint": "cd30135801aa6208b563567b11578e00f94b0d1c6a04c73604b0fedc46d42908"
+    },
+    {
+      "question_group_id": "omni_math:test:00436",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 4.5,
+      "fingerprint": "57bd2b0e004f4baf848b8f2cad70933b15b5445fffea331c1b72d9e0a6ed8d3e"
+    },
+    {
+      "question_group_id": "omni_math:test:01763",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 5.0,
+      "fingerprint": "39a7669e022ab130325d0ae67ca1e221225114a5e1c79343dbca409c1fa6b25b"
+    },
+    {
+      "question_group_id": "omni_math:test:00519",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 5.0,
+      "fingerprint": "b20f21736ec1c810643024df7e4a805ae73a2421786950ab4a1b26846a17d97c"
+    },
+    {
+      "question_group_id": "omni_math:test:00321",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 5.0,
+      "fingerprint": "4bd8de19842c66361857cac17a016d00d91b3c49859493accb30086ebbed0922"
+    },
+    {
+      "question_group_id": "omni_math:test:01089",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 5.0,
+      "fingerprint": "3eb2c7b1e23e11cb61ee025b0ac08ff24b20c038390f8c10b2911b0be99d92dc"
+    },
+    {
+      "question_group_id": "omni_math:test:02191",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 5.0,
+      "fingerprint": "e3c71d96278dfb0a57e9756f7a0b7d69065ee5366e918acc2c130b34be1d4a70"
+    },
+    {
+      "question_group_id": "omni_math:test:00754",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 4.5,
+      "fingerprint": "584f05beaa3f59a00a1e792b745fb9f93271a7f826407cbd0e146892dd8f34e4"
+    },
+    {
+      "question_group_id": "omni_math:test:02632",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 5.0,
+      "fingerprint": "4707f8d9372fda30a63de3fe694d49730964dc2f49c6ca67d70f613f824c3d25"
+    },
+    {
+      "question_group_id": "omni_math:test:00814",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 5.0,
+      "fingerprint": "388ae8efd4a83efee0273d1345e149635d4c9f1605754fb39d4db40d16b27034"
+    },
+    {
+      "question_group_id": "omni_math:test:04174",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 5.0,
+      "fingerprint": "71f67cffb744b8dd720a2e5234df34c451e7b5987211f122dcb977f203057d9b"
+    },
+    {
+      "question_group_id": "omni_math:test:01775",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 4.5,
+      "fingerprint": "dcaea234c6238866856f1b34c9831d36d66beddfb9d233cfd1f376008cd66739"
+    },
+    {
+      "question_group_id": "omni_math:test:02404",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 4.5,
+      "fingerprint": "4610275d66c2e87ba4d1aa096228fd225ac68a5f6f378a8e8d2f6e0d81848ec9"
+    },
+    {
+      "question_group_id": "omni_math:test:02025",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 5.25,
+      "fingerprint": "5d3e0d3ee3ccab94656f820864cda1667ae3f99115d4b1dafaa8792a1295a625"
+    },
+    {
+      "question_group_id": "omni_math:test:01748",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 4.5,
+      "fingerprint": "fc1f04c5a66ac0a86a0c9cf365b5c0a6ffa1fc3ac641c04477e9e6528e9857bd"
+    },
+    {
+      "question_group_id": "omni_math:test:02327",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 5.0,
+      "fingerprint": "f73dba26db946a7617c711a5c563911d2589fb6f257020811351b0c9f9201aa2"
+    },
+    {
+      "question_group_id": "omni_math:test:00956",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 5.25,
+      "fingerprint": "05e918932a7b4dad495dcb17436b40bce899e7cfaa8ed04630d68f1e3f43fba8"
+    },
+    {
+      "question_group_id": "omni_math:test:01433",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 5.0,
+      "fingerprint": "20e3898b2bbf097fb067dba866192c5ae554b73f86b947aa4e60888bf72000ed"
+    },
+    {
+      "question_group_id": "omni_math:test:00914",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 5.0,
+      "fingerprint": "a42313b7b35ae3c24a529f00c562bfe2be6b01981838acf5f2bd906f2a0c9ddf"
+    },
+    {
+      "question_group_id": "omni_math:test:00515",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 5.0,
+      "fingerprint": "5cdc19cf42a7a4d03fb088748c2dc9fc90dde0d8de158b363e0cc4f708d3263b"
+    },
+    {
+      "question_group_id": "omni_math:test:00631",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 5.0,
+      "fingerprint": "bc74d224a2bd4f1d682ec0873854712633d518798824ab016b15f72ac5c43b7f"
+    },
+    {
+      "question_group_id": "omni_math:test:00950",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 5.0,
+      "fingerprint": "5c511b2e06c45c6a8173e7bd23b829869652b05589d2d20fbf677b1ab1ca76f7"
+    },
+    {
+      "question_group_id": "omni_math:test:00613",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 5.0,
+      "fingerprint": "97e2a28a987604dcc9a9b91ba401b086e4ba338ffd510b8a26189b481126bbcc"
+    },
+    {
+      "question_group_id": "omni_math:test:02200",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 4.5,
+      "fingerprint": "2f14fe3ee5c16bc1c23628d93467f7cbcb8c6feef06da20f425222b89018888e"
+    },
+    {
+      "question_group_id": "omni_math:test:01472",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 5.0,
+      "fingerprint": "fe5295bf3aac907f24a02363f944e1ad37bd7c6993c74674fb75ed9655c9f155"
+    },
+    {
+      "question_group_id": "omni_math:test:01626",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 5.0,
+      "fingerprint": "37e928a061085ba218797c7cb552d2d08f2d1e6b6a945fe91975fdcb179246f4"
+    },
+    {
+      "question_group_id": "omni_math:test:02621",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 5.0,
+      "fingerprint": "f117cb7d7aaf2a3f6f3352d8c56a273d272fdb6ecc8bdb9c0812d4e4b30c2a84"
+    },
+    {
+      "question_group_id": "omni_math:test:02243",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 4.5,
+      "fingerprint": "d94f8d04d86ad94922fc638e74c10df67c8618896810e929f52ab1f4f878abd5"
+    },
+    {
+      "question_group_id": "omni_math:test:01544",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 5.0,
+      "fingerprint": "6ee17ce228af0cac2055059fd8cbbc8b52b31d12a6d590398408ddfbb28d4fcf"
+    },
+    {
+      "question_group_id": "omni_math:test:01867",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 4.5,
+      "fingerprint": "7459f3be9da1a64706ac66a3baf394d70a668c284d19fb146ead6285ba387da6"
+    },
+    {
+      "question_group_id": "omni_math:test:02293",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 5.25,
+      "fingerprint": "30353f73ee56c3cbf7f8adf834d5ba1536d02096cf59672fd19113cc43fe9aec"
+    },
+    {
+      "question_group_id": "omni_math:test:00800",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 4.5,
+      "fingerprint": "cb9c59038cc12ef68e6c301f9df1afa12218174891d3e91797b7a6eb92c53a00"
+    },
+    {
+      "question_group_id": "omni_math:test:02459",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 5.0,
+      "fingerprint": "8089875f3b8bd7a086854edf03ea874e0efc3181c19f714fe9875446014b6abc"
+    },
+    {
+      "question_group_id": "omni_math:test:02085",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 5.0,
+      "fingerprint": "f7d856f969acb34922afb91fab9d6f12cd73e0a0b0698adaca4cd6df7e984f50"
+    },
+    {
+      "question_group_id": "omni_math:test:02625",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 5.25,
+      "fingerprint": "4197008cb1b8d2c29619487b359e8388744d469221285a66e9842bd43aeafe20"
+    },
+    {
+      "question_group_id": "omni_math:test:00703",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 4.5,
+      "fingerprint": "71379616e3fa761854838cbf53b907d4f8356eea0cbe244996d3a88dddd3a697"
+    },
+    {
+      "question_group_id": "omni_math:test:00487",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 4.5,
+      "fingerprint": "0511de0f68d9737412d3adaf9ed1b44924a0036a2a4e37f9b1d4b6a9377a6ab5"
+    },
+    {
+      "question_group_id": "omni_math:test:02593",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 5.0,
+      "fingerprint": "277c95e65e36b7e05b47d3ccfe613771a3c9315cf1b1adca1c859a98f8932ab2"
+    },
+    {
+      "question_group_id": "omni_math:test:02170",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 5.0,
+      "fingerprint": "d4c1b7ee2de5bed0c2037db50dfe60c96af876080fc4bd6649a46d01076406f3"
+    },
+    {
+      "question_group_id": "omni_math:test:01068",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 5.25,
+      "fingerprint": "11740dc04754bffcca07217e27b0ed1544b7b93311e170b1a753a165d2dd480d"
+    },
+    {
+      "question_group_id": "omni_math:test:00836",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 4.5,
+      "fingerprint": "3a8decdd4a13be9129b8f2c932481f64d8b647324bd4a7fd0e089818e360c87e"
+    },
+    {
+      "question_group_id": "omni_math:test:01149",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 5.0,
+      "fingerprint": "dfb233b7a8722dc7b1a89d9bc131746012275a91dedfd205eaf83edefb5bcaa9"
+    },
+    {
+      "question_group_id": "omni_math:test:00425",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 5.0,
+      "fingerprint": "3a4a595d6ab77bd61ba1c62364c19ca9b47311e65bb36842265c71536cf4ed5f"
+    },
+    {
+      "question_group_id": "omni_math:test:02102",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 5.0,
+      "fingerprint": "730e703e9f7bfc17b4038c400ebcdd8ee38e9381f832fa6cede5b34940b0a7b7"
+    },
+    {
+      "question_group_id": "omni_math:test:02009",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 4.5,
+      "fingerprint": "95755e105c5f44a632c666f3ad0bda55d1e0c2be88570b3a416dde1d68266403"
+    },
+    {
+      "question_group_id": "omni_math:test:02095",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 4.5,
+      "fingerprint": "4a9c06289827d1668c40f8d1918d05bcef61b680bfc9d5fd031e7a716cc57d1d"
+    },
+    {
+      "question_group_id": "omni_math:test:01717",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 5.25,
+      "fingerprint": "4d6b5a82f079570a5927a5613d33c59b04d7c89c0b47a4dd1ed933892e57bb12"
+    },
+    {
+      "question_group_id": "omni_math:test:00746",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 5.25,
+      "fingerprint": "c15d20c19ac863deb0bdc324d85f7f11ab23d7212ec2efc43450397392676def"
+    },
+    {
+      "question_group_id": "omni_math:test:01785",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 5.25,
+      "fingerprint": "bb56cc4fb99db82f9bf03484c08306703f20392bcb0ff11ca1d3fefaa44ae1c0"
+    },
+    {
+      "question_group_id": "omni_math:test:00602",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 4.5,
+      "fingerprint": "f7653eefc9c466af4d5b2f45fff925642b49b5b140e11fb10ef5e90c49499b60"
+    },
+    {
+      "question_group_id": "omni_math:test:00583",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 5.0,
+      "fingerprint": "09f69692e82465f385e69b0a476dceca6419c6a227dec3dd94e6f9358170debd"
+    },
+    {
+      "question_group_id": "omni_math:test:02168",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 4.5,
+      "fingerprint": "932f37dd7b7711710f8d94f387eeda1654a509d2c08f901ff6faedb87edc8f1d"
+    },
+    {
+      "question_group_id": "omni_math:test:03736",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 5.0,
+      "fingerprint": "5408f1efbd9546b0cde525db95eb8cbc1493021628e2a90b842e08a7d0ad3746"
+    },
+    {
+      "question_group_id": "omni_math:test:01258",
+      "difficulty_band": "4.5-5.5",
+      "difficulty": 5.0,
+      "fingerprint": "fc835ba00842f99352bb698b053be9667562fdcbd17ae26b8bb3a1b8fd485082"
+    },
+    {
+      "question_group_id": "omni_math:test:04120",
+      "difficulty_band": "5.5-6.5",
+      "difficulty": 5.5,
+      "fingerprint": "cc72e88200ad32de56e18479355e08c9bcb5ab33770dd26c19599bd3396ced71"
+    },
+    {
+      "question_group_id": "omni_math:test:00075",
+      "difficulty_band": "5.5-6.5",
+      "difficulty": 6.0,
+      "fingerprint": "c17ada03213b609783deb5bc44e5b1a9b76feb63d9bca1962a3a3de63aebec28"
+    },
+    {
+      "question_group_id": "omni_math:test:01262",
+      "difficulty_band": "5.5-6.5",
+      "difficulty": 5.5,
+      "fingerprint": "c2e1c4e4daaae05b9fdd7900e2375f3a3455a36c5838edac30746813823337ac"
+    },
+    {
+      "question_group_id": "omni_math:test:04271",
+      "difficulty_band": "5.5-6.5",
+      "difficulty": 6.0,
+      "fingerprint": "349a7073a8276c9f1a143b7e57f44ed3177cd2221391bbe023304a39f8d52475"
+    },
+    {
+      "question_group_id": "omni_math:test:03608",
+      "difficulty_band": "5.5-6.5",
+      "difficulty": 5.5,
+      "fingerprint": "f57641364f261127c77e1b56c80b698d3d8fa379202e01bed62d2154239bd755"
+    },
+    {
+      "question_group_id": "omni_math:test:01635",
+      "difficulty_band": "5.5-6.5",
+      "difficulty": 6.0,
+      "fingerprint": "0f21abc141aaaccc946471d3c4bc186aea777bdc3e7e9413ccdbc5acf2adf33a"
+    },
+    {
+      "question_group_id": "omni_math:test:03959",
+      "difficulty_band": "5.5-6.5",
+      "difficulty": 5.5,
+      "fingerprint": "d5c5a4a1661e4168fec8e73397d010c3bada7fc33603f4881d67f41f7ee45e9c"
+    },
+    {
+      "question_group_id": "omni_math:test:03600",
+      "difficulty_band": "5.5-6.5",
+      "difficulty": 5.5,
+      "fingerprint": "cab58771871d00452c58ccaa967bbdcd5a9a3520bebcf5594a19b660e31de062"
+    },
+    {
+      "question_group_id": "omni_math:test:03797",
+      "difficulty_band": "5.5-6.5",
+      "difficulty": 5.5,
+      "fingerprint": "7806270af805ec66833eb8ce8306f374fb7c5d26575fe976a1b328a5efd683ca"
+    },
+    {
+      "question_group_id": "omni_math:test:01362",
+      "difficulty_band": "5.5-6.5",
+      "difficulty": 5.5,
+      "fingerprint": "53b2950e7d4f3b81717db3897dcdcf0383b6218d4a7fdb9cbbea19231245ef2c"
+    },
+    {
+      "question_group_id": "omni_math:test:01355",
+      "difficulty_band": "5.5-6.5",
+      "difficulty": 5.5,
+      "fingerprint": "9d453f6ba30043cf422a5d7b688d170d4c39f3b350ad402d52c35ad3f3da0a49"
+    },
+    {
+      "question_group_id": "omni_math:test:01077",
+      "difficulty_band": "5.5-6.5",
+      "difficulty": 5.5,
+      "fingerprint": "5d704c3c7413ab61dc186ddc353685aca730ca8f2b5e22772dc92ecb2309d617"
+    },
+    {
+      "question_group_id": "omni_math:test:01240",
+      "difficulty_band": "5.5-6.5",
+      "difficulty": 5.5,
+      "fingerprint": "b49a4d3205c613342a0ce6cfafb81cb9578b333e391a8467162c69fdf68baf45"
+    },
+    {
+      "question_group_id": "omni_math:test:04148",
+      "difficulty_band": "5.5-6.5",
+      "difficulty": 5.5,
+      "fingerprint": "0d2c0d8c60da159d4cab9dba3d783a0874f8451c3e1847572a3c0d9a547a6cd0"
+    },
+    {
+      "question_group_id": "omni_math:test:00323",
+      "difficulty_band": "5.5-6.5",
+      "difficulty": 6.0,
+      "fingerprint": "4d3025aeb88582e5ad9e2343f0f25f186d325d810690f37d74648352bf11c912"
+    },
+    {
+      "question_group_id": "omni_math:test:01206",
+      "difficulty_band": "5.5-6.5",
+      "difficulty": 5.5,
+      "fingerprint": "5b8b8c906958a8b1f311ba781d39ad5d99777bf112dd04089925f3f963af0f69"
+    },
+    {
+      "question_group_id": "omni_math:test:03709",
+      "difficulty_band": "5.5-6.5",
+      "difficulty": 5.5,
+      "fingerprint": "02bc187df3163b1f5ca8ed734adc59c96b4ce64b0e927c7c298697d58adc7b5e"
+    },
+    {
+      "question_group_id": "omni_math:test:03718",
+      "difficulty_band": "5.5-6.5",
+      "difficulty": 5.5,
+      "fingerprint": "0a28be892f9e11850e50a80361cfd3cc9bcb6ec2fb5d0474db1a2fcd540f18ac"
+    },
+    {
+      "question_group_id": "omni_math:test:01742",
+      "difficulty_band": "5.5-6.5",
+      "difficulty": 5.5,
+      "fingerprint": "950fdf5b3701067dbcb46cf385d13844cb6053479b31d535138fafc7bc78a3df"
+    },
+    {
+      "question_group_id": "omni_math:test:03783",
+      "difficulty_band": "5.5-6.5",
+      "difficulty": 6.0,
+      "fingerprint": "f41df5d512352c5c56d35490f3aadaeb66aa6f50d710cee36f87d3be6b9c9bc6"
+    },
+    {
+      "question_group_id": "omni_math:test:01623",
+      "difficulty_band": "5.5-6.5",
+      "difficulty": 6.0,
+      "fingerprint": "7036f9210f823e58605aaed1e123ffb8bf882bedd347e8cc29bbaebcfee0afd1"
+    },
+    {
+      "question_group_id": "omni_math:test:03739",
+      "difficulty_band": "5.5-6.5",
+      "difficulty": 6.0,
+      "fingerprint": "91d59c7cf345728a31e9e8ed0db68abb5e6b9837783a869fb7df0d1fd96d31a1"
+    },
+    {
+      "question_group_id": "omni_math:test:01613",
+      "difficulty_band": "5.5-6.5",
+      "difficulty": 6.0,
+      "fingerprint": "848e42e2af2534f7e20dcf2798756d1209371c5af24160b289e3f3b4bd62a42b"
+    },
+    {
+      "question_group_id": "omni_math:test:03567",
+      "difficulty_band": "5.5-6.5",
+      "difficulty": 6.0,
+      "fingerprint": "a7fc76483fc670c9669a1f53efd0b101fff37e4d8cc4dd5a9b936e3036bc6ce1"
+    },
+    {
+      "question_group_id": "omni_math:test:00203",
+      "difficulty_band": "5.5-6.5",
+      "difficulty": 5.5,
+      "fingerprint": "83b739e6ecda1f3e08486b7847335249ac993d7b39726a5ea3a68cd06aeee163"
+    },
+    {
+      "question_group_id": "omni_math:test:01388",
+      "difficulty_band": "5.5-6.5",
+      "difficulty": 5.5,
+      "fingerprint": "368ab98506493bb8d17376799b9f944f931fdbe885d1354aa2c4d08ce17a1ced"
+    },
+    {
+      "question_group_id": "omni_math:test:01437",
+      "difficulty_band": "5.5-6.5",
+      "difficulty": 5.5,
+      "fingerprint": "e457e1cad78048bc45271e184589f08e35f393491683d6b69f92cce04e2ba199"
+    },
+    {
+      "question_group_id": "omni_math:test:01030",
+      "difficulty_band": "5.5-6.5",
+      "difficulty": 5.5,
+      "fingerprint": "afc2e14a9da1bc9e6936706f3fd579febf2e08574291cd662b06422717f06013"
+    },
+    {
+      "question_group_id": "omni_math:test:04267",
+      "difficulty_band": "5.5-6.5",
+      "difficulty": 5.5,
+      "fingerprint": "d0ceaf5c64cfed152d5ce6b38ce2a3b9ff6b1e55e4305742f7e6ca79cbd03944"
+    },
+    {
+      "question_group_id": "omni_math:test:03633",
+      "difficulty_band": "5.5-6.5",
+      "difficulty": 5.5,
+      "fingerprint": "c0db277b1d894dbdabd7c11298a208866890f3e6a4f9ea4a830c3fb5ae894e60"
+    },
+    {
+      "question_group_id": "omni_math:test:02465",
+      "difficulty_band": "5.5-6.5",
+      "difficulty": 5.5,
+      "fingerprint": "00e04e0f80bf4940d6a15d53de6dc5f344278c4ed8d5b435c71d3debc1b7c329"
+    },
+    {
+      "question_group_id": "omni_math:test:04056",
+      "difficulty_band": "5.5-6.5",
+      "difficulty": 6.0,
+      "fingerprint": "32289d119c6dd29b5042a3403c0d565edc9c814afa07229cc83c194e404d3d2c"
+    },
+    {
+      "question_group_id": "omni_math:test:04195",
+      "difficulty_band": ">=6.5",
+      "difficulty": 9.0,
+      "fingerprint": "c38d3ccdee1b8fa4cf3a96b648bfaff155b062789ec2bd54240ce13a200b4a23"
+    },
+    {
+      "question_group_id": "omni_math:test:01798",
+      "difficulty_band": ">=6.5",
+      "difficulty": 7.0,
+      "fingerprint": "f1aa1c81100ea42e1811c4c55e85f14ce4839bcc7806b0f8f1d33e2758ce7f1c"
+    },
+    {
+      "question_group_id": "omni_math:test:03957",
+      "difficulty_band": ">=6.5",
+      "difficulty": 9.5,
+      "fingerprint": "9d9374a8f420c8904443c9c6a81ae88db172efa2881214d7cff0cecd20b76cb3"
+    },
+    {
+      "question_group_id": "omni_math:test:03211",
+      "difficulty_band": ">=6.5",
+      "difficulty": 8.0,
+      "fingerprint": "b800e637c86cd95362849611dc3ad2824c80dc35cd0ecb892ebd45d3818044ab"
+    },
+    {
+      "question_group_id": "omni_math:test:03950",
+      "difficulty_band": ">=6.5",
+      "difficulty": 7.5,
+      "fingerprint": "07afad3450bd614e3ecabb55b857c9b701edad64d965fbf1babd2e5e1991bb1b"
+    },
+    {
+      "question_group_id": "omni_math:test:03569",
+      "difficulty_band": ">=6.5",
+      "difficulty": 7.0,
+      "fingerprint": "a70cf87a08bd8b649659ef0fc062d1b4fe58d23848f04e87a11706578fc071d3"
+    },
+    {
+      "question_group_id": "omni_math:test:04183",
+      "difficulty_band": ">=6.5",
+      "difficulty": 7.0,
+      "fingerprint": "b3aedf061dc4c548e0b3081b3ae3ce8b40d1be9edf5ef1a245866c87b8a09862"
+    },
+    {
+      "question_group_id": "omni_math:test:00287",
+      "difficulty_band": ">=6.5",
+      "difficulty": 8.0,
+      "fingerprint": "7199b49d967e57c772fadec545c485190de862eeadd30813a0aa43f948169481"
+    },
+    {
+      "question_group_id": "omni_math:test:03780",
+      "difficulty_band": ">=6.5",
+      "difficulty": 7.0,
+      "fingerprint": "578f245a7a7018ae97b271299312ffa8331ddf7886dbfe9a42252d5e7d1f5b3a"
+    },
+    {
+      "question_group_id": "omni_math:test:00316",
+      "difficulty_band": ">=6.5",
+      "difficulty": 8.0,
+      "fingerprint": "7d040316c486b6f5eec92f439578395d4e97d575ba4beb5fb530ab51bbf7649e"
+    },
+    {
+      "question_group_id": "omni_math:test:03542",
+      "difficulty_band": ">=6.5",
+      "difficulty": 8.0,
+      "fingerprint": "c43734def46f811a1998d4cd74257f8f200fbd735f8278df8196c8fee20cc264"
+    },
+    {
+      "question_group_id": "omni_math:test:01546",
+      "difficulty_band": ">=6.5",
+      "difficulty": 7.5,
+      "fingerprint": "84d03fd0471b0c76de07554e58a92ce001a6865370291ca35e61e61f6bd5734f"
+    },
+    {
+      "question_group_id": "omni_math:test:00166",
+      "difficulty_band": ">=6.5",
+      "difficulty": 7.0,
+      "fingerprint": "11f960ea08aaa0243078f3fe696e0f4d36c138674bc79da4aafca2875657e8b4"
+    },
+    {
+      "question_group_id": "omni_math:test:03893",
+      "difficulty_band": ">=6.5",
+      "difficulty": 8.0,
+      "fingerprint": "442b21d866f9f2ece54befe55ba41bc67a3ef8e00ca7c40c5c43a291cb3c65af"
+    },
+    {
+      "question_group_id": "omni_math:test:03989",
+      "difficulty_band": ">=6.5",
+      "difficulty": 9.0,
+      "fingerprint": "2fc5a25d18059cbb6c1eb927c32c52d3dd397e469f9c186d0f2ba5c7dc7de7b5"
+    },
+    {
+      "question_group_id": "omni_math:test:03237",
+      "difficulty_band": ">=6.5",
+      "difficulty": 8.0,
+      "fingerprint": "1e240c400acfb33e7e93d64210ec6d5ca6d32ffaf41df86a93422a91a0432005"
+    },
+    {
+      "question_group_id": "omni_math:test:04108",
+      "difficulty_band": ">=6.5",
+      "difficulty": 9.0,
+      "fingerprint": "30841b2aae64e192de87b475f0348b04f175a7fb62a2e24c1486c5c6b883c584"
+    },
+    {
+      "question_group_id": "omni_math:test:01616",
+      "difficulty_band": ">=6.5",
+      "difficulty": 7.0,
+      "fingerprint": "156e4741e07f9f8ea685435970187e98d2993144eaaeffc93c519d50419da2bb"
+    },
+    {
+      "question_group_id": "omni_math:test:00185",
+      "difficulty_band": ">=6.5",
+      "difficulty": 7.5,
+      "fingerprint": "cd414fe5ecfabdd39f99612b8224a1b62e6c89742fde4eb6117e87bf22653489"
+    },
+    {
+      "question_group_id": "omni_math:test:04121",
+      "difficulty_band": ">=6.5",
+      "difficulty": 9.0,
+      "fingerprint": "837881f2361f3bf5d1f3a85833b9c782fd87931c3fe0d66bb8441d3611b9aa8a"
+    },
+    {
+      "question_group_id": "omni_math:test:04312",
+      "difficulty_band": ">=6.5",
+      "difficulty": 9.0,
+      "fingerprint": "87c7fad1b2caba3b80a92b446435bbb3d0619f9dc90349bb7b27553a8a3f2d08"
+    },
+    {
+      "question_group_id": "omni_math:test:00016",
+      "difficulty_band": ">=6.5",
+      "difficulty": 8.0,
+      "fingerprint": "ba7364685a7efc7364d88b4e8f2cc93e2903a26ff6b82cf8da871c6ca0871fb7"
+    },
+    {
+      "question_group_id": "omni_math:test:03184",
+      "difficulty_band": ">=6.5",
+      "difficulty": 8.0,
+      "fingerprint": "f2198735aa997ebdeee75e92ec114b626399391c5293748d0e0c0f2fe2b500bc"
+    },
+    {
+      "question_group_id": "omni_math:test:03720",
+      "difficulty_band": ">=6.5",
+      "difficulty": 7.0,
+      "fingerprint": "ff73f95664efd64c335d6430a57235cc15c531c8c4d69fe03b419589de139431"
+    },
+    {
+      "question_group_id": "omni_math:test:03267",
+      "difficulty_band": ">=6.5",
+      "difficulty": 8.0,
+      "fingerprint": "bce3375a5138d9aee9fbfddecd285cadcc9391b51a03eda143ce4bff3af98105"
+    },
+    {
+      "question_group_id": "omni_math:test:04178",
+      "difficulty_band": ">=6.5",
+      "difficulty": 7.5,
+      "fingerprint": "dc5da36ac520532306d088312d5e52409fe7f4661eb54a85e1c6cc5289e2c557"
+    },
+    {
+      "question_group_id": "omni_math:test:04296",
+      "difficulty_band": ">=6.5",
+      "difficulty": 9.5,
+      "fingerprint": "8c868a21ff570f1e5093ec4972087c52b26aebd487cf1fd4d6f71563e6b59890"
+    },
+    {
+      "question_group_id": "omni_math:test:03984",
+      "difficulty_band": ">=6.5",
+      "difficulty": 7.0,
+      "fingerprint": "7637a6d0f858ea02698f43d6f6308c58bcc4f244482c32fddd26be1a58ede20d"
+    },
+    {
+      "question_group_id": "omni_math:test:00139",
+      "difficulty_band": ">=6.5",
+      "difficulty": 9.0,
+      "fingerprint": "5c748c6cc38c10f58641e6528fafe942ccca56b9a5ae305dfff6ba9cb738dbb6"
+    },
+    {
+      "question_group_id": "omni_math:test:00199",
+      "difficulty_band": ">=6.5",
+      "difficulty": 8.0,
+      "fingerprint": "7a91a3e8357a0cbb4d09394395d2124084da092f13678d7c2b75e64a4dd471c1"
+    },
+    {
+      "question_group_id": "omni_math:test:01886",
+      "difficulty_band": ">=6.5",
+      "difficulty": 7.0,
+      "fingerprint": "c45d5bc5295535f686578a92d2701d133fea199cccd4fa43cb2dc9e79a8b7a73"
+    },
+    {
+      "question_group_id": "omni_math:test:03737",
+      "difficulty_band": ">=6.5",
+      "difficulty": 7.5,
+      "fingerprint": "6e2e05e987d4c5bf7eaaf2210d09c05d0fb5a2258cba429259aed85d8c35f326"
+    },
+    {
+      "question_group_id": "omni_math:test:03760",
+      "difficulty_band": ">=6.5",
+      "difficulty": 6.5,
+      "fingerprint": "836c3222098366d21617c95643db6dcc6755468cc8337bfe2436e3d7bf6a4761"
+    },
+    {
+      "question_group_id": "omni_math:test:01662",
+      "difficulty_band": ">=6.5",
+      "difficulty": 8.0,
+      "fingerprint": "9681654dcad274fb58145fe5bcb88bdeb8f774dfaf1c7552f5e9f77f70d50002"
+    },
+    {
+      "question_group_id": "omni_math:test:00326",
+      "difficulty_band": ">=6.5",
+      "difficulty": 8.0,
+      "fingerprint": "c7286359065fb26c50fe35186ba5746e3dd59fa251d29ce38f2c9ed41c42cc02"
+    },
+    {
+      "question_group_id": "omni_math:test:04307",
+      "difficulty_band": ">=6.5",
+      "difficulty": 7.0,
+      "fingerprint": "e546a44afb31a3fbbb927600046c8dba6e59535912b086b027a466c3b65356b5"
+    },
+    {
+      "question_group_id": "omni_math:test:03965",
+      "difficulty_band": ">=6.5",
+      "difficulty": 8.0,
+      "fingerprint": "a3520ff3b1c73afabe05143a39bc3529af4f457089c43f87e35255113c60cbf4"
+    },
+    {
+      "question_group_id": "omni_math:test:03689",
+      "difficulty_band": ">=6.5",
+      "difficulty": 8.0,
+      "fingerprint": "10539e96898cca1fc4d1e925f7772b07fff2358b4e6ae97ef6616405d3c36d50"
+    },
+    {
+      "question_group_id": "omni_math:test:03985",
+      "difficulty_band": ">=6.5",
+      "difficulty": 7.0,
+      "fingerprint": "3f8cc6a2cf9c05193f4d7c762a5f95fe7bedacc8219c2670be6f8cd1159b74d7"
+    },
+    {
+      "question_group_id": "omni_math:test:00307",
+      "difficulty_band": ">=6.5",
+      "difficulty": 7.0,
+      "fingerprint": "0e1075d23cfb08c1b21e7a8cf8ac8ab324ab6967a86206ad951fc4cb84fa8760"
+    },
+    {
+      "question_group_id": "omni_math:test:03691",
+      "difficulty_band": ">=6.5",
+      "difficulty": 8.0,
+      "fingerprint": "21efe2a51ad1476638cbd2d621fb62b95f5d5477e207d90d6f67f8e38f3b63f7"
+    },
+    {
+      "question_group_id": "omni_math:test:04238",
+      "difficulty_band": ">=6.5",
+      "difficulty": 6.5,
+      "fingerprint": "96d2b95614633e01a786590cbcfacef3f5a459a6ddd183cb6ac7d6ecd83b5788"
+    },
+    {
+      "question_group_id": "omni_math:test:02452",
+      "difficulty_band": ">=6.5",
+      "difficulty": 8.0,
+      "fingerprint": "6da81aa2194e7649e8787ef4c036efe10fcff70d7e41654106d4b1a68c92421c"
+    },
+    {
+      "question_group_id": "omni_math:test:00091",
+      "difficulty_band": ">=6.5",
+      "difficulty": 7.0,
+      "fingerprint": "cc2f2e678f1f71d44149fc1bad3608220afc8a2a6a58076f68b9893710f256ce"
+    },
+    {
+      "question_group_id": "omni_math:test:03866",
+      "difficulty_band": ">=6.5",
+      "difficulty": 7.0,
+      "fingerprint": "6a1bd067ceafa40c27df74b2108401d57a3a6237791e369765eb5660e76c3927"
+    },
+    {
+      "question_group_id": "omni_math:test:03702",
+      "difficulty_band": ">=6.5",
+      "difficulty": 8.0,
+      "fingerprint": "47145fae9b3ccccc91b5a080a1a85716b3691cd37c8412d2f578376896153706"
+    },
+    {
+      "question_group_id": "omni_math:test:03990",
+      "difficulty_band": ">=6.5",
+      "difficulty": 7.0,
+      "fingerprint": "465fe66aeb67d0b0d0ca9ead0240d336d9275a48d7895f7bc60c55b73baca25a"
+    },
+    {
+      "question_group_id": "omni_math:test:03956",
+      "difficulty_band": ">=6.5",
+      "difficulty": 9.0,
+      "fingerprint": "54181d447c1a991f871e66356c8ef8d275331a521ca0daf7ffd0988d1c0eeb7d"
+    }
+  ]
+}

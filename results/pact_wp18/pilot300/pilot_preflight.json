@@ -1,0 +1,17 @@
+{
+  "utc_timestamp": "2026-12-14T16:49:59.273275+00:00",
+  "passed": true,
+  "reasons": [],
+  "n_traces": 20,
+  "ok_billed_n": 20,
+  "ok_rate": 1.0,
+  "trunc_n": 0,
+  "trunc_rate": 0.0,
+  "zero_usage_count": 0,
+  "mean_out_tokens": 3432.4,
+  "preflight_api_usd": 0.03442,
+  "projected_full_2400_api_usd": 4.13,
+  "host_counts": {
+    "api.sophnet.com": 20
+  }
+}

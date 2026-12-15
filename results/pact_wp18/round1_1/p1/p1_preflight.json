@@ -1,0 +1,41 @@
+{
+  "utc_timestamp": "2026-12-14T13:46:33.497610+00:00",
+  "max_output_tokens": 8192,
+  "max_reasoning_chars": 48000,
+  "n_calls": 18,
+  "completed_clean_n": 14,
+  "completion_pct": 77.78,
+  "zero_usage_n": 0,
+  "mean_out_tokens": 2942.6,
+  "max_out_tokens": 8192,
+  "by_arm": {
+    "V_Cand_Draft": {
+      "n": 6,
+      "completed_clean": 5,
+      "finish_reasons": {
+        "length": 1,
+        "stop": 5
+      },
+      "mean_out_tok": 2856.2
+    },
+    "V_Cand_Only": {
+      "n": 6,
+      "completed_clean": 5,
+      "finish_reasons": {
+        "length": 1,
+        "stop": 5
+      },
+      "mean_out_tok": 2715.7
+    },
+    "Blind_Solve_SameBudget": {
+      "n": 6,
+      "completed_clean": 4,
+      "finish_reasons": {
+        "length": 2,
+        "stop": 4
+      },
+      "mean_out_tok": 3255.8
+    }
+  },
+  "passed_95pct_gate": false
+}

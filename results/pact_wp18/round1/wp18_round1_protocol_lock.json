@@ -1,0 +1,221 @@
+{
+  "protocol_version": "WP18_ROUND1_LOCK_V1",
+  "utc_timestamp": "2026-12-14T10:12:00.412894+00:00",
+  "git_head": "110ca3eda8f23fea5e52c311f9ead40e226a1394",
+  "dataset": {
+    "n_problems": 80,
+    "k_max": 8,
+    "source": "Omni-MATH (clean numeric, zero overlap vs WP-16/WP-17/hard310/legacy, >=0.97 screened)",
+    "quotas": {
+      "<4.5": 24,
+      "4.5-5.5": 36,
+      "5.5-6.5": 8,
+      ">=6.5": 12
+    },
+    "problems_path": "D:\\project\\RiCL-woDAG-v2\\results\\pact_wp18\\round1\\dataset\\round1_dev80_problems.jsonl",
+    "answer_key_path": "D:\\project\\RiCL-woDAG-v2\\results\\pact_wp18\\round1\\dataset\\round1_dev80_answer_key.jsonl",
+    "problems_sha256": "f959a788c94f9004b8b2ef3e653eef6b82eb01e17e80962ebcb9a0001f44e514",
+    "answer_key_sha256": "a273884ec95290372a5aa1fabc24a5449bbe5ea07d017b86254bbe0f7c88c95a",
+    "problem_ids": [
+      "wp18_r1_omni__0001",
+      "wp18_r1_omni__0002",
+      "wp18_r1_omni__0003",
+      "wp18_r1_omni__0004",
+      "wp18_r1_omni__0005",
+      "wp18_r1_omni__0006",
+      "wp18_r1_omni__0007",
+      "wp18_r1_omni__0008",
+      "wp18_r1_omni__0009",
+      "wp18_r1_omni__0010",
+      "wp18_r1_omni__0011",
+      "wp18_r1_omni__0012",
+      "wp18_r1_omni__0013",
+      "wp18_r1_omni__0014",
+      "wp18_r1_omni__0015",
+      "wp18_r1_omni__0016",
+      "wp18_r1_omni__0017",
+      "wp18_r1_omni__0018",
+      "wp18_r1_omni__0019",
+      "wp18_r1_omni__0020",
+      "wp18_r1_omni__0021",
+      "wp18_r1_omni__0022",
+      "wp18_r1_omni__0023",
+      "wp18_r1_omni__0024",
+      "wp18_r1_omni__0025",
+      "wp18_r1_omni__0026",
+      "wp18_r1_omni__0027",
+      "wp18_r1_omni__0028",
+      "wp18_r1_omni__0029",
+      "wp18_r1_omni__0030",
+      "wp18_r1_omni__0031",
+      "wp18_r1_omni__0032",
+      "wp18_r1_omni__0033",
+      "wp18_r1_omni__0034",
+      "wp18_r1_omni__0035",
+      "wp18_r1_omni__0036",
+      "wp18_r1_omni__0037",
+      "wp18_r1_omni__0038",
+      "wp18_r1_omni__0039",
+      "wp18_r1_omni__0040",
+      "wp18_r1_omni__0041",
+      "wp18_r1_omni__0042",
+      "wp18_r1_omni__0043",
+      "wp18_r1_omni__0044",
+      "wp18_r1_omni__0045",
+      "wp18_r1_omni__0046",
+      "wp18_r1_omni__0047",
+      "wp18_r1_omni__0048",
+      "wp18_r1_omni__0049",
+      "wp18_r1_omni__0050",
+      "wp18_r1_omni__0051",
+      "wp18_r1_omni__0052",
+      "wp18_r1_omni__0053",
+      "wp18_r1_omni__0054",
+      "wp18_r1_omni__0055",
+      "wp18_r1_omni__0056",
+      "wp18_r1_omni__0057",
+      "wp18_r1_omni__0058",
+      "wp18_r1_omni__0059",
+      "wp18_r1_omni__0060",
+      "wp18_r1_omni__0061",
+      "wp18_r1_omni__0062",
+      "wp18_r1_omni__0063",
+      "wp18_r1_omni__0064",
+      "wp18_r1_omni__0065",
+      "wp18_r1_omni__0066",
+      "wp18_r1_omni__0067",
+      "wp18_r1_omni__0068",
+      "wp18_r1_omni__0069",
+      "wp18_r1_omni__0070",
+      "wp18_r1_omni__0071",
+      "wp18_r1_omni__0072",
+      "wp18_r1_omni__0073",
+      "wp18_r1_omni__0074",
+      "wp18_r1_omni__0075",
+      "wp18_r1_omni__0076",
+      "wp18_r1_omni__0077",
+      "wp18_r1_omni__0078",
+      "wp18_r1_omni__0079",
+      "wp18_r1_omni__0080"
+    ]
+  },
+  "generators": {
+    "family_a": {
+      "name": "GLM-5.3-Flash",
+      "primary_host": "api.sophnet.com",
+      "primary_model": "glm-5.3-flash",
+      "fallback_host": "tokenrhythm.studio",
+      "fallback_model": "glm-5.3-flash"
+    },
+    "family_b": {
+      "name": "MiniMax-M3.1-Flash",
+      "primary_host": "api.sophnet.com",
+      "primary_model": "MiniMax-M3.1-Flash",
+      "fallback_host": "tokenrhythm.studio",
+      "fallback_model": "minimax-m3.1-flash"
+    },
+    "samples_per_family": 4,
+    "interleave": true,
+    "interleave_order": [
+      "glm53:0",
+      "minimax31:0",
+      "glm53:1",
+      "minimax31:1",
+      "glm53:2",
+      "minimax31:2",
+      "glm53:3",
+      "minimax31:3"
+    ],
+    "sampling": {
+      "temperature": 0.7,
+      "top_p": 0.95,
+      "reasoning_effort": "high",
+      "max_output_tokens": 24576,
+      "max_reasoning_chars": 98304
+    }
+  },
+  "verifier_v": {
+    "model": "DeepSeek-V4.1-Flash",
+    "primary_host": "api.sophnet.com",
+    "primary_model": "DeepSeek-V4.1-Flash-1017",
+    "fallback_hosts": [
+      "eo.aigcpro.org:deepseek-v4.1-flash",
+      "tokenrhythm.studio:deepseek-v4.1-flash-1017"
+    ],
+    "reasoning_effort": "low",
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "max_output_tokens": 1536,
+    "max_reasoning_chars": 6144,
+    "allow_answer_revision": false,
+    "independent_context": true,
+    "blind_solver_control": true,
+    "prompt_template": "You are an independent mathematical auditor. A candidate final answer and one draft solution excerpt are provided below.\nWARNING: Draft solutions frequently contain subtle arithmetic, algebraic, casework, or boundary errors. Do NOT blindly trust or rationalize the candidate answer.\nTask:\n1. Independently audit the candidate answer by checking key steps, testing special/boundary cases, or searching for a counterexample.\n2. Do NOT propose or revise to a different answer. You may ONLY CONFIRM (if strictly verified with high certainty) or REJECT (if flawed, incomplete, or uncertain).\n3. End your response with EXACTLY one final line in the format:\nCONFIDENCE=<0.00 to 1.00> VERDICT=<CONFIRM or REJECT>\n\nProblem:\n{problem}\n\nCandidate Answer:\n{candidate_answer}\n\nDraft Reasoning Excerpt:\n{draft_excerpt}",
+    "prompt_template_sha256": "288ce1d6ed260df26a65db766d06fb667d0cecc6d1adccee2aa00c04eb8ae528",
+    "blind_short_solve_template": "Solve the following math problem concisely and accurately. Put your final answer inside \\boxed{{}}.\n\nProblem:\n{problem}",
+    "blind_short_solve_template_sha256": "fe03d133bfe4a04b10ad8efb6541290ef828921f5c8e8241e1e621df7d3c8de2"
+  },
+  "prm": {
+    "primary": "p_adapt",
+    "secondary": "p_zs",
+    "base_repo": "Qwen/Qwen2.5-Math-PRM-7B",
+    "lora_dir": "results/wodag_v2_checkpoints/lora_full310_ep1",
+    "lora_sha256": "af8239b2ecc60aee9db3d2d2b6accc97cdc9f08a263f72f8011637d2cd8c9687",
+    "precision": "BF16",
+    "transformers_version": "4.51.3",
+    "max_len": 4096,
+    "device": "NVIDIA GeForce RTX 4080 SUPER (AutoDL vGPU-32GB)"
+  },
+  "thresholds": {
+    "diagnostic": 0.4,
+    "sensitivity": [
+      0.55,
+      0.6368
+    ],
+    "k_prefix": 4,
+    "horizon": 8,
+    "shrink_m": 1.0
+  },
+  "arms": [
+    "Stop",
+    "Frozen_Answer",
+    "Re_solve",
+    "Verify",
+    "Blind_Short_Solve",
+    "Random_Allocation",
+    "Always_Verify"
+  ],
+  "required_direct_comparisons": [
+    "Always_Verify",
+    "Always_Re_solve",
+    "Adaptive_Verify_Re_solve"
+  ],
+  "cost_table_usd": {
+    "models_per_1m_tokens": {
+      "GLM-5.3-Flash": {
+        "input": 0.12,
+        "output": 0.42
+      },
+      "MiniMax-M3.1-Flash": {
+        "input": 0.15,
+        "output": 0.6
+      },
+      "DeepSeek-V4.1-Flash": {
+        "input": 0.3,
+        "output": 1.2
+      }
+    },
+    "prm_gpu_usd_per_hour": 0.8,
+    "prm_gpu_usd_per_second": 0.00022222222222222223,
+    "notes": "Unified frozen billing schedule (track1.py public USD rates + $0.80/h GPU reference rate)."
+  },
+  "early_stop_gates": {
+    "v_cost_vs_g_max_ratio": 0.5,
+    "v_cost_hard_stop_ratio": 1.0,
+    "fpr_v_warning_threshold": 0.1,
+    "fpr_v_hard_stop_threshold": 0.25,
+    "l_group_dc100_floor": -2.0,
+    "l_group_dw100_ceiling": 1.0,
+    "interaction_I_pilot_target_pp": 5.0
+  }
+}

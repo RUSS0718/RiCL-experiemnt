@@ -1,0 +1,775 @@
+{
+  "summary": {
+    "n_problems": 80,
+    "problem_status_counts": {
+      "VALID": 73,
+      "BAD_REFERENCE_KEY": 3,
+      "INCOMPLETE_STATEMENT": 3,
+      "AMBIGUOUS_MISSING_DIAGRAM": 1
+    },
+    "incomplete_or_ambiguous_pids": [
+      "wp18_r1_omni__0039",
+      "wp18_r1_omni__0043",
+      "wp18_r1_omni__0048",
+      "wp18_r1_omni__0052"
+    ],
+    "bad_reference_pids": [
+      "wp18_r1_omni__0010",
+      "wp18_r1_omni__0021",
+      "wp18_r1_omni__0057"
+    ],
+    "valid_trace_sym_only_status_counts": {
+      "CORRECT": 507,
+      "INCORRECT": 61,
+      "NEEDS_AUDIT": 14
+    },
+    "valid_trace_audited_status_counts": {
+      "CORRECT": 525,
+      "INCORRECT": 29,
+      "NEEDS_AUDIT": 28
+    },
+    "n_flips_orig_false_to_audited_true": 57,
+    "n_flips_orig_false_to_true_clean73": 42,
+    "n_flips_orig_false_to_true_badref3": 15,
+    "flipped_pids_clean73": [
+      "wp18_r1_omni__0002",
+      "wp18_r1_omni__0011",
+      "wp18_r1_omni__0016",
+      "wp18_r1_omni__0018",
+      "wp18_r1_omni__0025",
+      "wp18_r1_omni__0028",
+      "wp18_r1_omni__0030",
+      "wp18_r1_omni__0045",
+      "wp18_r1_omni__0055"
+    ],
+    "flipped_pids_badref3": [
+      "wp18_r1_omni__0010",
+      "wp18_r1_omni__0021",
+      "wp18_r1_omni__0057"
+    ],
+    "n_flips_orig_true_to_audited_false_selfcontained": 0,
+    "residual_needs_audit_selfcontained": 0
+  },
+  "problems": {
+    "wp18_r1_omni__0001": {
+      "problem_id": "wp18_r1_omni__0001",
+      "question_group_id": "omni_math:test:01884",
+      "difficulty": 4.5,
+      "original_reference": "8",
+      "problem_status": "VALID",
+      "effective_reference": "8",
+      "note": ""
+    },
+    "wp18_r1_omni__0002": {
+      "problem_id": "wp18_r1_omni__0002",
+      "question_group_id": "omni_math:test:02408",
+      "difficulty": 8.0,
+      "original_reference": "\\frac{1}{3} \\ln ^{3}(2)",
+      "problem_status": "VALID",
+      "effective_reference": "\\frac{1}{3} \\ln ^{3}(2)",
+      "note": ""
+    },
+    "wp18_r1_omni__0003": {
+      "problem_id": "wp18_r1_omni__0003",
+      "question_group_id": "omni_math:test:00761",
+      "difficulty": 5.0,
+      "original_reference": "421",
+      "problem_status": "VALID",
+      "effective_reference": "421",
+      "note": ""
+    },
+    "wp18_r1_omni__0004": {
+      "problem_id": "wp18_r1_omni__0004",
+      "question_group_id": "omni_math:test:02464",
+      "difficulty": 5.0,
+      "original_reference": "\\frac{55}{2}",
+      "problem_status": "VALID",
+      "effective_reference": "\\frac{55}{2}",
+      "note": ""
+    },
+    "wp18_r1_omni__0005": {
+      "problem_id": "wp18_r1_omni__0005",
+      "question_group_id": "omni_math:test:00392",
+      "difficulty": 3.5,
+      "original_reference": "2",
+      "problem_status": "VALID",
+      "effective_reference": "2",
+      "note": ""
+    },
+    "wp18_r1_omni__0006": {
+      "problem_id": "wp18_r1_omni__0006",
+      "question_group_id": "omni_math:test:00364",
+      "difficulty": 4.0,
+      "original_reference": "\\sqrt{3}",
+      "problem_status": "VALID",
+      "effective_reference": "\\sqrt{3}",
+      "note": ""
+    },
+    "wp18_r1_omni__0007": {
+      "problem_id": "wp18_r1_omni__0007",
+      "question_group_id": "omni_math:test:01223",
+      "difficulty": 5.0,
+      "original_reference": "\\frac{256}{7}",
+      "problem_status": "VALID",
+      "effective_reference": "\\frac{256}{7}",
+      "note": ""
+    },
+    "wp18_r1_omni__0008": {
+      "problem_id": "wp18_r1_omni__0008",
+      "question_group_id": "omni_math:test:00879",
+      "difficulty": 5.0,
+      "original_reference": "2^{2014}",
+      "problem_status": "VALID",
+      "effective_reference": "2^{2014}",
+      "note": ""
+    },
+    "wp18_r1_omni__0009": {
+      "problem_id": "wp18_r1_omni__0009",
+      "question_group_id": "omni_math:test:02493",
+      "difficulty": 4.5,
+      "original_reference": "3357",
+      "problem_status": "VALID",
+      "effective_reference": "3357",
+      "note": ""
+    },
+    "wp18_r1_omni__0010": {
+      "problem_id": "wp18_r1_omni__0010",
+      "question_group_id": "omni_math:test:02357",
+      "difficulty": 4.5,
+      "original_reference": "\\sqrt[5]{8}",
+      "problem_status": "BAD_REFERENCE_KEY",
+      "effective_reference": "\\frac{5}{8}",
+      "note": "Dataset ref is \\sqrt[5]{8} ~ 1.516 > 1 (impossible probability; OCR corruption of \\frac{5}{8}). Direct geometric integration on unit simplex yields (1/16 + 1/8 + 1/8)/(1/2) = 5/8."
+    },
+    "wp18_r1_omni__0011": {
+      "problem_id": "wp18_r1_omni__0011",
+      "question_group_id": "omni_math:test:00769",
+      "difficulty": 5.0,
+      "original_reference": "0, 3, 5, 6",
+      "problem_status": "VALID",
+      "effective_reference": "0, 3, 5, 6",
+      "note": ""
+    },
+    "wp18_r1_omni__0012": {
+      "problem_id": "wp18_r1_omni__0012",
+      "question_group_id": "omni_math:test:01812",
+      "difficulty": 4.5,
+      "original_reference": "\\frac{60}{11}",
+      "problem_status": "VALID",
+      "effective_reference": "\\frac{60}{11}",
+      "note": ""
+    },
+    "wp18_r1_omni__0013": {
+      "problem_id": "wp18_r1_omni__0013",
+      "question_group_id": "omni_math:test:02906",
+      "difficulty": 1.0,
+      "original_reference": "4",
+      "problem_status": "VALID",
+      "effective_reference": "4",
+      "note": ""
+    },
+    "wp18_r1_omni__0014": {
+      "problem_id": "wp18_r1_omni__0014",
+      "question_group_id": "omni_math:test:01531",
+      "difficulty": 4.5,
+      "original_reference": "-4",
+      "problem_status": "VALID",
+      "effective_reference": "-4",
+      "note": ""
+    },
+    "wp18_r1_omni__0015": {
+      "problem_id": "wp18_r1_omni__0015",
+      "question_group_id": "omni_math:test:01580",
+      "difficulty": 5.25,
+      "original_reference": "3^{2007}",
+      "problem_status": "VALID",
+      "effective_reference": "3^{2007}",
+      "note": ""
+    },
+    "wp18_r1_omni__0016": {
+      "problem_id": "wp18_r1_omni__0016",
+      "question_group_id": "omni_math:test:03821",
+      "difficulty": 7.5,
+      "original_reference": "f(x) = x^2 + 1",
+      "problem_status": "VALID",
+      "effective_reference": "f(x) = x^2 + 1",
+      "note": ""
+    },
+    "wp18_r1_omni__0017": {
+      "problem_id": "wp18_r1_omni__0017",
+      "question_group_id": "omni_math:test:00508",
+      "difficulty": 3.5,
+      "original_reference": "40",
+      "problem_status": "VALID",
+      "effective_reference": "40",
+      "note": ""
+    },
+    "wp18_r1_omni__0018": {
+      "problem_id": "wp18_r1_omni__0018",
+      "question_group_id": "omni_math:test:03547",
+      "difficulty": 8.0,
+      "original_reference": "\\log \\frac{4}{3}",
+      "problem_status": "VALID",
+      "effective_reference": "\\log \\frac{4}{3}",
+      "note": "Calculus integral extremum: \\int_1^3 f(x)/x dx = \\int_1^3 f(x)(1/x - 1/2) dx <= \\ln(4/3). Dataset ref uses \\log(4/3) in standard analysis convention (natural log)."
+    },
+    "wp18_r1_omni__0019": {
+      "problem_id": "wp18_r1_omni__0019",
+      "question_group_id": "omni_math:test:00463",
+      "difficulty": 4.5,
+      "original_reference": "\\[\n383\n\\]",
+      "problem_status": "VALID",
+      "effective_reference": "\\[\n383\n\\]",
+      "note": ""
+    },
+    "wp18_r1_omni__0020": {
+      "problem_id": "wp18_r1_omni__0020",
+      "question_group_id": "omni_math:test:01174",
+      "difficulty": 6.5,
+      "original_reference": "6098",
+      "problem_status": "VALID",
+      "effective_reference": "6098",
+      "note": ""
+    },
+    "wp18_r1_omni__0021": {
+      "problem_id": "wp18_r1_omni__0021",
+      "question_group_id": "omni_math:test:00124",
+      "difficulty": 8.0,
+      "original_reference": "2 \\text{ and } 3750",
+      "problem_status": "BAD_REFERENCE_KEY",
+      "effective_reference": "2 \\text{ and } 3750",
+      "note": "Local problem statement allows any integers (m,n) with n!=0. Taking m=-3t, n=-t gives f=6a+12t->+inf and m=-3t, n=+t gives f=-6a-6t->-inf, satisfying all 3 constraints. Ref `2 and 3750` conflicts with statement."
+    },
+    "wp18_r1_omni__0022": {
+      "problem_id": "wp18_r1_omni__0022",
+      "question_group_id": "omni_math:test:01800",
+      "difficulty": 3.5,
+      "original_reference": "50",
+      "problem_status": "VALID",
+      "effective_reference": "50",
+      "note": ""
+    },
+    "wp18_r1_omni__0023": {
+      "problem_id": "wp18_r1_omni__0023",
+      "question_group_id": "omni_math:test:02270",
+      "difficulty": 4.0,
+      "original_reference": "\\sqrt{30}",
+      "problem_status": "VALID",
+      "effective_reference": "\\sqrt{30}",
+      "note": ""
+    },
+    "wp18_r1_omni__0024": {
+      "problem_id": "wp18_r1_omni__0024",
+      "question_group_id": "omni_math:test:00341",
+      "difficulty": 3.5,
+      "original_reference": "64",
+      "problem_status": "VALID",
+      "effective_reference": "64",
+      "note": ""
+    },
+    "wp18_r1_omni__0025": {
+      "problem_id": "wp18_r1_omni__0025",
+      "question_group_id": "omni_math:test:01351",
+      "difficulty": 5.5,
+      "original_reference": "2+2\\sqrt{2}+2\\sqrt{3}",
+      "problem_status": "VALID",
+      "effective_reference": "2+2\\sqrt{2}+2\\sqrt{3}",
+      "note": ""
+    },
+    "wp18_r1_omni__0026": {
+      "problem_id": "wp18_r1_omni__0026",
+      "question_group_id": "omni_math:test:02028",
+      "difficulty": 5.0,
+      "original_reference": "44",
+      "problem_status": "VALID",
+      "effective_reference": "44",
+      "note": ""
+    },
+    "wp18_r1_omni__0027": {
+      "problem_id": "wp18_r1_omni__0027",
+      "question_group_id": "omni_math:test:01241",
+      "difficulty": 5.0,
+      "original_reference": "20",
+      "problem_status": "VALID",
+      "effective_reference": "20",
+      "note": ""
+    },
+    "wp18_r1_omni__0028": {
+      "problem_id": "wp18_r1_omni__0028",
+      "question_group_id": "omni_math:test:03618",
+      "difficulty": 5.5,
+      "original_reference": "2(x + 4)(x - 4)(x - 8)",
+      "problem_status": "VALID",
+      "effective_reference": "2(x + 4)(x - 4)(x - 8)",
+      "note": ""
+    },
+    "wp18_r1_omni__0029": {
+      "problem_id": "wp18_r1_omni__0029",
+      "question_group_id": "omni_math:test:01361",
+      "difficulty": 4.0,
+      "original_reference": "1025",
+      "problem_status": "VALID",
+      "effective_reference": "1025",
+      "note": ""
+    },
+    "wp18_r1_omni__0030": {
+      "problem_id": "wp18_r1_omni__0030",
+      "question_group_id": "omni_math:test:03599",
+      "difficulty": 7.5,
+      "original_reference": "f(x) = 0",
+      "problem_status": "VALID",
+      "effective_reference": "f(x) = 0",
+      "note": ""
+    },
+    "wp18_r1_omni__0031": {
+      "problem_id": "wp18_r1_omni__0031",
+      "question_group_id": "omni_math:test:04125",
+      "difficulty": 5.5,
+      "original_reference": "(n-2)2^n + 1",
+      "problem_status": "VALID",
+      "effective_reference": "(n-2)2^n + 1",
+      "note": ""
+    },
+    "wp18_r1_omni__0032": {
+      "problem_id": "wp18_r1_omni__0032",
+      "question_group_id": "omni_math:test:01651",
+      "difficulty": 4.0,
+      "original_reference": "100800",
+      "problem_status": "VALID",
+      "effective_reference": "100800",
+      "note": ""
+    },
+    "wp18_r1_omni__0033": {
+      "problem_id": "wp18_r1_omni__0033",
+      "question_group_id": "omni_math:test:00211",
+      "difficulty": 5.0,
+      "original_reference": "\\[\nk = 4\n\\]",
+      "problem_status": "VALID",
+      "effective_reference": "\\[\nk = 4\n\\]",
+      "note": ""
+    },
+    "wp18_r1_omni__0034": {
+      "problem_id": "wp18_r1_omni__0034",
+      "question_group_id": "omni_math:test:02446",
+      "difficulty": 7.0,
+      "original_reference": "2012^{2012}",
+      "problem_status": "VALID",
+      "effective_reference": "2012^{2012}",
+      "note": ""
+    },
+    "wp18_r1_omni__0035": {
+      "problem_id": "wp18_r1_omni__0035",
+      "question_group_id": "omni_math:test:03730",
+      "difficulty": 5.0,
+      "original_reference": "-1",
+      "problem_status": "VALID",
+      "effective_reference": "-1",
+      "note": ""
+    },
+    "wp18_r1_omni__0036": {
+      "problem_id": "wp18_r1_omni__0036",
+      "question_group_id": "omni_math:test:02289",
+      "difficulty": 4.0,
+      "original_reference": "1164",
+      "problem_status": "VALID",
+      "effective_reference": "1164",
+      "note": ""
+    },
+    "wp18_r1_omni__0037": {
+      "problem_id": "wp18_r1_omni__0037",
+      "question_group_id": "omni_math:test:01915",
+      "difficulty": 5.5,
+      "original_reference": "\\frac{5}{4}",
+      "problem_status": "VALID",
+      "effective_reference": "\\frac{5}{4}",
+      "note": ""
+    },
+    "wp18_r1_omni__0038": {
+      "problem_id": "wp18_r1_omni__0038",
+      "question_group_id": "omni_math:test:02422",
+      "difficulty": 5.25,
+      "original_reference": "6240",
+      "problem_status": "VALID",
+      "effective_reference": "6240",
+      "note": ""
+    },
+    "wp18_r1_omni__0039": {
+      "problem_id": "wp18_r1_omni__0039",
+      "question_group_id": "omni_math:test:01325",
+      "difficulty": 4.5,
+      "original_reference": "12",
+      "problem_status": "INCOMPLETE_STATEMENT",
+      "effective_reference": "12",
+      "note": "Statement is only 'What is the earliest row in which the number 2004 may appear?' with no table/triangle definition."
+    },
+    "wp18_r1_omni__0040": {
+      "problem_id": "wp18_r1_omni__0040",
+      "question_group_id": "omni_math:test:02369",
+      "difficulty": 5.5,
+      "original_reference": "\\sqrt{10}",
+      "problem_status": "VALID",
+      "effective_reference": "\\sqrt{10}",
+      "note": ""
+    },
+    "wp18_r1_omni__0041": {
+      "problem_id": "wp18_r1_omni__0041",
+      "question_group_id": "omni_math:test:01771",
+      "difficulty": 3.5,
+      "original_reference": "16 \\sqrt{17}+8 \\sqrt{5}",
+      "problem_status": "VALID",
+      "effective_reference": "16 \\sqrt{17}+8 \\sqrt{5}",
+      "note": ""
+    },
+    "wp18_r1_omni__0042": {
+      "problem_id": "wp18_r1_omni__0042",
+      "question_group_id": "omni_math:test:02650",
+      "difficulty": 4.0,
+      "original_reference": "1",
+      "problem_status": "VALID",
+      "effective_reference": "1",
+      "note": ""
+    },
+    "wp18_r1_omni__0043": {
+      "problem_id": "wp18_r1_omni__0043",
+      "question_group_id": "omni_math:test:03206",
+      "difficulty": 2.5,
+      "original_reference": "10",
+      "problem_status": "AMBIGUOUS_MISSING_DIAGRAM",
+      "effective_reference": "10",
+      "note": "Rhombus PQRS with side=SQ=6 and PT=RT=14 places T on line SQ at distance 13 from midpoint O, yielding two valid geometric points with ST=10 or ST=16; statement omits diagram/side constraint."
+    },
+    "wp18_r1_omni__0044": {
+      "problem_id": "wp18_r1_omni__0044",
+      "question_group_id": "omni_math:test:03112",
+      "difficulty": 2.0,
+      "original_reference": "720",
+      "problem_status": "VALID",
+      "effective_reference": "720",
+      "note": ""
+    },
+    "wp18_r1_omni__0045": {
+      "problem_id": "wp18_r1_omni__0045",
+      "question_group_id": "omni_math:test:01100",
+      "difficulty": 5.0,
+      "original_reference": "\\lfloor n / 2\\rfloor+1",
+      "problem_status": "VALID",
+      "effective_reference": "\\lfloor n / 2\\rfloor+1",
+      "note": ""
+    },
+    "wp18_r1_omni__0046": {
+      "problem_id": "wp18_r1_omni__0046",
+      "question_group_id": "omni_math:test:02204",
+      "difficulty": 4.5,
+      "original_reference": "\\frac{1}{3}",
+      "problem_status": "VALID",
+      "effective_reference": "\\frac{1}{3}",
+      "note": ""
+    },
+    "wp18_r1_omni__0047": {
+      "problem_id": "wp18_r1_omni__0047",
+      "question_group_id": "omni_math:test:02038",
+      "difficulty": 4.0,
+      "original_reference": "70",
+      "problem_status": "VALID",
+      "effective_reference": "70",
+      "note": ""
+    },
+    "wp18_r1_omni__0048": {
+      "problem_id": "wp18_r1_omni__0048",
+      "question_group_id": "omni_math:test:00581",
+      "difficulty": 4.5,
+      "original_reference": "30",
+      "problem_status": "INCOMPLETE_STATEMENT",
+      "effective_reference": "30",
+      "note": "Statement explicitly references missing prerequisite: 'Let X be as in problem 13.'"
+    },
+    "wp18_r1_omni__0049": {
+      "problem_id": "wp18_r1_omni__0049",
+      "question_group_id": "omni_math:test:01249",
+      "difficulty": 4.5,
+      "original_reference": "8",
+      "problem_status": "VALID",
+      "effective_reference": "8",
+      "note": ""
+    },
+    "wp18_r1_omni__0050": {
+      "problem_id": "wp18_r1_omni__0050",
+      "question_group_id": "omni_math:test:01944",
+      "difficulty": 5.0,
+      "original_reference": "25",
+      "problem_status": "VALID",
+      "effective_reference": "25",
+      "note": ""
+    },
+    "wp18_r1_omni__0051": {
+      "problem_id": "wp18_r1_omni__0051",
+      "question_group_id": "omni_math:test:00100",
+      "difficulty": 6.0,
+      "original_reference": "(2, 4, 6)",
+      "problem_status": "VALID",
+      "effective_reference": "(2, 4, 6)",
+      "note": ""
+    },
+    "wp18_r1_omni__0052": {
+      "problem_id": "wp18_r1_omni__0052",
+      "question_group_id": "omni_math:test:03075",
+      "difficulty": 2.0,
+      "original_reference": "\\frac{55}{441}",
+      "problem_status": "INCOMPLETE_STATEMENT",
+      "effective_reference": "\\frac{55}{441}",
+      "note": "Statement references 'a special six-sided die' without defining its face values or probabilities."
+    },
+    "wp18_r1_omni__0053": {
+      "problem_id": "wp18_r1_omni__0053",
+      "question_group_id": "omni_math:test:02274",
+      "difficulty": 4.5,
+      "original_reference": "72",
+      "problem_status": "VALID",
+      "effective_reference": "72",
+      "note": ""
+    },
+    "wp18_r1_omni__0054": {
+      "problem_id": "wp18_r1_omni__0054",
+      "question_group_id": "omni_math:test:00573",
+      "difficulty": 4.5,
+      "original_reference": "\\frac{5}{6}",
+      "problem_status": "VALID",
+      "effective_reference": "\\frac{5}{6}",
+      "note": ""
+    },
+    "wp18_r1_omni__0055": {
+      "problem_id": "wp18_r1_omni__0055",
+      "question_group_id": "omni_math:test:00337",
+      "difficulty": 7.0,
+      "original_reference": "\\[ x = 4 \\]",
+      "problem_status": "VALID",
+      "effective_reference": "\\[ x = 4 \\]",
+      "note": ""
+    },
+    "wp18_r1_omni__0056": {
+      "problem_id": "wp18_r1_omni__0056",
+      "question_group_id": "omni_math:test:00244",
+      "difficulty": 8.0,
+      "original_reference": "\\[\\boxed{N=197}\\]",
+      "problem_status": "VALID",
+      "effective_reference": "\\[\\boxed{N=197}\\]",
+      "note": ""
+    },
+    "wp18_r1_omni__0057": {
+      "problem_id": "wp18_r1_omni__0057",
+      "question_group_id": "omni_math:test:00909",
+      "difficulty": 5.0,
+      "original_reference": "56",
+      "problem_status": "BAD_REFERENCE_KEY",
+      "effective_reference": "63",
+      "note": "Local statement specifies 'for all i between 1 and n-2 inclusive' (n=10 => i in 1..8), allowing UU at steps (9,10). Exact enumeration over C(10,3)=120 paths gives 63 valid paths (ref 56 corresponds to i in 1..n-1)."
+    },
+    "wp18_r1_omni__0058": {
+      "problem_id": "wp18_r1_omni__0058",
+      "question_group_id": "omni_math:test:02488",
+      "difficulty": 4.75,
+      "original_reference": "\\frac{5}{27}",
+      "problem_status": "VALID",
+      "effective_reference": "\\frac{5}{27}",
+      "note": ""
+    },
+    "wp18_r1_omni__0059": {
+      "problem_id": "wp18_r1_omni__0059",
+      "question_group_id": "omni_math:test:00450",
+      "difficulty": 5.0,
+      "original_reference": "6",
+      "problem_status": "VALID",
+      "effective_reference": "6",
+      "note": ""
+    },
+    "wp18_r1_omni__0060": {
+      "problem_id": "wp18_r1_omni__0060",
+      "question_group_id": "omni_math:test:01366",
+      "difficulty": 5.0,
+      "original_reference": "(-1+\\sqrt{5})/2",
+      "problem_status": "VALID",
+      "effective_reference": "(-1+\\sqrt{5})/2",
+      "note": ""
+    },
+    "wp18_r1_omni__0061": {
+      "problem_id": "wp18_r1_omni__0061",
+      "question_group_id": "omni_math:test:01870",
+      "difficulty": 5.25,
+      "original_reference": "\\sqrt{3}",
+      "problem_status": "VALID",
+      "effective_reference": "\\sqrt{3}",
+      "note": ""
+    },
+    "wp18_r1_omni__0062": {
+      "problem_id": "wp18_r1_omni__0062",
+      "question_group_id": "omni_math:test:03120",
+      "difficulty": 2.0,
+      "original_reference": "4",
+      "problem_status": "VALID",
+      "effective_reference": "4",
+      "note": ""
+    },
+    "wp18_r1_omni__0063": {
+      "problem_id": "wp18_r1_omni__0063",
+      "question_group_id": "omni_math:test:04073",
+      "difficulty": 5.5,
+      "original_reference": "a = 2, b = -14",
+      "problem_status": "VALID",
+      "effective_reference": "a = 2, b = -14",
+      "note": ""
+    },
+    "wp18_r1_omni__0064": {
+      "problem_id": "wp18_r1_omni__0064",
+      "question_group_id": "omni_math:test:01614",
+      "difficulty": 5.5,
+      "original_reference": "39",
+      "problem_status": "VALID",
+      "effective_reference": "39",
+      "note": ""
+    },
+    "wp18_r1_omni__0065": {
+      "problem_id": "wp18_r1_omni__0065",
+      "question_group_id": "omni_math:test:03833",
+      "difficulty": 9.0,
+      "original_reference": "2n-1",
+      "problem_status": "VALID",
+      "effective_reference": "2n-1",
+      "note": ""
+    },
+    "wp18_r1_omni__0066": {
+      "problem_id": "wp18_r1_omni__0066",
+      "question_group_id": "omni_math:test:01912",
+      "difficulty": 5.0,
+      "original_reference": "4",
+      "problem_status": "VALID",
+      "effective_reference": "4",
+      "note": ""
+    },
+    "wp18_r1_omni__0067": {
+      "problem_id": "wp18_r1_omni__0067",
+      "question_group_id": "omni_math:test:00915",
+      "difficulty": 4.0,
+      "original_reference": "968",
+      "problem_status": "VALID",
+      "effective_reference": "968",
+      "note": ""
+    },
+    "wp18_r1_omni__0068": {
+      "problem_id": "wp18_r1_omni__0068",
+      "question_group_id": "omni_math:test:02294",
+      "difficulty": 4.0,
+      "original_reference": "16",
+      "problem_status": "VALID",
+      "effective_reference": "16",
+      "note": ""
+    },
+    "wp18_r1_omni__0069": {
+      "problem_id": "wp18_r1_omni__0069",
+      "question_group_id": "omni_math:test:02675",
+      "difficulty": 1.0,
+      "original_reference": "16",
+      "problem_status": "VALID",
+      "effective_reference": "16",
+      "note": ""
+    },
+    "wp18_r1_omni__0070": {
+      "problem_id": "wp18_r1_omni__0070",
+      "question_group_id": "omni_math:test:01000",
+      "difficulty": 5.0,
+      "original_reference": "5",
+      "problem_status": "VALID",
+      "effective_reference": "5",
+      "note": ""
+    },
+    "wp18_r1_omni__0071": {
+      "problem_id": "wp18_r1_omni__0071",
+      "question_group_id": "omni_math:test:01818",
+      "difficulty": 5.0,
+      "original_reference": "15",
+      "problem_status": "VALID",
+      "effective_reference": "15",
+      "note": ""
+    },
+    "wp18_r1_omni__0072": {
+      "problem_id": "wp18_r1_omni__0072",
+      "question_group_id": "omni_math:test:01514",
+      "difficulty": 5.25,
+      "original_reference": "36",
+      "problem_status": "VALID",
+      "effective_reference": "36",
+      "note": ""
+    },
+    "wp18_r1_omni__0073": {
+      "problem_id": "wp18_r1_omni__0073",
+      "question_group_id": "omni_math:test:03176",
+      "difficulty": 7.0,
+      "original_reference": "(y-2x)(y-2x-1)",
+      "problem_status": "VALID",
+      "effective_reference": "(y-2x)(y-2x-1)",
+      "note": ""
+    },
+    "wp18_r1_omni__0074": {
+      "problem_id": "wp18_r1_omni__0074",
+      "question_group_id": "omni_math:test:02483",
+      "difficulty": 5.0,
+      "original_reference": "19285",
+      "problem_status": "VALID",
+      "effective_reference": "19285",
+      "note": ""
+    },
+    "wp18_r1_omni__0075": {
+      "problem_id": "wp18_r1_omni__0075",
+      "question_group_id": "omni_math:test:03500",
+      "difficulty": 1.5,
+      "original_reference": "4",
+      "problem_status": "VALID",
+      "effective_reference": "4",
+      "note": ""
+    },
+    "wp18_r1_omni__0076": {
+      "problem_id": "wp18_r1_omni__0076",
+      "question_group_id": "omni_math:test:00603",
+      "difficulty": 3.5,
+      "original_reference": "202",
+      "problem_status": "VALID",
+      "effective_reference": "202",
+      "note": ""
+    },
+    "wp18_r1_omni__0077": {
+      "problem_id": "wp18_r1_omni__0077",
+      "question_group_id": "omni_math:test:02691",
+      "difficulty": 1.5,
+      "original_reference": "232",
+      "problem_status": "VALID",
+      "effective_reference": "232",
+      "note": ""
+    },
+    "wp18_r1_omni__0078": {
+      "problem_id": "wp18_r1_omni__0078",
+      "question_group_id": "omni_math:test:04235",
+      "difficulty": 7.0,
+      "original_reference": "$4(n-k)$",
+      "problem_status": "VALID",
+      "effective_reference": "$4(n-k)$",
+      "note": ""
+    },
+    "wp18_r1_omni__0079": {
+      "problem_id": "wp18_r1_omni__0079",
+      "question_group_id": "omni_math:test:02642",
+      "difficulty": 4.0,
+      "original_reference": "117",
+      "problem_status": "VALID",
+      "effective_reference": "117",
+      "note": ""
+    },
+    "wp18_r1_omni__0080": {
+      "problem_id": "wp18_r1_omni__0080",
+      "question_group_id": "omni_math:test:02066",
+      "difficulty": 5.0,
+      "original_reference": "\\frac{25+3 \\sqrt{69}}{2}",
+      "problem_status": "VALID",
+      "effective_reference": "\\frac{25+3 \\sqrt{69}}{2}",
+      "note": ""
+    }
+  }
+}

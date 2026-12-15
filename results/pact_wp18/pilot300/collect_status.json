@@ -1,0 +1,44 @@
+{
+  "stage": "complete",
+  "utc_updated": "2026-12-14T18:58:34.014511+00:00",
+  "completed": 2400,
+  "ok_billed": 2400,
+  "total": 2400,
+  "pct": 100.0,
+  "elapsed_s": 151.4,
+  "eta_s": 0.0,
+  "est_api_usd": 4.75445,
+  "projected_full_2400_api_usd": 4.754,
+  "host_counts": {
+    "api.sophnet.com": 2345,
+    "tokenrhythm.studio": 55
+  },
+  "glm53": {
+    "count": 1200,
+    "ok_billed": 1200,
+    "trunc": 94,
+    "zero_usage": 0,
+    "raw_correct": 959,
+    "mean_out_tok": 3843.5,
+    "mean_lat_s": 74.9,
+    "host_counts": {
+      "api.sophnet.com": 1158,
+      "tokenrhythm.studio": 42
+    },
+    "incomplete_reasons": {}
+  },
+  "minimax31": {
+    "count": 1200,
+    "ok_billed": 1200,
+    "trunc": 52,
+    "zero_usage": 0,
+    "raw_correct": 1051,
+    "mean_out_tok": 3817.2,
+    "mean_lat_s": 25.3,
+    "host_counts": {
+      "api.sophnet.com": 1187,
+      "tokenrhythm.studio": 13
+    },
+    "incomplete_reasons": {}
+  }
+}

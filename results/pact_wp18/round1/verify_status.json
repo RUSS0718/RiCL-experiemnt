@@ -1,0 +1,14 @@
+{
+  "utc_timestamp": "2026-12-14T11:46:36.073406+00:00",
+  "verify_primary_n": 77,
+  "blind_short_solve_n": 80,
+  "extra_wrong_control_n": 15,
+  "tpr_v_pct": 54.69,
+  "fpr_v_lead_only_pct": 38.46,
+  "fpr_v_all_wrong_ctrl_n": 28,
+  "fpr_v_all_wrong_ctrl_pct": 32.14,
+  "blind_direct_acc_pct": 38.75,
+  "v_mean_out_tokens": 1102.5,
+  "blind_mean_out_tokens": 1086.7,
+  "zero_usage_any": 6
+}

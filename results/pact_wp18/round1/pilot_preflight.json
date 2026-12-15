@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "reasons": [],
+  "n_traces": 20,
+  "ok_rate": 1.0,
+  "trunc_rate": 0.05,
+  "zero_usage_count": 0,
+  "mean_out_tokens": 4037.7
+}

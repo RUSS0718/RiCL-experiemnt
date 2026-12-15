@@ -964,6 +964,7 @@ def run_sc_crossfit_split(
 
     out: dict[str, Any] = {
         "sc_arm": sc_arm,
+        "k4_reject_mask": full_rej_mask,
         "selected_hyperparams": {"l2_reg": opt_l2, "lam": opt_lam, "mu": opt_mu},
         "train_time_ms": round(train_ms, 2),
         "infer_time_ms": round(infer_ms, 2),
@@ -1250,3 +1251,125 @@ def run_direct_net_utility_crossfit_split(
         "infer_time_ms": round(infer_ms, 2),
         "n_candidate_configs": len(candidates),
     }
+
+
+def assert_s_odd8_active_k4_parity(
+    base_s_arm: Mapping[str, Any],
+    s_odd8_arm: Mapping[str, Any],
+) -> None:
+    """Assert identical ``(acc, corr, ans)`` and ``(exit_k > 4)`` region between ``S`` and ``S_Odd8``."""
+    b_acc = np.asarray(base_s_arm["acc"], dtype=bool)
+    o_acc = np.asarray(s_odd8_arm["acc"], dtype=bool)
+    b_corr = np.asarray(base_s_arm["corr"], dtype=bool)
+    o_corr = np.asarray(s_odd8_arm["corr"], dtype=bool)
+    b_tok = np.asarray(base_s_arm["tok"], dtype=np.float64)
+    o_tok = np.asarray(s_odd8_arm["tok"], dtype=np.float64)
+    b_act = np.asarray(base_s_arm["exit_k"], dtype=np.int32) > 4
+    o_act = np.asarray(s_odd8_arm["exit_k"], dtype=np.int32) > 4
+
+    if not np.array_equal(b_acc, o_acc) or not np.array_equal(b_corr, o_corr):
+        raise AssertionError("S vs S_Odd8 decision/correctness mismatch detected")
+    if base_s_arm["ans"] != s_odd8_arm["ans"]:
+        raise AssertionError("S vs S_Odd8 canonical answer mismatch detected")
+    if not np.array_equal(b_act, o_act):
+        raise AssertionError("S vs S_Odd8 active-K4 (exit_k > 4) region mismatch detected")
+    if np.any(o_tok > b_tok + 1e-12):
+        raise AssertionError("S_Odd8 tokens exceeded even-checkpoint S tokens")
+
+
+def apply_k4_reject_mask_lossless_on_s_odd8(
+    base_s_arm: Mapping[str, Any],
+    s_odd8_arm: Mapping[str, Any],
+    st4_tok_vec: np.ndarray,
+    k4_reject_mask: np.ndarray,
+    *,
+    policy_name: str = "S_Odd8_K4Combo",
+) -> dict[str, Any]:
+    """Overlay a K4 early-reject mask losslessly onto ``S_Odd8`` and verify 0 mismatches vs ``S``."""
+    assert_s_odd8_active_k4_parity(base_s_arm, s_odd8_arm)
+    even_arm = evaluate_s_plus_c_from_k4_reject_mask(
+        base_s_arm, st4_tok_vec, k4_reject_mask, policy_name=f"{policy_name}_even_ref"
+    )
+    odd_arm = evaluate_s_plus_c_from_k4_reject_mask(
+        s_odd8_arm, st4_tok_vec, k4_reject_mask, policy_name=policy_name
+    )
+
+    m_acc = int(np.sum(np.asarray(even_arm["acc"], dtype=bool) != np.asarray(odd_arm["acc"], dtype=bool)))
+    m_corr = int(np.sum(np.asarray(even_arm["corr"], dtype=bool) != np.asarray(odd_arm["corr"], dtype=bool)))
+    m_ans = sum(
+        1
+        for r_e, r_o in zip(even_arm["ans"], odd_arm["ans"], strict=True)
+        for a_e, a_o in zip(r_e, r_o, strict=True)
+        if a_e != a_o
+    )
+    total_mismatches = m_acc + m_corr + m_ans
+    if total_mismatches != 0:
+        raise AssertionError(f"{policy_name} lossless parity violation: mismatches={total_mismatches}")
+
+    e_tok = np.asarray(even_arm["tok"], dtype=np.float64)
+    o_tok = np.asarray(odd_arm["tok"], dtype=np.float64)
+    if np.any(o_tok > e_tok + 1e-12):
+        raise AssertionError(f"{policy_name} tokens exceeded even reference")
+
+    odd_arm["lossless_integrity"] = {
+        "output_mismatches": 0,
+        "saved_calls_vs_even_sc": int(np.sum(np.asarray(even_arm["exit_k"], dtype=np.int32) - np.asarray(odd_arm["exit_k"], dtype=np.int32))),
+        "saved_tokens_vs_even_sc": float(np.sum(e_tok - o_tok)),
+    }
+    return odd_arm
+
+
+def build_oof_frozen_k4_arm(
+    x_feat: np.ndarray,
+    gids: Sequence[str],
+    base_arm: Mapping[str, Any],
+    st4_tok_vec: np.ndarray,
+    full_k8_tok_vec: np.ndarray,
+    *,
+    alpha: float = 0.15,
+    budget_frac: float = 0.65,
+    n_hypotheses: int = 80,
+    n_outer_folds: int = 5,
+    seed: int = 2026400,
+    policy_name: str = "OOF_Arm",
+) -> dict[str, Any]:
+    """Build strictly out-of-fold 5-fold GID-disjoint frozen K4 early-reject ``(T, N)`` tensors."""
+    acc_all = np.asarray(base_arm["acc"], dtype=bool)
+    n_tau, n_prob = acc_all.shape
+    all_idx = np.arange(n_prob, dtype=np.int64)
+    outer_folds = make_gid_cv_folds(gids, all_idx, n_folds=n_outer_folds, seed=seed)
+    oof_reject_mask = np.zeros((n_tau, n_prob), dtype=bool)
+    fold_hyperparams: list[dict[str, Any]] = []
+
+    for fold_i, val_pos in enumerate(outer_folds):
+        val_set = set(val_pos.tolist())
+        tr_pos = np.asarray([p for p in all_idx.tolist() if p not in val_set], dtype=np.int64)
+        out = run_sc_crossfit_split(
+            x_feat,
+            gids,
+            base_arm,
+            st4_tok_vec,
+            full_k8_tok_vec,
+            tr_pos,
+            val_pos,
+            alpha=alpha,
+            budget_frac=budget_frac,
+            n_hypotheses=n_hypotheses,
+            compute_controls=False,
+            seed=seed + fold_i,
+            policy_name=policy_name,
+        )
+        oof_reject_mask[:, val_pos] = out["k4_reject_mask"][:, val_pos]
+        fold_hyperparams.append(dict(out["selected_hyperparams"]))
+
+    arm = evaluate_s_plus_c_from_k4_reject_mask(
+        base_arm, st4_tok_vec, oof_reject_mask, policy_name=policy_name
+    )
+    arm["k4_reject_mask"] = oof_reject_mask
+    arm["oof_meta"] = {
+        "n_outer_folds": len(outer_folds),
+        "fold_sizes": [len(f) for f in outer_folds],
+        "fold_hyperparams": fold_hyperparams,
+        "seed": int(seed),
+    }
+    return arm

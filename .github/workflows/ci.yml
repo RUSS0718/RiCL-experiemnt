@@ -48,6 +48,7 @@ jobs:
             src/ricl_experiment/pact/policy_engine.py \
             src/ricl_experiment/pact/power_gate.py \
             src/ricl_experiment/pact/router.py \
+            src/ricl_experiment/pact/safe_parallel.py \
             src/ricl_experiment/pact/stopping_theory.py \
             src/ricl_experiment/pact/support.py \
             src/ricl_experiment/pact/wp19_learn.py \
@@ -66,6 +67,7 @@ jobs:
             scripts/run_wp18_issue85_layer4_power_and_ortho.py \
             scripts/run_wp19_*.py \
             scripts/plot_wp19_figures.py \
+            scripts/plot_wp19_followup_figures.py \
             tests/test_pact_certification.py \
             tests/test_pact_issue85_p0.py \
             tests/test_pact_issue85_stability.py \

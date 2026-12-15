@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -26,8 +27,17 @@ from scripts.run_wp18_pilot300_eval import (
     allocate_proportional_with_replacement,
     evaluate_pilot_screening_gates,
 )
-from scripts.wp17_common import load_jsonl, sha256_file
+from scripts.wp17_common import load_jsonl
 from scripts.wp18_core import fixed40_taus
+
+
+def _matches_frozen_sha256(path: Path, expected_sha: str) -> bool:
+    """Match SHA-256 across Windows (CRLF) and Linux git checkouts (LF)."""
+    raw = path.read_bytes()
+    if hashlib.sha256(raw).hexdigest() == expected_sha:
+        return True
+    crlf = raw.replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")
+    return hashlib.sha256(crlf).hexdigest() == expected_sha
 
 
 def test_largest_remainder_allocate_exact_totals() -> None:
@@ -135,14 +145,15 @@ def test_pilot300_lock_and_disjointness_on_disk() -> None:
         pytest.skip("Pilot-300 lock not yet built")
 
     lock = json.loads(lock_p.read_text(encoding="utf-8"))
-    probs_p = Path(lock["dataset"]["problems_path"])
-    keys_p = Path(lock["dataset"]["answer_key_path"])
-    res_p = Path(lock["dataset"]["reserve_path"])
-    audit_p = Path(lock["dataset"]["dedup_audit_path"])
+    dataset_dir = PILOT300_DIR / "dataset"
+    probs_p = dataset_dir / "pilot300_problems.jsonl"
+    keys_p = dataset_dir / "pilot300_answer_key.jsonl"
+    res_p = dataset_dir / "pilot300_reserve_1996.jsonl"
+    audit_p = dataset_dir / "wp18_pilot300_dedup_audit.json"
 
-    assert sha256_file(probs_p) == lock["dataset"]["problems_sha256"]
-    assert sha256_file(keys_p) == lock["dataset"]["answer_key_sha256"]
-    assert sha256_file(res_p) == lock["dataset"]["reserve_sha256"]
+    assert _matches_frozen_sha256(probs_p, lock["dataset"]["problems_sha256"])
+    assert _matches_frozen_sha256(keys_p, lock["dataset"]["answer_key_sha256"])
+    assert _matches_frozen_sha256(res_p, lock["dataset"]["reserve_sha256"])
 
     probs = load_jsonl(probs_p)
     reserve = load_jsonl(res_p)

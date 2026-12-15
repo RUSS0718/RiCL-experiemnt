@@ -26,6 +26,7 @@ if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
 from ricl_experiment.pact import build_fixed40_grid, evaluate_policy_grid_p0
+from ricl_experiment.pact.certification import build_provenance_manifest
 from ricl_experiment.pact.stopping_theory import (
     evaluate_lossless_odd_certificate_general_p0,
     verify_p1_t1_t2_t3_p2_suite,
@@ -90,6 +91,8 @@ def _write_e1_markdown(payload: dict[str, Any]) -> None:
         f"- **P1 网格校验**（已强制可实现性并核对 `PrefixState`）：`{p1['grid_checks']}` 次检查（跳过 `{p1['unrealizable_grid_skipped']}` 个不可实现格点），`{p1['mismatches']}` 次失配。",
         f"- **H=2/4/5/6/8 穷举后缀 Oracle（含稀疏检查点）**：`{t1['exhaustive_discrete_cases']}` 个前缀配置共 `{t1['exhaustive_total_suffixes']}` 条合法后缀，`{t1['exhaustive_oracle_mismatches']}` 次失配。",
         f"- **H=2/4/5/6/8 随机与边界回归（含稀疏日程 `(2,4,8)/(2,6,8)/(2,4,5)/(1,4,6)/(3,6)`、unseen、0 权、前后平局、等号边界、`skip_prm`）**：检查 `{t1['random_and_boundary_cases']}` 个可达前缀（另跳过 `{t1['unreachable_parent_halted_skipped']}` 个母策略已提前结束的不可达前缀），验证 `{t1['t2_diverging_suffix_witnesses_verified']}` 对 `T2` 分歧后缀，`{t1['soundness_or_t2_mismatches']}` 次失配。",
+        f"- **H=2/4/5/6 详尽离散穷举与 `T2` 检验**（覆盖未见簇、零权、同/异构、首现平局、相邻浮点、`H-1` 与稀疏检查点）：`{t1['exhaustive_h_le_6_suite']['configs_checked']}` 组可达配置 / `{t1['exhaustive_h_le_6_suite']['total_suffixes_enumerated']}` 条后缀，Oracle 失配 = **`{t1['exhaustive_h_le_6_suite']['oracle_mismatches']}`**，`T2` 分歧对验证 `{t1['exhaustive_h_le_6_suite']['t2_pairs_verified']}` 组（失配 = **`{t1['exhaustive_h_le_6_suite']['t2_mismatches']}`**）。",
+        f"- **H=8/16/32 大终点与生产保守守卫审计**：精确模式验证 `{t1['large_horizon_and_conservative_audit']['exact_cases_checked']}` 组（含 `{t1['large_horizon_and_conservative_audit']['exact_t2_witnesses_checked']}` 对 `T2` 见证，失配 = **`{t1['large_horizon_and_conservative_audit']['exact_mismatches']}`**）；生产保守模式检查 `{t1['large_horizon_and_conservative_audit']['conservative_cases_checked']}` 组，**错误提前停止 = `{t1['large_horizon_and_conservative_audit']['conservative_false_early_stops']}`**，漏停 = `{t1['large_horizon_and_conservative_audit']['conservative_missed_stops']}`（漏停率 `{100.0 * t1['large_horizon_and_conservative_audit']['conservative_missed_stop_rate']:.2f}%`，多付调用 `{t1['large_horizon_and_conservative_audit']['conservative_extra_calls_paid']}`）。",
         "",
         "| 无损奇数层衍生臂 | 母策略 | 终点 / 奇检查点 | (tau, 题) 总格子数 | 输出/答案/正误失配 | 提前退出格数 (接 / 拒) | 节省调用均值 | 均 token 节省 | 逐题并集触发率 (/711) |",
         "| :--- | :---: | :---: | ---: | ---: | ---: | ---: | ---: | ---: |",
@@ -115,7 +118,16 @@ def main() -> None:
 
     theorems = verify_p1_t1_t2_t3_p2_suite(n_random_trials=2000, seed=20261215)
     t1_res = theorems["T1_T2_decision_equivalence_and_earliest_stop"]
-    if t1_res["exhaustive_oracle_mismatches"] != 0 or t1_res["soundness_or_t2_mismatches"] != 0:
+    h6_res = t1_res["exhaustive_h_le_6_suite"]
+    hl_res = t1_res["large_horizon_and_conservative_audit"]
+    if (
+        t1_res["exhaustive_oracle_mismatches"] != 0
+        or t1_res["soundness_or_t2_mismatches"] != 0
+        or h6_res["oracle_mismatches"] != 0
+        or h6_res["t2_mismatches"] != 0
+        or hl_res["exact_mismatches"] != 0
+        or hl_res["conservative_false_early_stops"] != 0
+    ):
         raise AssertionError(f"E1 T1/T2 verification reported mismatches: {t1_res}")
     pool = load_devmath711_strict(wmap_key="p_adapt")
     paths = pool["paths"]
@@ -179,6 +191,15 @@ def main() -> None:
         "generated_utc": dt.datetime.now(dt.UTC).isoformat(),
         "git_head": _git_head(),
         "elapsed_s": round(time.perf_counter() - t0, 2),
+        "provenance": build_provenance_manifest(
+            code_paths=[
+                __file__,
+                REPO_ROOT / "src" / "ricl_experiment" / "pact" / "stopping_theory.py",
+                REPO_ROOT / "src" / "ricl_experiment" / "pact" / "policy_engine.py",
+            ],
+            config={"n_random_trials": 2000},
+            seeds={"suite_seed": 20261215, "large_horizon_seed": 20261234},
+        ),
         "theorems": theorems,
         "devmath711_lossless_odd_certificates": dev_summaries,
     }

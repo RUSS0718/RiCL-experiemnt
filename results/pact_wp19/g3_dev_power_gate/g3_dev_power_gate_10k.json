@@ -1,8 +1,36 @@
 {
   "schema_version": "wp19_g3_dev_power_gate_v1",
-  "generated_utc": "2026-12-15T10:06:47.646204+00:00",
-  "git_head": "7a25119fe3c724144dc56aee1a9f614153f946f5",
-  "elapsed_s": 140.31,
+  "generated_utc": "2026-12-15T11:00:53.229226+00:00",
+  "git_head": "ed97dbd1f5147314ca88ced692b84b23955e6991",
+  "elapsed_s": 162.77,
+  "provenance": {
+    "code_sha256": {
+      "D:/project/RiCL-woDAG-v2/scripts/run_wp19_g3_dev_power_gate.py": "79d1cb443eb6f08c6beb18355f9bb41cea1a35829281a3068e2dfaa8d6b4ffca",
+      "D:/project/RiCL-woDAG-v2/src/ricl_experiment/pact/power_gate.py": "b6a4438d166be40d4b52ad0ca2e57bb711facb2d09a52fecf58978a28db9bc3b",
+      "D:/project/RiCL-woDAG-v2/src/ricl_experiment/pact/certification.py": "25131b9bcd8450da9fb9dae776a364e19ede54fcbe8d148abf54c530bcefa6a1"
+    },
+    "input_sha256": {
+      "e3_summary": "e9cd311a02314556fb74cc29c0f56bc5d6e77c32fdbae10b437c1610710c3fd9",
+      "e3_oof": "97f15ff7bfb7bfcc1a28e447bccec1663573bbff01771435816e996b4f965d1a",
+      "pilot300_traces": "282b2391dc702b257c7ad6e42eccb1d1024f2dafe0242d66737922f9ce63db9a"
+    },
+    "config": {
+      "n_cal": 600,
+      "n_eval": 1100,
+      "alpha": 0.15,
+      "budget_frac": 0.65,
+      "sim_reps": 10000,
+      "n_boot": 2000,
+      "locked_primary_pair": "S_Odd8_Q_lin_OOF_vs_K2_Exact8_Odd_Joint_lin_OOF"
+    },
+    "config_sha256": "2a16f33af9b8f3c873fd9707b020d58af8103572ef54b955d7f1e7fc21354a69",
+    "seeds": {
+      "g3_base_seed": 20261215,
+      "bootstrap_seed": 20261214,
+      "report_run_seed": 20261221
+    },
+    "seeds_sha256": "83f13b9739297f2f39888a0776c66ad6e9d0f3a73aa5ffb60316bcfb6f9487e8"
+  },
   "design": {
     "n_cal": 600,
     "n_eval": 1100,
@@ -53,7 +81,31 @@
         "p_a_feasible": 1.0,
         "p_b_feasible": 1.0,
         "p_joint_feasible": 1.0,
+        "p_joint_all_conditions_pass": 0.9985,
         "p_a_only_feasible_b_infeas": 0.0,
+        "stage_pass_rates": {
+          "arm_a": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9989,
+            "all_conditions_pass": 0.9989
+          },
+          "arm_b": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9988,
+            "all_conditions_pass": 0.9988
+          },
+          "joint": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9985,
+            "all_conditions_pass": 0.9985
+          }
+        },
         "failure_breakdown": {
           "p_a_cal_infeas": 0.0,
           "p_b_cal_infeas": 0.0,
@@ -89,7 +141,31 @@
         "p_a_feasible": 1.0,
         "p_b_feasible": 1.0,
         "p_joint_feasible": 1.0,
+        "p_joint_all_conditions_pass": 0.9984,
         "p_a_only_feasible_b_infeas": 0.0,
+        "stage_pass_rates": {
+          "arm_a": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9988,
+            "all_conditions_pass": 0.9988
+          },
+          "arm_b": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9989,
+            "all_conditions_pass": 0.9989
+          },
+          "joint": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9984,
+            "all_conditions_pass": 0.9984
+          }
+        },
         "failure_breakdown": {
           "p_a_cal_infeas": 0.0,
           "p_b_cal_infeas": 0.0,
@@ -125,7 +201,31 @@
         "p_a_feasible": 1.0,
         "p_b_feasible": 0.9998,
         "p_joint_feasible": 0.9998,
+        "p_joint_all_conditions_pass": 0.9988,
         "p_a_only_feasible_b_infeas": 0.0002,
+        "stage_pass_rates": {
+          "arm_a": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9993,
+            "all_conditions_pass": 0.9993
+          },
+          "arm_b": {
+            "cal_certified": 0.9998,
+            "positive_coverage": 0.9998,
+            "eval_budget_ok": 0.9998,
+            "eval_risk_ok": 0.9989,
+            "all_conditions_pass": 0.9989
+          },
+          "joint": {
+            "cal_certified": 0.9998,
+            "positive_coverage": 0.9998,
+            "eval_budget_ok": 0.9998,
+            "eval_risk_ok": 0.9988,
+            "all_conditions_pass": 0.9988
+          }
+        },
         "failure_breakdown": {
           "p_a_cal_infeas": 0.0,
           "p_b_cal_infeas": 0.0002,
@@ -161,7 +261,31 @@
         "p_a_feasible": 1.0,
         "p_b_feasible": 0.9995,
         "p_joint_feasible": 0.9995,
+        "p_joint_all_conditions_pass": 0.9983,
         "p_a_only_feasible_b_infeas": 0.0005,
+        "stage_pass_rates": {
+          "arm_a": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9988,
+            "all_conditions_pass": 0.9988
+          },
+          "arm_b": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 0.9995,
+            "eval_risk_ok": 0.9998,
+            "all_conditions_pass": 0.9993
+          },
+          "joint": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 0.9995,
+            "eval_risk_ok": 0.9988,
+            "all_conditions_pass": 0.9983
+          }
+        },
         "failure_breakdown": {
           "p_a_cal_infeas": 0.0,
           "p_b_cal_infeas": 0.0,
@@ -197,7 +321,31 @@
         "p_a_feasible": 1.0,
         "p_b_feasible": 1.0,
         "p_joint_feasible": 1.0,
+        "p_joint_all_conditions_pass": 0.9992,
         "p_a_only_feasible_b_infeas": 0.0,
+        "stage_pass_rates": {
+          "arm_a": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9998,
+            "all_conditions_pass": 0.9998
+          },
+          "arm_b": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9994,
+            "all_conditions_pass": 0.9994
+          },
+          "joint": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9992,
+            "all_conditions_pass": 0.9992
+          }
+        },
         "failure_breakdown": {
           "p_a_cal_infeas": 0.0,
           "p_b_cal_infeas": 0.0,
@@ -233,7 +381,31 @@
         "p_a_feasible": 1.0,
         "p_b_feasible": 1.0,
         "p_joint_feasible": 1.0,
+        "p_joint_all_conditions_pass": 0.9998,
         "p_a_only_feasible_b_infeas": 0.0,
+        "stage_pass_rates": {
+          "arm_a": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9998,
+            "all_conditions_pass": 0.9998
+          },
+          "arm_b": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9999,
+            "all_conditions_pass": 0.9999
+          },
+          "joint": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9998,
+            "all_conditions_pass": 0.9998
+          }
+        },
         "failure_breakdown": {
           "p_a_cal_infeas": 0.0,
           "p_b_cal_infeas": 0.0,
@@ -269,7 +441,31 @@
         "p_a_feasible": 1.0,
         "p_b_feasible": 1.0,
         "p_joint_feasible": 1.0,
+        "p_joint_all_conditions_pass": 0.9987,
         "p_a_only_feasible_b_infeas": 0.0,
+        "stage_pass_rates": {
+          "arm_a": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9996,
+            "all_conditions_pass": 0.9996
+          },
+          "arm_b": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.999,
+            "all_conditions_pass": 0.999
+          },
+          "joint": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9987,
+            "all_conditions_pass": 0.9987
+          }
+        },
         "failure_breakdown": {
           "p_a_cal_infeas": 0.0,
           "p_b_cal_infeas": 0.0,
@@ -305,7 +501,31 @@
         "p_a_feasible": 0.9999,
         "p_b_feasible": 1.0,
         "p_joint_feasible": 0.9999,
+        "p_joint_all_conditions_pass": 0.9992,
         "p_a_only_feasible_b_infeas": 0.0,
+        "stage_pass_rates": {
+          "arm_a": {
+            "cal_certified": 0.9999,
+            "positive_coverage": 0.9999,
+            "eval_budget_ok": 0.9999,
+            "eval_risk_ok": 0.9999,
+            "all_conditions_pass": 0.9999
+          },
+          "arm_b": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9993,
+            "all_conditions_pass": 0.9993
+          },
+          "joint": {
+            "cal_certified": 0.9999,
+            "positive_coverage": 0.9999,
+            "eval_budget_ok": 0.9999,
+            "eval_risk_ok": 0.9992,
+            "all_conditions_pass": 0.9992
+          }
+        },
         "failure_breakdown": {
           "p_a_cal_infeas": 0.0001,
           "p_b_cal_infeas": 0.0,
@@ -341,7 +561,31 @@
         "p_a_feasible": 1.0,
         "p_b_feasible": 1.0,
         "p_joint_feasible": 1.0,
+        "p_joint_all_conditions_pass": 1.0,
         "p_a_only_feasible_b_infeas": 0.0,
+        "stage_pass_rates": {
+          "arm_a": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 1.0,
+            "all_conditions_pass": 1.0
+          },
+          "arm_b": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 1.0,
+            "all_conditions_pass": 1.0
+          },
+          "joint": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 1.0,
+            "all_conditions_pass": 1.0
+          }
+        },
         "failure_breakdown": {
           "p_a_cal_infeas": 0.0,
           "p_b_cal_infeas": 0.0,
@@ -377,7 +621,31 @@
         "p_a_feasible": 1.0,
         "p_b_feasible": 1.0,
         "p_joint_feasible": 1.0,
+        "p_joint_all_conditions_pass": 0.9992,
         "p_a_only_feasible_b_infeas": 0.0,
+        "stage_pass_rates": {
+          "arm_a": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9999,
+            "all_conditions_pass": 0.9999
+          },
+          "arm_b": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9993,
+            "all_conditions_pass": 0.9993
+          },
+          "joint": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9992,
+            "all_conditions_pass": 0.9992
+          }
+        },
         "failure_breakdown": {
           "p_a_cal_infeas": 0.0,
           "p_b_cal_infeas": 0.0,
@@ -415,7 +683,31 @@
         "p_a_feasible": 1.0,
         "p_b_feasible": 1.0,
         "p_joint_feasible": 1.0,
+        "p_joint_all_conditions_pass": 0.9992,
         "p_a_only_feasible_b_infeas": 0.0,
+        "stage_pass_rates": {
+          "arm_a": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9995,
+            "all_conditions_pass": 0.9995
+          },
+          "arm_b": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9997,
+            "all_conditions_pass": 0.9997
+          },
+          "joint": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9992,
+            "all_conditions_pass": 0.9992
+          }
+        },
         "failure_breakdown": {
           "p_a_cal_infeas": 0.0,
           "p_b_cal_infeas": 0.0,
@@ -451,7 +743,31 @@
         "p_a_feasible": 1.0,
         "p_b_feasible": 1.0,
         "p_joint_feasible": 1.0,
+        "p_joint_all_conditions_pass": 0.9966,
         "p_a_only_feasible_b_infeas": 0.0,
+        "stage_pass_rates": {
+          "arm_a": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9972,
+            "all_conditions_pass": 0.9972
+          },
+          "arm_b": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9973,
+            "all_conditions_pass": 0.9973
+          },
+          "joint": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9966,
+            "all_conditions_pass": 0.9966
+          }
+        },
         "failure_breakdown": {
           "p_a_cal_infeas": 0.0,
           "p_b_cal_infeas": 0.0,
@@ -487,7 +803,31 @@
         "p_a_feasible": 1.0,
         "p_b_feasible": 1.0,
         "p_joint_feasible": 1.0,
+        "p_joint_all_conditions_pass": 0.9961,
         "p_a_only_feasible_b_infeas": 0.0,
+        "stage_pass_rates": {
+          "arm_a": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9966,
+            "all_conditions_pass": 0.9966
+          },
+          "arm_b": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9972,
+            "all_conditions_pass": 0.9972
+          },
+          "joint": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9961,
+            "all_conditions_pass": 0.9961
+          }
+        },
         "failure_breakdown": {
           "p_a_cal_infeas": 0.0,
           "p_b_cal_infeas": 0.0,
@@ -523,7 +863,31 @@
         "p_a_feasible": 1.0,
         "p_b_feasible": 1.0,
         "p_joint_feasible": 1.0,
+        "p_joint_all_conditions_pass": 0.9975,
         "p_a_only_feasible_b_infeas": 0.0,
+        "stage_pass_rates": {
+          "arm_a": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 1.0,
+            "all_conditions_pass": 1.0
+          },
+          "arm_b": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9975,
+            "all_conditions_pass": 0.9975
+          },
+          "joint": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9975,
+            "all_conditions_pass": 0.9975
+          }
+        },
         "failure_breakdown": {
           "p_a_cal_infeas": 0.0,
           "p_b_cal_infeas": 0.0,
@@ -559,7 +923,31 @@
         "p_a_feasible": 1.0,
         "p_b_feasible": 1.0,
         "p_joint_feasible": 1.0,
+        "p_joint_all_conditions_pass": 0.9998,
         "p_a_only_feasible_b_infeas": 0.0,
+        "stage_pass_rates": {
+          "arm_a": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 1.0,
+            "all_conditions_pass": 1.0
+          },
+          "arm_b": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9998,
+            "all_conditions_pass": 0.9998
+          },
+          "joint": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9998,
+            "all_conditions_pass": 0.9998
+          }
+        },
         "failure_breakdown": {
           "p_a_cal_infeas": 0.0,
           "p_b_cal_infeas": 0.0,
@@ -595,7 +983,31 @@
         "p_a_feasible": 1.0,
         "p_b_feasible": 1.0,
         "p_joint_feasible": 1.0,
+        "p_joint_all_conditions_pass": 0.9971,
         "p_a_only_feasible_b_infeas": 0.0,
+        "stage_pass_rates": {
+          "arm_a": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 1.0,
+            "all_conditions_pass": 1.0
+          },
+          "arm_b": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9971,
+            "all_conditions_pass": 0.9971
+          },
+          "joint": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9971,
+            "all_conditions_pass": 0.9971
+          }
+        },
         "failure_breakdown": {
           "p_a_cal_infeas": 0.0,
           "p_b_cal_infeas": 0.0,
@@ -633,7 +1045,31 @@
         "p_a_feasible": 1.0,
         "p_b_feasible": 1.0,
         "p_joint_feasible": 1.0,
+        "p_joint_all_conditions_pass": 0.9996,
         "p_a_only_feasible_b_infeas": 0.0,
+        "stage_pass_rates": {
+          "arm_a": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9998,
+            "all_conditions_pass": 0.9998
+          },
+          "arm_b": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9998,
+            "all_conditions_pass": 0.9998
+          },
+          "joint": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9996,
+            "all_conditions_pass": 0.9996
+          }
+        },
         "failure_breakdown": {
           "p_a_cal_infeas": 0.0,
           "p_b_cal_infeas": 0.0,
@@ -669,7 +1105,31 @@
         "p_a_feasible": 1.0,
         "p_b_feasible": 1.0,
         "p_joint_feasible": 1.0,
+        "p_joint_all_conditions_pass": 0.9991,
         "p_a_only_feasible_b_infeas": 0.0,
+        "stage_pass_rates": {
+          "arm_a": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9992,
+            "all_conditions_pass": 0.9992
+          },
+          "arm_b": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9992,
+            "all_conditions_pass": 0.9992
+          },
+          "joint": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9991,
+            "all_conditions_pass": 0.9991
+          }
+        },
         "failure_breakdown": {
           "p_a_cal_infeas": 0.0,
           "p_b_cal_infeas": 0.0,
@@ -705,7 +1165,31 @@
         "p_a_feasible": 1.0,
         "p_b_feasible": 1.0,
         "p_joint_feasible": 1.0,
+        "p_joint_all_conditions_pass": 0.9992,
         "p_a_only_feasible_b_infeas": 0.0,
+        "stage_pass_rates": {
+          "arm_a": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9996,
+            "all_conditions_pass": 0.9996
+          },
+          "arm_b": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9992,
+            "all_conditions_pass": 0.9992
+          },
+          "joint": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9992,
+            "all_conditions_pass": 0.9992
+          }
+        },
         "failure_breakdown": {
           "p_a_cal_infeas": 0.0,
           "p_b_cal_infeas": 0.0,
@@ -741,7 +1225,31 @@
         "p_a_feasible": 0.9999,
         "p_b_feasible": 0.9999,
         "p_joint_feasible": 0.9999,
+        "p_joint_all_conditions_pass": 0.9996,
         "p_a_only_feasible_b_infeas": 0.0,
+        "stage_pass_rates": {
+          "arm_a": {
+            "cal_certified": 0.9999,
+            "positive_coverage": 0.9999,
+            "eval_budget_ok": 0.9999,
+            "eval_risk_ok": 0.9998,
+            "all_conditions_pass": 0.9998
+          },
+          "arm_b": {
+            "cal_certified": 0.9999,
+            "positive_coverage": 0.9999,
+            "eval_budget_ok": 0.9999,
+            "eval_risk_ok": 0.9996,
+            "all_conditions_pass": 0.9996
+          },
+          "joint": {
+            "cal_certified": 0.9999,
+            "positive_coverage": 0.9999,
+            "eval_budget_ok": 0.9999,
+            "eval_risk_ok": 0.9996,
+            "all_conditions_pass": 0.9996
+          }
+        },
         "failure_breakdown": {
           "p_a_cal_infeas": 0.0001,
           "p_b_cal_infeas": 0.0001,
@@ -777,7 +1285,31 @@
         "p_a_feasible": 1.0,
         "p_b_feasible": 1.0,
         "p_joint_feasible": 1.0,
+        "p_joint_all_conditions_pass": 0.999,
         "p_a_only_feasible_b_infeas": 0.0,
+        "stage_pass_rates": {
+          "arm_a": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9999,
+            "all_conditions_pass": 0.9999
+          },
+          "arm_b": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9991,
+            "all_conditions_pass": 0.9991
+          },
+          "joint": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.999,
+            "all_conditions_pass": 0.999
+          }
+        },
         "failure_breakdown": {
           "p_a_cal_infeas": 0.0,
           "p_b_cal_infeas": 0.0,
@@ -813,7 +1345,31 @@
         "p_a_feasible": 1.0,
         "p_b_feasible": 1.0,
         "p_joint_feasible": 1.0,
+        "p_joint_all_conditions_pass": 0.9979,
         "p_a_only_feasible_b_infeas": 0.0,
+        "stage_pass_rates": {
+          "arm_a": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9988,
+            "all_conditions_pass": 0.9988
+          },
+          "arm_b": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9985,
+            "all_conditions_pass": 0.9985
+          },
+          "joint": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9979,
+            "all_conditions_pass": 0.9979
+          }
+        },
         "failure_breakdown": {
           "p_a_cal_infeas": 0.0,
           "p_b_cal_infeas": 0.0,
@@ -851,7 +1407,31 @@
         "p_a_feasible": 1.0,
         "p_b_feasible": 1.0,
         "p_joint_feasible": 1.0,
+        "p_joint_all_conditions_pass": 0.9998,
         "p_a_only_feasible_b_infeas": 0.0,
+        "stage_pass_rates": {
+          "arm_a": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9999,
+            "all_conditions_pass": 0.9999
+          },
+          "arm_b": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9999,
+            "all_conditions_pass": 0.9999
+          },
+          "joint": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9998,
+            "all_conditions_pass": 0.9998
+          }
+        },
         "failure_breakdown": {
           "p_a_cal_infeas": 0.0,
           "p_b_cal_infeas": 0.0,
@@ -887,7 +1467,31 @@
         "p_a_feasible": 1.0,
         "p_b_feasible": 1.0,
         "p_joint_feasible": 1.0,
+        "p_joint_all_conditions_pass": 0.9988,
         "p_a_only_feasible_b_infeas": 0.0,
+        "stage_pass_rates": {
+          "arm_a": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9992,
+            "all_conditions_pass": 0.9992
+          },
+          "arm_b": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9991,
+            "all_conditions_pass": 0.9991
+          },
+          "joint": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9988,
+            "all_conditions_pass": 0.9988
+          }
+        },
         "failure_breakdown": {
           "p_a_cal_infeas": 0.0,
           "p_b_cal_infeas": 0.0,
@@ -923,7 +1527,31 @@
         "p_a_feasible": 1.0,
         "p_b_feasible": 1.0,
         "p_joint_feasible": 1.0,
+        "p_joint_all_conditions_pass": 0.9987,
         "p_a_only_feasible_b_infeas": 0.0,
+        "stage_pass_rates": {
+          "arm_a": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9998,
+            "all_conditions_pass": 0.9998
+          },
+          "arm_b": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9988,
+            "all_conditions_pass": 0.9988
+          },
+          "joint": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9987,
+            "all_conditions_pass": 0.9987
+          }
+        },
         "failure_breakdown": {
           "p_a_cal_infeas": 0.0,
           "p_b_cal_infeas": 0.0,
@@ -959,7 +1587,31 @@
         "p_a_feasible": 1.0,
         "p_b_feasible": 1.0,
         "p_joint_feasible": 1.0,
+        "p_joint_all_conditions_pass": 0.9998,
         "p_a_only_feasible_b_infeas": 0.0,
+        "stage_pass_rates": {
+          "arm_a": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9999,
+            "all_conditions_pass": 0.9999
+          },
+          "arm_b": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9999,
+            "all_conditions_pass": 0.9999
+          },
+          "joint": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9998,
+            "all_conditions_pass": 0.9998
+          }
+        },
         "failure_breakdown": {
           "p_a_cal_infeas": 0.0,
           "p_b_cal_infeas": 0.0,
@@ -995,7 +1647,31 @@
         "p_a_feasible": 1.0,
         "p_b_feasible": 1.0,
         "p_joint_feasible": 1.0,
+        "p_joint_all_conditions_pass": 0.9986,
         "p_a_only_feasible_b_infeas": 0.0,
+        "stage_pass_rates": {
+          "arm_a": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9999,
+            "all_conditions_pass": 0.9999
+          },
+          "arm_b": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9986,
+            "all_conditions_pass": 0.9986
+          },
+          "joint": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9986,
+            "all_conditions_pass": 0.9986
+          }
+        },
         "failure_breakdown": {
           "p_a_cal_infeas": 0.0,
           "p_b_cal_infeas": 0.0,
@@ -1031,7 +1707,31 @@
         "p_a_feasible": 1.0,
         "p_b_feasible": 1.0,
         "p_joint_feasible": 1.0,
+        "p_joint_all_conditions_pass": 0.9987,
         "p_a_only_feasible_b_infeas": 0.0,
+        "stage_pass_rates": {
+          "arm_a": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9988,
+            "all_conditions_pass": 0.9988
+          },
+          "arm_b": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.999,
+            "all_conditions_pass": 0.999
+          },
+          "joint": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9987,
+            "all_conditions_pass": 0.9987
+          }
+        },
         "failure_breakdown": {
           "p_a_cal_infeas": 0.0,
           "p_b_cal_infeas": 0.0,
@@ -1069,7 +1769,31 @@
         "p_a_feasible": 1.0,
         "p_b_feasible": 1.0,
         "p_joint_feasible": 1.0,
+        "p_joint_all_conditions_pass": 0.9996,
         "p_a_only_feasible_b_infeas": 0.0,
+        "stage_pass_rates": {
+          "arm_a": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9996,
+            "all_conditions_pass": 0.9996
+          },
+          "arm_b": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 1.0,
+            "all_conditions_pass": 1.0
+          },
+          "joint": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9996,
+            "all_conditions_pass": 0.9996
+          }
+        },
         "failure_breakdown": {
           "p_a_cal_infeas": 0.0,
           "p_b_cal_infeas": 0.0,
@@ -1105,7 +1829,31 @@
         "p_a_feasible": 1.0,
         "p_b_feasible": 1.0,
         "p_joint_feasible": 1.0,
+        "p_joint_all_conditions_pass": 0.9987,
         "p_a_only_feasible_b_infeas": 0.0,
+        "stage_pass_rates": {
+          "arm_a": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.999,
+            "all_conditions_pass": 0.999
+          },
+          "arm_b": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9989,
+            "all_conditions_pass": 0.9989
+          },
+          "joint": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9987,
+            "all_conditions_pass": 0.9987
+          }
+        },
         "failure_breakdown": {
           "p_a_cal_infeas": 0.0,
           "p_b_cal_infeas": 0.0,
@@ -1141,7 +1889,31 @@
         "p_a_feasible": 1.0,
         "p_b_feasible": 1.0,
         "p_joint_feasible": 1.0,
+        "p_joint_all_conditions_pass": 0.999,
         "p_a_only_feasible_b_infeas": 0.0,
+        "stage_pass_rates": {
+          "arm_a": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9999,
+            "all_conditions_pass": 0.9999
+          },
+          "arm_b": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9991,
+            "all_conditions_pass": 0.9991
+          },
+          "joint": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.999,
+            "all_conditions_pass": 0.999
+          }
+        },
         "failure_breakdown": {
           "p_a_cal_infeas": 0.0,
           "p_b_cal_infeas": 0.0,
@@ -1177,7 +1949,31 @@
         "p_a_feasible": 1.0,
         "p_b_feasible": 1.0,
         "p_joint_feasible": 1.0,
+        "p_joint_all_conditions_pass": 0.9999,
         "p_a_only_feasible_b_infeas": 0.0,
+        "stage_pass_rates": {
+          "arm_a": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9999,
+            "all_conditions_pass": 0.9999
+          },
+          "arm_b": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 1.0,
+            "all_conditions_pass": 1.0
+          },
+          "joint": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9999,
+            "all_conditions_pass": 0.9999
+          }
+        },
         "failure_breakdown": {
           "p_a_cal_infeas": 0.0,
           "p_b_cal_infeas": 0.0,
@@ -1213,7 +2009,31 @@
         "p_a_feasible": 1.0,
         "p_b_feasible": 1.0,
         "p_joint_feasible": 1.0,
+        "p_joint_all_conditions_pass": 0.9984,
         "p_a_only_feasible_b_infeas": 0.0,
+        "stage_pass_rates": {
+          "arm_a": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 1.0,
+            "all_conditions_pass": 1.0
+          },
+          "arm_b": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9984,
+            "all_conditions_pass": 0.9984
+          },
+          "joint": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9984,
+            "all_conditions_pass": 0.9984
+          }
+        },
         "failure_breakdown": {
           "p_a_cal_infeas": 0.0,
           "p_b_cal_infeas": 0.0,
@@ -1249,7 +2069,31 @@
         "p_a_feasible": 1.0,
         "p_b_feasible": 1.0,
         "p_joint_feasible": 1.0,
+        "p_joint_all_conditions_pass": 0.9986,
         "p_a_only_feasible_b_infeas": 0.0,
+        "stage_pass_rates": {
+          "arm_a": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9988,
+            "all_conditions_pass": 0.9988
+          },
+          "arm_b": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9991,
+            "all_conditions_pass": 0.9991
+          },
+          "joint": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9986,
+            "all_conditions_pass": 0.9986
+          }
+        },
         "failure_breakdown": {
           "p_a_cal_infeas": 0.0,
           "p_b_cal_infeas": 0.0,
@@ -1287,7 +2131,31 @@
         "p_a_feasible": 0.9963,
         "p_b_feasible": 0.9968,
         "p_joint_feasible": 0.994,
+        "p_joint_all_conditions_pass": 0.9929,
         "p_a_only_feasible_b_infeas": 0.0023,
+        "stage_pass_rates": {
+          "arm_a": {
+            "cal_certified": 0.9999,
+            "positive_coverage": 0.9999,
+            "eval_budget_ok": 0.9963,
+            "eval_risk_ok": 0.9989,
+            "all_conditions_pass": 0.9953
+          },
+          "arm_b": {
+            "cal_certified": 0.9999,
+            "positive_coverage": 0.9999,
+            "eval_budget_ok": 0.9968,
+            "eval_risk_ok": 0.9989,
+            "all_conditions_pass": 0.9958
+          },
+          "joint": {
+            "cal_certified": 0.9999,
+            "positive_coverage": 0.9999,
+            "eval_budget_ok": 0.994,
+            "eval_risk_ok": 0.9988,
+            "all_conditions_pass": 0.9929
+          }
+        },
         "failure_breakdown": {
           "p_a_cal_infeas": 0.0001,
           "p_b_cal_infeas": 0.0001,
@@ -1323,7 +2191,31 @@
         "p_a_feasible": 0.9962,
         "p_b_feasible": 0.9981,
         "p_joint_feasible": 0.9948,
+        "p_joint_all_conditions_pass": 0.9925,
         "p_a_only_feasible_b_infeas": 0.0014,
+        "stage_pass_rates": {
+          "arm_a": {
+            "cal_certified": 0.9994,
+            "positive_coverage": 0.9994,
+            "eval_budget_ok": 0.9962,
+            "eval_risk_ok": 0.998,
+            "all_conditions_pass": 0.9948
+          },
+          "arm_b": {
+            "cal_certified": 0.9981,
+            "positive_coverage": 0.9981,
+            "eval_budget_ok": 0.9981,
+            "eval_risk_ok": 0.9966,
+            "all_conditions_pass": 0.9966
+          },
+          "joint": {
+            "cal_certified": 0.998,
+            "positive_coverage": 0.998,
+            "eval_budget_ok": 0.9948,
+            "eval_risk_ok": 0.9957,
+            "all_conditions_pass": 0.9925
+          }
+        },
         "failure_breakdown": {
           "p_a_cal_infeas": 0.0006,
           "p_b_cal_infeas": 0.0019,
@@ -1359,7 +2251,31 @@
         "p_a_feasible": 0.9947,
         "p_b_feasible": 0.9942,
         "p_joint_feasible": 0.9898,
+        "p_joint_all_conditions_pass": 0.989,
         "p_a_only_feasible_b_infeas": 0.0049,
+        "stage_pass_rates": {
+          "arm_a": {
+            "cal_certified": 0.9994,
+            "positive_coverage": 0.9994,
+            "eval_budget_ok": 0.9947,
+            "eval_risk_ok": 0.9986,
+            "all_conditions_pass": 0.9939
+          },
+          "arm_b": {
+            "cal_certified": 0.9963,
+            "positive_coverage": 0.9963,
+            "eval_budget_ok": 0.9942,
+            "eval_risk_ok": 0.9955,
+            "all_conditions_pass": 0.9934
+          },
+          "joint": {
+            "cal_certified": 0.9963,
+            "positive_coverage": 0.9963,
+            "eval_budget_ok": 0.9898,
+            "eval_risk_ok": 0.9955,
+            "all_conditions_pass": 0.989
+          }
+        },
         "failure_breakdown": {
           "p_a_cal_infeas": 0.0006,
           "p_b_cal_infeas": 0.0037,
@@ -1395,7 +2311,31 @@
         "p_a_feasible": 0.9995,
         "p_b_feasible": 0.9972,
         "p_joint_feasible": 0.9971,
+        "p_joint_all_conditions_pass": 0.9961,
         "p_a_only_feasible_b_infeas": 0.0024,
+        "stage_pass_rates": {
+          "arm_a": {
+            "cal_certified": 0.9996,
+            "positive_coverage": 0.9996,
+            "eval_budget_ok": 0.9995,
+            "eval_risk_ok": 0.9996,
+            "all_conditions_pass": 0.9995
+          },
+          "arm_b": {
+            "cal_certified": 0.9994,
+            "positive_coverage": 0.9994,
+            "eval_budget_ok": 0.9972,
+            "eval_risk_ok": 0.9984,
+            "all_conditions_pass": 0.9962
+          },
+          "joint": {
+            "cal_certified": 0.9993,
+            "positive_coverage": 0.9993,
+            "eval_budget_ok": 0.9971,
+            "eval_risk_ok": 0.9983,
+            "all_conditions_pass": 0.9961
+          }
+        },
         "failure_breakdown": {
           "p_a_cal_infeas": 0.0004,
           "p_b_cal_infeas": 0.0006,
@@ -1433,7 +2373,31 @@
         "p_a_feasible": 1.0,
         "p_b_feasible": 0.9294,
         "p_joint_feasible": 0.9294,
+        "p_joint_all_conditions_pass": 0.9294,
         "p_a_only_feasible_b_infeas": 0.0706,
+        "stage_pass_rates": {
+          "arm_a": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 1.0,
+            "all_conditions_pass": 1.0
+          },
+          "arm_b": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 0.9294,
+            "eval_risk_ok": 1.0,
+            "all_conditions_pass": 0.9294
+          },
+          "joint": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 0.9294,
+            "eval_risk_ok": 1.0,
+            "all_conditions_pass": 0.9294
+          }
+        },
         "failure_breakdown": {
           "p_a_cal_infeas": 0.0,
           "p_b_cal_infeas": 0.0,
@@ -1469,7 +2433,31 @@
         "p_a_feasible": 1.0,
         "p_b_feasible": 1.0,
         "p_joint_feasible": 1.0,
+        "p_joint_all_conditions_pass": 1.0,
         "p_a_only_feasible_b_infeas": 0.0,
+        "stage_pass_rates": {
+          "arm_a": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 1.0,
+            "all_conditions_pass": 1.0
+          },
+          "arm_b": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 1.0,
+            "all_conditions_pass": 1.0
+          },
+          "joint": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 1.0,
+            "all_conditions_pass": 1.0
+          }
+        },
         "failure_breakdown": {
           "p_a_cal_infeas": 0.0,
           "p_b_cal_infeas": 0.0,
@@ -1507,7 +2495,31 @@
         "p_a_feasible": 1.0,
         "p_b_feasible": 0.9306,
         "p_joint_feasible": 0.9306,
+        "p_joint_all_conditions_pass": 0.9306,
         "p_a_only_feasible_b_infeas": 0.0694,
+        "stage_pass_rates": {
+          "arm_a": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 1.0,
+            "all_conditions_pass": 1.0
+          },
+          "arm_b": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 0.9306,
+            "eval_risk_ok": 1.0,
+            "all_conditions_pass": 0.9306
+          },
+          "joint": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 0.9306,
+            "eval_risk_ok": 1.0,
+            "all_conditions_pass": 0.9306
+          }
+        },
         "failure_breakdown": {
           "p_a_cal_infeas": 0.0,
           "p_b_cal_infeas": 0.0,
@@ -1543,7 +2555,31 @@
         "p_a_feasible": 1.0,
         "p_b_feasible": 1.0,
         "p_joint_feasible": 1.0,
+        "p_joint_all_conditions_pass": 1.0,
         "p_a_only_feasible_b_infeas": 0.0,
+        "stage_pass_rates": {
+          "arm_a": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 1.0,
+            "all_conditions_pass": 1.0
+          },
+          "arm_b": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 1.0,
+            "all_conditions_pass": 1.0
+          },
+          "joint": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 1.0,
+            "all_conditions_pass": 1.0
+          }
+        },
         "failure_breakdown": {
           "p_a_cal_infeas": 0.0,
           "p_b_cal_infeas": 0.0,

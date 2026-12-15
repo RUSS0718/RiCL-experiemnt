@@ -51,6 +51,7 @@ from ricl_experiment.pact import (
     extract_k4_feature_matrix,
     precompute_max_allowed_errors,
 )
+from ricl_experiment.pact.certification import build_provenance_manifest
 from ricl_experiment.pact.power_gate import run_wp19_joint_power_gate_pair
 from ricl_experiment.pact.stopping_theory import evaluate_lossless_odd_certificate_general_p0
 from ricl_experiment.pact.wp19_learn import (
@@ -760,6 +761,28 @@ def main() -> None:
         "generated_utc": dt.datetime.now(dt.UTC).isoformat(),
         "git_head": _git_head(),
         "elapsed_s": round(time.perf_counter() - t0, 2),
+        "provenance": build_provenance_manifest(
+            code_paths=[
+                __file__,
+                REPO_ROOT / "src" / "ricl_experiment" / "pact" / "power_gate.py",
+                REPO_ROOT / "src" / "ricl_experiment" / "pact" / "certification.py",
+            ],
+            input_paths={
+                "e3_summary": E3_JSON_PATH,
+                "e3_oof": E3_NPZ_PATH,
+                "pilot300_traces": PILOT_TRACES_PATH,
+            },
+            config={
+                "n_cal": N_CAL,
+                "n_eval": N_EVAL,
+                "alpha": ALPHA,
+                "budget_frac": BUDGET_FRAC,
+                "sim_reps": SIM_REPS,
+                "n_boot": N_BOOT,
+                "locked_primary_pair": locked_pair_key,
+            },
+            seeds={"g3_base_seed": 20261215, "bootstrap_seed": 20261214, "report_run_seed": 20261221},
+        ),
         "design": {
             "n_cal": N_CAL,
             "n_eval": N_EVAL,

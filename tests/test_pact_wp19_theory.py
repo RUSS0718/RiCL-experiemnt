@@ -160,7 +160,7 @@ def test_p0_1_realizability_and_witness() -> None:
     with pytest.raises(ValueError, match="must be in"):
         assert_prefix_masses_realizable(3, {"A": -0.1})
 
-    rep = verify_p1_t1_t2_t3_p2_suite(n_random_trials=20, seed=77)
+    rep = verify_p1_t1_t2_t3_p2_suite(n_random_trials=20, seed=77, include_extended_audits=False)
     p1 = rep["P1_one_step_stability"]
     assert p1["mismatches"] == 0
     w_nref = p1["p1_holds_while_s_does_not_refire_next_step"]
@@ -215,13 +215,36 @@ def test_p0_2_sparse_2_4_8_counterexample_and_arbitrary_schedules() -> None:
 
 
 def test_e1_executable_theorem_suite_p1_t1_t2_t3_p2() -> None:
-    rep = verify_p1_t1_t2_t3_p2_suite(n_random_trials=600, seed=77)
+    rep = verify_p1_t1_t2_t3_p2_suite(n_random_trials=600, seed=77, include_extended_audits=True)
     assert rep["P1_one_step_stability"]["mismatches"] == 0
     assert rep["T1_T2_decision_equivalence_and_earliest_stop"]["exhaustive_oracle_mismatches"] == 0
     assert rep["T1_T2_decision_equivalence_and_earliest_stop"]["soundness_or_t2_mismatches"] == 0
+    assert rep["T1_T2_decision_equivalence_and_earliest_stop"]["exhaustive_h_le_6_suite"]["oracle_mismatches"] == 0
+    assert rep["T1_T2_decision_equivalence_and_earliest_stop"]["exhaustive_h_le_6_suite"]["t2_mismatches"] == 0
+    assert rep["T1_T2_decision_equivalence_and_earliest_stop"]["large_horizon_and_conservative_audit"]["exact_mismatches"] == 0
+    assert rep["T1_T2_decision_equivalence_and_earliest_stop"]["large_horizon_and_conservative_audit"]["conservative_false_early_stops"] == 0
     assert rep["T3_feasible_region_inclusion"]["verified"] is True
     assert rep["T4_lossless_saving_bounds"]["verified"] is True
     assert rep["P2_strict_expansion_and_counterexamples"]["p2b_rethresholding_reverse_harm_counterexample_verified"] is True
+
+
+def test_t2_user_near_tie_h5_counterexample_all_policies() -> None:
+    """Permanent regression for user's H=5 near-tie witness (0.4999999999 vs 0.5000000001)."""
+    tr = [_tr("B"), _tr("A"), _tr("A"), _tr("C")]
+    ws = [0.4999999999, 1.0, 0.5, 0.5000000001]
+    cfg = DecisionConfig(tau=0.20, prune_eps=0.0, gap_eps=0.0)
+    for pname in ("Full", "Exact_Stop", "K2_then_Exact_Stop", "P", "S"):
+        pol = PolicySpec(pname, (5,), 5, het_tier1_agree=False, shrink_m=1.0)
+        st = build_prefix_state(tr, ws, horizon=5, k=4, cluster_mode="legacy")
+        cert = certify_prefix_stopping(st, pol, cfg, exact_tie_aware=True)
+        assert cert["action"] == "continue", f"{pname} should continue at k=4"
+        pair = find_diverging_suffix_pair(tr, ws, pol, cfg)
+        assert pair is not None
+        assert pair[2][0]["extracted_answer"] == "C", f"{pname} witness chose {pair[2][0]}"
+        o1 = replay_path_offline(tr + pair[0], ws + pair[1], pol, cfg, cluster_mode="legacy")
+        o2 = replay_path_offline(tr + pair[2], ws + pair[3], pol, cfg, cluster_mode="legacy")
+        assert (o1.accepted, o1.canonical_answer) == (True, "A")
+        assert (o2.accepted, o2.canonical_answer) == (True, "C")
 
 
 def test_e1_general_lossless_odd_certificates_and_t4_bounds_all_schedules() -> None:

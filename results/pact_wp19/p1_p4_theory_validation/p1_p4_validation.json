@@ -1,16 +1,60 @@
 {
   "schema_version": "wp19_p1_p4_theory_validation_v1",
-  "generated_utc": "2026-12-15T10:14:02.262482+00:00",
-  "git_head": "7a25119fe3c724144dc56aee1a9f614153f946f5",
-  "elapsed_s": 129.01,
+  "generated_utc": "2026-12-15T11:00:14.499597+00:00",
+  "git_head": "ed97dbd1f5147314ca88ced692b84b23955e6991",
+  "elapsed_s": 174.41,
+  "provenance": {
+    "code_sha256": {
+      "D:/project/RiCL-woDAG-v2/scripts/run_wp19_p1_p4_theory_validation.py": "13a33e47db1bf2228d3de4e20d5670dec1f9ee70a5ab032723e539517acaa39d",
+      "D:/project/RiCL-woDAG-v2/src/ricl_experiment/pact/stopping_theory.py": "a318da5154a5575a1a6d85a9d394810059893074c82f549e8ffbcd9496ce83da",
+      "D:/project/RiCL-woDAG-v2/src/ricl_experiment/pact/feasibility_model.py": "6368f172106beb7a47cde6049d21d467c546a47242dcb531743f69490f01412a"
+    },
+    "input_sha256": {
+      "e3_oof": "97f15ff7bfb7bfcc1a28e447bccec1663573bbff01771435816e996b4f965d1a",
+      "e5_json": "e7331e634d33cae6da34bbd56ad4c48269241086947ecccdfd56ba712efe2a6f",
+      "pilot300_traces": "282b2391dc702b257c7ad6e42eccb1d1024f2dafe0242d66737922f9ce63db9a"
+    },
+    "config": {
+      "oos_seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "main_schedules": [
+        "Sched_248",
+        "Sched_268",
+        "Sched_245",
+        "Sched_2468"
+      ]
+    },
+    "config_sha256": "d9e15ab2fadc3fd5551a647e28701a4fb0db278cfeb768aa735e09486f47b604",
+    "seeds": {
+      "block_e_seed": 80261215,
+      "noise_seed": 20261215
+    },
+    "seeds_sha256": "ff5e424744b22a35c8daa42ed7bcb72516efe129a84fb01e54a48e5987e43664"
+  },
   "p1_arbitrary_schedule_invariance": {
-    "total_configs": 80,
+    "main_total_configs": 80,
+    "main_total_cells_checked": 1652480,
+    "main_total_output_mismatches": 0,
+    "extra_control_configs": 20,
+    "extra_control_cells_checked": 413120,
+    "total_configs": 100,
     "total_cells_checked": 2065600,
     "total_output_mismatches": 0,
+    "paired_observation_notes": {
+      "devmath571_pzs": "Strict paired subset of DevMath711_padapt sharing identical traces.",
+      "math_omni_scorers": "QwenPRM and AltLlamaPRM are paired scorer swaps on the same 500 Math_Omni_Disjoint problems."
+    },
     "rows": [
       {
         "cohort": "DevMath711_padapt",
         "schedule": "Sched_248",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
         "policy": "S",
         "horizon": 8,
         "parent_checkpoints": [
@@ -35,6 +79,8 @@
       {
         "cohort": "DevMath711_padapt",
         "schedule": "Sched_248",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
         "policy": "P",
         "horizon": 8,
         "parent_checkpoints": [
@@ -59,6 +105,8 @@
       {
         "cohort": "DevMath711_padapt",
         "schedule": "Sched_248",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
         "policy": "Exact_Stop",
         "horizon": 8,
         "parent_checkpoints": [
@@ -83,6 +131,8 @@
       {
         "cohort": "DevMath711_padapt",
         "schedule": "Sched_248",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
         "policy": "K2_then_Exact_Stop",
         "horizon": 8,
         "parent_checkpoints": [
@@ -107,6 +157,8 @@
       {
         "cohort": "DevMath711_padapt",
         "schedule": "Sched_268",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
         "policy": "S",
         "horizon": 8,
         "parent_checkpoints": [
@@ -131,6 +183,8 @@
       {
         "cohort": "DevMath711_padapt",
         "schedule": "Sched_268",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
         "policy": "P",
         "horizon": 8,
         "parent_checkpoints": [
@@ -155,6 +209,8 @@
       {
         "cohort": "DevMath711_padapt",
         "schedule": "Sched_268",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
         "policy": "Exact_Stop",
         "horizon": 8,
         "parent_checkpoints": [
@@ -179,6 +235,8 @@
       {
         "cohort": "DevMath711_padapt",
         "schedule": "Sched_268",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
         "policy": "K2_then_Exact_Stop",
         "horizon": 8,
         "parent_checkpoints": [
@@ -203,6 +261,8 @@
       {
         "cohort": "DevMath711_padapt",
         "schedule": "Sched_245",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
         "policy": "S",
         "horizon": 5,
         "parent_checkpoints": [
@@ -224,6 +284,8 @@
       {
         "cohort": "DevMath711_padapt",
         "schedule": "Sched_245",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
         "policy": "P",
         "horizon": 5,
         "parent_checkpoints": [
@@ -245,6 +307,8 @@
       {
         "cohort": "DevMath711_padapt",
         "schedule": "Sched_245",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
         "policy": "Exact_Stop",
         "horizon": 5,
         "parent_checkpoints": [
@@ -266,6 +330,8 @@
       {
         "cohort": "DevMath711_padapt",
         "schedule": "Sched_245",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
         "policy": "K2_then_Exact_Stop",
         "horizon": 5,
         "parent_checkpoints": [
@@ -287,6 +353,8 @@
       {
         "cohort": "DevMath711_padapt",
         "schedule": "Sched_2468",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
         "policy": "S",
         "horizon": 8,
         "parent_checkpoints": [
@@ -311,6 +379,8 @@
       {
         "cohort": "DevMath711_padapt",
         "schedule": "Sched_2468",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
         "policy": "P",
         "horizon": 8,
         "parent_checkpoints": [
@@ -335,6 +405,8 @@
       {
         "cohort": "DevMath711_padapt",
         "schedule": "Sched_2468",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
         "policy": "Exact_Stop",
         "horizon": 8,
         "parent_checkpoints": [
@@ -359,6 +431,8 @@
       {
         "cohort": "DevMath711_padapt",
         "schedule": "Sched_2468",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
         "policy": "K2_then_Exact_Stop",
         "horizon": 8,
         "parent_checkpoints": [
@@ -383,6 +457,8 @@
       {
         "cohort": "DevMath571_pzs",
         "schedule": "Sched_248",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
         "policy": "S",
         "horizon": 8,
         "parent_checkpoints": [
@@ -407,6 +483,8 @@
       {
         "cohort": "DevMath571_pzs",
         "schedule": "Sched_248",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
         "policy": "P",
         "horizon": 8,
         "parent_checkpoints": [
@@ -431,6 +509,8 @@
       {
         "cohort": "DevMath571_pzs",
         "schedule": "Sched_248",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
         "policy": "Exact_Stop",
         "horizon": 8,
         "parent_checkpoints": [
@@ -455,6 +535,8 @@
       {
         "cohort": "DevMath571_pzs",
         "schedule": "Sched_248",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
         "policy": "K2_then_Exact_Stop",
         "horizon": 8,
         "parent_checkpoints": [
@@ -479,6 +561,8 @@
       {
         "cohort": "DevMath571_pzs",
         "schedule": "Sched_268",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
         "policy": "S",
         "horizon": 8,
         "parent_checkpoints": [
@@ -503,6 +587,8 @@
       {
         "cohort": "DevMath571_pzs",
         "schedule": "Sched_268",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
         "policy": "P",
         "horizon": 8,
         "parent_checkpoints": [
@@ -527,6 +613,8 @@
       {
         "cohort": "DevMath571_pzs",
         "schedule": "Sched_268",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
         "policy": "Exact_Stop",
         "horizon": 8,
         "parent_checkpoints": [
@@ -551,6 +639,8 @@
       {
         "cohort": "DevMath571_pzs",
         "schedule": "Sched_268",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
         "policy": "K2_then_Exact_Stop",
         "horizon": 8,
         "parent_checkpoints": [
@@ -575,6 +665,8 @@
       {
         "cohort": "DevMath571_pzs",
         "schedule": "Sched_245",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
         "policy": "S",
         "horizon": 5,
         "parent_checkpoints": [
@@ -596,6 +688,8 @@
       {
         "cohort": "DevMath571_pzs",
         "schedule": "Sched_245",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
         "policy": "P",
         "horizon": 5,
         "parent_checkpoints": [
@@ -617,6 +711,8 @@
       {
         "cohort": "DevMath571_pzs",
         "schedule": "Sched_245",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
         "policy": "Exact_Stop",
         "horizon": 5,
         "parent_checkpoints": [
@@ -638,6 +734,8 @@
       {
         "cohort": "DevMath571_pzs",
         "schedule": "Sched_245",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
         "policy": "K2_then_Exact_Stop",
         "horizon": 5,
         "parent_checkpoints": [
@@ -659,6 +757,8 @@
       {
         "cohort": "DevMath571_pzs",
         "schedule": "Sched_2468",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
         "policy": "S",
         "horizon": 8,
         "parent_checkpoints": [
@@ -683,6 +783,8 @@
       {
         "cohort": "DevMath571_pzs",
         "schedule": "Sched_2468",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
         "policy": "P",
         "horizon": 8,
         "parent_checkpoints": [
@@ -707,6 +809,8 @@
       {
         "cohort": "DevMath571_pzs",
         "schedule": "Sched_2468",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
         "policy": "Exact_Stop",
         "horizon": 8,
         "parent_checkpoints": [
@@ -731,6 +835,8 @@
       {
         "cohort": "DevMath571_pzs",
         "schedule": "Sched_2468",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
         "policy": "K2_then_Exact_Stop",
         "horizon": 8,
         "parent_checkpoints": [
@@ -755,6 +861,8 @@
       {
         "cohort": "Math_Omni_Disjoint_QwenPRM",
         "schedule": "Sched_248",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
         "policy": "S",
         "horizon": 8,
         "parent_checkpoints": [
@@ -779,6 +887,8 @@
       {
         "cohort": "Math_Omni_Disjoint_QwenPRM",
         "schedule": "Sched_248",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
         "policy": "P",
         "horizon": 8,
         "parent_checkpoints": [
@@ -803,6 +913,8 @@
       {
         "cohort": "Math_Omni_Disjoint_QwenPRM",
         "schedule": "Sched_248",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
         "policy": "Exact_Stop",
         "horizon": 8,
         "parent_checkpoints": [
@@ -827,6 +939,8 @@
       {
         "cohort": "Math_Omni_Disjoint_QwenPRM",
         "schedule": "Sched_248",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
         "policy": "K2_then_Exact_Stop",
         "horizon": 8,
         "parent_checkpoints": [
@@ -851,6 +965,8 @@
       {
         "cohort": "Math_Omni_Disjoint_QwenPRM",
         "schedule": "Sched_268",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
         "policy": "S",
         "horizon": 8,
         "parent_checkpoints": [
@@ -875,6 +991,8 @@
       {
         "cohort": "Math_Omni_Disjoint_QwenPRM",
         "schedule": "Sched_268",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
         "policy": "P",
         "horizon": 8,
         "parent_checkpoints": [
@@ -899,6 +1017,8 @@
       {
         "cohort": "Math_Omni_Disjoint_QwenPRM",
         "schedule": "Sched_268",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
         "policy": "Exact_Stop",
         "horizon": 8,
         "parent_checkpoints": [
@@ -923,6 +1043,8 @@
       {
         "cohort": "Math_Omni_Disjoint_QwenPRM",
         "schedule": "Sched_268",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
         "policy": "K2_then_Exact_Stop",
         "horizon": 8,
         "parent_checkpoints": [
@@ -947,6 +1069,8 @@
       {
         "cohort": "Math_Omni_Disjoint_QwenPRM",
         "schedule": "Sched_245",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
         "policy": "S",
         "horizon": 5,
         "parent_checkpoints": [
@@ -968,6 +1092,8 @@
       {
         "cohort": "Math_Omni_Disjoint_QwenPRM",
         "schedule": "Sched_245",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
         "policy": "P",
         "horizon": 5,
         "parent_checkpoints": [
@@ -989,6 +1115,8 @@
       {
         "cohort": "Math_Omni_Disjoint_QwenPRM",
         "schedule": "Sched_245",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
         "policy": "Exact_Stop",
         "horizon": 5,
         "parent_checkpoints": [
@@ -1010,6 +1138,8 @@
       {
         "cohort": "Math_Omni_Disjoint_QwenPRM",
         "schedule": "Sched_245",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
         "policy": "K2_then_Exact_Stop",
         "horizon": 5,
         "parent_checkpoints": [
@@ -1031,6 +1161,8 @@
       {
         "cohort": "Math_Omni_Disjoint_QwenPRM",
         "schedule": "Sched_2468",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
         "policy": "S",
         "horizon": 8,
         "parent_checkpoints": [
@@ -1055,6 +1187,8 @@
       {
         "cohort": "Math_Omni_Disjoint_QwenPRM",
         "schedule": "Sched_2468",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
         "policy": "P",
         "horizon": 8,
         "parent_checkpoints": [
@@ -1079,6 +1213,8 @@
       {
         "cohort": "Math_Omni_Disjoint_QwenPRM",
         "schedule": "Sched_2468",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
         "policy": "Exact_Stop",
         "horizon": 8,
         "parent_checkpoints": [
@@ -1103,6 +1239,8 @@
       {
         "cohort": "Math_Omni_Disjoint_QwenPRM",
         "schedule": "Sched_2468",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
         "policy": "K2_then_Exact_Stop",
         "horizon": 8,
         "parent_checkpoints": [
@@ -1127,6 +1265,8 @@
       {
         "cohort": "Math_Omni_Disjoint_AltLlamaPRM",
         "schedule": "Sched_248",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
         "policy": "S",
         "horizon": 8,
         "parent_checkpoints": [
@@ -1151,6 +1291,8 @@
       {
         "cohort": "Math_Omni_Disjoint_AltLlamaPRM",
         "schedule": "Sched_248",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
         "policy": "P",
         "horizon": 8,
         "parent_checkpoints": [
@@ -1175,6 +1317,8 @@
       {
         "cohort": "Math_Omni_Disjoint_AltLlamaPRM",
         "schedule": "Sched_248",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
         "policy": "Exact_Stop",
         "horizon": 8,
         "parent_checkpoints": [
@@ -1199,6 +1343,8 @@
       {
         "cohort": "Math_Omni_Disjoint_AltLlamaPRM",
         "schedule": "Sched_248",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
         "policy": "K2_then_Exact_Stop",
         "horizon": 8,
         "parent_checkpoints": [
@@ -1223,6 +1369,8 @@
       {
         "cohort": "Math_Omni_Disjoint_AltLlamaPRM",
         "schedule": "Sched_268",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
         "policy": "S",
         "horizon": 8,
         "parent_checkpoints": [
@@ -1247,6 +1395,8 @@
       {
         "cohort": "Math_Omni_Disjoint_AltLlamaPRM",
         "schedule": "Sched_268",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
         "policy": "P",
         "horizon": 8,
         "parent_checkpoints": [
@@ -1271,6 +1421,8 @@
       {
         "cohort": "Math_Omni_Disjoint_AltLlamaPRM",
         "schedule": "Sched_268",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
         "policy": "Exact_Stop",
         "horizon": 8,
         "parent_checkpoints": [
@@ -1295,6 +1447,8 @@
       {
         "cohort": "Math_Omni_Disjoint_AltLlamaPRM",
         "schedule": "Sched_268",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
         "policy": "K2_then_Exact_Stop",
         "horizon": 8,
         "parent_checkpoints": [
@@ -1319,6 +1473,8 @@
       {
         "cohort": "Math_Omni_Disjoint_AltLlamaPRM",
         "schedule": "Sched_245",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
         "policy": "S",
         "horizon": 5,
         "parent_checkpoints": [
@@ -1340,6 +1496,8 @@
       {
         "cohort": "Math_Omni_Disjoint_AltLlamaPRM",
         "schedule": "Sched_245",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
         "policy": "P",
         "horizon": 5,
         "parent_checkpoints": [
@@ -1361,6 +1519,8 @@
       {
         "cohort": "Math_Omni_Disjoint_AltLlamaPRM",
         "schedule": "Sched_245",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
         "policy": "Exact_Stop",
         "horizon": 5,
         "parent_checkpoints": [
@@ -1382,6 +1542,8 @@
       {
         "cohort": "Math_Omni_Disjoint_AltLlamaPRM",
         "schedule": "Sched_245",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
         "policy": "K2_then_Exact_Stop",
         "horizon": 5,
         "parent_checkpoints": [
@@ -1403,6 +1565,8 @@
       {
         "cohort": "Math_Omni_Disjoint_AltLlamaPRM",
         "schedule": "Sched_2468",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
         "policy": "S",
         "horizon": 8,
         "parent_checkpoints": [
@@ -1427,6 +1591,8 @@
       {
         "cohort": "Math_Omni_Disjoint_AltLlamaPRM",
         "schedule": "Sched_2468",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
         "policy": "P",
         "horizon": 8,
         "parent_checkpoints": [
@@ -1451,6 +1617,8 @@
       {
         "cohort": "Math_Omni_Disjoint_AltLlamaPRM",
         "schedule": "Sched_2468",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
         "policy": "Exact_Stop",
         "horizon": 8,
         "parent_checkpoints": [
@@ -1475,6 +1643,8 @@
       {
         "cohort": "Math_Omni_Disjoint_AltLlamaPRM",
         "schedule": "Sched_2468",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
         "policy": "K2_then_Exact_Stop",
         "horizon": 8,
         "parent_checkpoints": [
@@ -1499,6 +1669,8 @@
       {
         "cohort": "Pilot300_USD_Lower",
         "schedule": "Sched_248",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
         "policy": "S",
         "horizon": 8,
         "parent_checkpoints": [
@@ -1523,6 +1695,8 @@
       {
         "cohort": "Pilot300_USD_Lower",
         "schedule": "Sched_248",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
         "policy": "P",
         "horizon": 8,
         "parent_checkpoints": [
@@ -1547,6 +1721,8 @@
       {
         "cohort": "Pilot300_USD_Lower",
         "schedule": "Sched_248",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
         "policy": "Exact_Stop",
         "horizon": 8,
         "parent_checkpoints": [
@@ -1571,6 +1747,8 @@
       {
         "cohort": "Pilot300_USD_Lower",
         "schedule": "Sched_248",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
         "policy": "K2_then_Exact_Stop",
         "horizon": 8,
         "parent_checkpoints": [
@@ -1595,6 +1773,8 @@
       {
         "cohort": "Pilot300_USD_Lower",
         "schedule": "Sched_268",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
         "policy": "S",
         "horizon": 8,
         "parent_checkpoints": [
@@ -1619,6 +1799,8 @@
       {
         "cohort": "Pilot300_USD_Lower",
         "schedule": "Sched_268",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
         "policy": "P",
         "horizon": 8,
         "parent_checkpoints": [
@@ -1643,6 +1825,8 @@
       {
         "cohort": "Pilot300_USD_Lower",
         "schedule": "Sched_268",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
         "policy": "Exact_Stop",
         "horizon": 8,
         "parent_checkpoints": [
@@ -1667,6 +1851,8 @@
       {
         "cohort": "Pilot300_USD_Lower",
         "schedule": "Sched_268",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
         "policy": "K2_then_Exact_Stop",
         "horizon": 8,
         "parent_checkpoints": [
@@ -1691,6 +1877,8 @@
       {
         "cohort": "Pilot300_USD_Lower",
         "schedule": "Sched_245",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
         "policy": "S",
         "horizon": 5,
         "parent_checkpoints": [
@@ -1712,6 +1900,8 @@
       {
         "cohort": "Pilot300_USD_Lower",
         "schedule": "Sched_245",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
         "policy": "P",
         "horizon": 5,
         "parent_checkpoints": [
@@ -1733,6 +1923,8 @@
       {
         "cohort": "Pilot300_USD_Lower",
         "schedule": "Sched_245",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
         "policy": "Exact_Stop",
         "horizon": 5,
         "parent_checkpoints": [
@@ -1754,6 +1946,8 @@
       {
         "cohort": "Pilot300_USD_Lower",
         "schedule": "Sched_245",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
         "policy": "K2_then_Exact_Stop",
         "horizon": 5,
         "parent_checkpoints": [
@@ -1775,6 +1969,8 @@
       {
         "cohort": "Pilot300_USD_Lower",
         "schedule": "Sched_2468",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
         "policy": "S",
         "horizon": 8,
         "parent_checkpoints": [
@@ -1799,6 +1995,8 @@
       {
         "cohort": "Pilot300_USD_Lower",
         "schedule": "Sched_2468",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
         "policy": "P",
         "horizon": 8,
         "parent_checkpoints": [
@@ -1823,6 +2021,8 @@
       {
         "cohort": "Pilot300_USD_Lower",
         "schedule": "Sched_2468",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
         "policy": "Exact_Stop",
         "horizon": 8,
         "parent_checkpoints": [
@@ -1847,6 +2047,8 @@
       {
         "cohort": "Pilot300_USD_Lower",
         "schedule": "Sched_2468",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
         "policy": "K2_then_Exact_Stop",
         "horizon": 8,
         "parent_checkpoints": [
@@ -1867,6 +2069,2493 @@
         "mean_saved_cost_per_pair": 0.000727,
         "cost_unit": "cost",
         "problem_union_saved_frac": 0.99667
+      }
+    ],
+    "all_config_rows": [
+      {
+        "cohort": "DevMath711_padapt",
+        "schedule": "Sched_248",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
+        "policy": "S",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          4,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          5,
+          6,
+          7
+        ],
+        "arm_threshold_pairs": 28440,
+        "output_mismatches": 0,
+        "certified_exits": 7159,
+        "mean_saved_calls_per_pair": 0.37113,
+        "mean_saved_cost_per_pair": 8676.66,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 1.0
+      },
+      {
+        "cohort": "DevMath711_padapt",
+        "schedule": "Sched_248",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
+        "policy": "P",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          4,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          5,
+          6,
+          7
+        ],
+        "arm_threshold_pairs": 28440,
+        "output_mismatches": 0,
+        "certified_exits": 4693,
+        "mean_saved_calls_per_pair": 0.27556,
+        "mean_saved_cost_per_pair": 7165.61,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 0.88889
+      },
+      {
+        "cohort": "DevMath711_padapt",
+        "schedule": "Sched_248",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
+        "policy": "Exact_Stop",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          4,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          5,
+          6,
+          7
+        ],
+        "arm_threshold_pairs": 28440,
+        "output_mismatches": 0,
+        "certified_exits": 21420,
+        "mean_saved_calls_per_pair": 1.72504,
+        "mean_saved_cost_per_pair": 26424.08,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 1.0
+      },
+      {
+        "cohort": "DevMath711_padapt",
+        "schedule": "Sched_248",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
+        "policy": "K2_then_Exact_Stop",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          4,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          5,
+          6,
+          7
+        ],
+        "arm_threshold_pairs": 28440,
+        "output_mismatches": 0,
+        "certified_exits": 7509,
+        "mean_saved_calls_per_pair": 0.40636,
+        "mean_saved_cost_per_pair": 9925.05,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 0.99859
+      },
+      {
+        "cohort": "DevMath711_padapt",
+        "schedule": "Sched_268",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
+        "policy": "S",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          6,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          4,
+          5,
+          7
+        ],
+        "arm_threshold_pairs": 28440,
+        "output_mismatches": 0,
+        "certified_exits": 8124,
+        "mean_saved_calls_per_pair": 0.40053,
+        "mean_saved_cost_per_pair": 9170.41,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 1.0
+      },
+      {
+        "cohort": "DevMath711_padapt",
+        "schedule": "Sched_268",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
+        "policy": "P",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          6,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          4,
+          5,
+          7
+        ],
+        "arm_threshold_pairs": 28440,
+        "output_mismatches": 0,
+        "certified_exits": 6051,
+        "mean_saved_calls_per_pair": 0.33207,
+        "mean_saved_cost_per_pair": 8537.73,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 1.0
+      },
+      {
+        "cohort": "DevMath711_padapt",
+        "schedule": "Sched_268",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
+        "policy": "Exact_Stop",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          6,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          4,
+          5,
+          7
+        ],
+        "arm_threshold_pairs": 28440,
+        "output_mismatches": 0,
+        "certified_exits": 17584,
+        "mean_saved_calls_per_pair": 0.73094,
+        "mean_saved_cost_per_pair": 14271.69,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 1.0
+      },
+      {
+        "cohort": "DevMath711_padapt",
+        "schedule": "Sched_268",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
+        "policy": "K2_then_Exact_Stop",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          6,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          4,
+          5,
+          7
+        ],
+        "arm_threshold_pairs": 28440,
+        "output_mismatches": 0,
+        "certified_exits": 6801,
+        "mean_saved_calls_per_pair": 0.35179,
+        "mean_saved_cost_per_pair": 8374.92,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 1.0
+      },
+      {
+        "cohort": "DevMath711_padapt",
+        "schedule": "Sched_245",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
+        "policy": "S",
+        "horizon": 5,
+        "parent_checkpoints": [
+          2,
+          4,
+          5
+        ],
+        "extra_checkpoints": [
+          3
+        ],
+        "arm_threshold_pairs": 28440,
+        "output_mismatches": 0,
+        "certified_exits": 1888,
+        "mean_saved_calls_per_pair": 0.06639,
+        "mean_saved_cost_per_pair": 1959.18,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 0.72855
+      },
+      {
+        "cohort": "DevMath711_padapt",
+        "schedule": "Sched_245",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
+        "policy": "P",
+        "horizon": 5,
+        "parent_checkpoints": [
+          2,
+          4,
+          5
+        ],
+        "extra_checkpoints": [
+          3
+        ],
+        "arm_threshold_pairs": 28440,
+        "output_mismatches": 0,
+        "certified_exits": 2147,
+        "mean_saved_calls_per_pair": 0.07549,
+        "mean_saved_cost_per_pair": 2256.45,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 0.70042
+      },
+      {
+        "cohort": "DevMath711_padapt",
+        "schedule": "Sched_245",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
+        "policy": "Exact_Stop",
+        "horizon": 5,
+        "parent_checkpoints": [
+          2,
+          4,
+          5
+        ],
+        "extra_checkpoints": [
+          3
+        ],
+        "arm_threshold_pairs": 28440,
+        "output_mismatches": 0,
+        "certified_exits": 11460,
+        "mean_saved_calls_per_pair": 0.40295,
+        "mean_saved_cost_per_pair": 7047.17,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 0.98312
+      },
+      {
+        "cohort": "DevMath711_padapt",
+        "schedule": "Sched_245",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
+        "policy": "K2_then_Exact_Stop",
+        "horizon": 5,
+        "parent_checkpoints": [
+          2,
+          4,
+          5
+        ],
+        "extra_checkpoints": [
+          3
+        ],
+        "arm_threshold_pairs": 28440,
+        "output_mismatches": 0,
+        "certified_exits": 1789,
+        "mean_saved_calls_per_pair": 0.0629,
+        "mean_saved_cost_per_pair": 1902.66,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 0.68776
+      },
+      {
+        "cohort": "DevMath711_padapt",
+        "schedule": "Sched_2468",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
+        "policy": "S",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          5,
+          7
+        ],
+        "arm_threshold_pairs": 28440,
+        "output_mismatches": 0,
+        "certified_exits": 4156,
+        "mean_saved_calls_per_pair": 0.14613,
+        "mean_saved_cost_per_pair": 4040.08,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 1.0
+      },
+      {
+        "cohort": "DevMath711_padapt",
+        "schedule": "Sched_2468",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
+        "policy": "P",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          5,
+          7
+        ],
+        "arm_threshold_pairs": 28440,
+        "output_mismatches": 0,
+        "certified_exits": 3646,
+        "mean_saved_calls_per_pair": 0.1282,
+        "mean_saved_cost_per_pair": 3845.84,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 0.80872
+      },
+      {
+        "cohort": "DevMath711_padapt",
+        "schedule": "Sched_2468",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
+        "policy": "Exact_Stop",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          5,
+          7
+        ],
+        "arm_threshold_pairs": 28440,
+        "output_mismatches": 0,
+        "certified_exits": 16646,
+        "mean_saved_calls_per_pair": 0.5853,
+        "mean_saved_cost_per_pair": 10985.58,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 1.0
+      },
+      {
+        "cohort": "DevMath711_padapt",
+        "schedule": "Sched_2468",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
+        "policy": "K2_then_Exact_Stop",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          5,
+          7
+        ],
+        "arm_threshold_pairs": 28440,
+        "output_mismatches": 0,
+        "certified_exits": 5863,
+        "mean_saved_calls_per_pair": 0.20615,
+        "mean_saved_cost_per_pair": 5088.82,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 0.99859
+      },
+      {
+        "cohort": "DevMath711_padapt",
+        "schedule": "Sched_24_H4",
+        "schedule_group": "extra_control_schedules",
+        "is_main_schedule": false,
+        "policy": "Exact_Stop",
+        "horizon": 4,
+        "parent_checkpoints": [
+          2,
+          4
+        ],
+        "extra_checkpoints": [
+          3
+        ],
+        "arm_threshold_pairs": 28440,
+        "output_mismatches": 0,
+        "certified_exits": 16188,
+        "mean_saved_calls_per_pair": 0.5692,
+        "mean_saved_cost_per_pair": 10135.98,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 0.99578
+      },
+      {
+        "cohort": "DevMath711_padapt",
+        "schedule": "Sched_246_H6",
+        "schedule_group": "extra_control_schedules",
+        "is_main_schedule": false,
+        "policy": "Exact_Stop",
+        "horizon": 6,
+        "parent_checkpoints": [
+          2,
+          4,
+          6
+        ],
+        "extra_checkpoints": [
+          3,
+          5
+        ],
+        "arm_threshold_pairs": 28440,
+        "output_mismatches": 0,
+        "certified_exits": 7279,
+        "mean_saved_calls_per_pair": 0.25594,
+        "mean_saved_cost_per_pair": 6088.05,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 1.0
+      },
+      {
+        "cohort": "DevMath711_padapt",
+        "schedule": "Sched_246_H6",
+        "schedule_group": "extra_control_schedules",
+        "is_main_schedule": false,
+        "policy": "K2_then_Exact_Stop",
+        "horizon": 6,
+        "parent_checkpoints": [
+          2,
+          4,
+          6
+        ],
+        "extra_checkpoints": [
+          3,
+          5
+        ],
+        "arm_threshold_pairs": 28440,
+        "output_mismatches": 0,
+        "certified_exits": 4642,
+        "mean_saved_calls_per_pair": 0.16322,
+        "mean_saved_cost_per_pair": 4508.84,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 0.99859
+      },
+      {
+        "cohort": "DevMath711_padapt",
+        "schedule": "Sched_Full8",
+        "schedule_group": "extra_control_schedules",
+        "is_main_schedule": false,
+        "policy": "Full",
+        "horizon": 8,
+        "parent_checkpoints": [
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          5,
+          7
+        ],
+        "arm_threshold_pairs": 28440,
+        "output_mismatches": 0,
+        "certified_exits": 24451,
+        "mean_saved_calls_per_pair": 2.18344,
+        "mean_saved_cost_per_pair": 39019.01,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 1.0
+      },
+      {
+        "cohort": "DevMath571_pzs",
+        "schedule": "Sched_248",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
+        "policy": "S",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          4,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          5,
+          6,
+          7
+        ],
+        "arm_threshold_pairs": 22840,
+        "output_mismatches": 0,
+        "certified_exits": 5816,
+        "mean_saved_calls_per_pair": 0.38165,
+        "mean_saved_cost_per_pair": 8714.78,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 1.0
+      },
+      {
+        "cohort": "DevMath571_pzs",
+        "schedule": "Sched_248",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
+        "policy": "P",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          4,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          5,
+          6,
+          7
+        ],
+        "arm_threshold_pairs": 22840,
+        "output_mismatches": 0,
+        "certified_exits": 3831,
+        "mean_saved_calls_per_pair": 0.27872,
+        "mean_saved_cost_per_pair": 7023.77,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 0.8669
+      },
+      {
+        "cohort": "DevMath571_pzs",
+        "schedule": "Sched_248",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
+        "policy": "Exact_Stop",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          4,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          5,
+          6,
+          7
+        ],
+        "arm_threshold_pairs": 22840,
+        "output_mismatches": 0,
+        "certified_exits": 17535,
+        "mean_saved_calls_per_pair": 1.74046,
+        "mean_saved_cost_per_pair": 27417.94,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 1.0
+      },
+      {
+        "cohort": "DevMath571_pzs",
+        "schedule": "Sched_248",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
+        "policy": "K2_then_Exact_Stop",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          4,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          5,
+          6,
+          7
+        ],
+        "arm_threshold_pairs": 22840,
+        "output_mismatches": 0,
+        "certified_exits": 6285,
+        "mean_saved_calls_per_pair": 0.4338,
+        "mean_saved_cost_per_pair": 10274.76,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 0.99825
+      },
+      {
+        "cohort": "DevMath571_pzs",
+        "schedule": "Sched_268",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
+        "policy": "S",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          6,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          4,
+          5,
+          7
+        ],
+        "arm_threshold_pairs": 22840,
+        "output_mismatches": 0,
+        "certified_exits": 6489,
+        "mean_saved_calls_per_pair": 0.40171,
+        "mean_saved_cost_per_pair": 9225.61,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 1.0
+      },
+      {
+        "cohort": "DevMath571_pzs",
+        "schedule": "Sched_268",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
+        "policy": "P",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          6,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          4,
+          5,
+          7
+        ],
+        "arm_threshold_pairs": 22840,
+        "output_mismatches": 0,
+        "certified_exits": 5122,
+        "mean_saved_calls_per_pair": 0.34702,
+        "mean_saved_cost_per_pair": 8806.66,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 1.0
+      },
+      {
+        "cohort": "DevMath571_pzs",
+        "schedule": "Sched_268",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
+        "policy": "Exact_Stop",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          6,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          4,
+          5,
+          7
+        ],
+        "arm_threshold_pairs": 22840,
+        "output_mismatches": 0,
+        "certified_exits": 14072,
+        "mean_saved_calls_per_pair": 0.72793,
+        "mean_saved_cost_per_pair": 14391.27,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 1.0
+      },
+      {
+        "cohort": "DevMath571_pzs",
+        "schedule": "Sched_268",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
+        "policy": "K2_then_Exact_Stop",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          6,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          4,
+          5,
+          7
+        ],
+        "arm_threshold_pairs": 22840,
+        "output_mismatches": 0,
+        "certified_exits": 5494,
+        "mean_saved_calls_per_pair": 0.35236,
+        "mean_saved_cost_per_pair": 8407.21,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 1.0
+      },
+      {
+        "cohort": "DevMath571_pzs",
+        "schedule": "Sched_245",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
+        "policy": "S",
+        "horizon": 5,
+        "parent_checkpoints": [
+          2,
+          4,
+          5
+        ],
+        "extra_checkpoints": [
+          3
+        ],
+        "arm_threshold_pairs": 22840,
+        "output_mismatches": 0,
+        "certified_exits": 1646,
+        "mean_saved_calls_per_pair": 0.07207,
+        "mean_saved_cost_per_pair": 2019.34,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 0.69527
+      },
+      {
+        "cohort": "DevMath571_pzs",
+        "schedule": "Sched_245",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
+        "policy": "P",
+        "horizon": 5,
+        "parent_checkpoints": [
+          2,
+          4,
+          5
+        ],
+        "extra_checkpoints": [
+          3
+        ],
+        "arm_threshold_pairs": 22840,
+        "output_mismatches": 0,
+        "certified_exits": 1865,
+        "mean_saved_calls_per_pair": 0.08165,
+        "mean_saved_cost_per_pair": 2323.09,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 0.65499
+      },
+      {
+        "cohort": "DevMath571_pzs",
+        "schedule": "Sched_245",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
+        "policy": "Exact_Stop",
+        "horizon": 5,
+        "parent_checkpoints": [
+          2,
+          4,
+          5
+        ],
+        "extra_checkpoints": [
+          3
+        ],
+        "arm_threshold_pairs": 22840,
+        "output_mismatches": 0,
+        "certified_exits": 9083,
+        "mean_saved_calls_per_pair": 0.39768,
+        "mean_saved_cost_per_pair": 7277.83,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 0.96147
+      },
+      {
+        "cohort": "DevMath571_pzs",
+        "schedule": "Sched_245",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
+        "policy": "K2_then_Exact_Stop",
+        "horizon": 5,
+        "parent_checkpoints": [
+          2,
+          4,
+          5
+        ],
+        "extra_checkpoints": [
+          3
+        ],
+        "arm_threshold_pairs": 22840,
+        "output_mismatches": 0,
+        "certified_exits": 1546,
+        "mean_saved_calls_per_pair": 0.06769,
+        "mean_saved_cost_per_pair": 1952.36,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 0.61821
+      },
+      {
+        "cohort": "DevMath571_pzs",
+        "schedule": "Sched_2468",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
+        "policy": "S",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          5,
+          7
+        ],
+        "arm_threshold_pairs": 22840,
+        "output_mismatches": 0,
+        "certified_exits": 3647,
+        "mean_saved_calls_per_pair": 0.15968,
+        "mean_saved_cost_per_pair": 4204.6,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 1.0
+      },
+      {
+        "cohort": "DevMath571_pzs",
+        "schedule": "Sched_2468",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
+        "policy": "P",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          5,
+          7
+        ],
+        "arm_threshold_pairs": 22840,
+        "output_mismatches": 0,
+        "certified_exits": 3146,
+        "mean_saved_calls_per_pair": 0.13774,
+        "mean_saved_cost_per_pair": 3935.11,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 0.81436
+      },
+      {
+        "cohort": "DevMath571_pzs",
+        "schedule": "Sched_2468",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
+        "policy": "Exact_Stop",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          5,
+          7
+        ],
+        "arm_threshold_pairs": 22840,
+        "output_mismatches": 0,
+        "certified_exits": 13512,
+        "mean_saved_calls_per_pair": 0.59159,
+        "mean_saved_cost_per_pair": 11204.94,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 1.0
+      },
+      {
+        "cohort": "DevMath571_pzs",
+        "schedule": "Sched_2468",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
+        "policy": "K2_then_Exact_Stop",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          5,
+          7
+        ],
+        "arm_threshold_pairs": 22840,
+        "output_mismatches": 0,
+        "certified_exits": 4934,
+        "mean_saved_calls_per_pair": 0.21602,
+        "mean_saved_cost_per_pair": 5220.88,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 0.99825
+      },
+      {
+        "cohort": "DevMath571_pzs",
+        "schedule": "Sched_24_H4",
+        "schedule_group": "extra_control_schedules",
+        "is_main_schedule": false,
+        "policy": "Exact_Stop",
+        "horizon": 4,
+        "parent_checkpoints": [
+          2,
+          4
+        ],
+        "extra_checkpoints": [
+          3
+        ],
+        "arm_threshold_pairs": 22840,
+        "output_mismatches": 0,
+        "certified_exits": 13034,
+        "mean_saved_calls_per_pair": 0.57067,
+        "mean_saved_cost_per_pair": 10557.67,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 0.98249
+      },
+      {
+        "cohort": "DevMath571_pzs",
+        "schedule": "Sched_246_H6",
+        "schedule_group": "extra_control_schedules",
+        "is_main_schedule": false,
+        "policy": "Exact_Stop",
+        "horizon": 6,
+        "parent_checkpoints": [
+          2,
+          4,
+          6
+        ],
+        "extra_checkpoints": [
+          3,
+          5
+        ],
+        "arm_threshold_pairs": 22840,
+        "output_mismatches": 0,
+        "certified_exits": 6113,
+        "mean_saved_calls_per_pair": 0.26764,
+        "mean_saved_cost_per_pair": 6343.7,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 0.99825
+      },
+      {
+        "cohort": "DevMath571_pzs",
+        "schedule": "Sched_246_H6",
+        "schedule_group": "extra_control_schedules",
+        "is_main_schedule": false,
+        "policy": "K2_then_Exact_Stop",
+        "horizon": 6,
+        "parent_checkpoints": [
+          2,
+          4,
+          6
+        ],
+        "extra_checkpoints": [
+          3,
+          5
+        ],
+        "arm_threshold_pairs": 22840,
+        "output_mismatches": 0,
+        "certified_exits": 4086,
+        "mean_saved_calls_per_pair": 0.1789,
+        "mean_saved_cost_per_pair": 4772.1,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 0.98949
+      },
+      {
+        "cohort": "DevMath571_pzs",
+        "schedule": "Sched_Full8",
+        "schedule_group": "extra_control_schedules",
+        "is_main_schedule": false,
+        "policy": "Full",
+        "horizon": 8,
+        "parent_checkpoints": [
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          5,
+          7
+        ],
+        "arm_threshold_pairs": 22840,
+        "output_mismatches": 0,
+        "certified_exits": 19504,
+        "mean_saved_calls_per_pair": 2.12093,
+        "mean_saved_cost_per_pair": 38294.88,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 1.0
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_QwenPRM",
+        "schedule": "Sched_248",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
+        "policy": "S",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          4,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          5,
+          6,
+          7
+        ],
+        "arm_threshold_pairs": 20000,
+        "output_mismatches": 0,
+        "certified_exits": 5001,
+        "mean_saved_calls_per_pair": 0.37265,
+        "mean_saved_cost_per_pair": 4024.11,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 1.0
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_QwenPRM",
+        "schedule": "Sched_248",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
+        "policy": "P",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          4,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          5,
+          6,
+          7
+        ],
+        "arm_threshold_pairs": 20000,
+        "output_mismatches": 0,
+        "certified_exits": 3997,
+        "mean_saved_calls_per_pair": 0.3101,
+        "mean_saved_cost_per_pair": 4021.07,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 0.902
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_QwenPRM",
+        "schedule": "Sched_248",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
+        "policy": "Exact_Stop",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          4,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          5,
+          6,
+          7
+        ],
+        "arm_threshold_pairs": 20000,
+        "output_mismatches": 0,
+        "certified_exits": 14480,
+        "mean_saved_calls_per_pair": 1.65415,
+        "mean_saved_cost_per_pair": 10088.79,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 1.0
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_QwenPRM",
+        "schedule": "Sched_248",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
+        "policy": "K2_then_Exact_Stop",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          4,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          5,
+          6,
+          7
+        ],
+        "arm_threshold_pairs": 20000,
+        "output_mismatches": 0,
+        "certified_exits": 5870,
+        "mean_saved_calls_per_pair": 0.48155,
+        "mean_saved_cost_per_pair": 5118.81,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 0.996
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_QwenPRM",
+        "schedule": "Sched_268",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
+        "policy": "S",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          6,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          4,
+          5,
+          7
+        ],
+        "arm_threshold_pairs": 20000,
+        "output_mismatches": 0,
+        "certified_exits": 6084,
+        "mean_saved_calls_per_pair": 0.4124,
+        "mean_saved_cost_per_pair": 4364.76,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 1.0
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_QwenPRM",
+        "schedule": "Sched_268",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
+        "policy": "P",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          6,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          4,
+          5,
+          7
+        ],
+        "arm_threshold_pairs": 20000,
+        "output_mismatches": 0,
+        "certified_exits": 4880,
+        "mean_saved_calls_per_pair": 0.36815,
+        "mean_saved_cost_per_pair": 4332.7,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 1.0
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_QwenPRM",
+        "schedule": "Sched_268",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
+        "policy": "Exact_Stop",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          6,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          4,
+          5,
+          7
+        ],
+        "arm_threshold_pairs": 20000,
+        "output_mismatches": 0,
+        "certified_exits": 12029,
+        "mean_saved_calls_per_pair": 0.70695,
+        "mean_saved_cost_per_pair": 5668.68,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 1.0
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_QwenPRM",
+        "schedule": "Sched_268",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
+        "policy": "K2_then_Exact_Stop",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          6,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          4,
+          5,
+          7
+        ],
+        "arm_threshold_pairs": 20000,
+        "output_mismatches": 0,
+        "certified_exits": 4895,
+        "mean_saved_calls_per_pair": 0.35025,
+        "mean_saved_cost_per_pair": 3970.11,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 0.992
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_QwenPRM",
+        "schedule": "Sched_245",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
+        "policy": "S",
+        "horizon": 5,
+        "parent_checkpoints": [
+          2,
+          4,
+          5
+        ],
+        "extra_checkpoints": [
+          3
+        ],
+        "arm_threshold_pairs": 20000,
+        "output_mismatches": 0,
+        "certified_exits": 1016,
+        "mean_saved_calls_per_pair": 0.0508,
+        "mean_saved_cost_per_pair": 644.41,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 0.628
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_QwenPRM",
+        "schedule": "Sched_245",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
+        "policy": "P",
+        "horizon": 5,
+        "parent_checkpoints": [
+          2,
+          4,
+          5
+        ],
+        "extra_checkpoints": [
+          3
+        ],
+        "arm_threshold_pairs": 20000,
+        "output_mismatches": 0,
+        "certified_exits": 2015,
+        "mean_saved_calls_per_pair": 0.10075,
+        "mean_saved_cost_per_pair": 1246.31,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 0.59
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_QwenPRM",
+        "schedule": "Sched_245",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
+        "policy": "Exact_Stop",
+        "horizon": 5,
+        "parent_checkpoints": [
+          2,
+          4,
+          5
+        ],
+        "extra_checkpoints": [
+          3
+        ],
+        "arm_threshold_pairs": 20000,
+        "output_mismatches": 0,
+        "certified_exits": 7547,
+        "mean_saved_calls_per_pair": 0.37735,
+        "mean_saved_cost_per_pair": 2048.25,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 0.894
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_QwenPRM",
+        "schedule": "Sched_245",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
+        "policy": "K2_then_Exact_Stop",
+        "horizon": 5,
+        "parent_checkpoints": [
+          2,
+          4,
+          5
+        ],
+        "extra_checkpoints": [
+          3
+        ],
+        "arm_threshold_pairs": 20000,
+        "output_mismatches": 0,
+        "certified_exits": 880,
+        "mean_saved_calls_per_pair": 0.044,
+        "mean_saved_cost_per_pair": 614.25,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 0.496
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_QwenPRM",
+        "schedule": "Sched_2468",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
+        "policy": "S",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          5,
+          7
+        ],
+        "arm_threshold_pairs": 20000,
+        "output_mismatches": 0,
+        "certified_exits": 2559,
+        "mean_saved_calls_per_pair": 0.12795,
+        "mean_saved_cost_per_pair": 1465.82,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 0.992
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_QwenPRM",
+        "schedule": "Sched_2468",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
+        "policy": "P",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          5,
+          7
+        ],
+        "arm_threshold_pairs": 20000,
+        "output_mismatches": 0,
+        "certified_exits": 2767,
+        "mean_saved_calls_per_pair": 0.13835,
+        "mean_saved_cost_per_pair": 1823.4,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 0.694
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_QwenPRM",
+        "schedule": "Sched_2468",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
+        "policy": "Exact_Stop",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          5,
+          7
+        ],
+        "arm_threshold_pairs": 20000,
+        "output_mismatches": 0,
+        "certified_exits": 11043,
+        "mean_saved_calls_per_pair": 0.55215,
+        "mean_saved_cost_per_pair": 3681.3,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 1.0
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_QwenPRM",
+        "schedule": "Sched_2468",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
+        "policy": "K2_then_Exact_Stop",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          5,
+          7
+        ],
+        "arm_threshold_pairs": 20000,
+        "output_mismatches": 0,
+        "certified_exits": 3909,
+        "mean_saved_calls_per_pair": 0.19545,
+        "mean_saved_cost_per_pair": 1982.73,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 0.962
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_QwenPRM",
+        "schedule": "Sched_24_H4",
+        "schedule_group": "extra_control_schedules",
+        "is_main_schedule": false,
+        "policy": "Exact_Stop",
+        "horizon": 4,
+        "parent_checkpoints": [
+          2,
+          4
+        ],
+        "extra_checkpoints": [
+          3
+        ],
+        "arm_threshold_pairs": 20000,
+        "output_mismatches": 0,
+        "certified_exits": 10982,
+        "mean_saved_calls_per_pair": 0.5491,
+        "mean_saved_cost_per_pair": 3352.41,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 0.986
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_QwenPRM",
+        "schedule": "Sched_246_H6",
+        "schedule_group": "extra_control_schedules",
+        "is_main_schedule": false,
+        "policy": "Exact_Stop",
+        "horizon": 6,
+        "parent_checkpoints": [
+          2,
+          4,
+          6
+        ],
+        "extra_checkpoints": [
+          3,
+          5
+        ],
+        "arm_threshold_pairs": 20000,
+        "output_mismatches": 0,
+        "certified_exits": 5094,
+        "mean_saved_calls_per_pair": 0.2547,
+        "mean_saved_cost_per_pair": 2295.34,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 1.0
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_QwenPRM",
+        "schedule": "Sched_246_H6",
+        "schedule_group": "extra_control_schedules",
+        "is_main_schedule": false,
+        "policy": "K2_then_Exact_Stop",
+        "horizon": 6,
+        "parent_checkpoints": [
+          2,
+          4,
+          6
+        ],
+        "extra_checkpoints": [
+          3,
+          5
+        ],
+        "arm_threshold_pairs": 20000,
+        "output_mismatches": 0,
+        "certified_exits": 3437,
+        "mean_saved_calls_per_pair": 0.17185,
+        "mean_saved_cost_per_pair": 1880.88,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 0.96
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_QwenPRM",
+        "schedule": "Sched_Full8",
+        "schedule_group": "extra_control_schedules",
+        "is_main_schedule": false,
+        "policy": "Full",
+        "horizon": 8,
+        "parent_checkpoints": [
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          5,
+          7
+        ],
+        "arm_threshold_pairs": 20000,
+        "output_mismatches": 0,
+        "certified_exits": 17150,
+        "mean_saved_calls_per_pair": 2.1636,
+        "mean_saved_cost_per_pair": 17511.0,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 1.0
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_AltLlamaPRM",
+        "schedule": "Sched_248",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
+        "policy": "S",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          4,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          5,
+          6,
+          7
+        ],
+        "arm_threshold_pairs": 20000,
+        "output_mismatches": 0,
+        "certified_exits": 6128,
+        "mean_saved_calls_per_pair": 0.47765,
+        "mean_saved_cost_per_pair": 4698.7,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 1.0
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_AltLlamaPRM",
+        "schedule": "Sched_248",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
+        "policy": "P",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          4,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          5,
+          6,
+          7
+        ],
+        "arm_threshold_pairs": 20000,
+        "output_mismatches": 0,
+        "certified_exits": 5333,
+        "mean_saved_calls_per_pair": 0.4293,
+        "mean_saved_cost_per_pair": 4657.42,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 0.992
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_AltLlamaPRM",
+        "schedule": "Sched_248",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
+        "policy": "Exact_Stop",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          4,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          5,
+          6,
+          7
+        ],
+        "arm_threshold_pairs": 20000,
+        "output_mismatches": 0,
+        "certified_exits": 13237,
+        "mean_saved_calls_per_pair": 1.40885,
+        "mean_saved_cost_per_pair": 8647.21,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 1.0
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_AltLlamaPRM",
+        "schedule": "Sched_248",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
+        "policy": "K2_then_Exact_Stop",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          4,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          5,
+          6,
+          7
+        ],
+        "arm_threshold_pairs": 20000,
+        "output_mismatches": 0,
+        "certified_exits": 6687,
+        "mean_saved_calls_per_pair": 0.55175,
+        "mean_saved_cost_per_pair": 5333.41,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 1.0
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_AltLlamaPRM",
+        "schedule": "Sched_268",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
+        "policy": "S",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          6,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          4,
+          5,
+          7
+        ],
+        "arm_threshold_pairs": 20000,
+        "output_mismatches": 0,
+        "certified_exits": 7219,
+        "mean_saved_calls_per_pair": 0.52225,
+        "mean_saved_cost_per_pair": 5050.51,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 1.0
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_AltLlamaPRM",
+        "schedule": "Sched_268",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
+        "policy": "P",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          6,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          4,
+          5,
+          7
+        ],
+        "arm_threshold_pairs": 20000,
+        "output_mismatches": 0,
+        "certified_exits": 5995,
+        "mean_saved_calls_per_pair": 0.468,
+        "mean_saved_cost_per_pair": 4886.34,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 1.0
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_AltLlamaPRM",
+        "schedule": "Sched_268",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
+        "policy": "Exact_Stop",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          6,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          4,
+          5,
+          7
+        ],
+        "arm_threshold_pairs": 20000,
+        "output_mismatches": 0,
+        "certified_exits": 10712,
+        "mean_saved_calls_per_pair": 0.69555,
+        "mean_saved_cost_per_pair": 5645.65,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 1.0
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_AltLlamaPRM",
+        "schedule": "Sched_268",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
+        "policy": "K2_then_Exact_Stop",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          6,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          4,
+          5,
+          7
+        ],
+        "arm_threshold_pairs": 20000,
+        "output_mismatches": 0,
+        "certified_exits": 5796,
+        "mean_saved_calls_per_pair": 0.44975,
+        "mean_saved_cost_per_pair": 4598.19,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 1.0
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_AltLlamaPRM",
+        "schedule": "Sched_245",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
+        "policy": "S",
+        "horizon": 5,
+        "parent_checkpoints": [
+          2,
+          4,
+          5
+        ],
+        "extra_checkpoints": [
+          3
+        ],
+        "arm_threshold_pairs": 20000,
+        "output_mismatches": 0,
+        "certified_exits": 1589,
+        "mean_saved_calls_per_pair": 0.07945,
+        "mean_saved_cost_per_pair": 857.23,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 0.938
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_AltLlamaPRM",
+        "schedule": "Sched_245",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
+        "policy": "P",
+        "horizon": 5,
+        "parent_checkpoints": [
+          2,
+          4,
+          5
+        ],
+        "extra_checkpoints": [
+          3
+        ],
+        "arm_threshold_pairs": 20000,
+        "output_mismatches": 0,
+        "certified_exits": 2425,
+        "mean_saved_calls_per_pair": 0.12125,
+        "mean_saved_cost_per_pair": 1293.24,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 0.894
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_AltLlamaPRM",
+        "schedule": "Sched_245",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
+        "policy": "Exact_Stop",
+        "horizon": 5,
+        "parent_checkpoints": [
+          2,
+          4,
+          5
+        ],
+        "extra_checkpoints": [
+          3
+        ],
+        "arm_threshold_pairs": 20000,
+        "output_mismatches": 0,
+        "certified_exits": 5806,
+        "mean_saved_calls_per_pair": 0.2903,
+        "mean_saved_cost_per_pair": 1636.19,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 0.982
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_AltLlamaPRM",
+        "schedule": "Sched_245",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
+        "policy": "K2_then_Exact_Stop",
+        "horizon": 5,
+        "parent_checkpoints": [
+          2,
+          4,
+          5
+        ],
+        "extra_checkpoints": [
+          3
+        ],
+        "arm_threshold_pairs": 20000,
+        "output_mismatches": 0,
+        "certified_exits": 1371,
+        "mean_saved_calls_per_pair": 0.06855,
+        "mean_saved_cost_per_pair": 804.83,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 0.87
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_AltLlamaPRM",
+        "schedule": "Sched_2468",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
+        "policy": "S",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          5,
+          7
+        ],
+        "arm_threshold_pairs": 20000,
+        "output_mismatches": 0,
+        "certified_exits": 3589,
+        "mean_saved_calls_per_pair": 0.17945,
+        "mean_saved_cost_per_pair": 1870.29,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 1.0
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_AltLlamaPRM",
+        "schedule": "Sched_2468",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
+        "policy": "P",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          5,
+          7
+        ],
+        "arm_threshold_pairs": 20000,
+        "output_mismatches": 0,
+        "certified_exits": 3609,
+        "mean_saved_calls_per_pair": 0.18045,
+        "mean_saved_cost_per_pair": 2043.95,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 0.924
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_AltLlamaPRM",
+        "schedule": "Sched_2468",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
+        "policy": "Exact_Stop",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          5,
+          7
+        ],
+        "arm_threshold_pairs": 20000,
+        "output_mismatches": 0,
+        "certified_exits": 9223,
+        "mean_saved_calls_per_pair": 0.46115,
+        "mean_saved_cost_per_pair": 3117.09,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 1.0
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_AltLlamaPRM",
+        "schedule": "Sched_2468",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
+        "policy": "K2_then_Exact_Stop",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          5,
+          7
+        ],
+        "arm_threshold_pairs": 20000,
+        "output_mismatches": 0,
+        "certified_exits": 4307,
+        "mean_saved_calls_per_pair": 0.21535,
+        "mean_saved_cost_per_pair": 2069.63,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 0.996
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_AltLlamaPRM",
+        "schedule": "Sched_24_H4",
+        "schedule_group": "extra_control_schedules",
+        "is_main_schedule": false,
+        "policy": "Exact_Stop",
+        "horizon": 4,
+        "parent_checkpoints": [
+          2,
+          4
+        ],
+        "extra_checkpoints": [
+          3
+        ],
+        "arm_threshold_pairs": 20000,
+        "output_mismatches": 0,
+        "certified_exits": 9592,
+        "mean_saved_calls_per_pair": 0.4796,
+        "mean_saved_cost_per_pair": 2879.38,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 1.0
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_AltLlamaPRM",
+        "schedule": "Sched_246_H6",
+        "schedule_group": "extra_control_schedules",
+        "is_main_schedule": false,
+        "policy": "Exact_Stop",
+        "horizon": 6,
+        "parent_checkpoints": [
+          2,
+          4,
+          6
+        ],
+        "extra_checkpoints": [
+          3,
+          5
+        ],
+        "arm_threshold_pairs": 20000,
+        "output_mismatches": 0,
+        "certified_exits": 5801,
+        "mean_saved_calls_per_pair": 0.29005,
+        "mean_saved_cost_per_pair": 2483.63,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 1.0
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_AltLlamaPRM",
+        "schedule": "Sched_246_H6",
+        "schedule_group": "extra_control_schedules",
+        "is_main_schedule": false,
+        "policy": "K2_then_Exact_Stop",
+        "horizon": 6,
+        "parent_checkpoints": [
+          2,
+          4,
+          6
+        ],
+        "extra_checkpoints": [
+          3,
+          5
+        ],
+        "arm_threshold_pairs": 20000,
+        "output_mismatches": 0,
+        "certified_exits": 4136,
+        "mean_saved_calls_per_pair": 0.2068,
+        "mean_saved_cost_per_pair": 2078.38,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 0.994
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_AltLlamaPRM",
+        "schedule": "Sched_Full8",
+        "schedule_group": "extra_control_schedules",
+        "is_main_schedule": false,
+        "policy": "Full",
+        "horizon": 8,
+        "parent_checkpoints": [
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          5,
+          7
+        ],
+        "arm_threshold_pairs": 20000,
+        "output_mismatches": 0,
+        "certified_exits": 17215,
+        "mean_saved_calls_per_pair": 2.22475,
+        "mean_saved_cost_per_pair": 18191.96,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 1.0
+      },
+      {
+        "cohort": "Pilot300_USD_Lower",
+        "schedule": "Sched_248",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
+        "policy": "S",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          4,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          5,
+          6,
+          7
+        ],
+        "arm_threshold_pairs": 12000,
+        "output_mismatches": 0,
+        "certified_exits": 2940,
+        "mean_saved_calls_per_pair": 0.36508,
+        "mean_saved_cost_per_pair": 0.001244,
+        "cost_unit": "cost",
+        "problem_union_saved_frac": 1.0
+      },
+      {
+        "cohort": "Pilot300_USD_Lower",
+        "schedule": "Sched_248",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
+        "policy": "P",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          4,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          5,
+          6,
+          7
+        ],
+        "arm_threshold_pairs": 12000,
+        "output_mismatches": 0,
+        "certified_exits": 1887,
+        "mean_saved_calls_per_pair": 0.26125,
+        "mean_saved_cost_per_pair": 0.001087,
+        "cost_unit": "cost",
+        "problem_union_saved_frac": 0.96
+      },
+      {
+        "cohort": "Pilot300_USD_Lower",
+        "schedule": "Sched_248",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
+        "policy": "Exact_Stop",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          4,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          5,
+          6,
+          7
+        ],
+        "arm_threshold_pairs": 12000,
+        "output_mismatches": 0,
+        "certified_exits": 9114,
+        "mean_saved_calls_per_pair": 1.75192,
+        "mean_saved_cost_per_pair": 0.002984,
+        "cost_unit": "cost",
+        "problem_union_saved_frac": 1.0
+      },
+      {
+        "cohort": "Pilot300_USD_Lower",
+        "schedule": "Sched_248",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
+        "policy": "K2_then_Exact_Stop",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          4,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          5,
+          6,
+          7
+        ],
+        "arm_threshold_pairs": 12000,
+        "output_mismatches": 0,
+        "certified_exits": 3176,
+        "mean_saved_calls_per_pair": 0.41858,
+        "mean_saved_cost_per_pair": 0.001444,
+        "cost_unit": "cost",
+        "problem_union_saved_frac": 0.99667
+      },
+      {
+        "cohort": "Pilot300_USD_Lower",
+        "schedule": "Sched_268",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
+        "policy": "S",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          6,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          4,
+          5,
+          7
+        ],
+        "arm_threshold_pairs": 12000,
+        "output_mismatches": 0,
+        "certified_exits": 3288,
+        "mean_saved_calls_per_pair": 0.37717,
+        "mean_saved_cost_per_pair": 0.001224,
+        "cost_unit": "cost",
+        "problem_union_saved_frac": 1.0
+      },
+      {
+        "cohort": "Pilot300_USD_Lower",
+        "schedule": "Sched_268",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
+        "policy": "P",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          6,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          4,
+          5,
+          7
+        ],
+        "arm_threshold_pairs": 12000,
+        "output_mismatches": 0,
+        "certified_exits": 2538,
+        "mean_saved_calls_per_pair": 0.32125,
+        "mean_saved_cost_per_pair": 0.001233,
+        "cost_unit": "cost",
+        "problem_union_saved_frac": 1.0
+      },
+      {
+        "cohort": "Pilot300_USD_Lower",
+        "schedule": "Sched_268",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
+        "policy": "Exact_Stop",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          6,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          4,
+          5,
+          7
+        ],
+        "arm_threshold_pairs": 12000,
+        "output_mismatches": 0,
+        "certified_exits": 7286,
+        "mean_saved_calls_per_pair": 0.70692,
+        "mean_saved_cost_per_pair": 0.001663,
+        "cost_unit": "cost",
+        "problem_union_saved_frac": 1.0
+      },
+      {
+        "cohort": "Pilot300_USD_Lower",
+        "schedule": "Sched_268",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
+        "policy": "K2_then_Exact_Stop",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          6,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          4,
+          5,
+          7
+        ],
+        "arm_threshold_pairs": 12000,
+        "output_mismatches": 0,
+        "certified_exits": 2766,
+        "mean_saved_calls_per_pair": 0.33025,
+        "mean_saved_cost_per_pair": 0.001198,
+        "cost_unit": "cost",
+        "problem_union_saved_frac": 1.0
+      },
+      {
+        "cohort": "Pilot300_USD_Lower",
+        "schedule": "Sched_245",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
+        "policy": "S",
+        "horizon": 5,
+        "parent_checkpoints": [
+          2,
+          4,
+          5
+        ],
+        "extra_checkpoints": [
+          3
+        ],
+        "arm_threshold_pairs": 12000,
+        "output_mismatches": 0,
+        "certified_exits": 784,
+        "mean_saved_calls_per_pair": 0.06533,
+        "mean_saved_cost_per_pair": 0.000287,
+        "cost_unit": "cost",
+        "problem_union_saved_frac": 0.85333
+      },
+      {
+        "cohort": "Pilot300_USD_Lower",
+        "schedule": "Sched_245",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
+        "policy": "P",
+        "horizon": 5,
+        "parent_checkpoints": [
+          2,
+          4,
+          5
+        ],
+        "extra_checkpoints": [
+          3
+        ],
+        "arm_threshold_pairs": 12000,
+        "output_mismatches": 0,
+        "certified_exits": 950,
+        "mean_saved_calls_per_pair": 0.07917,
+        "mean_saved_cost_per_pair": 0.000371,
+        "cost_unit": "cost",
+        "problem_union_saved_frac": 0.86333
+      },
+      {
+        "cohort": "Pilot300_USD_Lower",
+        "schedule": "Sched_245",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
+        "policy": "Exact_Stop",
+        "horizon": 5,
+        "parent_checkpoints": [
+          2,
+          4,
+          5
+        ],
+        "extra_checkpoints": [
+          3
+        ],
+        "arm_threshold_pairs": 12000,
+        "output_mismatches": 0,
+        "certified_exits": 4958,
+        "mean_saved_calls_per_pair": 0.41317,
+        "mean_saved_cost_per_pair": 0.00066,
+        "cost_unit": "cost",
+        "problem_union_saved_frac": 0.97667
+      },
+      {
+        "cohort": "Pilot300_USD_Lower",
+        "schedule": "Sched_245",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
+        "policy": "K2_then_Exact_Stop",
+        "horizon": 5,
+        "parent_checkpoints": [
+          2,
+          4,
+          5
+        ],
+        "extra_checkpoints": [
+          3
+        ],
+        "arm_threshold_pairs": 12000,
+        "output_mismatches": 0,
+        "certified_exits": 764,
+        "mean_saved_calls_per_pair": 0.06367,
+        "mean_saved_cost_per_pair": 0.000285,
+        "cost_unit": "cost",
+        "problem_union_saved_frac": 0.84333
+      },
+      {
+        "cohort": "Pilot300_USD_Lower",
+        "schedule": "Sched_2468",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
+        "policy": "S",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          5,
+          7
+        ],
+        "arm_threshold_pairs": 12000,
+        "output_mismatches": 0,
+        "certified_exits": 1703,
+        "mean_saved_calls_per_pair": 0.14192,
+        "mean_saved_cost_per_pair": 0.000565,
+        "cost_unit": "cost",
+        "problem_union_saved_frac": 1.0
+      },
+      {
+        "cohort": "Pilot300_USD_Lower",
+        "schedule": "Sched_2468",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
+        "policy": "P",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          5,
+          7
+        ],
+        "arm_threshold_pairs": 12000,
+        "output_mismatches": 0,
+        "certified_exits": 1528,
+        "mean_saved_calls_per_pair": 0.12733,
+        "mean_saved_cost_per_pair": 0.000581,
+        "cost_unit": "cost",
+        "problem_union_saved_frac": 0.93667
+      },
+      {
+        "cohort": "Pilot300_USD_Lower",
+        "schedule": "Sched_2468",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
+        "policy": "Exact_Stop",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          5,
+          7
+        ],
+        "arm_threshold_pairs": 12000,
+        "output_mismatches": 0,
+        "certified_exits": 6995,
+        "mean_saved_calls_per_pair": 0.58292,
+        "mean_saved_cost_per_pair": 0.001192,
+        "cost_unit": "cost",
+        "problem_union_saved_frac": 1.0
+      },
+      {
+        "cohort": "Pilot300_USD_Lower",
+        "schedule": "Sched_2468",
+        "schedule_group": "main_4_schedules",
+        "is_main_schedule": true,
+        "policy": "K2_then_Exact_Stop",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          5,
+          7
+        ],
+        "arm_threshold_pairs": 12000,
+        "output_mismatches": 0,
+        "certified_exits": 2475,
+        "mean_saved_calls_per_pair": 0.20625,
+        "mean_saved_cost_per_pair": 0.000727,
+        "cost_unit": "cost",
+        "problem_union_saved_frac": 0.99667
+      },
+      {
+        "cohort": "Pilot300_USD_Lower",
+        "schedule": "Sched_24_H4",
+        "schedule_group": "extra_control_schedules",
+        "is_main_schedule": false,
+        "policy": "Exact_Stop",
+        "horizon": 4,
+        "parent_checkpoints": [
+          2,
+          4
+        ],
+        "extra_checkpoints": [
+          3
+        ],
+        "arm_threshold_pairs": 12000,
+        "output_mismatches": 0,
+        "certified_exits": 6770,
+        "mean_saved_calls_per_pair": 0.56417,
+        "mean_saved_cost_per_pair": 0.000969,
+        "cost_unit": "cost",
+        "problem_union_saved_frac": 0.99667
+      },
+      {
+        "cohort": "Pilot300_USD_Lower",
+        "schedule": "Sched_246_H6",
+        "schedule_group": "extra_control_schedules",
+        "is_main_schedule": false,
+        "policy": "Exact_Stop",
+        "horizon": 6,
+        "parent_checkpoints": [
+          2,
+          4,
+          6
+        ],
+        "extra_checkpoints": [
+          3,
+          5
+        ],
+        "arm_threshold_pairs": 12000,
+        "output_mismatches": 0,
+        "certified_exits": 3168,
+        "mean_saved_calls_per_pair": 0.264,
+        "mean_saved_cost_per_pair": 0.000784,
+        "cost_unit": "cost",
+        "problem_union_saved_frac": 1.0
+      },
+      {
+        "cohort": "Pilot300_USD_Lower",
+        "schedule": "Sched_246_H6",
+        "schedule_group": "extra_control_schedules",
+        "is_main_schedule": false,
+        "policy": "K2_then_Exact_Stop",
+        "horizon": 6,
+        "parent_checkpoints": [
+          2,
+          4,
+          6
+        ],
+        "extra_checkpoints": [
+          3,
+          5
+        ],
+        "arm_threshold_pairs": 12000,
+        "output_mismatches": 0,
+        "certified_exits": 2049,
+        "mean_saved_calls_per_pair": 0.17075,
+        "mean_saved_cost_per_pair": 0.000629,
+        "cost_unit": "cost",
+        "problem_union_saved_frac": 0.99667
+      },
+      {
+        "cohort": "Pilot300_USD_Lower",
+        "schedule": "Sched_Full8",
+        "schedule_group": "extra_control_schedules",
+        "is_main_schedule": false,
+        "policy": "Full",
+        "horizon": 8,
+        "parent_checkpoints": [
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          5,
+          7
+        ],
+        "arm_threshold_pairs": 12000,
+        "output_mismatches": 0,
+        "certified_exits": 10266,
+        "mean_saved_calls_per_pair": 2.15783,
+        "mean_saved_cost_per_pair": 0.005034,
+        "cost_unit": "cost",
+        "problem_union_saved_frac": 1.0
       }
     ]
   },
@@ -5063,6 +7752,7 @@
         "obs_opt_pct": 97.83
       }
     ],
+    "b_star_same_pool_simulation_note": "Legacy Block E draws Cal and Eval with replacement from the same f_test pool per fold; retained as same-empirical-distribution simulation while strict 3-way GID-disjoint evaluation lives in results/pact_wp19/batch1_reconcile/.",
     "b_star_holdout_rows": [
       {
         "arm": "P",

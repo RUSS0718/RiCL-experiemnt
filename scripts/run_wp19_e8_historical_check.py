@@ -46,6 +46,7 @@ from ricl_experiment.pact import (
     evaluate_policy_grid_p0,
     load_raw_score_rows,
 )
+from ricl_experiment.pact.certification import build_provenance_manifest
 from ricl_experiment.pact.stopping_theory import evaluate_lossless_odd_certificate_general_p0
 from scripts.run_pact_wp16_suite import _git_head
 from scripts.run_wp17_stage2_eval import STAGE2_DATA_DIR, STAGE2_TRACES_DIR
@@ -146,6 +147,8 @@ def _eval_cohort_suite(
     for nm, arm in arms.items():
         acc, corr, cmat = arm["acc"], arm["corr"], np.asarray(arm[ck], dtype=np.float64)
         feas_c, fs_c, fs_cost, c_cost, risks = [], [], [], [], []
+        n_cal_cert = n_pos_cov = n_ev_bud = n_ev_risk = n_all_pass = 0
+        fs_c_all = []
         for ci, ei in splits:
             b_cal = BUDGET_FRAC * float(np.mean(full_cost_vec[ci]))
             b_eval = BUDGET_FRAC * float(np.mean(full_cost_vec[ei]))
@@ -155,17 +158,42 @@ def _eval_cohort_suite(
                 (ALPHA,), n_hypotheses=n_hypotheses, delta=LTT_DELTA, budget_cap=b_cal, free_uncertified=True
             )[ALPHA]
             m_ev = float(ev["mean_tok"])
-            ok = bool(ev["certified"] and ev["n_acc"] > 0 and m_ev <= b_eval + 1e-9)
+            cal_ok = bool(ev["certified"])
+            pos_cov = bool(cal_ok and ev["n_acc"] > 0)
+            bud_ok = bool(pos_cov and m_ev <= b_eval + 1e-9)
+            rsk_val = float(ev["conditional_risk"]) if (pos_cov and ev["conditional_risk"] is not None) else None
+            rsk_ok = bool(rsk_val is not None and rsk_val <= ALPHA + 1e-12)
+            all_ok = bool(bud_ok and rsk_ok)
+
+            if cal_ok:
+                n_cal_cert += 1
+            if pos_cov:
+                n_pos_cov += 1
+            if bud_ok:
+                n_ev_bud += 1
+            if rsk_ok:
+                n_ev_risk += 1
+            if all_ok:
+                n_all_pass += 1
+
+            ok = bud_ok
             fs_c.append(float(ev["correct_per_100"]) if ok else 0.0)
+            fs_c_all.append(float(ev["correct_per_100"]) if all_ok else 0.0)
             fs_cost.append(m_ev if ev["certified"] else 0.0)
             if ok:
                 feas_c.append(float(ev["correct_per_100"]))
                 c_cost.append(m_ev)
-                if ev["conditional_risk"] is not None:
-                    risks.append(100.0 * float(ev["conditional_risk"]))
+                if rsk_val is not None:
+                    risks.append(100.0 * rsk_val)
         res_arms[nm] = {
             "n_feasible": len(feas_c),
+            "n_cal_certified": n_cal_cert,
+            "n_positive_coverage": n_pos_cov,
+            "n_eval_budget_ok": n_ev_bud,
+            "n_eval_risk_ok": n_ev_risk,
+            "n_all_conditions_pass": n_all_pass,
             "full_c100": round(float(np.mean(fs_c)), 3),
+            "all_conditions_full_c100": round(float(np.mean(fs_c_all)), 3),
             "cond_c100": round(float(np.mean(feas_c)), 3) if feas_c else None,
             "cond_risk_pct": round(float(np.mean(risks)), 2) if risks else None,
             "full_mean_cost": round(float(np.mean(fs_cost)), 5 if ck == "cost" else 1),
@@ -288,16 +316,51 @@ def _devmath711_loso_worst_group(pool711: Mapping[str, Any]) -> dict[str, Any]:
                     (ALPHA,), n_hypotheses=m_hyp, delta=LTT_DELTA, budget_cap=b_cal, free_uncertified=True
                 )[ALPHA]
                 mt = float(ev["mean_tok"])
-                feas = bool(ev["certified"] and ev["n_acc"] > 0 and mt <= b_eval + 1e-6)
+                cal_cert = bool(ev["certified"])
+                pos_cov = bool(cal_cert and ev["n_acc"] > 0)
+                ev_bud_ok = bool(pos_cov and mt <= b_eval + 1e-6)
+                rsk = (100.0 * float(ev["conditional_risk"])) if (pos_cov and ev["conditional_risk"] is not None) else None
+                ev_rsk_ok = bool(rsk is not None and rsk <= 100.0 * ALPHA + 1e-9)
+                all_pass = bool(ev_bud_ok and ev_rsk_ok)
+
+                feas = ev_bud_ok
                 c100 = float(ev["correct_per_100"]) if feas else 0.0
-                rsk = (100.0 * float(ev["conditional_risk"])) if ev["conditional_risk"] is not None else None
-                per_src[h] = {"feasible": feas, "c100": round(c100, 2), "risk_pct": round(rsk, 2) if rsk is not None else None, "mean_tok": round(mt, 0)}
+                c100_all = float(ev["correct_per_100"]) if all_pass else 0.0
+                per_src[h] = {
+                    "feasible": feas,
+                    "cal_certified": cal_cert,
+                    "positive_coverage": pos_cov,
+                    "eval_budget_ok": ev_bud_ok,
+                    "eval_risk_ok": ev_rsk_ok,
+                    "all_conditions_pass": all_pass,
+                    "c100": round(c100, 2),
+                    "all_conditions_c100": round(c100_all, 2),
+                    "risk_pct": round(rsk, 2) if rsk is not None else None,
+                    "mean_tok": round(mt, 0),
+                }
                 if not feas:
-                    fails.append(f"{h}:{'cal_infeas' if not ev['certified'] else 'eval_over_budget'}")
+                    if not cal_cert:
+                        fails.append(f"{h}:cal_infeas")
+                    elif not pos_cov:
+                        fails.append(f"{h}:zero_coverage")
+                    else:
+                        fails.append(f"{h}:eval_over_budget")
+                if not all_pass:
+                    if not cal_cert or not pos_cov or not ev_bud_ok:
+                        pass
+                    elif not ev_rsk_ok:
+                        fails.append(f"{h}:eval_risk_gt_alpha")
             arm_tbl[nm] = {
                 "n_feasible": sum(1 for v in per_src.values() if v["feasible"]),
+                "n_cal_certified": sum(1 for v in per_src.values() if v["cal_certified"]),
+                "n_positive_coverage": sum(1 for v in per_src.values() if v["positive_coverage"]),
+                "n_eval_budget_ok": sum(1 for v in per_src.values() if v["eval_budget_ok"]),
+                "n_eval_risk_ok": sum(1 for v in per_src.values() if v["eval_risk_ok"]),
+                "n_all_conditions_pass": sum(1 for v in per_src.values() if v["all_conditions_pass"]),
                 "mean_full_c100": round(float(np.mean([v["c100"] for v in per_src.values()])), 2),
+                "all_conditions_mean_full_c100": round(float(np.mean([v["all_conditions_c100"] for v in per_src.values()])), 2),
                 "worst_group_c100": round(float(min(v["c100"] for v in per_src.values())), 2),
+                "all_conditions_worst_group_c100": round(float(min(v["all_conditions_c100"] for v in per_src.values())), 2),
                 "max_risk_pct": max((v["risk_pct"] for v in per_src.values() if v["risk_pct"] is not None), default=None),
                 "failures": fails,
                 "per_source": per_src,
@@ -320,13 +383,17 @@ def _write_e8_md(payload: dict[str, Any]) -> None:
             "",
             f"### DevMath-711 留一题源（LOSO, `{m_label}`）逐源与最差组",
             "",
-            "| 策略臂 | 可行组 (/6) | 6组均值 `C100` | 最差组 `C100` | 最高已答风险(%) | 失败清单 |",
-            "| :--- | :---: | :---: | :---: | :---: | :--- |",
+            "| 策略臂 | 校准认证 (/6) | 正覆盖 (/6) | Eval预算通过(旧口径 /6) | Eval风险<=15% (/6) | 全条件通过 (/6) | 均值 `C100` (旧/全) | 最差组 `C100` | 最高已答风险(%) | 失败项 |",
+            "| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |",
         ])
         for nm, r in payload["devmath711_loso"][m_key].items():
+            mrsk = f"{r['max_risk_pct']:.2f}" if r["max_risk_pct"] is not None else "NA"
             lines.append(
-                f"| `{nm}` | {r['n_feasible']}/6 | **{r['mean_full_c100']:.2f}** | {r['worst_group_c100']:.2f} | "
-                f"{r['max_risk_pct']} | {', '.join(r['failures']) if r['failures'] else '无'} |"
+                f"| `{nm}` | {r['n_cal_certified']}/6 | {r['n_positive_coverage']}/6 | {r['n_eval_budget_ok']}/6 | "
+                f"{r['n_eval_risk_ok']}/6 | **{r['n_all_conditions_pass']}/6** | "
+                f"{r['mean_full_c100']:.2f} / {r['all_conditions_mean_full_c100']:.2f} | "
+                f"{r['worst_group_c100']:.2f} / {r['all_conditions_worst_group_c100']:.2f} | "
+                f"{mrsk} | {', '.join(r['failures']) if r['failures'] else '无'} |"
             )
 
     lines.extend([
@@ -474,6 +541,20 @@ def main() -> None:
         "generated_utc": dt.datetime.now(dt.UTC).isoformat(),
         "git_head": _git_head(),
         "elapsed_s": round(time.perf_counter() - t0, 2),
+        "provenance": build_provenance_manifest(
+            code_paths=[
+                __file__,
+                REPO_ROOT / "src" / "ricl_experiment" / "pact" / "stopping_theory.py",
+                REPO_ROOT / "src" / "ricl_experiment" / "pact" / "certification.py",
+            ],
+            input_paths={
+                "e3_oof": E3_NPZ_PATH,
+                "pilot300_traces": PILOT_TRACES_PATH,
+                "stage2_manifest": STAGE2_DATA_DIR / "stage2_datasets_manifest.json",
+            },
+            config={"alpha": ALPHA, "budget_frac": BUDGET_FRAC, "n_hypotheses": [80, 320]},
+            seeds={"split_seeds": list(range(20))},
+        ),
         "excluded_non_math_cohorts": ["Open_MultiHop_QA_Hotpot", "Science_MCQ_MMLU_Pro"],
         "devmath711_loso": loso_rep,
         "historical_cohorts": hist,

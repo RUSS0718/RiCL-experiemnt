@@ -6,9 +6,12 @@ import numpy as np
 import pytest
 
 from ricl_experiment.pact.feasibility_model import (
+    compute_min_answered_for_errors,
     fit_feasibility_predictor,
+    make_three_way_group_split,
     predict_arm_feasibility_ex_ante,
     predict_b_star_holdout_probability,
+    predict_fixed_cap_three_way_eval,
     predict_lossless_feasibility_shift,
 )
 from ricl_experiment.pact.phase_diagram import compute_min_feasible_budget_point
@@ -145,3 +148,20 @@ def test_b_star_holdout_probability_prediction() -> None:
     assert b_infeas["p_cal_b_star_feasible"] == 0.0
     assert b_infeas["p_eval_joint_ok"] == 0.0
     assert b_infeas["failure_breakdown"]["p_cal_c100_below_gamma"] > 0.90
+
+
+def test_min_answered_floor_and_three_way_gid_disjoint_split() -> None:
+    floors = compute_min_answered_for_errors(alpha=0.15, delta=0.10, n_hypotheses=320, max_errors=3)
+    assert floors == {0: 50, 1: 66, 2: 79, 3: 91}
+
+    gids = [f"g_{i // 2}" for i in range(711)]
+    r_i, c_i, e_i = make_three_way_group_split(gids, seed=17)
+    assert len({gids[k] for k in r_i} & {gids[k] for k in c_i}) == 0
+    assert len({gids[k] for k in r_i} & {gids[k] for k in e_i}) == 0
+    assert len({gids[k] for k in c_i} & {gids[k] for k in e_i}) == 0
+    assert len(r_i) + len(c_i) + len(e_i) == 711
+
+    acc, corr, cost, k8 = _make_synthetic_population(1200, seed=91)
+    pred = fit_feasibility_predictor(acc[:, :400], corr[:, :400], cost[:, :400], k8[:400])
+    fc = predict_fixed_cap_three_way_eval(pred, n_cal=250, n_eval=250, alpha=0.15, n_hypotheses=320, budget_frac=0.65)
+    assert 0.0 <= fc["p_eval_joint_ok"] <= fc["p_cal_feasible"] <= 1.0

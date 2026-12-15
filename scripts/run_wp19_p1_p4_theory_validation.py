@@ -42,6 +42,7 @@ from ricl_experiment.pact import (
     load_raw_score_rows,
     precompute_prefix_grid_states,
 )
+from ricl_experiment.pact.certification import build_provenance_manifest
 from ricl_experiment.pact.feasibility_model import (
     fit_feasibility_predictor,
     predict_arm_feasibility_ex_ante,
@@ -283,13 +284,13 @@ def _run_p1_and_p2_validation(cohort_pools: Mapping[str, Mapping[str, Any]]) -> 
         ("Sched_Full8", 8, (8,), (3, 5, 7), ("Full",)),
     ]
 
-    p1_rows: list[dict[str, Any]] = []
+    p1_main_rows: list[dict[str, Any]] = []
+    p1_all_rows: list[dict[str, Any]] = []
     p2_rows: list[dict[str, Any]] = []
     tau_ub_all: list[float] = []
     tau_real_all: list[float] = []
 
-    total_cells = 0
-    total_mismatches = 0
+    main_schedules = frozenset(("Sched_248", "Sched_268", "Sched_245", "Sched_2468"))
     total_cross_v = 0
     total_bound_v = 0
 
@@ -334,31 +335,32 @@ def _run_p1_and_p2_validation(cohort_pools: Mapping[str, Mapping[str, Any]]) -> 
                     **ckw,
                 )
                 integ = sched["integrity"]
-                total_cells += int(integ["arm_threshold_pairs"])
-                total_mismatches += int(integ["output_mismatches"])
                 if ckey == "cost" and "cost" in base and "cost" in sched:
                     saved_unit = float(np.mean(base["cost"] - sched["cost"]))
                 else:
                     saved_unit = float(integ["mean_saved_tok_per_pair"])
 
-                if s_lbl in ("Sched_248", "Sched_268", "Sched_245", "Sched_2468"):
-                    p1_rows.append(
-                        {
-                            "cohort": cname,
-                            "schedule": s_lbl,
-                            "policy": pname,
-                            "horizon": h,
-                            "parent_checkpoints": list(p_cps),
-                            "extra_checkpoints": list(e_cps),
-                            "arm_threshold_pairs": int(integ["arm_threshold_pairs"]),
-                            "output_mismatches": int(integ["output_mismatches"]),
-                            "certified_exits": int(integ["certified_exits"]),
-                            "mean_saved_calls_per_pair": float(integ["mean_saved_calls_per_pair"]),
-                            "mean_saved_cost_per_pair": round(saved_unit, 6 if ckey == "cost" else 2),
-                            "cost_unit": ckey,
-                            "problem_union_saved_frac": float(integ["problem_union_saved_frac"]),
-                        }
-                    )
+                is_main_sched = s_lbl in main_schedules
+                row_rec = {
+                    "cohort": cname,
+                    "schedule": s_lbl,
+                    "schedule_group": "main_4_schedules" if is_main_sched else "extra_control_schedules",
+                    "is_main_schedule": is_main_sched,
+                    "policy": pname,
+                    "horizon": h,
+                    "parent_checkpoints": list(p_cps),
+                    "extra_checkpoints": list(e_cps),
+                    "arm_threshold_pairs": int(integ["arm_threshold_pairs"]),
+                    "output_mismatches": int(integ["output_mismatches"]),
+                    "certified_exits": int(integ["certified_exits"]),
+                    "mean_saved_calls_per_pair": float(integ["mean_saved_calls_per_pair"]),
+                    "mean_saved_cost_per_pair": round(saved_unit, 6 if ckey == "cost" else 2),
+                    "cost_unit": ckey,
+                    "problem_union_saved_frac": float(integ["problem_union_saved_frac"]),
+                }
+                p1_all_rows.append(row_rec)
+                if is_main_sched:
+                    p1_main_rows.append(row_rec)
 
                 # T4 Bound audit across every threshold
                 ubs = []
@@ -417,11 +419,44 @@ def _run_p1_and_p2_validation(cohort_pools: Mapping[str, Mapping[str, Any]]) -> 
         ).statistic
     )
 
+    main_total_configs = len(p1_main_rows)
+    main_total_cells = sum(int(r["arm_threshold_pairs"]) for r in p1_main_rows)
+    main_total_mismatches = sum(int(r["output_mismatches"]) for r in p1_main_rows)
+    extra_rows = [r for r in p1_all_rows if not r["is_main_schedule"]]
+    extra_total_configs = len(extra_rows)
+    extra_total_cells = sum(int(r["arm_threshold_pairs"]) for r in extra_rows)
+    all_total_configs = len(p1_all_rows)
+    all_total_cells = sum(int(r["arm_threshold_pairs"]) for r in p1_all_rows)
+    all_total_mismatches = sum(int(r["output_mismatches"]) for r in p1_all_rows)
+
+    if main_total_configs + extra_total_configs != all_total_configs:
+        raise AssertionError("P1 config count reconciliation mismatch")
+    if main_total_cells + extra_total_cells != all_total_cells:
+        raise AssertionError("P1 cell count reconciliation mismatch")
+    if main_total_configs != 80 or main_total_cells != 1652480:
+        raise AssertionError(
+            f"Unexpected P1 main schedule totals: configs={main_total_configs}, cells={main_total_cells}"
+        )
+    if all_total_configs != 100 or all_total_cells != 2065600:
+        raise AssertionError(
+            f"Unexpected P1 all-config totals: configs={all_total_configs}, cells={all_total_cells}"
+        )
+
     p1_out = {
-        "total_configs": len(p1_rows),
-        "total_cells_checked": total_cells,
-        "total_output_mismatches": total_mismatches,
-        "rows": p1_rows,
+        "main_total_configs": main_total_configs,
+        "main_total_cells_checked": main_total_cells,
+        "main_total_output_mismatches": main_total_mismatches,
+        "extra_control_configs": extra_total_configs,
+        "extra_control_cells_checked": extra_total_cells,
+        "total_configs": all_total_configs,
+        "total_cells_checked": all_total_cells,
+        "total_output_mismatches": all_total_mismatches,
+        "paired_observation_notes": {
+            "devmath571_pzs": "Strict paired subset of DevMath711_padapt sharing identical traces.",
+            "math_omni_scorers": "QwenPRM and AltLlamaPRM are paired scorer swaps on the same 500 Math_Omni_Disjoint problems.",
+        },
+        "rows": p1_main_rows,
+        "all_config_rows": p1_all_rows,
     }
     p2_out = {
         "total_configs": len(p2_rows),
@@ -772,6 +807,11 @@ def _run_p3_p4_out_of_sample_validation(
         "pzs_and_perturbation_rows": pzs_rows,
         "cross_cohort_scorer_rows": cross_rows,
         "lossless_shift_rows": shift_rows,
+        "b_star_same_pool_simulation_note": (
+            "Legacy Block E draws Cal and Eval with replacement from the same f_test pool per fold; "
+            "retained as same-empirical-distribution simulation while strict 3-way GID-disjoint "
+            "evaluation lives in results/pact_wp19/batch1_reconcile/."
+        ),
         "b_star_holdout_rows": bstar_rows,
     }
 
@@ -791,7 +831,7 @@ def _write_p1_p4_md(payload: dict[str, Any]) -> None:
         "",
         "## 一、P1：任意检查点间距的无损停止验证（0 失配）",
         "",
-        f"- 覆盖 5 个独立队列/评分器（`DevMath-711 p_adapt`, `DevMath-571 p_zs`, `Math_Omni QwenPRM`, `Math_Omni AltLlamaPRM`, `Pilot-300 Actual USD`）× 稀疏日程 `(2,4,8)`, `(2,6,8)`, `(2,4,5)`, `(2,4,6,8)` × 4 类策略共 **`{p1['total_configs']}`** 组配置（**`{p1['total_cells_checked']}`** 个 `(policy, tau, problem)` 格点）：输出/答案/正误失配 = **`{p1['total_output_mismatches']}`**。",
+        f"- 覆盖 5 份队列/评分器（含 `DevMath-711 p_adapt` 及其配对 571 子集 `p_zs`，`Math_Omni` 配对换 `QwenPRM / AltLlamaPRM`，`Pilot-300 Actual USD`）：4 组主日程共 **`{p1['main_total_configs']}`** 个配置（**`{p1['main_total_cells_checked']}`** 格），计入额外 `{p1['extra_control_configs']}` 个对照日程（`{p1['extra_control_cells_checked']}` 格）后合计 **`{p1['total_configs']}`** 个配置（**`{p1['total_cells_checked']}`** 个 `(policy, tau, problem)` 格点）；明细求和核对无误，输出/答案/正误失配 = **`{p1['total_output_mismatches']}`**。",
         "",
         "## 二、P2（定理 T4）：区间局部性与省流解析上界（0 违例）",
         "",
@@ -814,9 +854,11 @@ def _write_p1_p4_md(payload: dict[str, Any]) -> None:
 
     lines.extend([
         "",
-        "### E5 `B*` (`alpha=15%, gamma=80, M=320`) 留出联合达标率（先验预测 vs 样本外实测）",
+        "### E5 `B*` (`alpha=15%, gamma=80, M=320`) 同池经验分布模拟（历史 Block E；严格三分区留出见 `results/pact_wp19/batch1_reconcile/`）",
         "",
-        "| 策略臂 | 先验预测 `Cal B*` | 独立测试池 `Cal B*` | 先验预测 `Eval 联合达标` | 独立测试池 `Eval 联合达标` | E5 20-split `Eval (α&γ / 联合)` |",
+        "- **注记**：下表 Block E 在每个 `f_test` 内部有放回同时抽取 `Cal` 与 `Eval`（1,500 组均有 GID 交集），仅保留作同经验分布模拟对照；严格零交集 `Ref/Cal/Eval` 三分区真实留出预测已单列于 [`batch1_reconcile/`](../batch1_reconcile/BATCH1_RECONCILE_REPORT.md)。",
+        "",
+        "| 策略臂 | 先验预测 `Cal B*` | 同池模拟 `Cal B*` | 先验预测 `Eval 联合达标` | 同池模拟 `Eval 联合达标` | E5 20-split `Eval (α&γ / 联合)` |",
         "| :--- | :---: | :---: | :---: | :---: | :---: |",
     ])
     for r in p34["b_star_holdout_rows"]:
@@ -877,6 +919,20 @@ def main() -> None:
         "generated_utc": dt.datetime.now(dt.UTC).isoformat(),
         "git_head": _git_head(),
         "elapsed_s": round(time.perf_counter() - t0, 2),
+        "provenance": build_provenance_manifest(
+            code_paths=[
+                __file__,
+                REPO_ROOT / "src" / "ricl_experiment" / "pact" / "stopping_theory.py",
+                REPO_ROOT / "src" / "ricl_experiment" / "pact" / "feasibility_model.py",
+            ],
+            input_paths={
+                "e3_oof": E3_NPZ_PATH,
+                "e5_json": E5_JSON_PATH,
+                "pilot300_traces": PILOT_TRACES_PATH,
+            },
+            config={"oos_seeds": [0, 1, 2, 3, 4], "main_schedules": ["Sched_248", "Sched_268", "Sched_245", "Sched_2468"]},
+            seeds={"block_e_seed": 80261215, "noise_seed": 20261215},
+        ),
         "p1_arbitrary_schedule_invariance": p1_out,
         "p2_t4_saving_bounds": p2_out,
         "p3_p4_out_of_sample_feasibility": p34_out,

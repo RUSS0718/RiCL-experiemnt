@@ -3,10 +3,12 @@
 from __future__ import annotations
 
 import hashlib
+import json
 import math
 import numbers
 from collections.abc import Mapping, Sequence
 from functools import lru_cache
+from pathlib import Path
 from typing import Any
 
 import numpy as np
@@ -341,3 +343,48 @@ def calibrate_ltt_arm_p0(
                 "mean_tok": float(np.mean(ev_tok)),
             }
     return out
+
+
+def _sha256_path(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as fh:
+        while True:
+            chunk = fh.read(1 << 20)
+            if not chunk:
+                break
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def build_provenance_manifest(
+    *,
+    code_paths: Sequence[str | Path],
+    input_paths: Mapping[str, str | Path] | Sequence[str | Path] = (),
+    config: Mapping[str, Any] | None = None,
+    seeds: Mapping[str, int] | Sequence[int] | int | None = None,
+) -> dict[str, Any]:
+    """Build deterministic SHA-256 provenance manifest over code, inputs, config, and seeds."""
+    code_hashes: dict[str, str] = {}
+    for raw_p in code_paths:
+        p = Path(raw_p)
+        code_hashes[str(p).replace("\\", "/")] = _sha256_path(p) if p.is_file() else "MISSING"
+
+    input_hashes: dict[str, str] = {}
+    if isinstance(input_paths, Mapping):
+        items = list(input_paths.items())
+    else:
+        items = [(str(Path(p)).replace("\\", "/"), p) for p in input_paths]
+    for lbl, raw_p in items:
+        p = Path(raw_p)
+        input_hashes[str(lbl)] = _sha256_path(p) if p.is_file() else "MISSING"
+
+    cfg_canon = json.dumps(dict(config or {}), sort_keys=True, ensure_ascii=False, default=str)
+    seeds_canon = json.dumps(seeds, sort_keys=True, default=str)
+    return {
+        "code_sha256": code_hashes,
+        "input_sha256": input_hashes,
+        "config": dict(config or {}),
+        "config_sha256": hashlib.sha256(cfg_canon.encode("utf-8")).hexdigest(),
+        "seeds": seeds,
+        "seeds_sha256": hashlib.sha256(seeds_canon.encode("utf-8")).hexdigest(),
+    }

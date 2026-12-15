@@ -1,6 +1,6 @@
 # WP19 独立预注册草案与 G3 开发功效门禁报告（离线阶段 · 0 API / 0 GPU）
 
-- **Git HEAD**：`7a25119fe3c724144dc56aee1a9f614153f946f5` · **UTC**：`2026-12-15T10:06:47.646204+00:00`
+- **Git HEAD**：`ed97dbd1f5147314ca88ced692b84b23955e6991` · **UTC**：`2026-12-15T11:00:53.229226+00:00`
 - **G3 开发功效门禁裁决**：**`STOP_AT_OFFLINE_STAGE`**
 - **唯一锁定主检验对（Issue #87 §4 同信息公平裁决）**：`S_Odd8_Q_lin_OOF vs K2_Exact8_Odd_Joint_lin_OOF`
 - **裁决依据摘要**：依 Issue #87 §4 唯一锁定等息主检验对 `S_Odd8_Q_lin_OOF_vs_K2_Exact8_Odd_Joint_lin_OOF` 在 `S0 M=320` 下：联合可行率=100.0%、无条件主检验功效=0.0%（Tango>-2pp=85.4%，费用比上界<0.90=0.1%，均值 ρ=0.95072）；并行诊断对照：`S_Odd8 vs K2_then_Exact8_Odd` 主功效=0.0%（ρ=0.94077），`S_Odd8_Q_lin_OOF vs K2_then_Exact8_Odd` 主功效=11.6%（ρ=0.88914），`S_Odd8_Joint_lin_OOF vs K2_Exact8_Odd_Joint_lin_OOF` 主功效=0.4%（ρ=0.93064），参照 `S_Odd8 vs K6_Odd` 主功效=90.9%（ρ=0.80073）。唯一锁定主检验未达到≥80%硬门槛，严格依 Issue #87 §5–§6 停在离线阶段，不启动 T5/Cal/T9 新采集。

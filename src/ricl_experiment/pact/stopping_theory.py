@@ -119,31 +119,50 @@ def _is_winner_locked_exact_with_step(prefix: PrefixState, step_budget: float, *
     return True
 
 
-def _pick_threatening_rival(prefix: PrefixState, step_budget: float) -> str:
-    """Select the prefix rival (or unseen tag) needing minimal gain to break winner lock."""
-    if prefix.leader is None or not prefix.masses:
-        return "__UNSEEN_1__"
-    leader_idx = next(idx for idx, (cand, _) in enumerate(prefix.masses) if cand == prefix.leader)
-    best_cand: str | None = None
-    best_margin = float("inf")
+def _pick_threatening_rival(
+    prefix: PrefixState,
+    step_budget: float,
+    *,
+    require_strict_gap_gt_one: bool = False,
+) -> str:
+    """Select the prefix rival (or unseen tag) that actually breaks stopping/lock within ``step_budget``.
+
+    Uses exact remaining ``step_budget`` and exact first-appearance tie priority (earlier wins tie,
+    later loses exact tie) rather than a fixed epsilon approximation.
+    """
     seen = {cand for cand, _ in prefix.masses}
+    unseen_name = "__UNSEEN_1__"
+    while unseen_name in seen:
+        unseen_name += "_X"
+
+    if prefix.leader is None or not prefix.masses:
+        return unseen_name
+
+    budget = float(step_budget)
+    leader_idx = next(idx for idx, (cand, _) in enumerate(prefix.masses) if cand == prefix.leader)
+    scored_rivals: list[tuple[bool, float, int, str]] = []
 
     for idx, (cand, w_op) in enumerate(prefix.masses):
         if cand == prefix.leader:
             continue
-        # Earlier ties win against leader; later ties lose.
-        margin = (prefix.w1 - float(w_op)) if idx < leader_idx else (prefix.w1 - float(w_op) + 1e-9)
-        if margin < best_margin:
-            best_margin = margin
-            best_cand = cand
+        reachable = float(w_op) + budget
+        is_earlier = idx < leader_idx
+        if require_strict_gap_gt_one:
+            threatens = reachable >= float(prefix.w1) - 1.0
+        else:
+            threatens = (reachable >= float(prefix.w1)) if is_earlier else (reachable > float(prefix.w1))
+        # Prefer actual threatening rivals; among them maximize reachable mass, then earlier index.
+        scored_rivals.append((threatens, reachable, 1 if is_earlier else 0, cand))
 
-    unseen_name = "__UNSEEN_1__"
-    while unseen_name in seen:
-        unseen_name += "_X"
-    unseen_margin = prefix.w1 + 1e-9
-    if best_cand is None or unseen_margin < best_margin:
-        best_cand = unseen_name
-    _ = step_budget
+    unseen_reachable = budget
+    unseen_threatens = (
+        (unseen_reachable >= float(prefix.w1) - 1.0)
+        if require_strict_gap_gt_one
+        else (unseen_reachable > float(prefix.w1))
+    )
+    scored_rivals.append((unseen_threatens, unseen_reachable, 0, unseen_name))
+
+    _, _, _, best_cand = max(scored_rivals, key=lambda item: (item[0], item[1], item[2]))
     return best_cand
 
 
@@ -316,6 +335,13 @@ def _outcome_pair(outcome: Any) -> tuple[bool, str | None]:
     return (bool(outcome.accepted), outcome.canonical_answer)
 
 
+def _extract_prefix_side(trace: Mapping[str, Any]) -> str:
+    val = trace.get("side") or trace.get("cohort") or trace.get("model")
+    if isinstance(val, str) and val.strip():
+        return val.strip()
+    return "A"
+
+
 def find_diverging_suffix_pair(
     prefix_traces: Sequence[Mapping[str, Any]],
     prefix_weights: Sequence[float],
@@ -328,78 +354,98 @@ def find_diverging_suffix_pair(
     k = len(prefix_traces)
     m = float(parent_policy.shrink_m)
     tau = float(config.tau)
+    cfg_exact = DecisionConfig(tau=tau, prune_eps=0.0, gap_eps=0.0, denom_eps=0.0)
     prefix = build_prefix_state(
         prefix_traces, prefix_weights, horizon=h, k=k, cluster_mode="legacy"
     )
-    cert = certify_prefix_stopping(prefix, parent_policy, config, exact_tie_aware=True)
+    cert = certify_prefix_stopping(prefix, parent_policy, cfg_exact, exact_tie_aware=True)
     if cert["action"] != "continue":
         return None
 
     c_next = min(c for c in cps if c > k)
     d = c_next - k
     rem = h - k
+    p_tr = list(prefix_traces)
+    p_w = list(prefix_weights)
+    same_side = _extract_prefix_side(p_tr[0]) if k >= 1 else "A"
+    other_side = "B" if same_side != "B" else "A"
+
     win_cand = prefix.leader if prefix.leader is not None else "__UNSEEN_WIN__"
-    suf1_tr = [_make_trace(win_cand) for _ in range(rem)]
+    suf1_tr: list[dict[str, Any]] = []
+    for step_offset in range(rem):
+        s_tag = other_side if (k == 1 and step_offset == 0 and c_next == 2 and parent_policy.het_tier1_agree) else same_side
+        suf1_tr.append(_make_trace(win_cand, side=s_tag))
     suf1_w = [1.0] * rem
 
     if prefix.leader is None:
         if tau <= 0.0:
-            suf2_cand = "__UNSEEN_ALT__"
-            suf2_tr = [_make_trace(suf2_cand) for _ in range(rem)]
+            suf2_tr = [_make_trace("__UNSEEN_ALT__", side=same_side) for _ in range(rem)]
             suf2_w = [1.0] * rem
         else:
-            suf2_tr = [_make_trace(None) for _ in range(rem)]
+            suf2_tr = [_make_trace(None, side=same_side) for _ in range(rem)]
             suf2_w = [0.0] * rem
         return suf1_tr, suf1_w, suf2_tr, suf2_w
 
-    # Determine whether zero-weight (all-invalid) suffix produces non-accept or reject,
-    # or whether a rival-attack suffix flips leader or prevents intermediate/terminal accept.
+    out1 = _outcome_pair(
+        replay_path_offline(p_tr + suf1_tr, p_w + suf1_w, parent_policy, cfg_exact, cluster_mode="legacy")
+    )
+
     pname = parent_policy.name
-    if pname in ("Full", "Exact_Stop"):
-        score_check = float(prefix.w1) / (float(h) + m)
-        step_budget = float(rem)
-    elif pname == "K2_then_Exact_Stop":
+    if pname == "K2_then_Exact_Stop":
         if k < 2 and c_next == 2 < h and (not parent_policy.het_tier1_agree):
-            score_check = float(prefix.w1) / (2.0 + m)
-            step_budget = 1.0
+            step_budget_early = 1.0
         else:
-            score_check = float(prefix.w1) / (float(h) + m)
-            step_budget = float(rem)
-    elif pname in ("P", "S") and c_next == 2 < h and parent_policy.het_tier1_agree:
-        # At k=1 with het_tier1_agree=True, all-None suffix can still accept leader at later c>2;
-        # an unseen rival gains rem >= 2 > 1 >= w1 and always diverges at c > 2 or H.
-        score_check = tau
-        step_budget = float(rem)
-    elif pname == "P":
-        if c_next == h:
-            score_check = float(prefix.w1) / (float(h) + m)
-            step_budget = float(rem)
+            step_budget_early = float(rem)
+    elif pname == "P" or pname == "S":
+        if c_next == h or (c_next == 2 and parent_policy.het_tier1_agree):
+            step_budget_early = float(rem)
         else:
-            score_check = float(prefix.w1) / (float(c_next) + m)
-            step_budget = float(d)
-    elif pname == "S":
-        if c_next == h:
-            score_check = float(prefix.w1) / (float(h) + m)
-            step_budget = float(rem)
-        else:
-            score_check = float(prefix.w1) / (float(c_next) + 1.0 + m)
-            step_budget = float(rem)
+            step_budget_early = float(d)
     else:
-        raise ValueError(f"Unsupported policy {pname!r}")
+        step_budget_early = float(rem)
 
-    if score_check < tau:
-        suf2_tr = [_make_trace(None) for _ in range(rem)]
-        suf2_w = [0.0] * rem
-        return suf1_tr, suf1_w, suf2_tr, suf2_w
+    need_strict_gap = bool(pname == "S" and c_next < h and not (c_next == 2 and parent_policy.het_tier1_agree))
+    early_rival = _pick_threatening_rival(
+        prefix, step_budget_early, require_strict_gap_gt_one=need_strict_gap
+    )
+    term_rival = _pick_threatening_rival(prefix, float(rem), require_strict_gap_gt_one=False)
 
-    rival = _pick_threatening_rival(prefix, step_budget)
-    if rival == "__UNSEEN_1__" and prefix.leader is not None:
-        seen = {c for c, _ in prefix.masses}
-        while rival in seen or rival == win_cand:
-            rival += "_R"
-    suf2_tr = [_make_trace(rival) for _ in range(rem)]
-    suf2_w = [1.0] * rem
-    return suf1_tr, suf1_w, suf2_tr, suf2_w
+    seen = {c for c, _ in prefix.masses}
+    unseen_alt = "__UNSEEN_ALT__"
+    while unseen_alt in seen or unseen_alt == win_cand:
+        unseen_alt += "_R"
+
+    # Candidate second suffixes ordered from analytic exact witnesses to O(H) fallback.
+    candidates: list[tuple[list[dict[str, Any]], list[float]]] = []
+    # 1. All-invalid zero-weight suffix (covers threshold rejections / non-accept).
+    candidates.append(([_make_trace(None, side=same_side) for _ in range(rem)], [0.0] * rem))
+
+    rival_pool: list[str] = []
+    for rv in (early_rival, term_rival, unseen_alt, *[c for c, _ in prefix.masses if c != prefix.leader]):
+        if rv not in rival_pool:
+            rival_pool.append(rv)
+
+    for rv in rival_pool:
+        candidates.append(([_make_trace(rv, side=same_side) for _ in range(rem)], [1.0] * rem))
+        if d < rem:
+            part_tr = [_make_trace(rv, side=same_side) for _ in range(d)] + [
+                _make_trace(None, side=same_side) for _ in range(rem - d)
+            ]
+            part_w = [1.0] * d + [0.0] * (rem - d)
+            candidates.append((part_tr, part_w))
+
+    # Avoid unused m warning while documenting score_check consistency
+    _ = m
+    for suf2_tr, suf2_w in candidates:
+        out2 = _outcome_pair(
+            replay_path_offline(p_tr + suf2_tr, p_w + suf2_w, parent_policy, cfg_exact, cluster_mode="legacy")
+        )
+        if out2 != out1:
+            return suf1_tr, suf1_w, suf2_tr, suf2_w
+
+    raise AssertionError(
+        f"Failed to construct diverging suffix pair for {pname} at k={k}, cps={cps}, tau={tau}, prefix={prefix.masses}"
+    )
 
 
 def exhaustive_suffix_oracle(
@@ -918,7 +964,12 @@ def _realize_two_cand_prefix(k: int, w1: float, w2: float) -> tuple[list[dict[st
     return tr, ws
 
 
-def verify_p1_t1_t2_t3_p2_suite(*, n_random_trials: int = 2000, seed: int = 20261215) -> dict[str, Any]:
+def verify_p1_t1_t2_t3_p2_suite(
+    *,
+    n_random_trials: int = 2000,
+    seed: int = 20261215,
+    include_extended_audits: bool = True,
+) -> dict[str, Any]:
     """Run executable theorem verification and minimal counterexamples for P1, T1, T2, T3, T4, and P2."""
     # ------------------------------------------------------------------
     # P1: 1-step winner + support invariance on realizable prefixes & 2-step reversal witness
@@ -1118,6 +1169,12 @@ def verify_p1_t1_t2_t3_p2_suite(*, n_random_trials: int = 2000, seed: int = 2026
                     n_soundness_mismatches += 1
 
     boundary_prefixes = [
+        # User near-tie H=5 counterexample across Full / Exact_Stop / K2_then_Exact_Stop / P / S
+        ([("B", 0.4999999999), ("A", 1.0), ("A", 0.5), ("C", 0.5000000001)], PolicySpec("Full", (5,), 5, het_tier1_agree=False), 4, 0.20),
+        ([("B", 0.4999999999), ("A", 1.0), ("A", 0.5), ("C", 0.5000000001)], PolicySpec("Exact_Stop", (5,), 5, het_tier1_agree=False), 4, 0.20),
+        ([("B", 0.4999999999), ("A", 1.0), ("A", 0.5), ("C", 0.5000000001)], PolicySpec("K2_then_Exact_Stop", (5,), 5, het_tier1_agree=False), 4, 0.20),
+        ([("B", 0.4999999999), ("A", 1.0), ("A", 0.5), ("C", 0.5000000001)], PolicySpec("P", (5,), 5, het_tier1_agree=False), 4, 0.20),
+        ([("B", 0.4999999999), ("A", 1.0), ("A", 0.5), ("C", 0.5000000001)], PolicySpec("S", (5,), 5, het_tier1_agree=False), 4, 0.20),
         # Earlier tie exact boundary vs later tie exact boundary
         ([("B", 1.0), ("A", 1.0), ("A", 1.0), ("A", 0.0)], PolicySpec("P", (2, 4), 4, het_tier1_agree=False), 3, 0.25),
         ([("A", 1.0), ("B", 1.0), ("A", 1.0), ("B", 0.0)], PolicySpec("P", (2, 4), 4, het_tier1_agree=False), 3, 0.40),
@@ -1250,6 +1307,9 @@ def verify_p1_t1_t2_t3_p2_suite(*, n_random_trials: int = 2000, seed: int = 2026
     if not p2b_counterexample_verified:
         raise AssertionError(f"P2-B reverse shift counterexample failed: parent={p2b_parent}, opt={p2b_opt}")
 
+    h_le_6_audit = run_exhaustive_h_le_6_t1_t2_suite() if include_extended_audits else None
+    h_large_audit = run_large_horizon_and_conservative_audit(seed=seed + 19) if include_extended_audits else None
+
     return {
         "P1_one_step_stability": {
             "grid_checks": p1_checked,
@@ -1267,6 +1327,8 @@ def verify_p1_t1_t2_t3_p2_suite(*, n_random_trials: int = 2000, seed: int = 2026
             "unreachable_parent_halted_skipped": n_unreachable_skipped,
             "t2_diverging_suffix_witnesses_verified": n_t2_witness_checked,
             "soundness_or_t2_mismatches": n_soundness_mismatches,
+            **({"exhaustive_h_le_6_suite": h_le_6_audit} if h_le_6_audit is not None else {}),
+            **({"large_horizon_and_conservative_audit": h_large_audit} if h_large_audit is not None else {}),
         },
         "T3_feasible_region_inclusion": {
             "verified": t3_verified,
@@ -1284,4 +1346,208 @@ def verify_p1_t1_t2_t3_p2_suite(*, n_random_trials: int = 2000, seed: int = 2026
             "p2b_parent": {"chosen_idx": p2b_parent["chosen_idx"], "eval_c100": p2b_parent["correct_per_100"], "eval_tok": p2b_parent["mean_tok"]},
             "p2b_opt": {"chosen_idx": p2b_opt["chosen_idx"], "eval_c100": p2b_opt["correct_per_100"], "eval_tok": p2b_opt["mean_tok"]},
         },
+    }
+
+
+def run_exhaustive_h_le_6_t1_t2_suite() -> dict[str, Any]:
+    """Exhaustively check H <= 6 prefixes vs discrete suffix oracle and verify constructive T2 pairs.
+
+    Covers unseen clusters, zero weights, homogeneous/heterogeneous modes, first-appearance ties,
+    adjacent floats, ``H - 1`` checkpoints, and sparse spacings across all 5 certifiable policies.
+    """
+    case_specs: list[tuple[str, int, tuple[int, ...], Sequence[tuple[str | None, float]], float, bool, tuple[float, ...]]] = [
+        # Near-tie adjacent floats & tie priority on H=5 (user counterexample family)
+        ("H5_neartie_full", 5, (5,), [("B", 0.4999999999), ("A", 1.0), ("A", 0.5), ("C", 0.5000000001)], 0.20, False, (0.0, 1.0)),
+        ("H5_neartie_exact", 5, (2, 4, 5), [("B", 0.4999999999), ("A", 1.0), ("A", 0.5), ("C", 0.5000000001)], 0.20, False, (0.0, 1.0)),
+        ("H5_neartie_earlier_accept", 5, (5,), [("A", 1.0), ("A", 0.5), ("B", 0.4999999999), ("C", 0.5)], 0.20, False, (0.0, 1.0)),
+        # H-1 checkpoint (2, 4, 5) boundary where d+1 == r
+        ("H5_hm1_k3_term_only", 5, (2, 4, 5), [("A", 1.0), ("B", 0.0), ("A", 1.0)], 0.30, True, (0.0, 0.5, 1.0)),
+        ("H5_hm1_k3_earlier_tie", 5, (2, 4, 5), [("B", 0.0), ("A", 1.0), ("A", 1.0)], 0.30, True, (0.0, 0.5, 1.0)),
+        # Unseen threat and zero weights across k=1..5
+        ("H4_unseen_k2", 4, (2, 4), [("A", 1.0), ("A", 0.9)], 0.35, False, (0.0, 0.5, 1.0)),
+        ("H4_all_none_k2", 4, (2, 4), [(None, 0.0), (None, 0.0)], 0.35, True, (0.0, 1.0)),
+        ("H4_zero_weight_earlier", 4, (2, 4), [("B", 0.0), ("A", 1.0), ("A", 0.0)], 0.20, False, (0.0, 0.5, 1.0)),
+        ("H4_zero_weight_later", 4, (2, 4), [("A", 1.0), ("B", 0.0), ("A", 0.0)], 0.20, False, (0.0, 0.5, 1.0)),
+        # Sparse spacings (3,), (5,), (2,5), (1,4,6), (3,6)
+        ("H3_sparse_k1", 3, (3,), [("A", 1.0)], 0.25, False, (0.0, 0.5, 1.0)),
+        ("H5_sparse25_k3", 5, (2, 5), [("A", 1.0), ("B", 0.5), ("A", 1.0)], 0.35, True, (0.0, 1.0)),
+        ("H6_sparse146_k3", 6, (1, 4, 6), [("B", 0.0), ("A", 1.0), ("A", 0.5)], 0.30, False, (0.0, 1.0)),
+        ("H6_sparse36_k4", 6, (3, 6), [("A", 1.0), ("B", 0.4), ("A", 0.6), ("C", 0.6)], 0.30, True, (0.0, 1.0)),
+        ("H6_dense_k5", 6, (2, 4, 6), [("B", 0.5), ("A", 1.0), (None, 0.0), ("B", 0.5), ("A", 1.0)], 0.25, False, (0.0, 0.5, 1.0)),
+        ("H6_rej_k4", 6, (2, 4, 6), [("A", 0.4), ("B", 0.3), ("C", 0.2), (None, 0.0)], 0.45, False, (0.0, 1.0)),
+    ]
+    checked = 0
+    oracle_mismatches = 0
+    t2_checked = 0
+    t2_mismatches = 0
+    total_suffixes = 0
+    skipped_halted = 0
+
+    for label, h, cps, seq, tau, allow_het_toggle, wgrid in case_specs:
+        tr_base = [_make_trace(c, side=("A" if idx % 2 == 0 else "B")) for idx, (c, _) in enumerate(seq)]
+        ws = [float(w) for _, w in seq]
+        cfg = DecisionConfig(tau=float(tau), prune_eps=0.0, gap_eps=0.0, denom_eps=0.0)
+        pnames = ("Full",) if h == 2 else ("Full", "Exact_Stop", "K2_then_Exact_Stop", "P", "S")
+        het_opts = (False, True) if allow_het_toggle else (False,)
+        for pname in pnames:
+            use_cps = (h,) if pname == "Full" else cps
+            for het in het_opts:
+                pol = PolicySpec(pname, use_cps, h, het_tier1_agree=het, shrink_m=1.0)
+                if has_parent_halted_by_k(tr_base, ws, pol, cfg, cluster_mode="legacy"):
+                    skipped_halted += 1
+                    continue
+                ora = exhaustive_suffix_oracle(
+                    tr_base, ws, pol, cfg, weight_grid=wgrid, extra_unseen=("__U1__",)
+                )
+                checked += 1
+                total_suffixes += int(ora["n_suffixes_enumerated"])
+                if not ora["matched"]:
+                    oracle_mismatches += 1
+                    raise AssertionError(f"H<=6 exhaustive oracle mismatch on {label}/{pname}/het={het}: {ora}")
+                if ora["certificate_action"] == "continue":
+                    pair = find_diverging_suffix_pair(tr_base, ws, pol, cfg)
+                    t2_checked += 1
+                    if pair is None:
+                        t2_mismatches += 1
+                    else:
+                        o1 = _outcome_pair(replay_path_offline(tr_base + pair[0], ws + pair[1], pol, cfg, cluster_mode="legacy"))
+                        o2 = _outcome_pair(replay_path_offline(tr_base + pair[2], ws + pair[3], pol, cfg, cluster_mode="legacy"))
+                        if o1 == o2:
+                            t2_mismatches += 1
+                            raise AssertionError(f"T2 pair did not diverge on {label}/{pname}/het={het}")
+
+    if oracle_mismatches > 0 or t2_mismatches > 0:
+        raise AssertionError(
+            f"Exhaustive H<=6 suite failed: oracle_mismatches={oracle_mismatches}, t2_mismatches={t2_mismatches}"
+        )
+    return {
+        "configs_checked": checked,
+        "unreachable_skipped": skipped_halted,
+        "total_suffixes_enumerated": total_suffixes,
+        "oracle_mismatches": oracle_mismatches,
+        "t2_pairs_verified": t2_checked,
+        "t2_mismatches": t2_mismatches,
+    }
+
+
+def run_large_horizon_and_conservative_audit(
+    *, n_trials_per_horizon: int = 60, seed: int = 20261219
+) -> dict[str, Any]:
+    """Verify exact soundness/T2 at H in (8, 16, 32) and audit production conservative guard behavior."""
+    rng = random.Random(seed)
+    sched_pool: dict[int, tuple[tuple[int, ...], ...]] = {
+        8: ((8,), (2, 4, 6, 8), (2, 4, 8), (2, 6, 8)),
+        16: ((16,), (2, 4, 8, 12, 16), (2, 8, 16), (4, 12, 16)),
+        32: ((32,), (2, 8, 16, 24, 32), (4, 16, 32)),
+    }
+    directed_h8 = [
+        ("S", (8,), 8, False, [("B", 0.4999999999), ("A", 1.0), ("A", 1.0), ("C", 0.5000000001), ("A", 1.0)], 0.25),
+        ("S", (2, 4, 8), 8, True, [("A", 1.0), ("B", 1.0), ("A", 1.0), ("A", 0.65), ("A", 1.0)], 0.45),
+        ("P", (2, 6, 8), 8, False, [("A", 1.0), ("A", 1.0), ("B", 1.0), ("B", 1.0), (None, 0.0)], 0.25),
+        ("K2_then_Exact_Stop", (2, 4, 8), 8, True, [("A", 1.0), ("A", 1.0), ("A", 1.0), ("B", 0.9)], 0.40),
+    ]
+    n_exact_checked = 0
+    n_exact_t2 = 0
+    n_exact_mismatches = 0
+    n_cons_checked = 0
+    n_cons_false_early_stops = 0
+    n_cons_missed_stops = 0
+    extra_calls_paid = 0
+
+    def _audit_one(tr: list[dict[str, Any]], ws: list[float], pol: PolicySpec, tau: float) -> None:
+        nonlocal n_exact_checked, n_exact_t2, n_exact_mismatches
+        nonlocal n_cons_checked, n_cons_false_early_stops, n_cons_missed_stops, extra_calls_paid
+        k = len(tr)
+        cfg_ex = DecisionConfig(tau=float(tau), prune_eps=0.0, gap_eps=0.0, denom_eps=0.0)
+        cfg_co = DecisionConfig(tau=float(tau), prune_eps=PRUNE_EPS, gap_eps=STABLE_GAP_EPS, denom_eps=0.0)
+        if has_parent_halted_by_k(tr, ws, pol, cfg_ex, cluster_mode="legacy"):
+            return
+        st = build_prefix_state(tr, ws, horizon=pol.horizon, k=k, cluster_mode="legacy")
+        cex = certify_prefix_stopping(st, pol, cfg_ex, exact_tie_aware=True)
+        n_exact_checked += 1
+        if cex["action"] != "continue":
+            expected = (cex["action"] == "accept", cex["canonical_answer"])
+            rem = pol.horizon - k
+            for cand, wv in (("A", 1.0), ("B", 1.0), ("__U__", 1.0), (None, 0.0)):
+                out = replay_path_offline(
+                    tr + [_make_trace(cand) for _ in range(rem)],
+                    ws + [wv if cand is not None else 0.0] * rem,
+                    pol,
+                    cfg_ex,
+                    cluster_mode="legacy",
+                )
+                if _outcome_pair(out) != expected:
+                    n_exact_mismatches += 1
+        else:
+            pair = find_diverging_suffix_pair(tr, ws, pol, cfg_ex)
+            n_exact_t2 += 1
+            if pair is None:
+                n_exact_mismatches += 1
+            else:
+                o1 = _outcome_pair(replay_path_offline(tr + pair[0], ws + pair[1], pol, cfg_ex, cluster_mode="legacy"))
+                o2 = _outcome_pair(replay_path_offline(tr + pair[2], ws + pair[3], pol, cfg_ex, cluster_mode="legacy"))
+                if o1 == o2:
+                    n_exact_mismatches += 1
+
+        if not has_parent_halted_by_k(tr, ws, pol, cfg_co, cluster_mode="legacy"):
+            cco = certify_prefix_stopping(st, pol, cfg_co, exact_tie_aware=False)
+            n_cons_checked += 1
+            if cco["action"] != "continue":
+                exp_co = (cco["action"] == "accept", cco["canonical_answer"])
+                rem = pol.horizon - k
+                for cand, wv in (("A", 1.0), ("B", 1.0), ("__U__", 1.0), (None, 0.0)):
+                    out_co = replay_path_offline(
+                        tr + [_make_trace(cand) for _ in range(rem)],
+                        ws + [wv if cand is not None else 0.0] * rem,
+                        pol,
+                        cfg_co,
+                        cluster_mode="legacy",
+                    )
+                    if _outcome_pair(out_co) != exp_co:
+                        n_cons_false_early_stops += 1
+            elif cex["action"] != "continue":
+                n_cons_missed_stops += 1
+                c_next = min(c for c in pol.checkpoints if c > k)
+                extra_calls_paid += int(c_next - k)
+
+    for pname, cps, h, het, seq, tau in directed_h8:
+        tr = [_make_trace(c, side=("A" if idx % 2 == 0 else "B")) for idx, (c, _) in enumerate(seq)]
+        ws = [float(w) for _, w in seq]
+        _audit_one(tr, ws, PolicySpec(pname, cps, h, het_tier1_agree=het), tau)
+
+    for h in (8, 16, 32):
+        for _ in range(n_trials_per_horizon):
+            cps = rng.choice(sched_pool[h])
+            pname = "Full" if len(cps) == 1 else rng.choice(("Exact_Stop", "K2_then_Exact_Stop", "P", "S"))
+            k = rng.randint(max(1, h // 3), h - 1)
+            het = rng.choice((False, True))
+            pol = PolicySpec(pname, cps, h, het_tier1_agree=het)
+            tr = []
+            ws = []
+            for idx in range(k):
+                side = "A" if idx % 2 == 0 else "B"
+                if rng.random() < 0.15:
+                    tr.append(_make_trace(None, side=side))
+                    ws.append(0.0)
+                else:
+                    tr.append(_make_trace(rng.choice(("A", "B", "C", "D")), side=side))
+                    ws.append(rng.choice((0.0, 0.25, 0.5, 0.75, 1.0)))
+            tau = round(rng.uniform(0.10, 0.80), 4)
+            _audit_one(tr, ws, pol, tau)
+
+    if n_exact_mismatches > 0 or n_cons_false_early_stops > 0:
+        raise AssertionError(
+            f"Large horizon / conservative audit failed: exact_mismatches={n_exact_mismatches}, "
+            f"false_early_stops={n_cons_false_early_stops}"
+        )
+    return {
+        "horizons_audited": [8, 16, 32],
+        "exact_cases_checked": n_exact_checked,
+        "exact_t2_witnesses_checked": n_exact_t2,
+        "exact_mismatches": n_exact_mismatches,
+        "conservative_cases_checked": n_cons_checked,
+        "conservative_false_early_stops": n_cons_false_early_stops,
+        "conservative_missed_stops": n_cons_missed_stops,
+        "conservative_missed_stop_rate": round(n_cons_missed_stops / max(1, n_cons_checked), 5),
+        "conservative_extra_calls_paid": extra_calls_paid,
     }

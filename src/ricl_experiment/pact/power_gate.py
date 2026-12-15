@@ -531,6 +531,10 @@ def run_wp19_joint_power_gate_pair(
     a_eval_over_n = b_eval_over_n = 0
     a_eval_risk_fail_n = b_eval_risk_fail_n = 0
     a_feas_n = b_feas_n = j_feas_n = a_only_feas_b_infeas_n = 0
+    a_cal_cert_n = b_cal_cert_n = j_cal_cert_n = 0
+    a_pos_cov_n = b_pos_cov_n = j_pos_cov_n = 0
+    a_eval_risk_ok_n = b_eval_risk_ok_n = j_eval_risk_ok_n = 0
+    a_all_pass_n = b_all_pass_n = j_all_pass_n = 0
 
     h_pareto_90_n = 0
     wp19_primary_n = 0
@@ -602,6 +606,21 @@ def run_wp19_joint_power_gate_pair(
         a_eval_risk_fail_n += int(np.sum(a_feas & (~a_risk_ok)))
         b_eval_risk_fail_n += int(np.sum(b_feas & (~b_risk_ok)))
 
+        a_pos_cov = a_cert & (a_acc_sum > 0)
+        b_pos_cov = b_cert & (b_acc_sum > 0)
+        a_cal_cert_n += int(np.sum(a_cert))
+        b_cal_cert_n += int(np.sum(b_cert))
+        j_cal_cert_n += int(np.sum(a_cert & b_cert))
+        a_pos_cov_n += int(np.sum(a_pos_cov))
+        b_pos_cov_n += int(np.sum(b_pos_cov))
+        j_pos_cov_n += int(np.sum(a_pos_cov & b_pos_cov))
+        a_eval_risk_ok_n += int(np.sum(a_pos_cov & a_risk_ok))
+        b_eval_risk_ok_n += int(np.sum(b_pos_cov & b_risk_ok))
+        j_eval_risk_ok_n += int(np.sum(a_pos_cov & b_pos_cov & a_risk_ok & b_risk_ok))
+        a_all_pass_n += int(np.sum(a_feas & a_risk_ok))
+        b_all_pass_n += int(np.sum(b_feas & b_risk_ok))
+        j_all_pass_n += int(np.sum(a_feas & b_feas & a_risk_ok & b_risk_ok))
+
         a_fs_c100 = np.where(a_feas, 100.0 * a_y_sum / float(n_eval), 0.0)
         b_fs_c100 = np.where(b_feas, 100.0 * b_y_sum / float(n_eval), 0.0)
         fs_deltas.extend((a_fs_c100 - b_fs_c100).tolist())
@@ -658,7 +677,31 @@ def run_wp19_joint_power_gate_pair(
         "p_a_feasible": round(a_feas_n / float(sim_reps), 4),
         "p_b_feasible": round(b_feas_n / float(sim_reps), 4),
         "p_joint_feasible": round(p_jf, 4),
+        "p_joint_all_conditions_pass": round(j_all_pass_n / float(sim_reps), 4),
         "p_a_only_feasible_b_infeas": round(a_only_feas_b_infeas_n / float(sim_reps), 4),
+        "stage_pass_rates": {
+            "arm_a": {
+                "cal_certified": round(a_cal_cert_n / float(sim_reps), 4),
+                "positive_coverage": round(a_pos_cov_n / float(sim_reps), 4),
+                "eval_budget_ok": round(a_feas_n / float(sim_reps), 4),
+                "eval_risk_ok": round(a_eval_risk_ok_n / float(sim_reps), 4),
+                "all_conditions_pass": round(a_all_pass_n / float(sim_reps), 4),
+            },
+            "arm_b": {
+                "cal_certified": round(b_cal_cert_n / float(sim_reps), 4),
+                "positive_coverage": round(b_pos_cov_n / float(sim_reps), 4),
+                "eval_budget_ok": round(b_feas_n / float(sim_reps), 4),
+                "eval_risk_ok": round(b_eval_risk_ok_n / float(sim_reps), 4),
+                "all_conditions_pass": round(b_all_pass_n / float(sim_reps), 4),
+            },
+            "joint": {
+                "cal_certified": round(j_cal_cert_n / float(sim_reps), 4),
+                "positive_coverage": round(j_pos_cov_n / float(sim_reps), 4),
+                "eval_budget_ok": round(p_jf, 4),
+                "eval_risk_ok": round(j_eval_risk_ok_n / float(sim_reps), 4),
+                "all_conditions_pass": round(j_all_pass_n / float(sim_reps), 4),
+            },
+        },
         "failure_breakdown": {
             "p_a_cal_infeas": round(a_cal_infeas_n / float(sim_reps), 4),
             "p_b_cal_infeas": round(b_cal_infeas_n / float(sim_reps), 4),

@@ -16,7 +16,12 @@ from typing import Any
 
 import numpy as np
 
-from .certification import LTT_DELTA, _require_finite_real, _require_strict_int
+from .certification import (
+    LTT_DELTA,
+    _require_finite_real,
+    _require_strict_int,
+    clopper_pearson_upper,
+)
 from .power_gate import precompute_max_allowed_errors
 
 
@@ -348,12 +353,14 @@ def predict_b_star_holdout_probability(
             "p_cal_risk_only_feasible": float(np.mean(any_risk_c)),
             "p_cal_b_star_feasible": 0.0,
             "p_eval_joint_ok": 0.0,
+            "p_eval_alpha_gamma_ok": 0.0,
             "p_eval_joint_ok_given_cal_feasible": None,
             "p_eval_meets_alpha_given_cal_feasible": None,
             "p_eval_meets_gamma_given_cal_feasible": None,
             "p_eval_budget_le_cal_given_cal_feasible": None,
             "pred_cal_frac_median": None,
             "pred_cal_frac_iqr": None,
+            "pred_cal_frac_ci90": None,
             "pred_eval_frac_median": None,
             "failure_breakdown": {
                 "p_cal_risk_uncertified": float(np.mean(~any_risk_c)),
@@ -373,7 +380,8 @@ def predict_b_star_holdout_probability(
     ev_risk_ok = (na_e > 0) & (ne_e.astype(np.float64) <= alpha_val * na_e.astype(np.float64) + 1e-12)
     ev_gamma_ok = ev_c100 >= gamma_val - 1e-12
     ev_budget_ok = ev_frac_sel <= cal_frac_sel + 1e-6
-    ev_joint_ok = ev_risk_ok & ev_gamma_ok & ev_budget_ok
+    ev_ag_ok = ev_risk_ok & ev_gamma_ok
+    ev_joint_ok = ev_ag_ok & ev_budget_ok
 
     return {
         "n_cal": n_cal_i,
@@ -385,15 +393,170 @@ def predict_b_star_holdout_probability(
         "p_cal_risk_only_feasible": float(np.mean(any_risk_c)),
         "p_cal_b_star_feasible": float(np.mean(cal_feas)),
         "p_eval_joint_ok": float(np.sum(ev_joint_ok)) / float(n_mc_i),
+        "p_eval_alpha_gamma_ok": float(np.sum(ev_ag_ok)) / float(n_mc_i),
         "p_eval_joint_ok_given_cal_feasible": float(np.mean(ev_joint_ok)),
         "p_eval_meets_alpha_given_cal_feasible": float(np.mean(ev_risk_ok)),
         "p_eval_meets_gamma_given_cal_feasible": float(np.mean(ev_gamma_ok)),
         "p_eval_budget_le_cal_given_cal_feasible": float(np.mean(ev_budget_ok)),
         "pred_cal_frac_median": float(np.median(cal_frac_sel)),
         "pred_cal_frac_iqr": [float(x) for x in np.percentile(cal_frac_sel, [25, 75])],
+        "pred_cal_frac_ci90": [float(x) for x in np.percentile(cal_frac_sel, [5, 95])],
         "pred_eval_frac_median": float(np.median(ev_frac_sel)),
         "failure_breakdown": {
             "p_cal_risk_uncertified": float(np.mean(~any_risk_c)),
             "p_cal_c100_below_gamma": float(np.mean(any_risk_c & (~cal_feas))),
         },
+    }
+
+
+def compute_min_answered_for_errors(
+    *,
+    alpha: float = 0.15,
+    delta: float = LTT_DELTA,
+    n_hypotheses: int = 320,
+    max_errors: int = 3,
+    max_scan_n: int = 2000,
+) -> dict[int, int]:
+    """Return exact minimum answered count ``n`` needed to certify ``e in 0..max_errors`` errors."""
+    alpha_val = _require_finite_real(alpha, "alpha")
+    delta_val = _require_finite_real(delta, "delta")
+    n_hyp_i = _require_strict_int(n_hypotheses, "n_hypotheses", min_value=1)
+    max_err_i = _require_strict_int(max_errors, "max_errors", min_value=0)
+    apt = round(max(1e-9, delta_val / float(n_hyp_i)), 12)
+    out: dict[int, int] = {}
+    for e in range(max_err_i + 1):
+        found = None
+        for n in range(max(1, e + 1), max_scan_n + 1):
+            if clopper_pearson_upper(e, n, apt) <= alpha_val + 1e-15:
+                found = n
+                break
+        if found is None:
+            raise ValueError(f"Could not certify e={e} errors within n <= {max_scan_n}")
+        out[e] = int(found)
+    return out
+
+
+def make_three_way_group_split(
+    gids: Sequence[str],
+    seed: int,
+    *,
+    ratios: tuple[float, float, float] = (211.0 / 711.0, 250.0 / 711.0, 250.0 / 711.0),
+) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Deterministically partition unique GIDs into strictly disjoint ``(ref_idx, cal_idx, eval_idx)``."""
+    n_total = len(gids)
+    if n_total < 3:
+        raise ValueError(f"Need at least 3 items for 3-way split, got {n_total}")
+    if len(ratios) != 3 or any(r <= 0.0 for r in ratios):
+        raise ValueError(f"ratios must have 3 positive entries, got {ratios}")
+    r_sum = float(sum(ratios))
+    r_norm = [float(r) / r_sum for r in ratios]
+
+    by_gid: dict[str, list[int]] = {}
+    for idx, g in enumerate(gids):
+        by_gid.setdefault(str(g), []).append(idx)
+    uniq_gids = sorted(by_gid.keys())
+    if len(uniq_gids) < 3:
+        raise ValueError(f"Need at least 3 unique GIDs for 3-way split, got {len(uniq_gids)}")
+
+    rng = np.random.default_rng(int(seed))
+    perm = rng.permutation(len(uniq_gids))
+    shuffled = [uniq_gids[int(i)] for i in perm]
+
+    n_g = len(shuffled)
+    n_ref_g = max(1, min(n_g - 2, round(r_norm[0] * n_g)))
+    n_cal_g = max(1, min(n_g - n_ref_g - 1, round(r_norm[1] * n_g)))
+
+    ref_g = set(shuffled[:n_ref_g])
+    cal_g = set(shuffled[n_ref_g : n_ref_g + n_cal_g])
+    ev_g = set(shuffled[n_ref_g + n_cal_g :])
+    if (ref_g & cal_g) or (ref_g & ev_g) or (cal_g & ev_g) or not ev_g:
+        raise AssertionError("Three-way GID partition invariant violated")
+
+    ref_idx = np.asarray(sorted(i for g in ref_g for i in by_gid[g]), dtype=np.int64)
+    cal_idx = np.asarray(sorted(i for g in cal_g for i in by_gid[g]), dtype=np.int64)
+    ev_idx = np.asarray(sorted(i for g in ev_g for i in by_gid[g]), dtype=np.int64)
+
+    s_ref, s_cal, s_ev = set(ref_idx.tolist()), set(cal_idx.tolist()), set(ev_idx.tolist())
+    if (s_ref & s_cal) or (s_ref & s_ev) or (s_cal & s_ev) or len(s_ref | s_cal | s_ev) != n_total:
+        raise AssertionError("Three-way index partition invariant violated")
+    return ref_idx, cal_idx, ev_idx
+
+
+def predict_fixed_cap_three_way_eval(
+    predictor: FeasibilityPredictor,
+    *,
+    n_cal: int,
+    n_eval: int,
+    alpha: float = 0.15,
+    n_hypotheses: int = 320,
+    budget_frac: float = 0.65,
+    n_mc_latent: int = 4000,
+    seed: int = 20261216,
+) -> dict[str, Any]:
+    """Predict fixed-cap Cal feasibility, chosen budget fraction, and Eval joint pass probability."""
+    n_cal_i = _require_strict_int(n_cal, "n_cal", min_value=2)
+    n_eval_i = _require_strict_int(n_eval, "n_eval", min_value=2)
+    n_hyp_i = _require_strict_int(n_hypotheses, "n_hypotheses", min_value=1)
+    n_mc_i = _require_strict_int(n_mc_latent, "n_mc_latent", min_value=10)
+    alpha_val = _require_finite_real(alpha, "alpha")
+    bfrac_val = _require_finite_real(budget_frac, "budget_frac")
+
+    lut = precompute_max_allowed_errors(n_cal_i, alpha_val, n_hyp_i, delta=predictor.delta)
+    rng = np.random.default_rng(int(seed))
+    ca, ce, cc, ck8 = _draw_latent_means(predictor, n_cal_i, n_mc_i, rng)
+    ea, ee, ec, ek8 = _draw_latent_means(predictor, n_eval_i, n_mc_i, rng)
+
+    na_c = np.rint(np.clip(float(n_cal_i) * ca, 0.0, float(n_cal_i))).astype(np.int32)
+    ne_c = np.rint(np.clip(float(n_cal_i) * ce, 0.0, na_c.astype(np.float64))).astype(np.int32)
+    risk_ok_c = (na_c > 0) & (ne_c <= lut[na_c])
+    bud_ok_c = cc <= bfrac_val * ck8[:, None] + 1e-11
+    joint_ok_c = risk_ok_c & bud_ok_c
+    cal_feas = np.any(joint_ok_c, axis=1)
+
+    max_acc = np.where(joint_ok_c, na_c, -1).max(axis=1)
+    elig = joint_ok_c & (na_c == max_acc[:, None])
+    sel_t_all = np.where(elig, cc, np.inf).argmin(axis=1)
+
+    feas_rows = np.flatnonzero(cal_feas)
+    if feas_rows.size == 0:
+        return {
+            "n_cal": n_cal_i,
+            "n_eval": n_eval_i,
+            "budget_frac": bfrac_val,
+            "p_cal_feasible": 0.0,
+            "p_eval_joint_ok": 0.0,
+            "p_eval_joint_ok_given_cal_feasible": None,
+            "p_eval_risk_ok_given_cal_feasible": None,
+            "p_eval_budget_ok_given_cal_feasible": None,
+            "pred_cal_frac_median": None,
+            "pred_cal_frac_iqr": None,
+            "pred_cal_frac_ci90": None,
+            "pred_eval_frac_median": None,
+        }
+
+    sel_t = sel_t_all[feas_rows]
+    cal_frac_sel = cc[feas_rows, sel_t] / ck8[feas_rows]
+
+    na_e = np.rint(np.clip(float(n_eval_i) * ea[feas_rows, sel_t], 0.0, float(n_eval_i))).astype(np.int32)
+    ne_e = np.rint(np.clip(float(n_eval_i) * ee[feas_rows, sel_t], 0.0, na_e.astype(np.float64))).astype(np.int32)
+    ev_frac_sel = ec[feas_rows, sel_t] / ek8[feas_rows]
+
+    ev_pos = na_e > 0
+    ev_risk = ev_pos & (ne_e.astype(np.float64) <= alpha_val * na_e.astype(np.float64) + 1e-12)
+    ev_bud = ev_pos & (ev_frac_sel <= bfrac_val + 1e-6)
+    ev_joint = ev_risk & ev_bud
+
+    return {
+        "n_cal": n_cal_i,
+        "n_eval": n_eval_i,
+        "budget_frac": bfrac_val,
+        "p_cal_feasible": float(np.mean(cal_feas)),
+        "p_eval_joint_ok": float(np.sum(ev_joint)) / float(n_mc_i),
+        "p_eval_joint_ok_given_cal_feasible": float(np.mean(ev_joint)),
+        "p_eval_risk_ok_given_cal_feasible": float(np.mean(ev_risk)),
+        "p_eval_budget_ok_given_cal_feasible": float(np.mean(ev_bud)),
+        "pred_cal_frac_median": float(np.median(cal_frac_sel)),
+        "pred_cal_frac_iqr": [float(x) for x in np.percentile(cal_frac_sel, [25, 75])],
+        "pred_cal_frac_ci90": [float(x) for x in np.percentile(cal_frac_sel, [5, 95])],
+        "pred_eval_frac_median": float(np.median(ev_frac_sel)),
     }

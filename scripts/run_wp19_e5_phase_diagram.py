@@ -32,8 +32,11 @@ if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
 from ricl_experiment.pact import (
+    LTT_DELTA,
+    calibrate_ltt_arm_p0,
     evaluate_f2r_p0,
 )
+from ricl_experiment.pact.certification import build_provenance_manifest
 from ricl_experiment.pact.phase_diagram import (
     compute_min_feasible_budget_point,
     compute_pooled_min_feasible_budget,
@@ -71,6 +74,7 @@ def _summarize_20splits_phase(
         cap_counts: dict[str, int] = dict.fromkeys(cap_keys, 0)
         cap_reasons: dict[str, collections.Counter[str]] = {ck: collections.Counter() for ck in cap_keys}
         cap_eval_c100: dict[str, list[float]] = {ck: [] for ck in cap_keys}
+        fixed065_cal = fixed065_ev_bud = fixed065_ev_rsk = fixed065_ev_gam = fixed065_all = 0
 
         for ci, ei in split_pairs:
             res = compute_min_feasible_budget_point(
@@ -85,6 +89,25 @@ def _summarize_20splits_phase(
                     cap_counts[ck] += 1
                 cap_reasons[ck][cv["reason"]] += 1
                 cap_eval_c100[ck].append(float(cv["eval_c100"]))
+
+            # Standard LTT fixed 0.65xK8 cap (no gamma constraint during Cal selection)
+            b_cal_65 = 0.65 * float(np.mean(full_k8_tok[ci]))
+            b_ev_65 = 0.65 * float(np.mean(full_k8_tok[ei]))
+            ev65 = calibrate_ltt_arm_p0(
+                arm["acc"][:, ci], arm["corr"][:, ci], arm["tok"][:, ci],
+                arm["acc"][:, ei], arm["corr"][:, ei], arm["tok"][:, ei],
+                (alpha,), n_hypotheses=n_hypotheses, delta=LTT_DELTA, budget_cap=b_cal_65, free_uncertified=True,
+            )[float(alpha)]
+            cal65_ok = bool(ev65["certified"])
+            bud65_ok = bool(cal65_ok and ev65["n_acc"] > 0 and float(ev65["mean_tok"]) <= b_ev_65 + 1e-6)
+            rsk65_ok = bool(cal65_ok and ev65["conditional_risk"] is not None and float(ev65["conditional_risk"]) <= alpha + 1e-12)
+            gam65_ok = bool(cal65_ok and float(ev65["correct_per_100"]) >= gamma - 1e-12)
+            all65_ok = bool(bud65_ok and rsk65_ok and gam65_ok)
+            fixed065_cal += int(cal65_ok)
+            fixed065_ev_bud += int(bud65_ok)
+            fixed065_ev_rsk += int(bud65_ok and rsk65_ok)
+            fixed065_ev_gam += int(bud65_ok and gam65_ok)
+            fixed065_all += int(all65_ok)
 
         feas_bs = [b for b in b_stars if b["feasible"]]
         ag_ok_cnt = sum(1 for b in feas_bs if b.get("eval_meets_alpha") and b.get("eval_meets_gamma"))
@@ -111,6 +134,13 @@ def _summarize_20splits_phase(
             "b_star_eval_tok_median": round(float(np.median(ev_tok)), 1) if ev_tok else None,
             "b_star_eval_meets_gamma_rate": round(float(np.mean([b["eval_meets_gamma"] for b in feas_bs])), 4) if feas_bs else None,
             "b_star_eval_meets_alpha_rate": round(float(np.mean([b["eval_meets_alpha"] for b in feas_bs])), 4) if feas_bs else None,
+            "fixed_065x_ltt_breakdown": {
+                "n_cal_feasible": int(fixed065_cal),
+                "n_eval_budget_ok": int(fixed065_ev_bud),
+                "n_eval_budget_and_risk_ok": int(fixed065_ev_rsk),
+                "n_eval_budget_and_gamma_ok": int(fixed065_ev_gam),
+                "n_eval_budget_risk_gamma_all_ok": int(fixed065_all),
+            },
             "cap_feasibility_curve": {
                 ck: {
                     "n_feasible": cap_counts[ck],
@@ -278,6 +308,27 @@ def _write_e5_md(payload: dict[str, Any]) -> None:
             f"{r['n_b_star_holdout_joint_ok']}/{r['n_splits']} ({100.0 * r['b_star_holdout_joint_rate']:.0f}%) | {c_med} | {e_med} |"
         )
 
+    lines.extend([
+        "",
+        "## 五、`B*` 模式 vs 固定 `0.65×K8` 预算帽对照（`alpha=15%, gamma=80, M=320`）",
+        "",
+        "- **用途区分**：`gamma=80` 仅用于相图与既定 `B*` 选点研究，**不构成 `G3` 主检验额外否决条件**。",
+        "",
+        "| 策略臂 | `B*`: Cal可行 / Eval(`α&γ`) / Eval(`α&γ&费用≤Cal`) | 固定 `0.65×K8`: Cal可行 / Eval预算&风险 / Eval预算&风险&`γ` |",
+        "| :--- | :---: | :---: |",
+    ])
+    for arm in arms_order:
+        r = ho_tbl[arm]
+        fx = r.get("fixed_065x_ltt_breakdown")
+        fx_s = (
+            f"{fx['n_cal_feasible']}/20 / {fx['n_eval_budget_and_risk_ok']}/20 / {fx['n_eval_budget_risk_gamma_all_ok']}/20"
+            if fx is not None
+            else "NA (pooled)"
+        )
+        lines.append(
+            f"| `{arm}` | {r['n_b_star_feasible']}/20 / {r['n_b_star_eval_alpha_gamma_ok']}/20 / {r['n_b_star_holdout_joint_ok']}/20 | {fx_s} |"
+        )
+
     (OUT_DIR / "E5_PHASE_DIAGRAM_REPORT.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
@@ -347,6 +398,16 @@ def main() -> None:
         "generated_utc": dt.datetime.now(dt.UTC).isoformat(),
         "git_head": _git_head(),
         "elapsed_s": round(time.perf_counter() - t0, 2),
+        "provenance": build_provenance_manifest(
+            code_paths=[
+                __file__,
+                REPO_ROOT / "src" / "ricl_experiment" / "pact" / "phase_diagram.py",
+                REPO_ROOT / "src" / "ricl_experiment" / "pact" / "certification.py",
+            ],
+            input_paths={"e3_oof": E3_NPZ_PATH},
+            config={"alphas": list(ALPHAS), "gammas": list(GAMMAS), "ncal_list": list(NCAL_LIST)},
+            seeds={"split_seeds": list(range(20)), "ncal_bootstrap_seed": 20261215},
+        ),
         "alphas": list(ALPHAS),
         "gammas": list(GAMMAS),
         "budget_fracs": [b if b is not None else "uncapped" for b in BUDGET_FRACS],

@@ -1,7 +1,7 @@
 {
   "schema_version": "wp19_selection_log_v1",
-  "generated_utc": "2026-12-15T10:04:47.477036+00:00",
-  "git_head": "7a25119fe3c724144dc56aee1a9f614153f946f5",
+  "generated_utc": "2026-12-15T10:58:32.899886+00:00",
+  "git_head": "ed97dbd1f5147314ca88ced692b84b23955e6991",
   "selection_rule_spec": {
     "source": "Issue #87 Section 4 (deterministic, zero post-hoc savings selection)",
     "tie_breaker": [

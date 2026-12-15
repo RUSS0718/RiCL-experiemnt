@@ -100,6 +100,7 @@ class _TelemetrySSEClient(_BoundedCareSSEClient):
         reasoning_effort: str = "high",
         temperature: float = 0.7,
         top_p: float = 0.95,
+        max_reasoning_chars: int | None = None,
     ) -> tuple[str, str, CallRecord, dict[str, int]]:
         last_err = ""
         rate_limit_hits = 0
@@ -107,6 +108,8 @@ class _TelemetrySSEClient(_BoundedCareSSEClient):
         max_attempts = 6
         failed_attempts = 0
         timeout_count = 0
+        cap = max_reasoning_chars if max_reasoning_chars is not None else getattr(self, "max_reasoning_chars", None)
+        sse_kwargs: dict[str, Any] = {"max_reasoning_chars": int(cap)} if cap is not None and int(cap) > 0 else {}
 
         while attempts < max_attempts:
             attempts += 1
@@ -124,6 +127,7 @@ class _TelemetrySSEClient(_BoundedCareSSEClient):
                     top_p=top_p,
                     timeout=self.timeout,
                     socket_timeout_cap=self.socket_timeout_cap,
+                    **sse_kwargs,
                 )
                 dt = round(time.monotonic() - t0, 3)
                 p_tok = reply.input_tokens if isinstance(reply.input_tokens, int) else 0

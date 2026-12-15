@@ -525,6 +525,19 @@ def main() -> None:
         args.out_dir.mkdir(parents=True, exist_ok=True)
         s0_stat = None
         if not args.stage2b_only:
+            base_engine = _LivePrmEngine(
+                model=base_model,
+                tok=tok,
+                max_len=args.max_len,
+                lora_sha256="stage0_base",
+                attn_impl=attn_impl,
+                gpu_name=gpu_name,
+            )
+            g0 = base_engine.score_one(problem="Find x: 2x=4.", steps=["Divide by 2: x=2.", "\\boxed{2}"], trace_key="s0_good")
+            b0 = base_engine.score_one(problem="Find x: 2x=4.", steps=["Multiply by 2: x=8.", "\\boxed{8}"], trace_key="s0_bad")
+            if not (math.isfinite(g0["ep1_margin"]) and math.isfinite(b0["ep1_margin"]) and g0["ep1_margin"] > b0["ep1_margin"]):
+                raise RuntimeError(f"Stage0 PRM sanity check failed: good={g0} bad={b0}")
+            print(f"[colab-prm] Stage0 Sanity OK: good_m={g0['ep1_margin']:.3f} bad_m={b0['ep1_margin']:.3f}", flush=True)
             s0_stat = _score_batch_file(
                 base_model, tok, args.input_gz, args.out_dir / f"{args.prefix}_stage0_scores.jsonl", max_len=args.max_len, is_s2b=False
             )

@@ -14,5 +14,7 @@ __pycache__/
 *.safetensors
 results/wodag_v2_checkpoints/kaggle_*/
 *_prm_inputs.json.gz
+*.bak
+*.bak.jsonl
 results/pact_wp14_*/pools/
 results/pact_wp14_*/collection_status*.json

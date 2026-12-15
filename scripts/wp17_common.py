@@ -198,7 +198,7 @@ def build_prm_bundle(
                     continue
                 seen_keys.add(tk)
                 resp_txt = str(tr.get("response_text") or "")
-                is_trunc = bool(tr.get("is_length_truncated") or str(tr.get("finish_reason") or "") == "length")
+                is_trunc = bool(tr.get("is_length_truncated") or str(tr.get("finish_reason") or "") in ("length", "reasoning_capped"))
                 steps = clean_steps(resp_txt) if (resp_txt.strip() and not is_trunc) else []
                 skip_prm = bool(tr.get("skip_prm") or is_trunc or not steps)
                 meta = dict(tr)

@@ -1,0 +1,27 @@
+repos:
+  - repo: local
+    hooks:
+      - id: frozen200-readonly-guard
+        name: Guard read-only results/track2-frozen200
+        entry: uv run python -c "import sys; bad=[p for p in sys.argv[1:] if p.replace('\\\\','/').startswith('results/track2-frozen200/')]; sys.exit(1 if bad else 0)"
+        language: system
+        pass_filenames: true
+
+      - id: credential-leak-scan
+        name: Scan staged files for hardcoded API keys
+        entry: uv run python -c "import pathlib, re, sys; pat=re.compile(r'sk-[A-Za-z0-9_-]{24,}'); bad=[f for f in sys.argv[1:] if pathlib.Path(f).is_file() and pat.search(pathlib.Path(f).read_text(encoding='utf-8', errors='ignore'))]; print('SECRET HIT:', bad) if bad else None; sys.exit(1 if bad else 0)"
+        language: system
+        types: [text]
+        pass_filenames: true
+
+      - id: ruff-wp17-guarded
+        name: Ruff check on WP-17 and hardened modules
+        entry: uv run python -m ruff check
+        language: system
+        files: ^(scripts/(wp17_common|run_wp17_.*|build_wp17_.*|colab_l4_prm_service|run_pact_b3_v3_randomized_live)\.py|src/ricl_experiment/(pact/(__init__|certification|support)|care_study/client_pool)\.py|tests/test_(pact_certification|wp17_.*|repo_guardrails)\.py)$
+
+      - id: pytest-guardrails
+        name: Run fast guardrail & WP-17 collection/eval unit tests
+        entry: uv run python -B -m pytest -q tests/test_repo_guardrails.py tests/test_pact_certification.py tests/test_wp17_stage2_collect.py tests/test_wp17_stage2_eval.py
+        language: system
+        pass_filenames: false

@@ -87,6 +87,8 @@ def _summarize_20splits_phase(
                 cap_eval_c100[ck].append(float(cv["eval_c100"]))
 
         feas_bs = [b for b in b_stars if b["feasible"]]
+        ag_ok_cnt = sum(1 for b in feas_bs if b.get("eval_meets_alpha") and b.get("eval_meets_gamma"))
+        ho_ok_cnt = sum(1 for b in feas_bs if b.get("eval_joint_ok"))
         cal_fr = [float(b["cal_frac_k8"]) for b in feas_bs]
         ev_fr = [float(b["eval_frac_k8"]) for b in feas_bs]
         cal_tok = [float(b["cal_mean_cost"]) for b in feas_bs]
@@ -96,6 +98,10 @@ def _summarize_20splits_phase(
             "n_splits": len(split_pairs),
             "n_b_star_feasible": len(feas_bs),
             "b_star_feas_rate": round(len(feas_bs) / float(len(split_pairs)), 4),
+            "n_b_star_eval_alpha_gamma_ok": int(ag_ok_cnt),
+            "b_star_eval_alpha_gamma_rate": round(ag_ok_cnt / float(len(split_pairs)), 4),
+            "n_b_star_holdout_joint_ok": int(ho_ok_cnt),
+            "b_star_holdout_joint_rate": round(ho_ok_cnt / float(len(split_pairs)), 4),
             "b_star_reasons": dict(reasons),
             "b_star_cal_frac_median": round(float(np.median(cal_fr)), 4) if cal_fr else None,
             "b_star_cal_frac_iqr": [round(float(x), 4) for x in np.percentile(cal_fr, [25, 75])] if cal_fr else None,
@@ -104,6 +110,7 @@ def _summarize_20splits_phase(
             "b_star_cal_tok_median": round(float(np.median(cal_tok)), 1) if cal_tok else None,
             "b_star_eval_tok_median": round(float(np.median(ev_tok)), 1) if ev_tok else None,
             "b_star_eval_meets_gamma_rate": round(float(np.mean([b["eval_meets_gamma"] for b in feas_bs])), 4) if feas_bs else None,
+            "b_star_eval_meets_alpha_rate": round(float(np.mean([b["eval_meets_alpha"] for b in feas_bs])), 4) if feas_bs else None,
             "cap_feasibility_curve": {
                 ck: {
                     "n_feasible": cap_counts[ck],
@@ -121,10 +128,16 @@ def _summarize_20splits_phase(
         for ci, ei in split_pairs
     ]
     p_feas = [r for r in pooled_rows if r["feasible"]]
+    p_ag_ok = sum(1 for r in p_feas if r.get("eval_meets_alpha") and r.get("eval_meets_gamma"))
+    p_ho_ok = sum(1 for r in p_feas if r.get("eval_joint_ok"))
     out_arms["Pooled_Pi"] = {
         "n_splits": len(split_pairs),
         "n_b_star_feasible": len(p_feas),
         "b_star_feas_rate": round(len(p_feas) / float(len(split_pairs)), 4),
+        "n_b_star_eval_alpha_gamma_ok": int(p_ag_ok),
+        "b_star_eval_alpha_gamma_rate": round(p_ag_ok / float(len(split_pairs)), 4),
+        "n_b_star_holdout_joint_ok": int(p_ho_ok),
+        "b_star_holdout_joint_rate": round(p_ho_ok / float(len(split_pairs)), 4),
         "b_star_cal_frac_median": round(float(np.median([r["cal_frac_k8"] for r in p_feas])), 4) if p_feas else None,
         "b_star_eval_frac_median": round(float(np.median([r["eval_frac_k8"] for r in p_feas])), 4) if p_feas else None,
         "chosen_arm_counts": dict(collections.Counter(r["chosen_arm"] for r in p_feas if r["chosen_arm"])),
@@ -240,6 +253,31 @@ def _write_e5_md(payload: dict[str, Any]) -> None:
             cells.append(f"{100*r['feas_rate']:.1f}% / {med}")
         lines.append(f"| `{arm}` | " + " | ".join(cells) + " |")
 
+    ho_tbl = payload["phase_grid"]["m320"]["a0.15_g80.0"]
+    ag_summary = ", ".join(
+        f"`{a}` {ho_tbl[a]['n_b_star_eval_alpha_gamma_ok']}/20"
+        for a in ("S_Odd8", "S_Odd8_Q_lin_OOF", "K2_then_Exact8_Odd", "K2_Exact8_Odd_Joint_lin_OOF", "S_Odd8_Joint_lin_OOF")
+        if a in ho_tbl
+    )
+    lines.extend([
+        "",
+        "## 四、`Eval` 留出联合泛化审计（`alpha=15%, gamma=80, M=320`）与非稳态分布边界",
+        "",
+        "- **双重留出指标说明**：在 `Cal` 锁定 `B*` 对应单一门槛后，(1) **`Eval (α & γ)`** 检验 `eval_risk <= alpha` 且 `eval_c100 >= gamma`；(2) **严格 `eval_joint_ok`** 额外要求 `eval_frac_k8 <= cal_frac_k8 + 1e-6`。",
+        f"- **样本外 `B*` 波动与胜者诅咒效应**：由于 `B*` 在 `Cal` 上主动挑选**最低成本**可行门槛（post-selection downward bias），在 `50/50` 切分（`~355` 题）下 `Eval` 成本比例普遍向均值回归上浮（如 `S_Odd8`: `{ho_tbl['S_Odd8']['b_star_cal_frac_median']:.3f}× -> {ho_tbl['S_Odd8']['b_star_eval_frac_median']:.3f}×`），因此 `Eval (α & γ)` 达标率（{ag_summary}）高于附带严苛成本不回弹条件的 `eval_joint_ok`。同时 Clopper–Pearson 保证仅对 i.i.d. 分布成立，**不宣称跨分布最差组风险恒定**（例如在 DevMath-711 LOSO `M=320` 上，`S_Odd8` 最差组 `P1_Blind120` 的已答风险为 **`25.42%`** > `15%`）。",
+        "",
+        "| 策略臂 | `Cal` 可行 (/20) | `Eval (α & γ)` (/20) | `Eval` 严格联合达标 `eval_joint_ok` (/20) | 中位 `Cal B*` | 中位 `Eval B*` |",
+        "| :--- | :---: | :---: | :---: | :---: | :---: |",
+    ])
+    for arm in arms_order:
+        r = ho_tbl[arm]
+        c_med = f"{r['b_star_cal_frac_median']:.3f}×" if r["b_star_cal_frac_median"] is not None else "NA"
+        e_med = f"{r['b_star_eval_frac_median']:.3f}×" if r["b_star_eval_frac_median"] is not None else "NA"
+        lines.append(
+            f"| `{arm}` | {r['n_b_star_feasible']}/{r['n_splits']} | **{r['n_b_star_eval_alpha_gamma_ok']}/{r['n_splits']}** ({100.0 * r['b_star_eval_alpha_gamma_rate']:.0f}%) | "
+            f"{r['n_b_star_holdout_joint_ok']}/{r['n_splits']} ({100.0 * r['b_star_holdout_joint_rate']:.0f}%) | {c_med} | {e_med} |"
+        )
+
     (OUT_DIR / "E5_PHASE_DIAGRAM_REPORT.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
@@ -284,7 +322,7 @@ def main() -> None:
     }
 
     npz = np.load(E3_NPZ_PATH)
-    for k in ("S_Odd8_Q_lin", "S_Odd8_Joint_lin"):
+    for k in ("S_Odd8_Q_lin", "S_Odd8_Joint_lin", "K2_Exact8_Odd_Joint_lin"):
         arms[f"{k}_OOF"] = {
             "policy": f"{k}_OOF",
             "acc": npz[f"{k}__acc"],

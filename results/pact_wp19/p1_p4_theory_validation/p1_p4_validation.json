@@ -1,0 +1,5212 @@
+{
+  "schema_version": "wp19_p1_p4_theory_validation_v1",
+  "generated_utc": "2026-12-15T10:14:02.262482+00:00",
+  "git_head": "7a25119fe3c724144dc56aee1a9f614153f946f5",
+  "elapsed_s": 129.01,
+  "p1_arbitrary_schedule_invariance": {
+    "total_configs": 80,
+    "total_cells_checked": 2065600,
+    "total_output_mismatches": 0,
+    "rows": [
+      {
+        "cohort": "DevMath711_padapt",
+        "schedule": "Sched_248",
+        "policy": "S",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          4,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          5,
+          6,
+          7
+        ],
+        "arm_threshold_pairs": 28440,
+        "output_mismatches": 0,
+        "certified_exits": 7159,
+        "mean_saved_calls_per_pair": 0.37113,
+        "mean_saved_cost_per_pair": 8676.66,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 1.0
+      },
+      {
+        "cohort": "DevMath711_padapt",
+        "schedule": "Sched_248",
+        "policy": "P",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          4,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          5,
+          6,
+          7
+        ],
+        "arm_threshold_pairs": 28440,
+        "output_mismatches": 0,
+        "certified_exits": 4693,
+        "mean_saved_calls_per_pair": 0.27556,
+        "mean_saved_cost_per_pair": 7165.61,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 0.88889
+      },
+      {
+        "cohort": "DevMath711_padapt",
+        "schedule": "Sched_248",
+        "policy": "Exact_Stop",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          4,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          5,
+          6,
+          7
+        ],
+        "arm_threshold_pairs": 28440,
+        "output_mismatches": 0,
+        "certified_exits": 21420,
+        "mean_saved_calls_per_pair": 1.72504,
+        "mean_saved_cost_per_pair": 26424.08,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 1.0
+      },
+      {
+        "cohort": "DevMath711_padapt",
+        "schedule": "Sched_248",
+        "policy": "K2_then_Exact_Stop",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          4,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          5,
+          6,
+          7
+        ],
+        "arm_threshold_pairs": 28440,
+        "output_mismatches": 0,
+        "certified_exits": 7509,
+        "mean_saved_calls_per_pair": 0.40636,
+        "mean_saved_cost_per_pair": 9925.05,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 0.99859
+      },
+      {
+        "cohort": "DevMath711_padapt",
+        "schedule": "Sched_268",
+        "policy": "S",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          6,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          4,
+          5,
+          7
+        ],
+        "arm_threshold_pairs": 28440,
+        "output_mismatches": 0,
+        "certified_exits": 8124,
+        "mean_saved_calls_per_pair": 0.40053,
+        "mean_saved_cost_per_pair": 9170.41,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 1.0
+      },
+      {
+        "cohort": "DevMath711_padapt",
+        "schedule": "Sched_268",
+        "policy": "P",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          6,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          4,
+          5,
+          7
+        ],
+        "arm_threshold_pairs": 28440,
+        "output_mismatches": 0,
+        "certified_exits": 6051,
+        "mean_saved_calls_per_pair": 0.33207,
+        "mean_saved_cost_per_pair": 8537.73,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 1.0
+      },
+      {
+        "cohort": "DevMath711_padapt",
+        "schedule": "Sched_268",
+        "policy": "Exact_Stop",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          6,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          4,
+          5,
+          7
+        ],
+        "arm_threshold_pairs": 28440,
+        "output_mismatches": 0,
+        "certified_exits": 17584,
+        "mean_saved_calls_per_pair": 0.73094,
+        "mean_saved_cost_per_pair": 14271.69,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 1.0
+      },
+      {
+        "cohort": "DevMath711_padapt",
+        "schedule": "Sched_268",
+        "policy": "K2_then_Exact_Stop",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          6,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          4,
+          5,
+          7
+        ],
+        "arm_threshold_pairs": 28440,
+        "output_mismatches": 0,
+        "certified_exits": 6801,
+        "mean_saved_calls_per_pair": 0.35179,
+        "mean_saved_cost_per_pair": 8374.92,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 1.0
+      },
+      {
+        "cohort": "DevMath711_padapt",
+        "schedule": "Sched_245",
+        "policy": "S",
+        "horizon": 5,
+        "parent_checkpoints": [
+          2,
+          4,
+          5
+        ],
+        "extra_checkpoints": [
+          3
+        ],
+        "arm_threshold_pairs": 28440,
+        "output_mismatches": 0,
+        "certified_exits": 1888,
+        "mean_saved_calls_per_pair": 0.06639,
+        "mean_saved_cost_per_pair": 1959.18,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 0.72855
+      },
+      {
+        "cohort": "DevMath711_padapt",
+        "schedule": "Sched_245",
+        "policy": "P",
+        "horizon": 5,
+        "parent_checkpoints": [
+          2,
+          4,
+          5
+        ],
+        "extra_checkpoints": [
+          3
+        ],
+        "arm_threshold_pairs": 28440,
+        "output_mismatches": 0,
+        "certified_exits": 2147,
+        "mean_saved_calls_per_pair": 0.07549,
+        "mean_saved_cost_per_pair": 2256.45,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 0.70042
+      },
+      {
+        "cohort": "DevMath711_padapt",
+        "schedule": "Sched_245",
+        "policy": "Exact_Stop",
+        "horizon": 5,
+        "parent_checkpoints": [
+          2,
+          4,
+          5
+        ],
+        "extra_checkpoints": [
+          3
+        ],
+        "arm_threshold_pairs": 28440,
+        "output_mismatches": 0,
+        "certified_exits": 11460,
+        "mean_saved_calls_per_pair": 0.40295,
+        "mean_saved_cost_per_pair": 7047.17,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 0.98312
+      },
+      {
+        "cohort": "DevMath711_padapt",
+        "schedule": "Sched_245",
+        "policy": "K2_then_Exact_Stop",
+        "horizon": 5,
+        "parent_checkpoints": [
+          2,
+          4,
+          5
+        ],
+        "extra_checkpoints": [
+          3
+        ],
+        "arm_threshold_pairs": 28440,
+        "output_mismatches": 0,
+        "certified_exits": 1789,
+        "mean_saved_calls_per_pair": 0.0629,
+        "mean_saved_cost_per_pair": 1902.66,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 0.68776
+      },
+      {
+        "cohort": "DevMath711_padapt",
+        "schedule": "Sched_2468",
+        "policy": "S",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          5,
+          7
+        ],
+        "arm_threshold_pairs": 28440,
+        "output_mismatches": 0,
+        "certified_exits": 4156,
+        "mean_saved_calls_per_pair": 0.14613,
+        "mean_saved_cost_per_pair": 4040.08,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 1.0
+      },
+      {
+        "cohort": "DevMath711_padapt",
+        "schedule": "Sched_2468",
+        "policy": "P",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          5,
+          7
+        ],
+        "arm_threshold_pairs": 28440,
+        "output_mismatches": 0,
+        "certified_exits": 3646,
+        "mean_saved_calls_per_pair": 0.1282,
+        "mean_saved_cost_per_pair": 3845.84,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 0.80872
+      },
+      {
+        "cohort": "DevMath711_padapt",
+        "schedule": "Sched_2468",
+        "policy": "Exact_Stop",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          5,
+          7
+        ],
+        "arm_threshold_pairs": 28440,
+        "output_mismatches": 0,
+        "certified_exits": 16646,
+        "mean_saved_calls_per_pair": 0.5853,
+        "mean_saved_cost_per_pair": 10985.58,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 1.0
+      },
+      {
+        "cohort": "DevMath711_padapt",
+        "schedule": "Sched_2468",
+        "policy": "K2_then_Exact_Stop",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          5,
+          7
+        ],
+        "arm_threshold_pairs": 28440,
+        "output_mismatches": 0,
+        "certified_exits": 5863,
+        "mean_saved_calls_per_pair": 0.20615,
+        "mean_saved_cost_per_pair": 5088.82,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 0.99859
+      },
+      {
+        "cohort": "DevMath571_pzs",
+        "schedule": "Sched_248",
+        "policy": "S",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          4,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          5,
+          6,
+          7
+        ],
+        "arm_threshold_pairs": 22840,
+        "output_mismatches": 0,
+        "certified_exits": 5816,
+        "mean_saved_calls_per_pair": 0.38165,
+        "mean_saved_cost_per_pair": 8714.78,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 1.0
+      },
+      {
+        "cohort": "DevMath571_pzs",
+        "schedule": "Sched_248",
+        "policy": "P",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          4,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          5,
+          6,
+          7
+        ],
+        "arm_threshold_pairs": 22840,
+        "output_mismatches": 0,
+        "certified_exits": 3831,
+        "mean_saved_calls_per_pair": 0.27872,
+        "mean_saved_cost_per_pair": 7023.77,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 0.8669
+      },
+      {
+        "cohort": "DevMath571_pzs",
+        "schedule": "Sched_248",
+        "policy": "Exact_Stop",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          4,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          5,
+          6,
+          7
+        ],
+        "arm_threshold_pairs": 22840,
+        "output_mismatches": 0,
+        "certified_exits": 17535,
+        "mean_saved_calls_per_pair": 1.74046,
+        "mean_saved_cost_per_pair": 27417.94,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 1.0
+      },
+      {
+        "cohort": "DevMath571_pzs",
+        "schedule": "Sched_248",
+        "policy": "K2_then_Exact_Stop",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          4,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          5,
+          6,
+          7
+        ],
+        "arm_threshold_pairs": 22840,
+        "output_mismatches": 0,
+        "certified_exits": 6285,
+        "mean_saved_calls_per_pair": 0.4338,
+        "mean_saved_cost_per_pair": 10274.76,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 0.99825
+      },
+      {
+        "cohort": "DevMath571_pzs",
+        "schedule": "Sched_268",
+        "policy": "S",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          6,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          4,
+          5,
+          7
+        ],
+        "arm_threshold_pairs": 22840,
+        "output_mismatches": 0,
+        "certified_exits": 6489,
+        "mean_saved_calls_per_pair": 0.40171,
+        "mean_saved_cost_per_pair": 9225.61,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 1.0
+      },
+      {
+        "cohort": "DevMath571_pzs",
+        "schedule": "Sched_268",
+        "policy": "P",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          6,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          4,
+          5,
+          7
+        ],
+        "arm_threshold_pairs": 22840,
+        "output_mismatches": 0,
+        "certified_exits": 5122,
+        "mean_saved_calls_per_pair": 0.34702,
+        "mean_saved_cost_per_pair": 8806.66,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 1.0
+      },
+      {
+        "cohort": "DevMath571_pzs",
+        "schedule": "Sched_268",
+        "policy": "Exact_Stop",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          6,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          4,
+          5,
+          7
+        ],
+        "arm_threshold_pairs": 22840,
+        "output_mismatches": 0,
+        "certified_exits": 14072,
+        "mean_saved_calls_per_pair": 0.72793,
+        "mean_saved_cost_per_pair": 14391.27,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 1.0
+      },
+      {
+        "cohort": "DevMath571_pzs",
+        "schedule": "Sched_268",
+        "policy": "K2_then_Exact_Stop",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          6,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          4,
+          5,
+          7
+        ],
+        "arm_threshold_pairs": 22840,
+        "output_mismatches": 0,
+        "certified_exits": 5494,
+        "mean_saved_calls_per_pair": 0.35236,
+        "mean_saved_cost_per_pair": 8407.21,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 1.0
+      },
+      {
+        "cohort": "DevMath571_pzs",
+        "schedule": "Sched_245",
+        "policy": "S",
+        "horizon": 5,
+        "parent_checkpoints": [
+          2,
+          4,
+          5
+        ],
+        "extra_checkpoints": [
+          3
+        ],
+        "arm_threshold_pairs": 22840,
+        "output_mismatches": 0,
+        "certified_exits": 1646,
+        "mean_saved_calls_per_pair": 0.07207,
+        "mean_saved_cost_per_pair": 2019.34,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 0.69527
+      },
+      {
+        "cohort": "DevMath571_pzs",
+        "schedule": "Sched_245",
+        "policy": "P",
+        "horizon": 5,
+        "parent_checkpoints": [
+          2,
+          4,
+          5
+        ],
+        "extra_checkpoints": [
+          3
+        ],
+        "arm_threshold_pairs": 22840,
+        "output_mismatches": 0,
+        "certified_exits": 1865,
+        "mean_saved_calls_per_pair": 0.08165,
+        "mean_saved_cost_per_pair": 2323.09,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 0.65499
+      },
+      {
+        "cohort": "DevMath571_pzs",
+        "schedule": "Sched_245",
+        "policy": "Exact_Stop",
+        "horizon": 5,
+        "parent_checkpoints": [
+          2,
+          4,
+          5
+        ],
+        "extra_checkpoints": [
+          3
+        ],
+        "arm_threshold_pairs": 22840,
+        "output_mismatches": 0,
+        "certified_exits": 9083,
+        "mean_saved_calls_per_pair": 0.39768,
+        "mean_saved_cost_per_pair": 7277.83,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 0.96147
+      },
+      {
+        "cohort": "DevMath571_pzs",
+        "schedule": "Sched_245",
+        "policy": "K2_then_Exact_Stop",
+        "horizon": 5,
+        "parent_checkpoints": [
+          2,
+          4,
+          5
+        ],
+        "extra_checkpoints": [
+          3
+        ],
+        "arm_threshold_pairs": 22840,
+        "output_mismatches": 0,
+        "certified_exits": 1546,
+        "mean_saved_calls_per_pair": 0.06769,
+        "mean_saved_cost_per_pair": 1952.36,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 0.61821
+      },
+      {
+        "cohort": "DevMath571_pzs",
+        "schedule": "Sched_2468",
+        "policy": "S",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          5,
+          7
+        ],
+        "arm_threshold_pairs": 22840,
+        "output_mismatches": 0,
+        "certified_exits": 3647,
+        "mean_saved_calls_per_pair": 0.15968,
+        "mean_saved_cost_per_pair": 4204.6,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 1.0
+      },
+      {
+        "cohort": "DevMath571_pzs",
+        "schedule": "Sched_2468",
+        "policy": "P",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          5,
+          7
+        ],
+        "arm_threshold_pairs": 22840,
+        "output_mismatches": 0,
+        "certified_exits": 3146,
+        "mean_saved_calls_per_pair": 0.13774,
+        "mean_saved_cost_per_pair": 3935.11,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 0.81436
+      },
+      {
+        "cohort": "DevMath571_pzs",
+        "schedule": "Sched_2468",
+        "policy": "Exact_Stop",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          5,
+          7
+        ],
+        "arm_threshold_pairs": 22840,
+        "output_mismatches": 0,
+        "certified_exits": 13512,
+        "mean_saved_calls_per_pair": 0.59159,
+        "mean_saved_cost_per_pair": 11204.94,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 1.0
+      },
+      {
+        "cohort": "DevMath571_pzs",
+        "schedule": "Sched_2468",
+        "policy": "K2_then_Exact_Stop",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          5,
+          7
+        ],
+        "arm_threshold_pairs": 22840,
+        "output_mismatches": 0,
+        "certified_exits": 4934,
+        "mean_saved_calls_per_pair": 0.21602,
+        "mean_saved_cost_per_pair": 5220.88,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 0.99825
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_QwenPRM",
+        "schedule": "Sched_248",
+        "policy": "S",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          4,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          5,
+          6,
+          7
+        ],
+        "arm_threshold_pairs": 20000,
+        "output_mismatches": 0,
+        "certified_exits": 5001,
+        "mean_saved_calls_per_pair": 0.37265,
+        "mean_saved_cost_per_pair": 4024.11,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 1.0
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_QwenPRM",
+        "schedule": "Sched_248",
+        "policy": "P",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          4,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          5,
+          6,
+          7
+        ],
+        "arm_threshold_pairs": 20000,
+        "output_mismatches": 0,
+        "certified_exits": 3997,
+        "mean_saved_calls_per_pair": 0.3101,
+        "mean_saved_cost_per_pair": 4021.07,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 0.902
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_QwenPRM",
+        "schedule": "Sched_248",
+        "policy": "Exact_Stop",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          4,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          5,
+          6,
+          7
+        ],
+        "arm_threshold_pairs": 20000,
+        "output_mismatches": 0,
+        "certified_exits": 14480,
+        "mean_saved_calls_per_pair": 1.65415,
+        "mean_saved_cost_per_pair": 10088.79,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 1.0
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_QwenPRM",
+        "schedule": "Sched_248",
+        "policy": "K2_then_Exact_Stop",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          4,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          5,
+          6,
+          7
+        ],
+        "arm_threshold_pairs": 20000,
+        "output_mismatches": 0,
+        "certified_exits": 5870,
+        "mean_saved_calls_per_pair": 0.48155,
+        "mean_saved_cost_per_pair": 5118.81,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 0.996
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_QwenPRM",
+        "schedule": "Sched_268",
+        "policy": "S",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          6,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          4,
+          5,
+          7
+        ],
+        "arm_threshold_pairs": 20000,
+        "output_mismatches": 0,
+        "certified_exits": 6084,
+        "mean_saved_calls_per_pair": 0.4124,
+        "mean_saved_cost_per_pair": 4364.76,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 1.0
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_QwenPRM",
+        "schedule": "Sched_268",
+        "policy": "P",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          6,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          4,
+          5,
+          7
+        ],
+        "arm_threshold_pairs": 20000,
+        "output_mismatches": 0,
+        "certified_exits": 4880,
+        "mean_saved_calls_per_pair": 0.36815,
+        "mean_saved_cost_per_pair": 4332.7,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 1.0
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_QwenPRM",
+        "schedule": "Sched_268",
+        "policy": "Exact_Stop",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          6,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          4,
+          5,
+          7
+        ],
+        "arm_threshold_pairs": 20000,
+        "output_mismatches": 0,
+        "certified_exits": 12029,
+        "mean_saved_calls_per_pair": 0.70695,
+        "mean_saved_cost_per_pair": 5668.68,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 1.0
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_QwenPRM",
+        "schedule": "Sched_268",
+        "policy": "K2_then_Exact_Stop",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          6,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          4,
+          5,
+          7
+        ],
+        "arm_threshold_pairs": 20000,
+        "output_mismatches": 0,
+        "certified_exits": 4895,
+        "mean_saved_calls_per_pair": 0.35025,
+        "mean_saved_cost_per_pair": 3970.11,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 0.992
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_QwenPRM",
+        "schedule": "Sched_245",
+        "policy": "S",
+        "horizon": 5,
+        "parent_checkpoints": [
+          2,
+          4,
+          5
+        ],
+        "extra_checkpoints": [
+          3
+        ],
+        "arm_threshold_pairs": 20000,
+        "output_mismatches": 0,
+        "certified_exits": 1016,
+        "mean_saved_calls_per_pair": 0.0508,
+        "mean_saved_cost_per_pair": 644.41,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 0.628
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_QwenPRM",
+        "schedule": "Sched_245",
+        "policy": "P",
+        "horizon": 5,
+        "parent_checkpoints": [
+          2,
+          4,
+          5
+        ],
+        "extra_checkpoints": [
+          3
+        ],
+        "arm_threshold_pairs": 20000,
+        "output_mismatches": 0,
+        "certified_exits": 2015,
+        "mean_saved_calls_per_pair": 0.10075,
+        "mean_saved_cost_per_pair": 1246.31,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 0.59
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_QwenPRM",
+        "schedule": "Sched_245",
+        "policy": "Exact_Stop",
+        "horizon": 5,
+        "parent_checkpoints": [
+          2,
+          4,
+          5
+        ],
+        "extra_checkpoints": [
+          3
+        ],
+        "arm_threshold_pairs": 20000,
+        "output_mismatches": 0,
+        "certified_exits": 7547,
+        "mean_saved_calls_per_pair": 0.37735,
+        "mean_saved_cost_per_pair": 2048.25,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 0.894
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_QwenPRM",
+        "schedule": "Sched_245",
+        "policy": "K2_then_Exact_Stop",
+        "horizon": 5,
+        "parent_checkpoints": [
+          2,
+          4,
+          5
+        ],
+        "extra_checkpoints": [
+          3
+        ],
+        "arm_threshold_pairs": 20000,
+        "output_mismatches": 0,
+        "certified_exits": 880,
+        "mean_saved_calls_per_pair": 0.044,
+        "mean_saved_cost_per_pair": 614.25,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 0.496
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_QwenPRM",
+        "schedule": "Sched_2468",
+        "policy": "S",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          5,
+          7
+        ],
+        "arm_threshold_pairs": 20000,
+        "output_mismatches": 0,
+        "certified_exits": 2559,
+        "mean_saved_calls_per_pair": 0.12795,
+        "mean_saved_cost_per_pair": 1465.82,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 0.992
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_QwenPRM",
+        "schedule": "Sched_2468",
+        "policy": "P",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          5,
+          7
+        ],
+        "arm_threshold_pairs": 20000,
+        "output_mismatches": 0,
+        "certified_exits": 2767,
+        "mean_saved_calls_per_pair": 0.13835,
+        "mean_saved_cost_per_pair": 1823.4,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 0.694
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_QwenPRM",
+        "schedule": "Sched_2468",
+        "policy": "Exact_Stop",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          5,
+          7
+        ],
+        "arm_threshold_pairs": 20000,
+        "output_mismatches": 0,
+        "certified_exits": 11043,
+        "mean_saved_calls_per_pair": 0.55215,
+        "mean_saved_cost_per_pair": 3681.3,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 1.0
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_QwenPRM",
+        "schedule": "Sched_2468",
+        "policy": "K2_then_Exact_Stop",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          5,
+          7
+        ],
+        "arm_threshold_pairs": 20000,
+        "output_mismatches": 0,
+        "certified_exits": 3909,
+        "mean_saved_calls_per_pair": 0.19545,
+        "mean_saved_cost_per_pair": 1982.73,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 0.962
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_AltLlamaPRM",
+        "schedule": "Sched_248",
+        "policy": "S",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          4,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          5,
+          6,
+          7
+        ],
+        "arm_threshold_pairs": 20000,
+        "output_mismatches": 0,
+        "certified_exits": 6128,
+        "mean_saved_calls_per_pair": 0.47765,
+        "mean_saved_cost_per_pair": 4698.7,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 1.0
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_AltLlamaPRM",
+        "schedule": "Sched_248",
+        "policy": "P",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          4,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          5,
+          6,
+          7
+        ],
+        "arm_threshold_pairs": 20000,
+        "output_mismatches": 0,
+        "certified_exits": 5333,
+        "mean_saved_calls_per_pair": 0.4293,
+        "mean_saved_cost_per_pair": 4657.42,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 0.992
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_AltLlamaPRM",
+        "schedule": "Sched_248",
+        "policy": "Exact_Stop",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          4,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          5,
+          6,
+          7
+        ],
+        "arm_threshold_pairs": 20000,
+        "output_mismatches": 0,
+        "certified_exits": 13237,
+        "mean_saved_calls_per_pair": 1.40885,
+        "mean_saved_cost_per_pair": 8647.21,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 1.0
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_AltLlamaPRM",
+        "schedule": "Sched_248",
+        "policy": "K2_then_Exact_Stop",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          4,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          5,
+          6,
+          7
+        ],
+        "arm_threshold_pairs": 20000,
+        "output_mismatches": 0,
+        "certified_exits": 6687,
+        "mean_saved_calls_per_pair": 0.55175,
+        "mean_saved_cost_per_pair": 5333.41,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 1.0
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_AltLlamaPRM",
+        "schedule": "Sched_268",
+        "policy": "S",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          6,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          4,
+          5,
+          7
+        ],
+        "arm_threshold_pairs": 20000,
+        "output_mismatches": 0,
+        "certified_exits": 7219,
+        "mean_saved_calls_per_pair": 0.52225,
+        "mean_saved_cost_per_pair": 5050.51,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 1.0
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_AltLlamaPRM",
+        "schedule": "Sched_268",
+        "policy": "P",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          6,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          4,
+          5,
+          7
+        ],
+        "arm_threshold_pairs": 20000,
+        "output_mismatches": 0,
+        "certified_exits": 5995,
+        "mean_saved_calls_per_pair": 0.468,
+        "mean_saved_cost_per_pair": 4886.34,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 1.0
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_AltLlamaPRM",
+        "schedule": "Sched_268",
+        "policy": "Exact_Stop",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          6,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          4,
+          5,
+          7
+        ],
+        "arm_threshold_pairs": 20000,
+        "output_mismatches": 0,
+        "certified_exits": 10712,
+        "mean_saved_calls_per_pair": 0.69555,
+        "mean_saved_cost_per_pair": 5645.65,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 1.0
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_AltLlamaPRM",
+        "schedule": "Sched_268",
+        "policy": "K2_then_Exact_Stop",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          6,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          4,
+          5,
+          7
+        ],
+        "arm_threshold_pairs": 20000,
+        "output_mismatches": 0,
+        "certified_exits": 5796,
+        "mean_saved_calls_per_pair": 0.44975,
+        "mean_saved_cost_per_pair": 4598.19,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 1.0
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_AltLlamaPRM",
+        "schedule": "Sched_245",
+        "policy": "S",
+        "horizon": 5,
+        "parent_checkpoints": [
+          2,
+          4,
+          5
+        ],
+        "extra_checkpoints": [
+          3
+        ],
+        "arm_threshold_pairs": 20000,
+        "output_mismatches": 0,
+        "certified_exits": 1589,
+        "mean_saved_calls_per_pair": 0.07945,
+        "mean_saved_cost_per_pair": 857.23,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 0.938
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_AltLlamaPRM",
+        "schedule": "Sched_245",
+        "policy": "P",
+        "horizon": 5,
+        "parent_checkpoints": [
+          2,
+          4,
+          5
+        ],
+        "extra_checkpoints": [
+          3
+        ],
+        "arm_threshold_pairs": 20000,
+        "output_mismatches": 0,
+        "certified_exits": 2425,
+        "mean_saved_calls_per_pair": 0.12125,
+        "mean_saved_cost_per_pair": 1293.24,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 0.894
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_AltLlamaPRM",
+        "schedule": "Sched_245",
+        "policy": "Exact_Stop",
+        "horizon": 5,
+        "parent_checkpoints": [
+          2,
+          4,
+          5
+        ],
+        "extra_checkpoints": [
+          3
+        ],
+        "arm_threshold_pairs": 20000,
+        "output_mismatches": 0,
+        "certified_exits": 5806,
+        "mean_saved_calls_per_pair": 0.2903,
+        "mean_saved_cost_per_pair": 1636.19,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 0.982
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_AltLlamaPRM",
+        "schedule": "Sched_245",
+        "policy": "K2_then_Exact_Stop",
+        "horizon": 5,
+        "parent_checkpoints": [
+          2,
+          4,
+          5
+        ],
+        "extra_checkpoints": [
+          3
+        ],
+        "arm_threshold_pairs": 20000,
+        "output_mismatches": 0,
+        "certified_exits": 1371,
+        "mean_saved_calls_per_pair": 0.06855,
+        "mean_saved_cost_per_pair": 804.83,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 0.87
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_AltLlamaPRM",
+        "schedule": "Sched_2468",
+        "policy": "S",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          5,
+          7
+        ],
+        "arm_threshold_pairs": 20000,
+        "output_mismatches": 0,
+        "certified_exits": 3589,
+        "mean_saved_calls_per_pair": 0.17945,
+        "mean_saved_cost_per_pair": 1870.29,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 1.0
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_AltLlamaPRM",
+        "schedule": "Sched_2468",
+        "policy": "P",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          5,
+          7
+        ],
+        "arm_threshold_pairs": 20000,
+        "output_mismatches": 0,
+        "certified_exits": 3609,
+        "mean_saved_calls_per_pair": 0.18045,
+        "mean_saved_cost_per_pair": 2043.95,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 0.924
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_AltLlamaPRM",
+        "schedule": "Sched_2468",
+        "policy": "Exact_Stop",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          5,
+          7
+        ],
+        "arm_threshold_pairs": 20000,
+        "output_mismatches": 0,
+        "certified_exits": 9223,
+        "mean_saved_calls_per_pair": 0.46115,
+        "mean_saved_cost_per_pair": 3117.09,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 1.0
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_AltLlamaPRM",
+        "schedule": "Sched_2468",
+        "policy": "K2_then_Exact_Stop",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          5,
+          7
+        ],
+        "arm_threshold_pairs": 20000,
+        "output_mismatches": 0,
+        "certified_exits": 4307,
+        "mean_saved_calls_per_pair": 0.21535,
+        "mean_saved_cost_per_pair": 2069.63,
+        "cost_unit": "tok",
+        "problem_union_saved_frac": 0.996
+      },
+      {
+        "cohort": "Pilot300_USD_Lower",
+        "schedule": "Sched_248",
+        "policy": "S",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          4,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          5,
+          6,
+          7
+        ],
+        "arm_threshold_pairs": 12000,
+        "output_mismatches": 0,
+        "certified_exits": 2940,
+        "mean_saved_calls_per_pair": 0.36508,
+        "mean_saved_cost_per_pair": 0.001244,
+        "cost_unit": "cost",
+        "problem_union_saved_frac": 1.0
+      },
+      {
+        "cohort": "Pilot300_USD_Lower",
+        "schedule": "Sched_248",
+        "policy": "P",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          4,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          5,
+          6,
+          7
+        ],
+        "arm_threshold_pairs": 12000,
+        "output_mismatches": 0,
+        "certified_exits": 1887,
+        "mean_saved_calls_per_pair": 0.26125,
+        "mean_saved_cost_per_pair": 0.001087,
+        "cost_unit": "cost",
+        "problem_union_saved_frac": 0.96
+      },
+      {
+        "cohort": "Pilot300_USD_Lower",
+        "schedule": "Sched_248",
+        "policy": "Exact_Stop",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          4,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          5,
+          6,
+          7
+        ],
+        "arm_threshold_pairs": 12000,
+        "output_mismatches": 0,
+        "certified_exits": 9114,
+        "mean_saved_calls_per_pair": 1.75192,
+        "mean_saved_cost_per_pair": 0.002984,
+        "cost_unit": "cost",
+        "problem_union_saved_frac": 1.0
+      },
+      {
+        "cohort": "Pilot300_USD_Lower",
+        "schedule": "Sched_248",
+        "policy": "K2_then_Exact_Stop",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          4,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          5,
+          6,
+          7
+        ],
+        "arm_threshold_pairs": 12000,
+        "output_mismatches": 0,
+        "certified_exits": 3176,
+        "mean_saved_calls_per_pair": 0.41858,
+        "mean_saved_cost_per_pair": 0.001444,
+        "cost_unit": "cost",
+        "problem_union_saved_frac": 0.99667
+      },
+      {
+        "cohort": "Pilot300_USD_Lower",
+        "schedule": "Sched_268",
+        "policy": "S",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          6,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          4,
+          5,
+          7
+        ],
+        "arm_threshold_pairs": 12000,
+        "output_mismatches": 0,
+        "certified_exits": 3288,
+        "mean_saved_calls_per_pair": 0.37717,
+        "mean_saved_cost_per_pair": 0.001224,
+        "cost_unit": "cost",
+        "problem_union_saved_frac": 1.0
+      },
+      {
+        "cohort": "Pilot300_USD_Lower",
+        "schedule": "Sched_268",
+        "policy": "P",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          6,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          4,
+          5,
+          7
+        ],
+        "arm_threshold_pairs": 12000,
+        "output_mismatches": 0,
+        "certified_exits": 2538,
+        "mean_saved_calls_per_pair": 0.32125,
+        "mean_saved_cost_per_pair": 0.001233,
+        "cost_unit": "cost",
+        "problem_union_saved_frac": 1.0
+      },
+      {
+        "cohort": "Pilot300_USD_Lower",
+        "schedule": "Sched_268",
+        "policy": "Exact_Stop",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          6,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          4,
+          5,
+          7
+        ],
+        "arm_threshold_pairs": 12000,
+        "output_mismatches": 0,
+        "certified_exits": 7286,
+        "mean_saved_calls_per_pair": 0.70692,
+        "mean_saved_cost_per_pair": 0.001663,
+        "cost_unit": "cost",
+        "problem_union_saved_frac": 1.0
+      },
+      {
+        "cohort": "Pilot300_USD_Lower",
+        "schedule": "Sched_268",
+        "policy": "K2_then_Exact_Stop",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          6,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          4,
+          5,
+          7
+        ],
+        "arm_threshold_pairs": 12000,
+        "output_mismatches": 0,
+        "certified_exits": 2766,
+        "mean_saved_calls_per_pair": 0.33025,
+        "mean_saved_cost_per_pair": 0.001198,
+        "cost_unit": "cost",
+        "problem_union_saved_frac": 1.0
+      },
+      {
+        "cohort": "Pilot300_USD_Lower",
+        "schedule": "Sched_245",
+        "policy": "S",
+        "horizon": 5,
+        "parent_checkpoints": [
+          2,
+          4,
+          5
+        ],
+        "extra_checkpoints": [
+          3
+        ],
+        "arm_threshold_pairs": 12000,
+        "output_mismatches": 0,
+        "certified_exits": 784,
+        "mean_saved_calls_per_pair": 0.06533,
+        "mean_saved_cost_per_pair": 0.000287,
+        "cost_unit": "cost",
+        "problem_union_saved_frac": 0.85333
+      },
+      {
+        "cohort": "Pilot300_USD_Lower",
+        "schedule": "Sched_245",
+        "policy": "P",
+        "horizon": 5,
+        "parent_checkpoints": [
+          2,
+          4,
+          5
+        ],
+        "extra_checkpoints": [
+          3
+        ],
+        "arm_threshold_pairs": 12000,
+        "output_mismatches": 0,
+        "certified_exits": 950,
+        "mean_saved_calls_per_pair": 0.07917,
+        "mean_saved_cost_per_pair": 0.000371,
+        "cost_unit": "cost",
+        "problem_union_saved_frac": 0.86333
+      },
+      {
+        "cohort": "Pilot300_USD_Lower",
+        "schedule": "Sched_245",
+        "policy": "Exact_Stop",
+        "horizon": 5,
+        "parent_checkpoints": [
+          2,
+          4,
+          5
+        ],
+        "extra_checkpoints": [
+          3
+        ],
+        "arm_threshold_pairs": 12000,
+        "output_mismatches": 0,
+        "certified_exits": 4958,
+        "mean_saved_calls_per_pair": 0.41317,
+        "mean_saved_cost_per_pair": 0.00066,
+        "cost_unit": "cost",
+        "problem_union_saved_frac": 0.97667
+      },
+      {
+        "cohort": "Pilot300_USD_Lower",
+        "schedule": "Sched_245",
+        "policy": "K2_then_Exact_Stop",
+        "horizon": 5,
+        "parent_checkpoints": [
+          2,
+          4,
+          5
+        ],
+        "extra_checkpoints": [
+          3
+        ],
+        "arm_threshold_pairs": 12000,
+        "output_mismatches": 0,
+        "certified_exits": 764,
+        "mean_saved_calls_per_pair": 0.06367,
+        "mean_saved_cost_per_pair": 0.000285,
+        "cost_unit": "cost",
+        "problem_union_saved_frac": 0.84333
+      },
+      {
+        "cohort": "Pilot300_USD_Lower",
+        "schedule": "Sched_2468",
+        "policy": "S",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          5,
+          7
+        ],
+        "arm_threshold_pairs": 12000,
+        "output_mismatches": 0,
+        "certified_exits": 1703,
+        "mean_saved_calls_per_pair": 0.14192,
+        "mean_saved_cost_per_pair": 0.000565,
+        "cost_unit": "cost",
+        "problem_union_saved_frac": 1.0
+      },
+      {
+        "cohort": "Pilot300_USD_Lower",
+        "schedule": "Sched_2468",
+        "policy": "P",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          5,
+          7
+        ],
+        "arm_threshold_pairs": 12000,
+        "output_mismatches": 0,
+        "certified_exits": 1528,
+        "mean_saved_calls_per_pair": 0.12733,
+        "mean_saved_cost_per_pair": 0.000581,
+        "cost_unit": "cost",
+        "problem_union_saved_frac": 0.93667
+      },
+      {
+        "cohort": "Pilot300_USD_Lower",
+        "schedule": "Sched_2468",
+        "policy": "Exact_Stop",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          5,
+          7
+        ],
+        "arm_threshold_pairs": 12000,
+        "output_mismatches": 0,
+        "certified_exits": 6995,
+        "mean_saved_calls_per_pair": 0.58292,
+        "mean_saved_cost_per_pair": 0.001192,
+        "cost_unit": "cost",
+        "problem_union_saved_frac": 1.0
+      },
+      {
+        "cohort": "Pilot300_USD_Lower",
+        "schedule": "Sched_2468",
+        "policy": "K2_then_Exact_Stop",
+        "horizon": 8,
+        "parent_checkpoints": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          5,
+          7
+        ],
+        "arm_threshold_pairs": 12000,
+        "output_mismatches": 0,
+        "certified_exits": 2475,
+        "mean_saved_calls_per_pair": 0.20625,
+        "mean_saved_cost_per_pair": 0.000727,
+        "cost_unit": "cost",
+        "problem_union_saved_frac": 0.99667
+      }
+    ]
+  },
+  "p2_t4_saving_bounds": {
+    "total_configs": 100,
+    "total_tau_grid_evaluations": 4000,
+    "total_cross_interval_violations": 0,
+    "total_bound_violations": 0,
+    "tau_level_spearman_rho": 0.8953,
+    "tau_level_pearson_r": 0.8694,
+    "config_mean_spearman_rho": 0.8862,
+    "mean_bound_utilization": 0.4118,
+    "rows": [
+      {
+        "cohort": "DevMath711_padapt",
+        "schedule": "Sched_248",
+        "policy": "S",
+        "horizon": 8,
+        "mean_theoretical_upper_bound": 1.22852,
+        "mean_realized_saved_calls": 0.37113,
+        "bound_utilization": 0.3021,
+        "cross_interval_violations": 0,
+        "bound_violations": 0
+      },
+      {
+        "cohort": "DevMath711_padapt",
+        "schedule": "Sched_248",
+        "policy": "P",
+        "horizon": 8,
+        "mean_theoretical_upper_bound": 0.84747,
+        "mean_realized_saved_calls": 0.27556,
+        "bound_utilization": 0.3252,
+        "cross_interval_violations": 0,
+        "bound_violations": 0
+      },
+      {
+        "cohort": "DevMath711_padapt",
+        "schedule": "Sched_248",
+        "policy": "Exact_Stop",
+        "horizon": 8,
+        "mean_theoretical_upper_bound": 2.62992,
+        "mean_realized_saved_calls": 1.72504,
+        "bound_utilization": 0.6559,
+        "cross_interval_violations": 0,
+        "bound_violations": 0
+      },
+      {
+        "cohort": "DevMath711_padapt",
+        "schedule": "Sched_248",
+        "policy": "K2_then_Exact_Stop",
+        "horizon": 8,
+        "mean_theoretical_upper_bound": 1.13994,
+        "mean_realized_saved_calls": 0.40636,
+        "bound_utilization": 0.3565,
+        "cross_interval_violations": 0,
+        "bound_violations": 0
+      },
+      {
+        "cohort": "DevMath711_padapt",
+        "schedule": "Sched_268",
+        "policy": "S",
+        "horizon": 8,
+        "mean_theoretical_upper_bound": 1.15267,
+        "mean_realized_saved_calls": 0.40053,
+        "bound_utilization": 0.3475,
+        "cross_interval_violations": 0,
+        "bound_violations": 0
+      },
+      {
+        "cohort": "DevMath711_padapt",
+        "schedule": "Sched_268",
+        "policy": "P",
+        "horizon": 8,
+        "mean_theoretical_upper_bound": 0.9974,
+        "mean_realized_saved_calls": 0.33207,
+        "bound_utilization": 0.3329,
+        "cross_interval_violations": 0,
+        "bound_violations": 0
+      },
+      {
+        "cohort": "DevMath711_padapt",
+        "schedule": "Sched_268",
+        "policy": "Exact_Stop",
+        "horizon": 8,
+        "mean_theoretical_upper_bound": 1.72289,
+        "mean_realized_saved_calls": 0.73094,
+        "bound_utilization": 0.4243,
+        "cross_interval_violations": 0,
+        "bound_violations": 0
+      },
+      {
+        "cohort": "DevMath711_padapt",
+        "schedule": "Sched_268",
+        "policy": "K2_then_Exact_Stop",
+        "horizon": 8,
+        "mean_theoretical_upper_bound": 0.71477,
+        "mean_realized_saved_calls": 0.35179,
+        "bound_utilization": 0.4922,
+        "cross_interval_violations": 0,
+        "bound_violations": 0
+      },
+      {
+        "cohort": "DevMath711_padapt",
+        "schedule": "Sched_245",
+        "policy": "S",
+        "horizon": 5,
+        "mean_theoretical_upper_bound": 0.43604,
+        "mean_realized_saved_calls": 0.06639,
+        "bound_utilization": 0.1522,
+        "cross_interval_violations": 0,
+        "bound_violations": 0
+      },
+      {
+        "cohort": "DevMath711_padapt",
+        "schedule": "Sched_245",
+        "policy": "P",
+        "horizon": 5,
+        "mean_theoretical_upper_bound": 0.27525,
+        "mean_realized_saved_calls": 0.07549,
+        "bound_utilization": 0.2743,
+        "cross_interval_violations": 0,
+        "bound_violations": 0
+      },
+      {
+        "cohort": "DevMath711_padapt",
+        "schedule": "Sched_245",
+        "policy": "Exact_Stop",
+        "horizon": 5,
+        "mean_theoretical_upper_bound": 0.66023,
+        "mean_realized_saved_calls": 0.40295,
+        "bound_utilization": 0.6103,
+        "cross_interval_violations": 0,
+        "bound_violations": 0
+      },
+      {
+        "cohort": "DevMath711_padapt",
+        "schedule": "Sched_245",
+        "policy": "K2_then_Exact_Stop",
+        "horizon": 5,
+        "mean_theoretical_upper_bound": 0.15049,
+        "mean_realized_saved_calls": 0.0629,
+        "bound_utilization": 0.418,
+        "cross_interval_violations": 0,
+        "bound_violations": 0
+      },
+      {
+        "cohort": "DevMath711_padapt",
+        "schedule": "Sched_2468",
+        "policy": "S",
+        "horizon": 8,
+        "mean_theoretical_upper_bound": 0.54307,
+        "mean_realized_saved_calls": 0.14613,
+        "bound_utilization": 0.2691,
+        "cross_interval_violations": 0,
+        "bound_violations": 0
+      },
+      {
+        "cohort": "DevMath711_padapt",
+        "schedule": "Sched_2468",
+        "policy": "P",
+        "horizon": 8,
+        "mean_theoretical_upper_bound": 0.42975,
+        "mean_realized_saved_calls": 0.1282,
+        "bound_utilization": 0.2983,
+        "cross_interval_violations": 0,
+        "bound_violations": 0
+      },
+      {
+        "cohort": "DevMath711_padapt",
+        "schedule": "Sched_2468",
+        "policy": "Exact_Stop",
+        "horizon": 8,
+        "mean_theoretical_upper_bound": 0.92275,
+        "mean_realized_saved_calls": 0.5853,
+        "bound_utilization": 0.6343,
+        "cross_interval_violations": 0,
+        "bound_violations": 0
+      },
+      {
+        "cohort": "DevMath711_padapt",
+        "schedule": "Sched_2468",
+        "policy": "K2_then_Exact_Stop",
+        "horizon": 8,
+        "mean_theoretical_upper_bound": 0.42609,
+        "mean_realized_saved_calls": 0.20615,
+        "bound_utilization": 0.4838,
+        "cross_interval_violations": 0,
+        "bound_violations": 0
+      },
+      {
+        "cohort": "DevMath711_padapt",
+        "schedule": "Sched_24_H4",
+        "policy": "Exact_Stop",
+        "horizon": 4,
+        "mean_theoretical_upper_bound": 0.85974,
+        "mean_realized_saved_calls": 0.5692,
+        "bound_utilization": 0.6621,
+        "cross_interval_violations": 0,
+        "bound_violations": 0
+      },
+      {
+        "cohort": "DevMath711_padapt",
+        "schedule": "Sched_246_H6",
+        "policy": "Exact_Stop",
+        "horizon": 6,
+        "mean_theoretical_upper_bound": 0.9044,
+        "mean_realized_saved_calls": 0.25594,
+        "bound_utilization": 0.283,
+        "cross_interval_violations": 0,
+        "bound_violations": 0
+      },
+      {
+        "cohort": "DevMath711_padapt",
+        "schedule": "Sched_246_H6",
+        "policy": "K2_then_Exact_Stop",
+        "horizon": 6,
+        "mean_theoretical_upper_bound": 0.38871,
+        "mean_realized_saved_calls": 0.16322,
+        "bound_utilization": 0.4199,
+        "cross_interval_violations": 0,
+        "bound_violations": 0
+      },
+      {
+        "cohort": "DevMath711_padapt",
+        "schedule": "Sched_Full8",
+        "policy": "Full",
+        "horizon": 8,
+        "mean_theoretical_upper_bound": 3.8,
+        "mean_realized_saved_calls": 2.18344,
+        "bound_utilization": 0.5746,
+        "cross_interval_violations": 0,
+        "bound_violations": 0
+      },
+      {
+        "cohort": "DevMath571_pzs",
+        "schedule": "Sched_248",
+        "policy": "S",
+        "horizon": 8,
+        "mean_theoretical_upper_bound": 1.23354,
+        "mean_realized_saved_calls": 0.38165,
+        "bound_utilization": 0.3094,
+        "cross_interval_violations": 0,
+        "bound_violations": 0
+      },
+      {
+        "cohort": "DevMath571_pzs",
+        "schedule": "Sched_248",
+        "policy": "P",
+        "horizon": 8,
+        "mean_theoretical_upper_bound": 0.81909,
+        "mean_realized_saved_calls": 0.27872,
+        "bound_utilization": 0.3403,
+        "cross_interval_violations": 0,
+        "bound_violations": 0
+      },
+      {
+        "cohort": "DevMath571_pzs",
+        "schedule": "Sched_248",
+        "policy": "Exact_Stop",
+        "horizon": 8,
+        "mean_theoretical_upper_bound": 2.67785,
+        "mean_realized_saved_calls": 1.74046,
+        "bound_utilization": 0.6499,
+        "cross_interval_violations": 0,
+        "bound_violations": 0
+      },
+      {
+        "cohort": "DevMath571_pzs",
+        "schedule": "Sched_248",
+        "policy": "K2_then_Exact_Stop",
+        "horizon": 8,
+        "mean_theoretical_upper_bound": 1.16327,
+        "mean_realized_saved_calls": 0.4338,
+        "bound_utilization": 0.3729,
+        "cross_interval_violations": 0,
+        "bound_violations": 0
+      },
+      {
+        "cohort": "DevMath571_pzs",
+        "schedule": "Sched_268",
+        "policy": "S",
+        "horizon": 8,
+        "mean_theoretical_upper_bound": 1.15792,
+        "mean_realized_saved_calls": 0.40171,
+        "bound_utilization": 0.3469,
+        "cross_interval_violations": 0,
+        "bound_violations": 0
+      },
+      {
+        "cohort": "DevMath571_pzs",
+        "schedule": "Sched_268",
+        "policy": "P",
+        "horizon": 8,
+        "mean_theoretical_upper_bound": 1.01226,
+        "mean_realized_saved_calls": 0.34702,
+        "bound_utilization": 0.3428,
+        "cross_interval_violations": 0,
+        "bound_violations": 0
+      },
+      {
+        "cohort": "DevMath571_pzs",
+        "schedule": "Sched_268",
+        "policy": "Exact_Stop",
+        "horizon": 8,
+        "mean_theoretical_upper_bound": 1.74046,
+        "mean_realized_saved_calls": 0.72793,
+        "bound_utilization": 0.4182,
+        "cross_interval_violations": 0,
+        "bound_violations": 0
+      },
+      {
+        "cohort": "DevMath571_pzs",
+        "schedule": "Sched_268",
+        "policy": "K2_then_Exact_Stop",
+        "horizon": 8,
+        "mean_theoretical_upper_bound": 0.7264,
+        "mean_realized_saved_calls": 0.35236,
+        "bound_utilization": 0.4851,
+        "cross_interval_violations": 0,
+        "bound_violations": 0
+      },
+      {
+        "cohort": "DevMath571_pzs",
+        "schedule": "Sched_245",
+        "policy": "S",
+        "horizon": 5,
+        "mean_theoretical_upper_bound": 0.44173,
+        "mean_realized_saved_calls": 0.07207,
+        "bound_utilization": 0.1631,
+        "cross_interval_violations": 0,
+        "bound_violations": 0
+      },
+      {
+        "cohort": "DevMath571_pzs",
+        "schedule": "Sched_245",
+        "policy": "P",
+        "horizon": 5,
+        "mean_theoretical_upper_bound": 0.28853,
+        "mean_realized_saved_calls": 0.08165,
+        "bound_utilization": 0.283,
+        "cross_interval_violations": 0,
+        "bound_violations": 0
+      },
+      {
+        "cohort": "DevMath571_pzs",
+        "schedule": "Sched_245",
+        "policy": "Exact_Stop",
+        "horizon": 5,
+        "mean_theoretical_upper_bound": 0.66147,
+        "mean_realized_saved_calls": 0.39768,
+        "bound_utilization": 0.6012,
+        "cross_interval_violations": 0,
+        "bound_violations": 0
+      },
+      {
+        "cohort": "DevMath571_pzs",
+        "schedule": "Sched_245",
+        "policy": "K2_then_Exact_Stop",
+        "horizon": 5,
+        "mean_theoretical_upper_bound": 0.15013,
+        "mean_realized_saved_calls": 0.06769,
+        "bound_utilization": 0.4509,
+        "cross_interval_violations": 0,
+        "bound_violations": 0
+      },
+      {
+        "cohort": "DevMath571_pzs",
+        "schedule": "Sched_2468",
+        "policy": "S",
+        "horizon": 8,
+        "mean_theoretical_upper_bound": 0.54431,
+        "mean_realized_saved_calls": 0.15968,
+        "bound_utilization": 0.2934,
+        "cross_interval_violations": 0,
+        "bound_violations": 0
+      },
+      {
+        "cohort": "DevMath571_pzs",
+        "schedule": "Sched_2468",
+        "policy": "P",
+        "horizon": 8,
+        "mean_theoretical_upper_bound": 0.43345,
+        "mean_realized_saved_calls": 0.13774,
+        "bound_utilization": 0.3178,
+        "cross_interval_violations": 0,
+        "bound_violations": 0
+      },
+      {
+        "cohort": "DevMath571_pzs",
+        "schedule": "Sched_2468",
+        "policy": "Exact_Stop",
+        "horizon": 8,
+        "mean_theoretical_upper_bound": 0.93757,
+        "mean_realized_saved_calls": 0.59159,
+        "bound_utilization": 0.631,
+        "cross_interval_violations": 0,
+        "bound_violations": 0
+      },
+      {
+        "cohort": "DevMath571_pzs",
+        "schedule": "Sched_2468",
+        "policy": "K2_then_Exact_Stop",
+        "horizon": 8,
+        "mean_theoretical_upper_bound": 0.43271,
+        "mean_realized_saved_calls": 0.21602,
+        "bound_utilization": 0.4992,
+        "cross_interval_violations": 0,
+        "bound_violations": 0
+      },
+      {
+        "cohort": "DevMath571_pzs",
+        "schedule": "Sched_24_H4",
+        "policy": "Exact_Stop",
+        "horizon": 4,
+        "mean_theoretical_upper_bound": 0.88056,
+        "mean_realized_saved_calls": 0.57067,
+        "bound_utilization": 0.6481,
+        "cross_interval_violations": 0,
+        "bound_violations": 0
+      },
+      {
+        "cohort": "DevMath571_pzs",
+        "schedule": "Sched_246_H6",
+        "policy": "Exact_Stop",
+        "horizon": 6,
+        "mean_theoretical_upper_bound": 0.91957,
+        "mean_realized_saved_calls": 0.26764,
+        "bound_utilization": 0.2911,
+        "cross_interval_violations": 0,
+        "bound_violations": 0
+      },
+      {
+        "cohort": "DevMath571_pzs",
+        "schedule": "Sched_246_H6",
+        "policy": "K2_then_Exact_Stop",
+        "horizon": 6,
+        "mean_theoretical_upper_bound": 0.39418,
+        "mean_realized_saved_calls": 0.1789,
+        "bound_utilization": 0.4538,
+        "cross_interval_violations": 0,
+        "bound_violations": 0
+      },
+      {
+        "cohort": "DevMath571_pzs",
+        "schedule": "Sched_Full8",
+        "policy": "Full",
+        "horizon": 8,
+        "mean_theoretical_upper_bound": 3.8,
+        "mean_realized_saved_calls": 2.12093,
+        "bound_utilization": 0.5581,
+        "cross_interval_violations": 0,
+        "bound_violations": 0
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_QwenPRM",
+        "schedule": "Sched_248",
+        "policy": "S",
+        "horizon": 8,
+        "mean_theoretical_upper_bound": 1.2686,
+        "mean_realized_saved_calls": 0.37265,
+        "bound_utilization": 0.2937,
+        "cross_interval_violations": 0,
+        "bound_violations": 0
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_QwenPRM",
+        "schedule": "Sched_248",
+        "policy": "P",
+        "horizon": 8,
+        "mean_theoretical_upper_bound": 0.9109,
+        "mean_realized_saved_calls": 0.3101,
+        "bound_utilization": 0.3404,
+        "cross_interval_violations": 0,
+        "bound_violations": 0
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_QwenPRM",
+        "schedule": "Sched_248",
+        "policy": "Exact_Stop",
+        "horizon": 8,
+        "mean_theoretical_upper_bound": 2.585,
+        "mean_realized_saved_calls": 1.65415,
+        "bound_utilization": 0.6399,
+        "cross_interval_violations": 0,
+        "bound_violations": 0
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_QwenPRM",
+        "schedule": "Sched_248",
+        "policy": "K2_then_Exact_Stop",
+        "horizon": 8,
+        "mean_theoretical_upper_bound": 1.2719,
+        "mean_realized_saved_calls": 0.48155,
+        "bound_utilization": 0.3786,
+        "cross_interval_violations": 0,
+        "bound_violations": 0
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_QwenPRM",
+        "schedule": "Sched_268",
+        "policy": "S",
+        "horizon": 8,
+        "mean_theoretical_upper_bound": 1.18285,
+        "mean_realized_saved_calls": 0.4124,
+        "bound_utilization": 0.3486,
+        "cross_interval_violations": 0,
+        "bound_violations": 0
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_QwenPRM",
+        "schedule": "Sched_268",
+        "policy": "P",
+        "horizon": 8,
+        "mean_theoretical_upper_bound": 1.0806,
+        "mean_realized_saved_calls": 0.36815,
+        "bound_utilization": 0.3407,
+        "cross_interval_violations": 0,
+        "bound_violations": 0
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_QwenPRM",
+        "schedule": "Sched_268",
+        "policy": "Exact_Stop",
+        "horizon": 8,
+        "mean_theoretical_upper_bound": 1.69235,
+        "mean_realized_saved_calls": 0.70695,
+        "bound_utilization": 0.4177,
+        "cross_interval_violations": 0,
+        "bound_violations": 0
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_QwenPRM",
+        "schedule": "Sched_268",
+        "policy": "K2_then_Exact_Stop",
+        "horizon": 8,
+        "mean_theoretical_upper_bound": 0.81785,
+        "mean_realized_saved_calls": 0.35025,
+        "bound_utilization": 0.4283,
+        "cross_interval_violations": 0,
+        "bound_violations": 0
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_QwenPRM",
+        "schedule": "Sched_245",
+        "policy": "S",
+        "horizon": 5,
+        "mean_theoretical_upper_bound": 0.4678,
+        "mean_realized_saved_calls": 0.0508,
+        "bound_utilization": 0.1086,
+        "cross_interval_violations": 0,
+        "bound_violations": 0
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_QwenPRM",
+        "schedule": "Sched_245",
+        "policy": "P",
+        "horizon": 5,
+        "mean_theoretical_upper_bound": 0.32025,
+        "mean_realized_saved_calls": 0.10075,
+        "bound_utilization": 0.3146,
+        "cross_interval_violations": 0,
+        "bound_violations": 0
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_QwenPRM",
+        "schedule": "Sched_245",
+        "policy": "Exact_Stop",
+        "horizon": 5,
+        "mean_theoretical_upper_bound": 0.6418,
+        "mean_realized_saved_calls": 0.37735,
+        "bound_utilization": 0.588,
+        "cross_interval_violations": 0,
+        "bound_violations": 0
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_QwenPRM",
+        "schedule": "Sched_245",
+        "policy": "K2_then_Exact_Stop",
+        "horizon": 5,
+        "mean_theoretical_upper_bound": 0.19605,
+        "mean_realized_saved_calls": 0.044,
+        "bound_utilization": 0.2244,
+        "cross_interval_violations": 0,
+        "bound_violations": 0
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_QwenPRM",
+        "schedule": "Sched_2468",
+        "policy": "S",
+        "horizon": 8,
+        "mean_theoretical_upper_bound": 0.5664,
+        "mean_realized_saved_calls": 0.12795,
+        "bound_utilization": 0.2259,
+        "cross_interval_violations": 0,
+        "bound_violations": 0
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_QwenPRM",
+        "schedule": "Sched_2468",
+        "policy": "P",
+        "horizon": 8,
+        "mean_theoretical_upper_bound": 0.4781,
+        "mean_realized_saved_calls": 0.13835,
+        "bound_utilization": 0.2894,
+        "cross_interval_violations": 0,
+        "bound_violations": 0
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_QwenPRM",
+        "schedule": "Sched_2468",
+        "policy": "Exact_Stop",
+        "horizon": 8,
+        "mean_theoretical_upper_bound": 0.9082,
+        "mean_realized_saved_calls": 0.55215,
+        "bound_utilization": 0.608,
+        "cross_interval_violations": 0,
+        "bound_violations": 0
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_QwenPRM",
+        "schedule": "Sched_2468",
+        "policy": "K2_then_Exact_Stop",
+        "horizon": 8,
+        "mean_theoretical_upper_bound": 0.4705,
+        "mean_realized_saved_calls": 0.19545,
+        "bound_utilization": 0.4154,
+        "cross_interval_violations": 0,
+        "bound_violations": 0
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_QwenPRM",
+        "schedule": "Sched_24_H4",
+        "policy": "Exact_Stop",
+        "horizon": 4,
+        "mean_theoretical_upper_bound": 0.8422,
+        "mean_realized_saved_calls": 0.5491,
+        "bound_utilization": 0.652,
+        "cross_interval_violations": 0,
+        "bound_violations": 0
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_QwenPRM",
+        "schedule": "Sched_246_H6",
+        "policy": "Exact_Stop",
+        "horizon": 6,
+        "mean_theoretical_upper_bound": 0.89255,
+        "mean_realized_saved_calls": 0.2547,
+        "bound_utilization": 0.2854,
+        "cross_interval_violations": 0,
+        "bound_violations": 0
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_QwenPRM",
+        "schedule": "Sched_246_H6",
+        "policy": "K2_then_Exact_Stop",
+        "horizon": 6,
+        "mean_theoretical_upper_bound": 0.438,
+        "mean_realized_saved_calls": 0.17185,
+        "bound_utilization": 0.3924,
+        "cross_interval_violations": 0,
+        "bound_violations": 0
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_QwenPRM",
+        "schedule": "Sched_Full8",
+        "policy": "Full",
+        "horizon": 8,
+        "mean_theoretical_upper_bound": 3.8,
+        "mean_realized_saved_calls": 2.1636,
+        "bound_utilization": 0.5694,
+        "cross_interval_violations": 0,
+        "bound_violations": 0
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_AltLlamaPRM",
+        "schedule": "Sched_248",
+        "policy": "S",
+        "horizon": 8,
+        "mean_theoretical_upper_bound": 1.41245,
+        "mean_realized_saved_calls": 0.47765,
+        "bound_utilization": 0.3382,
+        "cross_interval_violations": 0,
+        "bound_violations": 0
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_AltLlamaPRM",
+        "schedule": "Sched_248",
+        "policy": "P",
+        "horizon": 8,
+        "mean_theoretical_upper_bound": 1.11105,
+        "mean_realized_saved_calls": 0.4293,
+        "bound_utilization": 0.3864,
+        "cross_interval_violations": 0,
+        "bound_violations": 0
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_AltLlamaPRM",
+        "schedule": "Sched_248",
+        "policy": "Exact_Stop",
+        "horizon": 8,
+        "mean_theoretical_upper_bound": 2.3799,
+        "mean_realized_saved_calls": 1.40885,
+        "bound_utilization": 0.592,
+        "cross_interval_violations": 0,
+        "bound_violations": 0
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_AltLlamaPRM",
+        "schedule": "Sched_248",
+        "policy": "K2_then_Exact_Stop",
+        "horizon": 8,
+        "mean_theoretical_upper_bound": 1.3809,
+        "mean_realized_saved_calls": 0.55175,
+        "bound_utilization": 0.3996,
+        "cross_interval_violations": 0,
+        "bound_violations": 0
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_AltLlamaPRM",
+        "schedule": "Sched_268",
+        "policy": "S",
+        "horizon": 8,
+        "mean_theoretical_upper_bound": 1.272,
+        "mean_realized_saved_calls": 0.52225,
+        "bound_utilization": 0.4106,
+        "cross_interval_violations": 0,
+        "bound_violations": 0
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_AltLlamaPRM",
+        "schedule": "Sched_268",
+        "policy": "P",
+        "horizon": 8,
+        "mean_theoretical_upper_bound": 1.1694,
+        "mean_realized_saved_calls": 0.468,
+        "bound_utilization": 0.4002,
+        "cross_interval_violations": 0,
+        "bound_violations": 0
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_AltLlamaPRM",
+        "schedule": "Sched_268",
+        "policy": "Exact_Stop",
+        "horizon": 8,
+        "mean_theoretical_upper_bound": 1.6404,
+        "mean_realized_saved_calls": 0.69555,
+        "bound_utilization": 0.424,
+        "cross_interval_violations": 0,
+        "bound_violations": 0
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_AltLlamaPRM",
+        "schedule": "Sched_268",
+        "policy": "K2_then_Exact_Stop",
+        "horizon": 8,
+        "mean_theoretical_upper_bound": 0.9975,
+        "mean_realized_saved_calls": 0.44975,
+        "bound_utilization": 0.4509,
+        "cross_interval_violations": 0,
+        "bound_violations": 0
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_AltLlamaPRM",
+        "schedule": "Sched_245",
+        "policy": "S",
+        "horizon": 5,
+        "mean_theoretical_upper_bound": 0.59565,
+        "mean_realized_saved_calls": 0.07945,
+        "bound_utilization": 0.1334,
+        "cross_interval_violations": 0,
+        "bound_violations": 0
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_AltLlamaPRM",
+        "schedule": "Sched_245",
+        "policy": "P",
+        "horizon": 5,
+        "mean_theoretical_upper_bound": 0.33825,
+        "mean_realized_saved_calls": 0.12125,
+        "bound_utilization": 0.3585,
+        "cross_interval_violations": 0,
+        "bound_violations": 0
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_AltLlamaPRM",
+        "schedule": "Sched_245",
+        "policy": "Exact_Stop",
+        "horizon": 5,
+        "mean_theoretical_upper_bound": 0.5801,
+        "mean_realized_saved_calls": 0.2903,
+        "bound_utilization": 0.5004,
+        "cross_interval_violations": 0,
+        "bound_violations": 0
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_AltLlamaPRM",
+        "schedule": "Sched_245",
+        "policy": "K2_then_Exact_Stop",
+        "horizon": 5,
+        "mean_theoretical_upper_bound": 0.24385,
+        "mean_realized_saved_calls": 0.06855,
+        "bound_utilization": 0.2811,
+        "cross_interval_violations": 0,
+        "bound_violations": 0
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_AltLlamaPRM",
+        "schedule": "Sched_2468",
+        "policy": "S",
+        "horizon": 8,
+        "mean_theoretical_upper_bound": 0.63395,
+        "mean_realized_saved_calls": 0.17945,
+        "bound_utilization": 0.2831,
+        "cross_interval_violations": 0,
+        "bound_violations": 0
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_AltLlamaPRM",
+        "schedule": "Sched_2468",
+        "policy": "P",
+        "horizon": 8,
+        "mean_theoretical_upper_bound": 0.54255,
+        "mean_realized_saved_calls": 0.18045,
+        "bound_utilization": 0.3326,
+        "cross_interval_violations": 0,
+        "bound_violations": 0
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_AltLlamaPRM",
+        "schedule": "Sched_2468",
+        "policy": "Exact_Stop",
+        "horizon": 8,
+        "mean_theoretical_upper_bound": 0.8632,
+        "mean_realized_saved_calls": 0.46115,
+        "bound_utilization": 0.5342,
+        "cross_interval_violations": 0,
+        "bound_violations": 0
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_AltLlamaPRM",
+        "schedule": "Sched_2468",
+        "policy": "K2_then_Exact_Stop",
+        "horizon": 8,
+        "mean_theoretical_upper_bound": 0.5302,
+        "mean_realized_saved_calls": 0.21535,
+        "bound_utilization": 0.4062,
+        "cross_interval_violations": 0,
+        "bound_violations": 0
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_AltLlamaPRM",
+        "schedule": "Sched_24_H4",
+        "policy": "Exact_Stop",
+        "horizon": 4,
+        "mean_theoretical_upper_bound": 0.75985,
+        "mean_realized_saved_calls": 0.4796,
+        "bound_utilization": 0.6312,
+        "cross_interval_violations": 0,
+        "bound_violations": 0
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_AltLlamaPRM",
+        "schedule": "Sched_246_H6",
+        "policy": "Exact_Stop",
+        "horizon": 6,
+        "mean_theoretical_upper_bound": 0.83745,
+        "mean_realized_saved_calls": 0.29005,
+        "bound_utilization": 0.3463,
+        "cross_interval_violations": 0,
+        "bound_violations": 0
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_AltLlamaPRM",
+        "schedule": "Sched_246_H6",
+        "policy": "K2_then_Exact_Stop",
+        "horizon": 6,
+        "mean_theoretical_upper_bound": 0.4915,
+        "mean_realized_saved_calls": 0.2068,
+        "bound_utilization": 0.4208,
+        "cross_interval_violations": 0,
+        "bound_violations": 0
+      },
+      {
+        "cohort": "Math_Omni_Disjoint_AltLlamaPRM",
+        "schedule": "Sched_Full8",
+        "policy": "Full",
+        "horizon": 8,
+        "mean_theoretical_upper_bound": 3.8,
+        "mean_realized_saved_calls": 2.22475,
+        "bound_utilization": 0.5855,
+        "cross_interval_violations": 0,
+        "bound_violations": 0
+      },
+      {
+        "cohort": "Pilot300_USD_Lower",
+        "schedule": "Sched_248",
+        "policy": "S",
+        "horizon": 8,
+        "mean_theoretical_upper_bound": 1.2185,
+        "mean_realized_saved_calls": 0.36508,
+        "bound_utilization": 0.2996,
+        "cross_interval_violations": 0,
+        "bound_violations": 0
+      },
+      {
+        "cohort": "Pilot300_USD_Lower",
+        "schedule": "Sched_248",
+        "policy": "P",
+        "horizon": 8,
+        "mean_theoretical_upper_bound": 0.82433,
+        "mean_realized_saved_calls": 0.26125,
+        "bound_utilization": 0.3169,
+        "cross_interval_violations": 0,
+        "bound_violations": 0
+      },
+      {
+        "cohort": "Pilot300_USD_Lower",
+        "schedule": "Sched_248",
+        "policy": "Exact_Stop",
+        "horizon": 8,
+        "mean_theoretical_upper_bound": 2.65617,
+        "mean_realized_saved_calls": 1.75192,
+        "bound_utilization": 0.6596,
+        "cross_interval_violations": 0,
+        "bound_violations": 0
+      },
+      {
+        "cohort": "Pilot300_USD_Lower",
+        "schedule": "Sched_248",
+        "policy": "K2_then_Exact_Stop",
+        "horizon": 8,
+        "mean_theoretical_upper_bound": 1.15642,
+        "mean_realized_saved_calls": 0.41858,
+        "bound_utilization": 0.362,
+        "cross_interval_violations": 0,
+        "bound_violations": 0
+      },
+      {
+        "cohort": "Pilot300_USD_Lower",
+        "schedule": "Sched_268",
+        "policy": "S",
+        "horizon": 8,
+        "mean_theoretical_upper_bound": 1.11758,
+        "mean_realized_saved_calls": 0.37717,
+        "bound_utilization": 0.3375,
+        "cross_interval_violations": 0,
+        "bound_violations": 0
+      },
+      {
+        "cohort": "Pilot300_USD_Lower",
+        "schedule": "Sched_268",
+        "policy": "P",
+        "horizon": 8,
+        "mean_theoretical_upper_bound": 0.99767,
+        "mean_realized_saved_calls": 0.32125,
+        "bound_utilization": 0.322,
+        "cross_interval_violations": 0,
+        "bound_violations": 0
+      },
+      {
+        "cohort": "Pilot300_USD_Lower",
+        "schedule": "Sched_268",
+        "policy": "Exact_Stop",
+        "horizon": 8,
+        "mean_theoretical_upper_bound": 1.71058,
+        "mean_realized_saved_calls": 0.70692,
+        "bound_utilization": 0.4133,
+        "cross_interval_violations": 0,
+        "bound_violations": 0
+      },
+      {
+        "cohort": "Pilot300_USD_Lower",
+        "schedule": "Sched_268",
+        "policy": "K2_then_Exact_Stop",
+        "horizon": 8,
+        "mean_theoretical_upper_bound": 0.69917,
+        "mean_realized_saved_calls": 0.33025,
+        "bound_utilization": 0.4723,
+        "cross_interval_violations": 0,
+        "bound_violations": 0
+      },
+      {
+        "cohort": "Pilot300_USD_Lower",
+        "schedule": "Sched_245",
+        "policy": "S",
+        "horizon": 5,
+        "mean_theoretical_upper_bound": 0.41092,
+        "mean_realized_saved_calls": 0.06533,
+        "bound_utilization": 0.159,
+        "cross_interval_violations": 0,
+        "bound_violations": 0
+      },
+      {
+        "cohort": "Pilot300_USD_Lower",
+        "schedule": "Sched_245",
+        "policy": "P",
+        "horizon": 5,
+        "mean_theoretical_upper_bound": 0.28,
+        "mean_realized_saved_calls": 0.07917,
+        "bound_utilization": 0.2827,
+        "cross_interval_violations": 0,
+        "bound_violations": 0
+      },
+      {
+        "cohort": "Pilot300_USD_Lower",
+        "schedule": "Sched_245",
+        "policy": "Exact_Stop",
+        "horizon": 5,
+        "mean_theoretical_upper_bound": 0.65767,
+        "mean_realized_saved_calls": 0.41317,
+        "bound_utilization": 0.6282,
+        "cross_interval_violations": 0,
+        "bound_violations": 0
+      },
+      {
+        "cohort": "Pilot300_USD_Lower",
+        "schedule": "Sched_245",
+        "policy": "K2_then_Exact_Stop",
+        "horizon": 5,
+        "mean_theoretical_upper_bound": 0.14133,
+        "mean_realized_saved_calls": 0.06367,
+        "bound_utilization": 0.4505,
+        "cross_interval_violations": 0,
+        "bound_violations": 0
+      },
+      {
+        "cohort": "Pilot300_USD_Lower",
+        "schedule": "Sched_2468",
+        "policy": "S",
+        "horizon": 8,
+        "mean_theoretical_upper_bound": 0.5305,
+        "mean_realized_saved_calls": 0.14192,
+        "bound_utilization": 0.2675,
+        "cross_interval_violations": 0,
+        "bound_violations": 0
+      },
+      {
+        "cohort": "Pilot300_USD_Lower",
+        "schedule": "Sched_2468",
+        "policy": "P",
+        "horizon": 8,
+        "mean_theoretical_upper_bound": 0.42833,
+        "mean_realized_saved_calls": 0.12733,
+        "bound_utilization": 0.2973,
+        "cross_interval_violations": 0,
+        "bound_violations": 0
+      },
+      {
+        "cohort": "Pilot300_USD_Lower",
+        "schedule": "Sched_2468",
+        "policy": "Exact_Stop",
+        "horizon": 8,
+        "mean_theoretical_upper_bound": 0.92367,
+        "mean_realized_saved_calls": 0.58292,
+        "bound_utilization": 0.6311,
+        "cross_interval_violations": 0,
+        "bound_violations": 0
+      },
+      {
+        "cohort": "Pilot300_USD_Lower",
+        "schedule": "Sched_2468",
+        "policy": "K2_then_Exact_Stop",
+        "horizon": 8,
+        "mean_theoretical_upper_bound": 0.42375,
+        "mean_realized_saved_calls": 0.20625,
+        "bound_utilization": 0.4867,
+        "cross_interval_violations": 0,
+        "bound_violations": 0
+      },
+      {
+        "cohort": "Pilot300_USD_Lower",
+        "schedule": "Sched_24_H4",
+        "policy": "Exact_Stop",
+        "horizon": 4,
+        "mean_theoretical_upper_bound": 0.86775,
+        "mean_realized_saved_calls": 0.56417,
+        "bound_utilization": 0.6501,
+        "cross_interval_violations": 0,
+        "bound_violations": 0
+      },
+      {
+        "cohort": "Pilot300_USD_Lower",
+        "schedule": "Sched_246_H6",
+        "policy": "Exact_Stop",
+        "horizon": 6,
+        "mean_theoretical_upper_bound": 0.90958,
+        "mean_realized_saved_calls": 0.264,
+        "bound_utilization": 0.2902,
+        "cross_interval_violations": 0,
+        "bound_violations": 0
+      },
+      {
+        "cohort": "Pilot300_USD_Lower",
+        "schedule": "Sched_246_H6",
+        "policy": "K2_then_Exact_Stop",
+        "horizon": 6,
+        "mean_theoretical_upper_bound": 0.39042,
+        "mean_realized_saved_calls": 0.17075,
+        "bound_utilization": 0.4374,
+        "cross_interval_violations": 0,
+        "bound_violations": 0
+      },
+      {
+        "cohort": "Pilot300_USD_Lower",
+        "schedule": "Sched_Full8",
+        "policy": "Full",
+        "horizon": 8,
+        "mean_theoretical_upper_bound": 3.8,
+        "mean_realized_saved_calls": 2.15783,
+        "bound_utilization": 0.5679,
+        "cross_interval_violations": 0,
+        "bound_violations": 0
+      }
+    ]
+  },
+  "p3_p4_out_of_sample_feasibility": {
+    "out_of_sample_protocol": "5 group-disjoint 50/50 splits (seeds 0..4) evaluated symmetrically in both directions (10 disjoint ref->test OOS folds per condition; zero shared question_group_id).",
+    "overall_pfeas_metrics": {
+      "n_points": 155,
+      "mae_pp": 0.39,
+      "rmse_pp": 0.59,
+      "pearson_r": 0.9991,
+      "spearman_rho": 0.989
+    },
+    "fold_level_pfeas_metrics": {
+      "n_points": 1550,
+      "mae_pp": 11.87,
+      "rmse_pp": 20.95,
+      "pearson_r": 0.2978,
+      "spearman_rho": 0.1445
+    },
+    "by_block_metrics": {
+      "ncal_sweep": {
+        "n_points": 30,
+        "mae_pp": 0.26,
+        "rmse_pp": 0.43,
+        "pearson_r": 0.9997,
+        "spearman_rho": 0.9899
+      },
+      "budget_sweep": {
+        "n_points": 60,
+        "mae_pp": 0.47,
+        "rmse_pp": 0.75,
+        "pearson_r": 0.9993,
+        "spearman_rho": 0.9386
+      },
+      "pzs_and_perturbations": {
+        "n_points": 33,
+        "mae_pp": 0.43,
+        "rmse_pp": 0.52,
+        "pearson_r": 0.9991,
+        "spearman_rho": 0.9874
+      },
+      "cross_cohort_scorer": {
+        "n_points": 32,
+        "mae_pp": 0.32,
+        "rmse_pp": 0.43,
+        "pearson_r": 0.9991,
+        "spearman_rho": 0.9698
+      },
+      "lossless_shift_delta": {
+        "n_points": 26,
+        "mae_pp": 0.59,
+        "rmse_pp": 0.76,
+        "pearson_r": 0.9962,
+        "spearman_rho": 0.8851
+      },
+      "b_star_cal_disjoint": {
+        "n_points": 11,
+        "mae_pp": 0.51,
+        "rmse_pp": 0.63,
+        "pearson_r": 0.9961,
+        "spearman_rho": 0.9909
+      },
+      "b_star_eval_joint_disjoint": {
+        "n_points": 11,
+        "mae_pp": 0.92,
+        "rmse_pp": 0.99,
+        "pearson_r": 0.9654,
+        "spearman_rho": 0.9248
+      },
+      "b_star_eval_joint_vs_e5_20splits": {
+        "n_points": 11,
+        "mae_pp": 9.99,
+        "rmse_pp": 10.89,
+        "pearson_r": 0.5585,
+        "spearman_rho": 0.5125
+      }
+    },
+    "ncal_sweep_rows": [
+      {
+        "block": "ncal_sweep",
+        "regime": "N_cal=150",
+        "arm": "S_Odd8",
+        "n_cal": 150,
+        "budget_frac": 0.65,
+        "pred_pct": 56.17,
+        "obs_pct": 56.94,
+        "p_risk_only_pct": 57.05,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "ncal_sweep",
+        "regime": "N_cal=150",
+        "arm": "Stable",
+        "n_cal": 150,
+        "budget_frac": 0.65,
+        "pred_pct": 50.44,
+        "obs_pct": 50.2,
+        "p_risk_only_pct": 57.72,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "ncal_sweep",
+        "regime": "N_cal=150",
+        "arm": "P",
+        "n_cal": 150,
+        "budget_frac": 0.65,
+        "pred_pct": 51.99,
+        "obs_pct": 52.14,
+        "p_risk_only_pct": 51.99,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "ncal_sweep",
+        "regime": "N_cal=150",
+        "arm": "Odd8",
+        "n_cal": 150,
+        "budget_frac": 0.65,
+        "pred_pct": 52.26,
+        "obs_pct": 51.97,
+        "p_risk_only_pct": 52.26,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "ncal_sweep",
+        "regime": "N_cal=150",
+        "arm": "K2_then_Exact8_Odd",
+        "n_cal": 150,
+        "budget_frac": 0.65,
+        "pred_pct": 55.0,
+        "obs_pct": 53.29,
+        "p_risk_only_pct": 55.99,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "ncal_sweep",
+        "regime": "N_cal=150",
+        "arm": "K6_Odd",
+        "n_cal": 150,
+        "budget_frac": 0.65,
+        "pred_pct": 57.14,
+        "obs_pct": 56.94,
+        "p_risk_only_pct": 57.14,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "ncal_sweep",
+        "regime": "N_cal=250",
+        "arm": "S_Odd8",
+        "n_cal": 250,
+        "budget_frac": 0.65,
+        "pred_pct": 88.6,
+        "obs_pct": 88.69,
+        "p_risk_only_pct": 88.89,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "ncal_sweep",
+        "regime": "N_cal=250",
+        "arm": "Stable",
+        "n_cal": 250,
+        "budget_frac": 0.65,
+        "pred_pct": 84.97,
+        "obs_pct": 84.43,
+        "p_risk_only_pct": 88.96,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "ncal_sweep",
+        "regime": "N_cal=250",
+        "arm": "P",
+        "n_cal": 250,
+        "budget_frac": 0.65,
+        "pred_pct": 85.17,
+        "obs_pct": 85.09,
+        "p_risk_only_pct": 85.17,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "ncal_sweep",
+        "regime": "N_cal=250",
+        "arm": "Odd8",
+        "n_cal": 250,
+        "budget_frac": 0.65,
+        "pred_pct": 84.88,
+        "obs_pct": 84.94,
+        "p_risk_only_pct": 84.88,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "ncal_sweep",
+        "regime": "N_cal=250",
+        "arm": "K2_then_Exact8_Odd",
+        "n_cal": 250,
+        "budget_frac": 0.65,
+        "pred_pct": 86.87,
+        "obs_pct": 86.46,
+        "p_risk_only_pct": 87.41,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "ncal_sweep",
+        "regime": "N_cal=250",
+        "arm": "K6_Odd",
+        "n_cal": 250,
+        "budget_frac": 0.65,
+        "pred_pct": 88.84,
+        "obs_pct": 88.14,
+        "p_risk_only_pct": 88.84,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "ncal_sweep",
+        "regime": "N_cal=355",
+        "arm": "S_Odd8",
+        "n_cal": 355,
+        "budget_frac": 0.65,
+        "pred_pct": 97.66,
+        "obs_pct": 97.43,
+        "p_risk_only_pct": 97.72,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "ncal_sweep",
+        "regime": "N_cal=355",
+        "arm": "Stable",
+        "n_cal": 355,
+        "budget_frac": 0.65,
+        "pred_pct": 95.88,
+        "obs_pct": 96.14,
+        "p_risk_only_pct": 97.76,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "ncal_sweep",
+        "regime": "N_cal=355",
+        "arm": "P",
+        "n_cal": 355,
+        "budget_frac": 0.65,
+        "pred_pct": 96.12,
+        "obs_pct": 96.34,
+        "p_risk_only_pct": 96.12,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "ncal_sweep",
+        "regime": "N_cal=355",
+        "arm": "Odd8",
+        "n_cal": 355,
+        "budget_frac": 0.65,
+        "pred_pct": 96.28,
+        "obs_pct": 96.09,
+        "p_risk_only_pct": 96.28,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "ncal_sweep",
+        "regime": "N_cal=355",
+        "arm": "K2_then_Exact8_Odd",
+        "n_cal": 355,
+        "budget_frac": 0.65,
+        "pred_pct": 97.03,
+        "obs_pct": 97.37,
+        "p_risk_only_pct": 97.23,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "ncal_sweep",
+        "regime": "N_cal=355",
+        "arm": "K6_Odd",
+        "n_cal": 355,
+        "budget_frac": 0.65,
+        "pred_pct": 97.47,
+        "obs_pct": 97.49,
+        "p_risk_only_pct": 97.47,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "ncal_sweep",
+        "regime": "N_cal=500",
+        "arm": "S_Odd8",
+        "n_cal": 500,
+        "budget_frac": 0.65,
+        "pred_pct": 99.76,
+        "obs_pct": 99.69,
+        "p_risk_only_pct": 99.77,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "ncal_sweep",
+        "regime": "N_cal=500",
+        "arm": "Stable",
+        "n_cal": 500,
+        "budget_frac": 0.65,
+        "pred_pct": 99.33,
+        "obs_pct": 99.51,
+        "p_risk_only_pct": 99.82,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "ncal_sweep",
+        "regime": "N_cal=500",
+        "arm": "P",
+        "n_cal": 500,
+        "budget_frac": 0.65,
+        "pred_pct": 99.58,
+        "obs_pct": 98.97,
+        "p_risk_only_pct": 99.58,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "ncal_sweep",
+        "regime": "N_cal=500",
+        "arm": "Odd8",
+        "n_cal": 500,
+        "budget_frac": 0.65,
+        "pred_pct": 99.53,
+        "obs_pct": 99.49,
+        "p_risk_only_pct": 99.53,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "ncal_sweep",
+        "regime": "N_cal=500",
+        "arm": "K2_then_Exact8_Odd",
+        "n_cal": 500,
+        "budget_frac": 0.65,
+        "pred_pct": 99.72,
+        "obs_pct": 99.77,
+        "p_risk_only_pct": 99.78,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "ncal_sweep",
+        "regime": "N_cal=500",
+        "arm": "K6_Odd",
+        "n_cal": 500,
+        "budget_frac": 0.65,
+        "pred_pct": 99.76,
+        "obs_pct": 99.63,
+        "p_risk_only_pct": 99.76,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "ncal_sweep",
+        "regime": "N_cal=600",
+        "arm": "S_Odd8",
+        "n_cal": 600,
+        "budget_frac": 0.65,
+        "pred_pct": 99.97,
+        "obs_pct": 99.94,
+        "p_risk_only_pct": 99.97,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "ncal_sweep",
+        "regime": "N_cal=600",
+        "arm": "Stable",
+        "n_cal": 600,
+        "budget_frac": 0.65,
+        "pred_pct": 99.79,
+        "obs_pct": 99.77,
+        "p_risk_only_pct": 99.96,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "ncal_sweep",
+        "regime": "N_cal=600",
+        "arm": "P",
+        "n_cal": 600,
+        "budget_frac": 0.65,
+        "pred_pct": 99.87,
+        "obs_pct": 99.69,
+        "p_risk_only_pct": 99.87,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "ncal_sweep",
+        "regime": "N_cal=600",
+        "arm": "Odd8",
+        "n_cal": 600,
+        "budget_frac": 0.65,
+        "pred_pct": 99.9,
+        "obs_pct": 99.91,
+        "p_risk_only_pct": 99.9,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "ncal_sweep",
+        "regime": "N_cal=600",
+        "arm": "K2_then_Exact8_Odd",
+        "n_cal": 600,
+        "budget_frac": 0.65,
+        "pred_pct": 99.92,
+        "obs_pct": 99.94,
+        "p_risk_only_pct": 99.94,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "ncal_sweep",
+        "regime": "N_cal=600",
+        "arm": "K6_Odd",
+        "n_cal": 600,
+        "budget_frac": 0.65,
+        "pred_pct": 99.96,
+        "obs_pct": 99.94,
+        "p_risk_only_pct": 99.96,
+        "p_budget_only_pct": 100.0
+      }
+    ],
+    "budget_sweep_rows": [
+      {
+        "block": "budget_sweep",
+        "regime": "cap=0.45x",
+        "arm": "S_Odd8",
+        "n_cal": 355,
+        "budget_frac": 0.45,
+        "pred_pct": 57.71,
+        "obs_pct": 60.2,
+        "p_risk_only_pct": 97.56,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "budget_sweep",
+        "regime": "cap=0.45x",
+        "arm": "Stable",
+        "n_cal": 355,
+        "budget_frac": 0.45,
+        "pred_pct": 42.1,
+        "obs_pct": 44.0,
+        "p_risk_only_pct": 97.83,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "budget_sweep",
+        "regime": "cap=0.45x",
+        "arm": "P",
+        "n_cal": 355,
+        "budget_frac": 0.45,
+        "pred_pct": 53.36,
+        "obs_pct": 56.17,
+        "p_risk_only_pct": 96.06,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "budget_sweep",
+        "regime": "cap=0.45x",
+        "arm": "Odd8",
+        "n_cal": 355,
+        "budget_frac": 0.45,
+        "pred_pct": 81.7,
+        "obs_pct": 83.09,
+        "p_risk_only_pct": 96.19,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "budget_sweep",
+        "regime": "cap=0.45x",
+        "arm": "K2_then_Exact8_Odd",
+        "n_cal": 355,
+        "budget_frac": 0.45,
+        "pred_pct": 51.68,
+        "obs_pct": 53.91,
+        "p_risk_only_pct": 97.16,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "budget_sweep",
+        "regime": "cap=0.45x",
+        "arm": "K6_Odd",
+        "n_cal": 355,
+        "budget_frac": 0.45,
+        "pred_pct": 73.17,
+        "obs_pct": 73.57,
+        "p_risk_only_pct": 97.49,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "budget_sweep",
+        "regime": "cap=0.50x",
+        "arm": "S_Odd8",
+        "n_cal": 355,
+        "budget_frac": 0.5,
+        "pred_pct": 83.33,
+        "obs_pct": 82.6,
+        "p_risk_only_pct": 97.9,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "budget_sweep",
+        "regime": "cap=0.50x",
+        "arm": "Stable",
+        "n_cal": 355,
+        "budget_frac": 0.5,
+        "pred_pct": 73.9,
+        "obs_pct": 74.63,
+        "p_risk_only_pct": 97.84,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "budget_sweep",
+        "regime": "cap=0.50x",
+        "arm": "P",
+        "n_cal": 355,
+        "budget_frac": 0.5,
+        "pred_pct": 89.68,
+        "obs_pct": 89.91,
+        "p_risk_only_pct": 96.27,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "budget_sweep",
+        "regime": "cap=0.50x",
+        "arm": "Odd8",
+        "n_cal": 355,
+        "budget_frac": 0.5,
+        "pred_pct": 95.27,
+        "obs_pct": 94.49,
+        "p_risk_only_pct": 96.22,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "budget_sweep",
+        "regime": "cap=0.50x",
+        "arm": "K2_then_Exact8_Odd",
+        "n_cal": 355,
+        "budget_frac": 0.5,
+        "pred_pct": 90.15,
+        "obs_pct": 89.23,
+        "p_risk_only_pct": 97.24,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "budget_sweep",
+        "regime": "cap=0.50x",
+        "arm": "K6_Odd",
+        "n_cal": 355,
+        "budget_frac": 0.5,
+        "pred_pct": 92.22,
+        "obs_pct": 92.74,
+        "p_risk_only_pct": 97.29,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "budget_sweep",
+        "regime": "cap=0.55x",
+        "arm": "S_Odd8",
+        "n_cal": 355,
+        "budget_frac": 0.55,
+        "pred_pct": 95.2,
+        "obs_pct": 94.46,
+        "p_risk_only_pct": 97.79,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "budget_sweep",
+        "regime": "cap=0.55x",
+        "arm": "Stable",
+        "n_cal": 355,
+        "budget_frac": 0.55,
+        "pred_pct": 89.01,
+        "obs_pct": 88.23,
+        "p_risk_only_pct": 97.64,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "budget_sweep",
+        "regime": "cap=0.55x",
+        "arm": "P",
+        "n_cal": 355,
+        "budget_frac": 0.55,
+        "pred_pct": 94.52,
+        "obs_pct": 95.17,
+        "p_risk_only_pct": 96.08,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "budget_sweep",
+        "regime": "cap=0.55x",
+        "arm": "Odd8",
+        "n_cal": 355,
+        "budget_frac": 0.55,
+        "pred_pct": 96.18,
+        "obs_pct": 96.29,
+        "p_risk_only_pct": 96.2,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "budget_sweep",
+        "regime": "cap=0.55x",
+        "arm": "K2_then_Exact8_Odd",
+        "n_cal": 355,
+        "budget_frac": 0.55,
+        "pred_pct": 95.5,
+        "obs_pct": 95.17,
+        "p_risk_only_pct": 97.28,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "budget_sweep",
+        "regime": "cap=0.55x",
+        "arm": "K6_Odd",
+        "n_cal": 355,
+        "budget_frac": 0.55,
+        "pred_pct": 96.9,
+        "obs_pct": 96.69,
+        "p_risk_only_pct": 97.43,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "budget_sweep",
+        "regime": "cap=0.60x",
+        "arm": "S_Odd8",
+        "n_cal": 355,
+        "budget_frac": 0.6,
+        "pred_pct": 96.3,
+        "obs_pct": 96.43,
+        "p_risk_only_pct": 97.68,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "budget_sweep",
+        "regime": "cap=0.60x",
+        "arm": "Stable",
+        "n_cal": 355,
+        "budget_frac": 0.6,
+        "pred_pct": 95.34,
+        "obs_pct": 95.31,
+        "p_risk_only_pct": 97.83,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "budget_sweep",
+        "regime": "cap=0.60x",
+        "arm": "P",
+        "n_cal": 355,
+        "budget_frac": 0.6,
+        "pred_pct": 96.37,
+        "obs_pct": 96.11,
+        "p_risk_only_pct": 96.44,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "budget_sweep",
+        "regime": "cap=0.60x",
+        "arm": "Odd8",
+        "n_cal": 355,
+        "budget_frac": 0.6,
+        "pred_pct": 96.08,
+        "obs_pct": 95.86,
+        "p_risk_only_pct": 96.08,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "budget_sweep",
+        "regime": "cap=0.60x",
+        "arm": "K2_then_Exact8_Odd",
+        "n_cal": 355,
+        "budget_frac": 0.6,
+        "pred_pct": 95.99,
+        "obs_pct": 95.97,
+        "p_risk_only_pct": 97.08,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "budget_sweep",
+        "regime": "cap=0.60x",
+        "arm": "K6_Odd",
+        "n_cal": 355,
+        "budget_frac": 0.6,
+        "pred_pct": 97.6,
+        "obs_pct": 97.71,
+        "p_risk_only_pct": 97.6,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "budget_sweep",
+        "regime": "cap=0.65x",
+        "arm": "S_Odd8",
+        "n_cal": 355,
+        "budget_frac": 0.65,
+        "pred_pct": 97.53,
+        "obs_pct": 97.57,
+        "p_risk_only_pct": 97.6,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "budget_sweep",
+        "regime": "cap=0.65x",
+        "arm": "Stable",
+        "n_cal": 355,
+        "budget_frac": 0.65,
+        "pred_pct": 95.86,
+        "obs_pct": 95.89,
+        "p_risk_only_pct": 97.74,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "budget_sweep",
+        "regime": "cap=0.65x",
+        "arm": "P",
+        "n_cal": 355,
+        "budget_frac": 0.65,
+        "pred_pct": 96.2,
+        "obs_pct": 96.0,
+        "p_risk_only_pct": 96.2,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "budget_sweep",
+        "regime": "cap=0.65x",
+        "arm": "Odd8",
+        "n_cal": 355,
+        "budget_frac": 0.65,
+        "pred_pct": 96.13,
+        "obs_pct": 95.71,
+        "p_risk_only_pct": 96.13,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "budget_sweep",
+        "regime": "cap=0.65x",
+        "arm": "K2_then_Exact8_Odd",
+        "n_cal": 355,
+        "budget_frac": 0.65,
+        "pred_pct": 96.84,
+        "obs_pct": 96.31,
+        "p_risk_only_pct": 97.07,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "budget_sweep",
+        "regime": "cap=0.65x",
+        "arm": "K6_Odd",
+        "n_cal": 355,
+        "budget_frac": 0.65,
+        "pred_pct": 97.54,
+        "obs_pct": 97.09,
+        "p_risk_only_pct": 97.54,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "budget_sweep",
+        "regime": "cap=0.70x",
+        "arm": "S_Odd8",
+        "n_cal": 355,
+        "budget_frac": 0.7,
+        "pred_pct": 97.72,
+        "obs_pct": 97.31,
+        "p_risk_only_pct": 97.72,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "budget_sweep",
+        "regime": "cap=0.70x",
+        "arm": "Stable",
+        "n_cal": 355,
+        "budget_frac": 0.7,
+        "pred_pct": 97.37,
+        "obs_pct": 97.34,
+        "p_risk_only_pct": 97.68,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "budget_sweep",
+        "regime": "cap=0.70x",
+        "arm": "P",
+        "n_cal": 355,
+        "budget_frac": 0.7,
+        "pred_pct": 96.18,
+        "obs_pct": 95.26,
+        "p_risk_only_pct": 96.18,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "budget_sweep",
+        "regime": "cap=0.70x",
+        "arm": "Odd8",
+        "n_cal": 355,
+        "budget_frac": 0.7,
+        "pred_pct": 96.29,
+        "obs_pct": 96.29,
+        "p_risk_only_pct": 96.29,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "budget_sweep",
+        "regime": "cap=0.70x",
+        "arm": "K2_then_Exact8_Odd",
+        "n_cal": 355,
+        "budget_frac": 0.7,
+        "pred_pct": 97.08,
+        "obs_pct": 97.26,
+        "p_risk_only_pct": 97.08,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "budget_sweep",
+        "regime": "cap=0.70x",
+        "arm": "K6_Odd",
+        "n_cal": 355,
+        "budget_frac": 0.7,
+        "pred_pct": 97.57,
+        "obs_pct": 96.8,
+        "p_risk_only_pct": 97.57,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "budget_sweep",
+        "regime": "cap=0.75x",
+        "arm": "S_Odd8",
+        "n_cal": 355,
+        "budget_frac": 0.75,
+        "pred_pct": 97.72,
+        "obs_pct": 98.06,
+        "p_risk_only_pct": 97.72,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "budget_sweep",
+        "regime": "cap=0.75x",
+        "arm": "Stable",
+        "n_cal": 355,
+        "budget_frac": 0.75,
+        "pred_pct": 97.71,
+        "obs_pct": 97.54,
+        "p_risk_only_pct": 97.71,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "budget_sweep",
+        "regime": "cap=0.75x",
+        "arm": "P",
+        "n_cal": 355,
+        "budget_frac": 0.75,
+        "pred_pct": 96.05,
+        "obs_pct": 96.0,
+        "p_risk_only_pct": 96.05,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "budget_sweep",
+        "regime": "cap=0.75x",
+        "arm": "Odd8",
+        "n_cal": 355,
+        "budget_frac": 0.75,
+        "pred_pct": 96.25,
+        "obs_pct": 96.0,
+        "p_risk_only_pct": 96.25,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "budget_sweep",
+        "regime": "cap=0.75x",
+        "arm": "K2_then_Exact8_Odd",
+        "n_cal": 355,
+        "budget_frac": 0.75,
+        "pred_pct": 97.39,
+        "obs_pct": 97.09,
+        "p_risk_only_pct": 97.39,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "budget_sweep",
+        "regime": "cap=0.75x",
+        "arm": "K6_Odd",
+        "n_cal": 355,
+        "budget_frac": 0.75,
+        "pred_pct": 97.49,
+        "obs_pct": 97.34,
+        "p_risk_only_pct": 97.49,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "budget_sweep",
+        "regime": "cap=0.80x",
+        "arm": "S_Odd8",
+        "n_cal": 355,
+        "budget_frac": 0.8,
+        "pred_pct": 97.56,
+        "obs_pct": 97.43,
+        "p_risk_only_pct": 97.56,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "budget_sweep",
+        "regime": "cap=0.80x",
+        "arm": "Stable",
+        "n_cal": 355,
+        "budget_frac": 0.8,
+        "pred_pct": 97.56,
+        "obs_pct": 97.49,
+        "p_risk_only_pct": 97.56,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "budget_sweep",
+        "regime": "cap=0.80x",
+        "arm": "P",
+        "n_cal": 355,
+        "budget_frac": 0.8,
+        "pred_pct": 96.34,
+        "obs_pct": 95.97,
+        "p_risk_only_pct": 96.34,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "budget_sweep",
+        "regime": "cap=0.80x",
+        "arm": "Odd8",
+        "n_cal": 355,
+        "budget_frac": 0.8,
+        "pred_pct": 96.04,
+        "obs_pct": 95.86,
+        "p_risk_only_pct": 96.04,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "budget_sweep",
+        "regime": "cap=0.80x",
+        "arm": "K2_then_Exact8_Odd",
+        "n_cal": 355,
+        "budget_frac": 0.8,
+        "pred_pct": 97.13,
+        "obs_pct": 97.34,
+        "p_risk_only_pct": 97.13,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "budget_sweep",
+        "regime": "cap=0.80x",
+        "arm": "K6_Odd",
+        "n_cal": 355,
+        "budget_frac": 0.8,
+        "pred_pct": 97.37,
+        "obs_pct": 97.4,
+        "p_risk_only_pct": 97.37,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "budget_sweep",
+        "regime": "cap=0.85x",
+        "arm": "S_Odd8",
+        "n_cal": 355,
+        "budget_frac": 0.85,
+        "pred_pct": 97.76,
+        "obs_pct": 97.54,
+        "p_risk_only_pct": 97.76,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "budget_sweep",
+        "regime": "cap=0.85x",
+        "arm": "Stable",
+        "n_cal": 355,
+        "budget_frac": 0.85,
+        "pred_pct": 97.8,
+        "obs_pct": 96.91,
+        "p_risk_only_pct": 97.8,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "budget_sweep",
+        "regime": "cap=0.85x",
+        "arm": "P",
+        "n_cal": 355,
+        "budget_frac": 0.85,
+        "pred_pct": 96.28,
+        "obs_pct": 96.34,
+        "p_risk_only_pct": 96.28,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "budget_sweep",
+        "regime": "cap=0.85x",
+        "arm": "Odd8",
+        "n_cal": 355,
+        "budget_frac": 0.85,
+        "pred_pct": 96.09,
+        "obs_pct": 96.43,
+        "p_risk_only_pct": 96.09,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "budget_sweep",
+        "regime": "cap=0.85x",
+        "arm": "K2_then_Exact8_Odd",
+        "n_cal": 355,
+        "budget_frac": 0.85,
+        "pred_pct": 97.24,
+        "obs_pct": 97.03,
+        "p_risk_only_pct": 97.24,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "budget_sweep",
+        "regime": "cap=0.85x",
+        "arm": "K6_Odd",
+        "n_cal": 355,
+        "budget_frac": 0.85,
+        "pred_pct": 97.64,
+        "obs_pct": 97.09,
+        "p_risk_only_pct": 97.64,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "budget_sweep",
+        "regime": "cap=0.90x",
+        "arm": "S_Odd8",
+        "n_cal": 355,
+        "budget_frac": 0.9,
+        "pred_pct": 97.66,
+        "obs_pct": 97.6,
+        "p_risk_only_pct": 97.66,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "budget_sweep",
+        "regime": "cap=0.90x",
+        "arm": "Stable",
+        "n_cal": 355,
+        "budget_frac": 0.9,
+        "pred_pct": 97.74,
+        "obs_pct": 97.34,
+        "p_risk_only_pct": 97.74,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "budget_sweep",
+        "regime": "cap=0.90x",
+        "arm": "P",
+        "n_cal": 355,
+        "budget_frac": 0.9,
+        "pred_pct": 96.12,
+        "obs_pct": 96.49,
+        "p_risk_only_pct": 96.12,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "budget_sweep",
+        "regime": "cap=0.90x",
+        "arm": "Odd8",
+        "n_cal": 355,
+        "budget_frac": 0.9,
+        "pred_pct": 96.16,
+        "obs_pct": 96.17,
+        "p_risk_only_pct": 96.16,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "budget_sweep",
+        "regime": "cap=0.90x",
+        "arm": "K2_then_Exact8_Odd",
+        "n_cal": 355,
+        "budget_frac": 0.9,
+        "pred_pct": 97.25,
+        "obs_pct": 97.23,
+        "p_risk_only_pct": 97.25,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "budget_sweep",
+        "regime": "cap=0.90x",
+        "arm": "K6_Odd",
+        "n_cal": 355,
+        "budget_frac": 0.9,
+        "pred_pct": 97.4,
+        "obs_pct": 97.29,
+        "p_risk_only_pct": 97.4,
+        "p_budget_only_pct": 100.0
+      }
+    ],
+    "pzs_and_perturbation_rows": [
+      {
+        "block": "pzs_and_perturbations",
+        "regime": "p_zs_571",
+        "arm": "Stable",
+        "n_cal": 285,
+        "budget_frac": 0.65,
+        "pred_pct": 72.9,
+        "obs_pct": 72.17,
+        "p_risk_only_pct": 85.38,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "pzs_and_perturbations",
+        "regime": "p_zs_571",
+        "arm": "S_Odd8",
+        "n_cal": 285,
+        "budget_frac": 0.65,
+        "pred_pct": 84.21,
+        "obs_pct": 85.14,
+        "p_risk_only_pct": 85.07,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "pzs_and_perturbations",
+        "regime": "p_zs_571",
+        "arm": "P",
+        "n_cal": 285,
+        "budget_frac": 0.65,
+        "pred_pct": 78.9,
+        "obs_pct": 78.6,
+        "p_risk_only_pct": 78.9,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "pzs_and_perturbations",
+        "regime": "p_zs_571",
+        "arm": "Odd8",
+        "n_cal": 285,
+        "budget_frac": 0.65,
+        "pred_pct": 78.71,
+        "obs_pct": 79.09,
+        "p_risk_only_pct": 78.71,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "pzs_and_perturbations",
+        "regime": "p_zs_571",
+        "arm": "K2_then_Exact8_Odd",
+        "n_cal": 285,
+        "budget_frac": 0.65,
+        "pred_pct": 82.66,
+        "obs_pct": 82.83,
+        "p_risk_only_pct": 84.34,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "pzs_and_perturbations",
+        "regime": "p_zs_571",
+        "arm": "K6_Odd",
+        "n_cal": 285,
+        "budget_frac": 0.65,
+        "pred_pct": 80.6,
+        "obs_pct": 80.77,
+        "p_risk_only_pct": 80.6,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "pzs_and_perturbations",
+        "regime": "shrink_0.0",
+        "arm": "Stable",
+        "n_cal": 285,
+        "budget_frac": 0.65,
+        "pred_pct": 89.59,
+        "obs_pct": 89.69,
+        "p_risk_only_pct": 92.6,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "pzs_and_perturbations",
+        "regime": "shrink_0.0",
+        "arm": "S_Odd8",
+        "n_cal": 285,
+        "budget_frac": 0.65,
+        "pred_pct": 92.31,
+        "obs_pct": 92.91,
+        "p_risk_only_pct": 92.41,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "pzs_and_perturbations",
+        "regime": "shrink_0.0",
+        "arm": "K2_then_Exact8_Odd",
+        "n_cal": 285,
+        "budget_frac": 0.65,
+        "pred_pct": 90.69,
+        "obs_pct": 90.37,
+        "p_risk_only_pct": 90.89,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "pzs_and_perturbations",
+        "regime": "shrink_0.2",
+        "arm": "Stable",
+        "n_cal": 285,
+        "budget_frac": 0.65,
+        "pred_pct": 88.79,
+        "obs_pct": 89.8,
+        "p_risk_only_pct": 93.06,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "pzs_and_perturbations",
+        "regime": "shrink_0.2",
+        "arm": "S_Odd8",
+        "n_cal": 285,
+        "budget_frac": 0.65,
+        "pred_pct": 91.61,
+        "obs_pct": 91.43,
+        "p_risk_only_pct": 93.2,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "pzs_and_perturbations",
+        "regime": "shrink_0.2",
+        "arm": "K2_then_Exact8_Odd",
+        "n_cal": 285,
+        "budget_frac": 0.65,
+        "pred_pct": 90.47,
+        "obs_pct": 89.94,
+        "p_risk_only_pct": 91.81,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "pzs_and_perturbations",
+        "regime": "shrink_0.4",
+        "arm": "Stable",
+        "n_cal": 285,
+        "budget_frac": 0.65,
+        "pred_pct": 81.19,
+        "obs_pct": 81.97,
+        "p_risk_only_pct": 93.44,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "pzs_and_perturbations",
+        "regime": "shrink_0.4",
+        "arm": "S_Odd8",
+        "n_cal": 285,
+        "budget_frac": 0.65,
+        "pred_pct": 84.86,
+        "obs_pct": 84.34,
+        "p_risk_only_pct": 93.56,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "pzs_and_perturbations",
+        "regime": "shrink_0.4",
+        "arm": "K2_then_Exact8_Odd",
+        "n_cal": 285,
+        "budget_frac": 0.65,
+        "pred_pct": 88.16,
+        "obs_pct": 88.09,
+        "p_risk_only_pct": 92.56,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "pzs_and_perturbations",
+        "regime": "shrink_0.6",
+        "arm": "Stable",
+        "n_cal": 285,
+        "budget_frac": 0.65,
+        "pred_pct": 65.52,
+        "obs_pct": 65.0,
+        "p_risk_only_pct": 94.11,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "pzs_and_perturbations",
+        "regime": "shrink_0.6",
+        "arm": "S_Odd8",
+        "n_cal": 285,
+        "budget_frac": 0.65,
+        "pred_pct": 67.96,
+        "obs_pct": 68.54,
+        "p_risk_only_pct": 94.61,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "pzs_and_perturbations",
+        "regime": "shrink_0.6",
+        "arm": "K2_then_Exact8_Odd",
+        "n_cal": 285,
+        "budget_frac": 0.65,
+        "pred_pct": 87.08,
+        "obs_pct": 86.74,
+        "p_risk_only_pct": 94.26,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "pzs_and_perturbations",
+        "regime": "shrink_0.8",
+        "arm": "Stable",
+        "n_cal": 285,
+        "budget_frac": 0.65,
+        "pred_pct": 40.5,
+        "obs_pct": 40.63,
+        "p_risk_only_pct": 96.07,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "pzs_and_perturbations",
+        "regime": "shrink_0.8",
+        "arm": "S_Odd8",
+        "n_cal": 285,
+        "budget_frac": 0.65,
+        "pred_pct": 43.73,
+        "obs_pct": 43.57,
+        "p_risk_only_pct": 96.34,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "pzs_and_perturbations",
+        "regime": "shrink_0.8",
+        "arm": "K2_then_Exact8_Odd",
+        "n_cal": 285,
+        "budget_frac": 0.65,
+        "pred_pct": 73.6,
+        "obs_pct": 73.69,
+        "p_risk_only_pct": 96.33,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "pzs_and_perturbations",
+        "regime": "gauss_0.05",
+        "arm": "Stable",
+        "n_cal": 285,
+        "budget_frac": 0.65,
+        "pred_pct": 88.99,
+        "obs_pct": 88.8,
+        "p_risk_only_pct": 92.26,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "pzs_and_perturbations",
+        "regime": "gauss_0.05",
+        "arm": "S_Odd8",
+        "n_cal": 285,
+        "budget_frac": 0.65,
+        "pred_pct": 92.08,
+        "obs_pct": 91.57,
+        "p_risk_only_pct": 92.16,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "pzs_and_perturbations",
+        "regime": "gauss_0.05",
+        "arm": "K2_then_Exact8_Odd",
+        "n_cal": 285,
+        "budget_frac": 0.65,
+        "pred_pct": 90.22,
+        "obs_pct": 90.03,
+        "p_risk_only_pct": 90.32,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "pzs_and_perturbations",
+        "regime": "gauss_0.10",
+        "arm": "Stable",
+        "n_cal": 285,
+        "budget_frac": 0.65,
+        "pred_pct": 88.5,
+        "obs_pct": 88.4,
+        "p_risk_only_pct": 92.49,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "pzs_and_perturbations",
+        "regime": "gauss_0.10",
+        "arm": "S_Odd8",
+        "n_cal": 285,
+        "budget_frac": 0.65,
+        "pred_pct": 92.34,
+        "obs_pct": 91.57,
+        "p_risk_only_pct": 92.54,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "pzs_and_perturbations",
+        "regime": "gauss_0.10",
+        "arm": "K2_then_Exact8_Odd",
+        "n_cal": 285,
+        "budget_frac": 0.65,
+        "pred_pct": 90.33,
+        "obs_pct": 90.06,
+        "p_risk_only_pct": 90.55,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "pzs_and_perturbations",
+        "regime": "gauss_0.20",
+        "arm": "Stable",
+        "n_cal": 285,
+        "budget_frac": 0.65,
+        "pred_pct": 88.26,
+        "obs_pct": 87.8,
+        "p_risk_only_pct": 92.7,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "pzs_and_perturbations",
+        "regime": "gauss_0.20",
+        "arm": "S_Odd8",
+        "n_cal": 285,
+        "budget_frac": 0.65,
+        "pred_pct": 91.78,
+        "obs_pct": 91.8,
+        "p_risk_only_pct": 92.86,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "pzs_and_perturbations",
+        "regime": "gauss_0.20",
+        "arm": "K2_then_Exact8_Odd",
+        "n_cal": 285,
+        "budget_frac": 0.65,
+        "pred_pct": 91.02,
+        "obs_pct": 92.14,
+        "p_risk_only_pct": 91.1,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "pzs_and_perturbations",
+        "regime": "gauss_0.30",
+        "arm": "Stable",
+        "n_cal": 285,
+        "budget_frac": 0.65,
+        "pred_pct": 75.18,
+        "obs_pct": 74.74,
+        "p_risk_only_pct": 89.54,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "pzs_and_perturbations",
+        "regime": "gauss_0.30",
+        "arm": "S_Odd8",
+        "n_cal": 285,
+        "budget_frac": 0.65,
+        "pred_pct": 86.78,
+        "obs_pct": 87.23,
+        "p_risk_only_pct": 89.43,
+        "p_budget_only_pct": 100.0
+      },
+      {
+        "block": "pzs_and_perturbations",
+        "regime": "gauss_0.30",
+        "arm": "K2_then_Exact8_Odd",
+        "n_cal": 285,
+        "budget_frac": 0.65,
+        "pred_pct": 89.28,
+        "obs_pct": 90.29,
+        "p_risk_only_pct": 89.32,
+        "p_budget_only_pct": 100.0
+      }
+    ],
+    "cross_cohort_scorer_rows": [
+      {
+        "block": "cross_cohort_scorer",
+        "regime": "Math_Omni_Disjoint_QwenPRM",
+        "arm": "P",
+        "n_cal": 250,
+        "budget_frac": 0.65,
+        "pred_pct": 98.41,
+        "obs_pct": 98.83,
+        "p_risk_only_pct": 98.41,
+        "p_budget_only_pct": 100.0,
+        "cost_unit": "tok"
+      },
+      {
+        "block": "cross_cohort_scorer",
+        "regime": "Math_Omni_Disjoint_QwenPRM",
+        "arm": "Odd8",
+        "n_cal": 250,
+        "budget_frac": 0.65,
+        "pred_pct": 98.45,
+        "obs_pct": 97.83,
+        "p_risk_only_pct": 98.45,
+        "p_budget_only_pct": 100.0,
+        "cost_unit": "tok"
+      },
+      {
+        "block": "cross_cohort_scorer",
+        "regime": "Math_Omni_Disjoint_QwenPRM",
+        "arm": "Stable",
+        "n_cal": 250,
+        "budget_frac": 0.65,
+        "pred_pct": 98.05,
+        "obs_pct": 97.83,
+        "p_risk_only_pct": 98.63,
+        "p_budget_only_pct": 100.0,
+        "cost_unit": "tok"
+      },
+      {
+        "block": "cross_cohort_scorer",
+        "regime": "Math_Omni_Disjoint_QwenPRM",
+        "arm": "S_Odd8",
+        "n_cal": 250,
+        "budget_frac": 0.65,
+        "pred_pct": 98.69,
+        "obs_pct": 98.37,
+        "p_risk_only_pct": 98.72,
+        "p_budget_only_pct": 100.0,
+        "cost_unit": "tok"
+      },
+      {
+        "block": "cross_cohort_scorer",
+        "regime": "Math_Omni_Disjoint_QwenPRM",
+        "arm": "K2_then_Exact8",
+        "n_cal": 250,
+        "budget_frac": 0.65,
+        "pred_pct": 97.94,
+        "obs_pct": 97.26,
+        "p_risk_only_pct": 98.27,
+        "p_budget_only_pct": 100.0,
+        "cost_unit": "tok"
+      },
+      {
+        "block": "cross_cohort_scorer",
+        "regime": "Math_Omni_Disjoint_QwenPRM",
+        "arm": "K2_then_Exact8_Odd",
+        "n_cal": 250,
+        "budget_frac": 0.65,
+        "pred_pct": 98.02,
+        "obs_pct": 98.0,
+        "p_risk_only_pct": 98.05,
+        "p_budget_only_pct": 100.0,
+        "cost_unit": "tok"
+      },
+      {
+        "block": "cross_cohort_scorer",
+        "regime": "Math_Omni_Disjoint_QwenPRM",
+        "arm": "K6",
+        "n_cal": 250,
+        "budget_frac": 0.65,
+        "pred_pct": 97.88,
+        "obs_pct": 97.49,
+        "p_risk_only_pct": 97.88,
+        "p_budget_only_pct": 100.0,
+        "cost_unit": "tok"
+      },
+      {
+        "block": "cross_cohort_scorer",
+        "regime": "Math_Omni_Disjoint_QwenPRM",
+        "arm": "K6_Odd",
+        "n_cal": 250,
+        "budget_frac": 0.65,
+        "pred_pct": 97.82,
+        "obs_pct": 97.71,
+        "p_risk_only_pct": 97.82,
+        "p_budget_only_pct": 100.0,
+        "cost_unit": "tok"
+      },
+      {
+        "block": "cross_cohort_scorer",
+        "regime": "Math_Omni_Disjoint_AltLlamaPRM",
+        "arm": "P",
+        "n_cal": 250,
+        "budget_frac": 0.65,
+        "pred_pct": 95.94,
+        "obs_pct": 96.66,
+        "p_risk_only_pct": 97.25,
+        "p_budget_only_pct": 100.0,
+        "cost_unit": "tok"
+      },
+      {
+        "block": "cross_cohort_scorer",
+        "regime": "Math_Omni_Disjoint_AltLlamaPRM",
+        "arm": "Odd8",
+        "n_cal": 250,
+        "budget_frac": 0.65,
+        "pred_pct": 97.27,
+        "obs_pct": 96.89,
+        "p_risk_only_pct": 97.29,
+        "p_budget_only_pct": 100.0,
+        "cost_unit": "tok"
+      },
+      {
+        "block": "cross_cohort_scorer",
+        "regime": "Math_Omni_Disjoint_AltLlamaPRM",
+        "arm": "Stable",
+        "n_cal": 250,
+        "budget_frac": 0.65,
+        "pred_pct": 72.32,
+        "obs_pct": 72.71,
+        "p_risk_only_pct": 97.71,
+        "p_budget_only_pct": 100.0,
+        "cost_unit": "tok"
+      },
+      {
+        "block": "cross_cohort_scorer",
+        "regime": "Math_Omni_Disjoint_AltLlamaPRM",
+        "arm": "S_Odd8",
+        "n_cal": 250,
+        "budget_frac": 0.65,
+        "pred_pct": 89.78,
+        "obs_pct": 88.86,
+        "p_risk_only_pct": 97.68,
+        "p_budget_only_pct": 100.0,
+        "cost_unit": "tok"
+      },
+      {
+        "block": "cross_cohort_scorer",
+        "regime": "Math_Omni_Disjoint_AltLlamaPRM",
+        "arm": "K2_then_Exact8",
+        "n_cal": 250,
+        "budget_frac": 0.65,
+        "pred_pct": 57.23,
+        "obs_pct": 56.31,
+        "p_risk_only_pct": 97.69,
+        "p_budget_only_pct": 100.0,
+        "cost_unit": "tok"
+      },
+      {
+        "block": "cross_cohort_scorer",
+        "regime": "Math_Omni_Disjoint_AltLlamaPRM",
+        "arm": "K2_then_Exact8_Odd",
+        "n_cal": 250,
+        "budget_frac": 0.65,
+        "pred_pct": 91.62,
+        "obs_pct": 91.4,
+        "p_risk_only_pct": 97.83,
+        "p_budget_only_pct": 100.0,
+        "cost_unit": "tok"
+      },
+      {
+        "block": "cross_cohort_scorer",
+        "regime": "Math_Omni_Disjoint_AltLlamaPRM",
+        "arm": "K6",
+        "n_cal": 250,
+        "budget_frac": 0.65,
+        "pred_pct": 96.32,
+        "obs_pct": 96.11,
+        "p_risk_only_pct": 96.81,
+        "p_budget_only_pct": 100.0,
+        "cost_unit": "tok"
+      },
+      {
+        "block": "cross_cohort_scorer",
+        "regime": "Math_Omni_Disjoint_AltLlamaPRM",
+        "arm": "K6_Odd",
+        "n_cal": 250,
+        "budget_frac": 0.65,
+        "pred_pct": 96.84,
+        "obs_pct": 95.77,
+        "p_risk_only_pct": 96.84,
+        "p_budget_only_pct": 100.0,
+        "cost_unit": "tok"
+      },
+      {
+        "block": "cross_cohort_scorer",
+        "regime": "DS_GLM_frozen200",
+        "arm": "P",
+        "n_cal": 100,
+        "budget_frac": 0.65,
+        "pred_pct": 100.0,
+        "obs_pct": 100.0,
+        "p_risk_only_pct": 100.0,
+        "p_budget_only_pct": 100.0,
+        "cost_unit": "tok"
+      },
+      {
+        "block": "cross_cohort_scorer",
+        "regime": "DS_GLM_frozen200",
+        "arm": "Odd8",
+        "n_cal": 100,
+        "budget_frac": 0.65,
+        "pred_pct": 100.0,
+        "obs_pct": 100.0,
+        "p_risk_only_pct": 100.0,
+        "p_budget_only_pct": 100.0,
+        "cost_unit": "tok"
+      },
+      {
+        "block": "cross_cohort_scorer",
+        "regime": "DS_GLM_frozen200",
+        "arm": "Stable",
+        "n_cal": 100,
+        "budget_frac": 0.65,
+        "pred_pct": 99.96,
+        "obs_pct": 99.89,
+        "p_risk_only_pct": 100.0,
+        "p_budget_only_pct": 100.0,
+        "cost_unit": "tok"
+      },
+      {
+        "block": "cross_cohort_scorer",
+        "regime": "DS_GLM_frozen200",
+        "arm": "S_Odd8",
+        "n_cal": 100,
+        "budget_frac": 0.65,
+        "pred_pct": 99.99,
+        "obs_pct": 100.0,
+        "p_risk_only_pct": 100.0,
+        "p_budget_only_pct": 100.0,
+        "cost_unit": "tok"
+      },
+      {
+        "block": "cross_cohort_scorer",
+        "regime": "DS_GLM_frozen200",
+        "arm": "K2_then_Exact8",
+        "n_cal": 100,
+        "budget_frac": 0.65,
+        "pred_pct": 99.89,
+        "obs_pct": 99.83,
+        "p_risk_only_pct": 100.0,
+        "p_budget_only_pct": 100.0,
+        "cost_unit": "tok"
+      },
+      {
+        "block": "cross_cohort_scorer",
+        "regime": "DS_GLM_frozen200",
+        "arm": "K2_then_Exact8_Odd",
+        "n_cal": 100,
+        "budget_frac": 0.65,
+        "pred_pct": 100.0,
+        "obs_pct": 100.0,
+        "p_risk_only_pct": 100.0,
+        "p_budget_only_pct": 100.0,
+        "cost_unit": "tok"
+      },
+      {
+        "block": "cross_cohort_scorer",
+        "regime": "DS_GLM_frozen200",
+        "arm": "K6",
+        "n_cal": 100,
+        "budget_frac": 0.65,
+        "pred_pct": 99.98,
+        "obs_pct": 99.97,
+        "p_risk_only_pct": 100.0,
+        "p_budget_only_pct": 100.0,
+        "cost_unit": "tok"
+      },
+      {
+        "block": "cross_cohort_scorer",
+        "regime": "DS_GLM_frozen200",
+        "arm": "K6_Odd",
+        "n_cal": 100,
+        "budget_frac": 0.65,
+        "pred_pct": 100.0,
+        "obs_pct": 100.0,
+        "p_risk_only_pct": 100.0,
+        "p_budget_only_pct": 100.0,
+        "cost_unit": "tok"
+      },
+      {
+        "block": "cross_cohort_scorer",
+        "regime": "Pilot300_USD_Lower",
+        "arm": "P",
+        "n_cal": 150,
+        "budget_frac": 0.65,
+        "pred_pct": 97.81,
+        "obs_pct": 97.57,
+        "p_risk_only_pct": 97.81,
+        "p_budget_only_pct": 100.0,
+        "cost_unit": "cost"
+      },
+      {
+        "block": "cross_cohort_scorer",
+        "regime": "Pilot300_USD_Lower",
+        "arm": "Odd8",
+        "n_cal": 150,
+        "budget_frac": 0.65,
+        "pred_pct": 97.98,
+        "obs_pct": 97.57,
+        "p_risk_only_pct": 97.98,
+        "p_budget_only_pct": 100.0,
+        "cost_unit": "cost"
+      },
+      {
+        "block": "cross_cohort_scorer",
+        "regime": "Pilot300_USD_Lower",
+        "arm": "Stable",
+        "n_cal": 150,
+        "budget_frac": 0.65,
+        "pred_pct": 98.25,
+        "obs_pct": 98.31,
+        "p_risk_only_pct": 98.68,
+        "p_budget_only_pct": 100.0,
+        "cost_unit": "cost"
+      },
+      {
+        "block": "cross_cohort_scorer",
+        "regime": "Pilot300_USD_Lower",
+        "arm": "S_Odd8",
+        "n_cal": 150,
+        "budget_frac": 0.65,
+        "pred_pct": 98.58,
+        "obs_pct": 98.26,
+        "p_risk_only_pct": 98.6,
+        "p_budget_only_pct": 100.0,
+        "cost_unit": "cost"
+      },
+      {
+        "block": "cross_cohort_scorer",
+        "regime": "Pilot300_USD_Lower",
+        "arm": "K2_then_Exact8",
+        "n_cal": 150,
+        "budget_frac": 0.65,
+        "pred_pct": 97.9,
+        "obs_pct": 97.34,
+        "p_risk_only_pct": 98.34,
+        "p_budget_only_pct": 100.0,
+        "cost_unit": "cost"
+      },
+      {
+        "block": "cross_cohort_scorer",
+        "regime": "Pilot300_USD_Lower",
+        "arm": "K2_then_Exact8_Odd",
+        "n_cal": 150,
+        "budget_frac": 0.65,
+        "pred_pct": 98.08,
+        "obs_pct": 97.83,
+        "p_risk_only_pct": 98.23,
+        "p_budget_only_pct": 100.0,
+        "cost_unit": "cost"
+      },
+      {
+        "block": "cross_cohort_scorer",
+        "regime": "Pilot300_USD_Lower",
+        "arm": "K6",
+        "n_cal": 150,
+        "budget_frac": 0.65,
+        "pred_pct": 98.05,
+        "obs_pct": 98.14,
+        "p_risk_only_pct": 98.15,
+        "p_budget_only_pct": 100.0,
+        "cost_unit": "cost"
+      },
+      {
+        "block": "cross_cohort_scorer",
+        "regime": "Pilot300_USD_Lower",
+        "arm": "K6_Odd",
+        "n_cal": 150,
+        "budget_frac": 0.65,
+        "pred_pct": 98.07,
+        "obs_pct": 97.63,
+        "p_risk_only_pct": 98.07,
+        "p_budget_only_pct": 100.0,
+        "cost_unit": "cost"
+      }
+    ],
+    "lossless_shift_rows": [
+      {
+        "regime": "p_zs_571",
+        "pair": "Stable->S_Odd8",
+        "pred_delta_pp": 11.68,
+        "obs_delta_pp": 12.97,
+        "pred_base_pct": 72.27,
+        "pred_opt_pct": 83.95,
+        "obs_base_pct": 72.17,
+        "obs_opt_pct": 85.14
+      },
+      {
+        "regime": "shrink_0.0",
+        "pair": "Stable->S_Odd8",
+        "pred_delta_pp": 2.9,
+        "obs_delta_pp": 3.23,
+        "pred_base_pct": 89.75,
+        "pred_opt_pct": 92.65,
+        "obs_base_pct": 89.69,
+        "obs_opt_pct": 92.91
+      },
+      {
+        "regime": "shrink_0.2",
+        "pair": "Stable->S_Odd8",
+        "pred_delta_pp": 2.61,
+        "obs_delta_pp": 1.63,
+        "pred_base_pct": 88.98,
+        "pred_opt_pct": 91.59,
+        "obs_base_pct": 89.8,
+        "obs_opt_pct": 91.43
+      },
+      {
+        "regime": "shrink_0.4",
+        "pair": "Stable->S_Odd8",
+        "pred_delta_pp": 3.68,
+        "obs_delta_pp": 2.37,
+        "pred_base_pct": 81.27,
+        "pred_opt_pct": 84.96,
+        "obs_base_pct": 81.97,
+        "obs_opt_pct": 84.34
+      },
+      {
+        "regime": "shrink_0.6",
+        "pair": "Stable->S_Odd8",
+        "pred_delta_pp": 3.56,
+        "obs_delta_pp": 3.54,
+        "pred_base_pct": 64.76,
+        "pred_opt_pct": 68.32,
+        "obs_base_pct": 65.0,
+        "obs_opt_pct": 68.54
+      },
+      {
+        "regime": "shrink_0.8",
+        "pair": "Stable->S_Odd8",
+        "pred_delta_pp": 4.32,
+        "obs_delta_pp": 2.94,
+        "pred_base_pct": 41.08,
+        "pred_opt_pct": 45.4,
+        "obs_base_pct": 40.63,
+        "obs_opt_pct": 43.57
+      },
+      {
+        "regime": "gauss_0.05",
+        "pair": "Stable->S_Odd8",
+        "pred_delta_pp": 3.25,
+        "obs_delta_pp": 2.77,
+        "pred_base_pct": 88.67,
+        "pred_opt_pct": 91.92,
+        "obs_base_pct": 88.8,
+        "obs_opt_pct": 91.57
+      },
+      {
+        "regime": "gauss_0.10",
+        "pair": "Stable->S_Odd8",
+        "pred_delta_pp": 3.98,
+        "obs_delta_pp": 3.17,
+        "pred_base_pct": 88.48,
+        "pred_opt_pct": 92.46,
+        "obs_base_pct": 88.4,
+        "obs_opt_pct": 91.57
+      },
+      {
+        "regime": "gauss_0.20",
+        "pair": "Stable->S_Odd8",
+        "pred_delta_pp": 3.61,
+        "obs_delta_pp": 4.0,
+        "pred_base_pct": 88.08,
+        "pred_opt_pct": 91.68,
+        "obs_base_pct": 87.8,
+        "obs_opt_pct": 91.8
+      },
+      {
+        "regime": "gauss_0.30",
+        "pair": "Stable->S_Odd8",
+        "pred_delta_pp": 11.19,
+        "obs_delta_pp": 12.48,
+        "pred_base_pct": 75.76,
+        "pred_opt_pct": 86.94,
+        "obs_base_pct": 74.74,
+        "obs_opt_pct": 87.23
+      },
+      {
+        "regime": "Math_Omni_Disjoint_QwenPRM",
+        "pair": "Stable->S_Odd8",
+        "pred_delta_pp": 0.66,
+        "obs_delta_pp": 0.54,
+        "pred_base_pct": 98.06,
+        "pred_opt_pct": 98.71,
+        "obs_base_pct": 97.83,
+        "obs_opt_pct": 98.37
+      },
+      {
+        "regime": "Math_Omni_Disjoint_QwenPRM",
+        "pair": "P->Odd8",
+        "pred_delta_pp": 0.0,
+        "obs_delta_pp": -1.0,
+        "pred_base_pct": 98.54,
+        "pred_opt_pct": 98.54,
+        "obs_base_pct": 98.83,
+        "obs_opt_pct": 97.83
+      },
+      {
+        "regime": "Math_Omni_Disjoint_QwenPRM",
+        "pair": "K6->K6_Odd",
+        "pred_delta_pp": 0.0,
+        "obs_delta_pp": 0.23,
+        "pred_base_pct": 97.6,
+        "pred_opt_pct": 97.61,
+        "obs_base_pct": 97.49,
+        "obs_opt_pct": 97.72
+      },
+      {
+        "regime": "Math_Omni_Disjoint_QwenPRM",
+        "pair": "K2_then_Exact8->K2_then_Exact8_Odd",
+        "pred_delta_pp": 0.29,
+        "obs_delta_pp": 0.74,
+        "pred_base_pct": 97.77,
+        "pred_opt_pct": 98.06,
+        "obs_base_pct": 97.26,
+        "obs_opt_pct": 98.0
+      },
+      {
+        "regime": "Math_Omni_Disjoint_AltLlamaPRM",
+        "pair": "Stable->S_Odd8",
+        "pred_delta_pp": 16.74,
+        "obs_delta_pp": 16.14,
+        "pred_base_pct": 72.53,
+        "pred_opt_pct": 89.27,
+        "obs_base_pct": 72.71,
+        "obs_opt_pct": 88.86
+      },
+      {
+        "regime": "Math_Omni_Disjoint_AltLlamaPRM",
+        "pair": "P->Odd8",
+        "pred_delta_pp": 1.24,
+        "obs_delta_pp": 0.23,
+        "pred_base_pct": 96.03,
+        "pred_opt_pct": 97.28,
+        "obs_base_pct": 96.66,
+        "obs_opt_pct": 96.89
+      },
+      {
+        "regime": "Math_Omni_Disjoint_AltLlamaPRM",
+        "pair": "K6->K6_Odd",
+        "pred_delta_pp": 0.51,
+        "obs_delta_pp": -0.34,
+        "pred_base_pct": 96.3,
+        "pred_opt_pct": 96.81,
+        "obs_base_pct": 96.11,
+        "obs_opt_pct": 95.77
+      },
+      {
+        "regime": "Math_Omni_Disjoint_AltLlamaPRM",
+        "pair": "K2_then_Exact8->K2_then_Exact8_Odd",
+        "pred_delta_pp": 33.63,
+        "obs_delta_pp": 35.09,
+        "pred_base_pct": 57.89,
+        "pred_opt_pct": 91.52,
+        "obs_base_pct": 56.31,
+        "obs_opt_pct": 91.4
+      },
+      {
+        "regime": "DS_GLM_frozen200",
+        "pair": "Stable->S_Odd8",
+        "pred_delta_pp": 0.08,
+        "obs_delta_pp": 0.12,
+        "pred_base_pct": 99.91,
+        "pred_opt_pct": 99.98,
+        "obs_base_pct": 99.89,
+        "obs_opt_pct": 100.0
+      },
+      {
+        "regime": "DS_GLM_frozen200",
+        "pair": "P->Odd8",
+        "pred_delta_pp": 0.0,
+        "obs_delta_pp": 0.0,
+        "pred_base_pct": 100.0,
+        "pred_opt_pct": 100.0,
+        "obs_base_pct": 100.0,
+        "obs_opt_pct": 100.0
+      },
+      {
+        "regime": "DS_GLM_frozen200",
+        "pair": "K6->K6_Odd",
+        "pred_delta_pp": 0.03,
+        "obs_delta_pp": 0.03,
+        "pred_base_pct": 99.97,
+        "pred_opt_pct": 100.0,
+        "obs_base_pct": 99.97,
+        "obs_opt_pct": 100.0
+      },
+      {
+        "regime": "DS_GLM_frozen200",
+        "pair": "K2_then_Exact8->K2_then_Exact8_Odd",
+        "pred_delta_pp": 0.14,
+        "obs_delta_pp": 0.17,
+        "pred_base_pct": 99.86,
+        "pred_opt_pct": 99.99,
+        "obs_base_pct": 99.83,
+        "obs_opt_pct": 100.0
+      },
+      {
+        "regime": "Pilot300_USD_Lower",
+        "pair": "Stable->S_Odd8",
+        "pred_delta_pp": 0.25,
+        "obs_delta_pp": -0.06,
+        "pred_base_pct": 98.34,
+        "pred_opt_pct": 98.6,
+        "obs_base_pct": 98.31,
+        "obs_opt_pct": 98.26
+      },
+      {
+        "regime": "Pilot300_USD_Lower",
+        "pair": "P->Odd8",
+        "pred_delta_pp": 0.0,
+        "obs_delta_pp": 0.0,
+        "pred_base_pct": 98.02,
+        "pred_opt_pct": 98.02,
+        "obs_base_pct": 97.57,
+        "obs_opt_pct": 97.57
+      },
+      {
+        "regime": "Pilot300_USD_Lower",
+        "pair": "K6->K6_Odd",
+        "pred_delta_pp": 0.13,
+        "obs_delta_pp": -0.51,
+        "pred_base_pct": 98.18,
+        "pred_opt_pct": 98.31,
+        "obs_base_pct": 98.14,
+        "obs_opt_pct": 97.63
+      },
+      {
+        "regime": "Pilot300_USD_Lower",
+        "pair": "K2_then_Exact8->K2_then_Exact8_Odd",
+        "pred_delta_pp": 0.23,
+        "obs_delta_pp": 0.49,
+        "pred_base_pct": 98.02,
+        "pred_opt_pct": 98.25,
+        "obs_base_pct": 97.34,
+        "obs_opt_pct": 97.83
+      }
+    ],
+    "b_star_holdout_rows": [
+      {
+        "arm": "P",
+        "pred_cal_feas_pct": 47.57,
+        "disjoint_obs_cal_feas_pct": 47.2,
+        "e5_20split_cal_feas_pct": 55.0,
+        "pred_eval_joint_ok_pct": 18.25,
+        "disjoint_obs_eval_joint_ok_pct": 18.53,
+        "disjoint_obs_eval_alpha_gamma_pct": 37.0,
+        "e5_20split_eval_alpha_gamma_pct": 15.0,
+        "e5_20split_eval_joint_ok_pct": 10.0,
+        "e5_n_holdout_joint_ok": 2,
+        "e5_n_eval_alpha_gamma_ok": 3
+      },
+      {
+        "arm": "Odd8",
+        "pred_cal_feas_pct": 47.27,
+        "disjoint_obs_cal_feas_pct": 47.2,
+        "e5_20split_cal_feas_pct": 55.0,
+        "pred_eval_joint_ok_pct": 18.25,
+        "disjoint_obs_eval_joint_ok_pct": 17.73,
+        "disjoint_obs_eval_alpha_gamma_pct": 36.8,
+        "e5_20split_eval_alpha_gamma_pct": 15.0,
+        "e5_20split_eval_joint_ok_pct": 10.0,
+        "e5_n_holdout_joint_ok": 2,
+        "e5_n_eval_alpha_gamma_ok": 3
+      },
+      {
+        "arm": "Stable",
+        "pred_cal_feas_pct": 58.61,
+        "disjoint_obs_cal_feas_pct": 58.07,
+        "e5_20split_cal_feas_pct": 60.0,
+        "pred_eval_joint_ok_pct": 25.26,
+        "disjoint_obs_eval_joint_ok_pct": 24.53,
+        "disjoint_obs_eval_alpha_gamma_pct": 51.07,
+        "e5_20split_eval_alpha_gamma_pct": 40.0,
+        "e5_20split_eval_joint_ok_pct": 15.0,
+        "e5_n_holdout_joint_ok": 3,
+        "e5_n_eval_alpha_gamma_ok": 8
+      },
+      {
+        "arm": "S_Odd8",
+        "pred_cal_feas_pct": 58.98,
+        "disjoint_obs_cal_feas_pct": 58.07,
+        "e5_20split_cal_feas_pct": 60.0,
+        "pred_eval_joint_ok_pct": 24.49,
+        "disjoint_obs_eval_joint_ok_pct": 23.73,
+        "disjoint_obs_eval_alpha_gamma_pct": 51.4,
+        "e5_20split_eval_alpha_gamma_pct": 40.0,
+        "e5_20split_eval_joint_ok_pct": 15.0,
+        "e5_n_holdout_joint_ok": 3,
+        "e5_n_eval_alpha_gamma_ok": 8
+      },
+      {
+        "arm": "K2_then_Exact8",
+        "pred_cal_feas_pct": 56.77,
+        "disjoint_obs_cal_feas_pct": 56.33,
+        "e5_20split_cal_feas_pct": 45.0,
+        "pred_eval_joint_ok_pct": 22.95,
+        "disjoint_obs_eval_joint_ok_pct": 24.33,
+        "disjoint_obs_eval_alpha_gamma_pct": 48.4,
+        "e5_20split_eval_alpha_gamma_pct": 35.0,
+        "e5_20split_eval_joint_ok_pct": 20.0,
+        "e5_n_holdout_joint_ok": 4,
+        "e5_n_eval_alpha_gamma_ok": 7
+      },
+      {
+        "arm": "K2_then_Exact8_Odd",
+        "pred_cal_feas_pct": 56.11,
+        "disjoint_obs_cal_feas_pct": 56.33,
+        "e5_20split_cal_feas_pct": 45.0,
+        "pred_eval_joint_ok_pct": 21.78,
+        "disjoint_obs_eval_joint_ok_pct": 23.4,
+        "disjoint_obs_eval_alpha_gamma_pct": 47.0,
+        "e5_20split_eval_alpha_gamma_pct": 35.0,
+        "e5_20split_eval_joint_ok_pct": 15.0,
+        "e5_n_holdout_joint_ok": 3,
+        "e5_n_eval_alpha_gamma_ok": 7
+      },
+      {
+        "arm": "K6",
+        "pred_cal_feas_pct": 53.52,
+        "disjoint_obs_cal_feas_pct": 53.33,
+        "e5_20split_cal_feas_pct": 40.0,
+        "pred_eval_joint_ok_pct": 16.12,
+        "disjoint_obs_eval_joint_ok_pct": 16.87,
+        "disjoint_obs_eval_alpha_gamma_pct": 32.53,
+        "e5_20split_eval_alpha_gamma_pct": 20.0,
+        "e5_20split_eval_joint_ok_pct": 5.0,
+        "e5_n_holdout_joint_ok": 1,
+        "e5_n_eval_alpha_gamma_ok": 4
+      },
+      {
+        "arm": "K6_Odd",
+        "pred_cal_feas_pct": 53.72,
+        "disjoint_obs_cal_feas_pct": 53.33,
+        "e5_20split_cal_feas_pct": 40.0,
+        "pred_eval_joint_ok_pct": 13.96,
+        "disjoint_obs_eval_joint_ok_pct": 15.13,
+        "disjoint_obs_eval_alpha_gamma_pct": 28.8,
+        "e5_20split_eval_alpha_gamma_pct": 20.0,
+        "e5_20split_eval_joint_ok_pct": 5.0,
+        "e5_n_holdout_joint_ok": 1,
+        "e5_n_eval_alpha_gamma_ok": 4
+      },
+      {
+        "arm": "S_Odd8_Q_lin_OOF",
+        "pred_cal_feas_pct": 60.14,
+        "disjoint_obs_cal_feas_pct": 58.67,
+        "e5_20split_cal_feas_pct": 65.0,
+        "pred_eval_joint_ok_pct": 24.92,
+        "disjoint_obs_eval_joint_ok_pct": 24.07,
+        "disjoint_obs_eval_alpha_gamma_pct": 51.13,
+        "e5_20split_eval_alpha_gamma_pct": 40.0,
+        "e5_20split_eval_joint_ok_pct": 5.0,
+        "e5_n_holdout_joint_ok": 1,
+        "e5_n_eval_alpha_gamma_ok": 8
+      },
+      {
+        "arm": "S_Odd8_Joint_lin_OOF",
+        "pred_cal_feas_pct": 57.54,
+        "disjoint_obs_cal_feas_pct": 57.07,
+        "e5_20split_cal_feas_pct": 45.0,
+        "pred_eval_joint_ok_pct": 23.04,
+        "disjoint_obs_eval_joint_ok_pct": 22.0,
+        "disjoint_obs_eval_alpha_gamma_pct": 50.27,
+        "e5_20split_eval_alpha_gamma_pct": 30.0,
+        "e5_20split_eval_joint_ok_pct": 15.0,
+        "e5_n_holdout_joint_ok": 3,
+        "e5_n_eval_alpha_gamma_ok": 6
+      },
+      {
+        "arm": "K2_Exact8_Odd_Joint_lin_OOF",
+        "pred_cal_feas_pct": 57.1,
+        "disjoint_obs_cal_feas_pct": 56.53,
+        "e5_20split_cal_feas_pct": 55.0,
+        "pred_eval_joint_ok_pct": 20.91,
+        "disjoint_obs_eval_joint_ok_pct": 21.93,
+        "disjoint_obs_eval_alpha_gamma_pct": 44.6,
+        "e5_20split_eval_alpha_gamma_pct": 35.0,
+        "e5_20split_eval_joint_ok_pct": 5.0,
+        "e5_n_holdout_joint_ok": 1,
+        "e5_n_eval_alpha_gamma_ok": 7
+      }
+    ]
+  }
+}

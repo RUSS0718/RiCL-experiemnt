@@ -1,22 +1,41 @@
 {
   "schema_version": "wp19_e1_theory_v1",
-  "generated_utc": "2026-12-15T07:56:37.346524+00:00",
-  "git_head": "5b23f49adfa134562164a1be10f440890683e122",
-  "elapsed_s": 59.77,
+  "generated_utc": "2026-12-15T10:04:14.179134+00:00",
+  "git_head": "7a25119fe3c724144dc56aee1a9f614153f946f5",
+  "elapsed_s": 78.44,
   "theorems": {
     "P1_one_step_stability": {
-      "grid_checks": 48,
+      "grid_checks": 24,
+      "unrealizable_grid_skipped": 13,
       "mismatches": 0,
       "p1_holds_while_s_does_not_refire_next_step": {
         "k": 4,
         "horizon": 8,
         "m": 1.0,
         "tau": 0.4,
+        "prefix": [
+          [
+            "A",
+            0.9
+          ],
+          [
+            "B",
+            1.0
+          ],
+          [
+            "A",
+            0.9
+          ],
+          [
+            "A",
+            0.8
+          ]
+        ],
         "prefix_masses": {
           "A": 2.6,
-          "B": 1.4
+          "B": 1.0
         },
-        "gap_at_k4": 1.2,
+        "gap_at_k4": 1.6,
         "support_k4_plus1": 0.43333333333333335,
         "trace_k5": [
           "B",
@@ -24,30 +43,62 @@
         ],
         "masses_after_k5": {
           "A": 2.6,
-          "B": 2.4
+          "B": 2.0
         },
-        "gap_at_k5": 0.2,
+        "gap_at_k5": 0.6,
+        "support_k5": 0.43333333333333335,
+        "support_k5_plus1": 0.37142857142857144,
         "winner_preserved": true,
-        "support_still_ge_tau": true,
-        "s_gap_still_gt_1": false
+        "support_k5_ge_tau": true,
+        "s_denom_k5_plus1_ge_tau": false,
+        "s_gap_still_gt_1": false,
+        "s_decision_at_k5": "continue"
       },
       "p1_s_support_ok_gap_fails_witness": {
         "k": 4,
         "horizon": 8,
         "m": 1.0,
         "tau": 0.35,
+        "prefix": [
+          [
+            "A",
+            0.9
+          ],
+          [
+            "B",
+            1.0
+          ],
+          [
+            "A",
+            0.9
+          ],
+          [
+            "A",
+            0.8
+          ]
+        ],
         "prefix_masses": {
           "A": 2.6,
-          "B": 1.4
+          "B": 1.0
         },
-        "support_k5_plus1": 0.37142857142857144,
+        "gap_at_k4": 1.6,
+        "support_k4_plus1": 0.43333333333333335,
         "trace_k5": [
           "B",
           1.0
         ],
+        "masses_after_k5": {
+          "A": 2.6,
+          "B": 2.0
+        },
+        "gap_at_k5": 0.6,
+        "support_k5": 0.43333333333333335,
+        "support_k5_plus1": 0.37142857142857144,
         "winner_preserved": true,
+        "support_k5_ge_tau": true,
         "support_still_ge_tau": true,
-        "s_gap_at_k5_gt_1": false
+        "s_gap_at_k5_gt_1": false,
+        "s_decision_at_k5": "continue"
       },
       "minimal_two_step_flip_counterexample": {
         "k": 2,
@@ -83,12 +134,12 @@
       }
     },
     "T1_T2_decision_equivalence_and_earliest_stop": {
-      "exhaustive_discrete_cases": 14,
-      "exhaustive_total_suffixes": 756,
+      "exhaustive_discrete_cases": 24,
+      "exhaustive_total_suffixes": 2509,
       "exhaustive_oracle_mismatches": 0,
-      "random_and_boundary_cases": 1450,
-      "unreachable_parent_halted_skipped": 556,
-      "t2_diverging_suffix_witnesses_verified": 903,
+      "random_and_boundary_cases": 1523,
+      "unreachable_parent_halted_skipped": 489,
+      "t2_diverging_suffix_witnesses_verified": 1102,
       "soundness_or_t2_mismatches": 0
     },
     "T3_feasible_region_inclusion": {
@@ -96,6 +147,56 @@
       "parent_certified": true,
       "opt_certified": true,
       "opt_breaks_under_excess_verification_overhead": true
+    },
+    "T4_lossless_saving_bounds": {
+      "verified": true,
+      "sample_bounds_248": {
+        "policy": "S",
+        "horizon": 8,
+        "tau": 0.4,
+        "shrink_m": 1.0,
+        "parent_checkpoints": [
+          2,
+          4,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          5,
+          6,
+          7
+        ],
+        "interval_locality_holds_strictly": true,
+        "k_min_acc_exact_full": 4,
+        "k_min_acc_policy": 3,
+        "k_min_rej": 5,
+        "interval_exit_probs": {
+          "2": 0.25,
+          "4": 0.25,
+          "8": 0.5
+        },
+        "interval_saving_caps": {
+          "2": 0,
+          "4": 1,
+          "8": 3
+        },
+        "interval_acc_caps": {
+          "2": 0,
+          "4": 1,
+          "8": 3
+        },
+        "interval_rej_caps": {
+          "2": 0,
+          "4": 0,
+          "8": 3
+        },
+        "theoretical_upper_bound": 1.75,
+        "realized_saved_calls": 1.0,
+        "realized_total_saved_calls": 4,
+        "bound_utilization": 0.5714285714285714,
+        "cross_interval_violations": 0,
+        "bound_violations": 0
+      }
     },
     "P2_strict_expansion_and_counterexamples": {
       "p2a_cost_saving_zero_c100_gain_witness": {
@@ -137,6 +238,8 @@
         "certified_exits": 3646,
         "odd_accept_exits": 354,
         "odd_reject_exits": 3292,
+        "extra_accept_exits": 354,
+        "extra_reject_exits": 3292,
         "saved_calls": 3646,
         "mean_saved_calls_per_pair": 0.1282,
         "mean_saved_tok_per_pair": 3845.84,
@@ -166,6 +269,8 @@
         "certified_exits": 4156,
         "odd_accept_exits": 781,
         "odd_reject_exits": 3375,
+        "extra_accept_exits": 781,
+        "extra_reject_exits": 3375,
         "saved_calls": 4156,
         "mean_saved_calls_per_pair": 0.14613,
         "mean_saved_tok_per_pair": 4040.08,
@@ -195,6 +300,8 @@
         "certified_exits": 16646,
         "odd_accept_exits": 13263,
         "odd_reject_exits": 3383,
+        "extra_accept_exits": 13263,
+        "extra_reject_exits": 3383,
         "saved_calls": 16646,
         "mean_saved_calls_per_pair": 0.5853,
         "mean_saved_tok_per_pair": 10985.58,
@@ -222,6 +329,8 @@
         "certified_exits": 7279,
         "odd_accept_exits": 4298,
         "odd_reject_exits": 2981,
+        "extra_accept_exits": 4298,
+        "extra_reject_exits": 2981,
         "saved_calls": 7279,
         "mean_saved_calls_per_pair": 0.25594,
         "mean_saved_tok_per_pair": 6088.05,
@@ -247,6 +356,8 @@
         "certified_exits": 16188,
         "odd_accept_exits": 13956,
         "odd_reject_exits": 2232,
+        "extra_accept_exits": 13956,
+        "extra_reject_exits": 2232,
         "saved_calls": 16188,
         "mean_saved_calls_per_pair": 0.5692,
         "mean_saved_tok_per_pair": 10135.98,
@@ -276,6 +387,8 @@
         "certified_exits": 5863,
         "odd_accept_exits": 2511,
         "odd_reject_exits": 3352,
+        "extra_accept_exits": 2511,
+        "extra_reject_exits": 3352,
         "saved_calls": 5863,
         "mean_saved_calls_per_pair": 0.20615,
         "mean_saved_tok_per_pair": 5088.82,
@@ -303,6 +416,8 @@
         "certified_exits": 4642,
         "odd_accept_exits": 1689,
         "odd_reject_exits": 2953,
+        "extra_accept_exits": 1689,
+        "extra_reject_exits": 2953,
         "saved_calls": 4642,
         "mean_saved_calls_per_pair": 0.16322,
         "mean_saved_tok_per_pair": 4508.84,

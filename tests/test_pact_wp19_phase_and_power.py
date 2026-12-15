@@ -61,6 +61,26 @@ def test_e5_min_feasible_budget_and_no_zero_backfill() -> None:
     assert bs["chosen_idx"] == 2
     assert abs(bs["cal_mean_cost"] - 5800.0) < 1e-6
     assert abs(bs["cal_frac_k8"] - 0.58) < 1e-6
+    assert bs["eval_joint_ok"] is True
+
+    # Holdout joint check fails if Eval cost exceeds Cal frac even when Eval alpha/gamma pass
+    tok_over_eval = tok.copy()
+    tok_over_eval[2, 100:200] = 6500.0
+    res_over = compute_min_feasible_budget_point(
+        {"acc": acc, "corr": corr, "tok": tok_over_eval},
+        k8,
+        cal_idx,
+        eval_idx,
+        alpha=0.15,
+        gamma=80.0,
+        budget_fracs=(None,),
+        n_hypotheses=10,
+    )
+    assert res_over["b_star"]["feasible"] is True
+    assert res_over["b_star"]["eval_meets_alpha"] is True
+    assert res_over["b_star"]["eval_meets_gamma"] is True
+    assert res_over["b_star"]["eval_joint_ok"] is False
+
     # Under cap 0.55x -> budget_exceeded_cal; Eval cost NOT backfilled with 0!
     assert res["cap_curve"]["0.55x"]["feasible"] is False
     assert res["cap_curve"]["0.55x"]["reason"] == "budget_exceeded_cal"
@@ -74,6 +94,7 @@ def test_e5_min_feasible_budget_and_no_zero_backfill() -> None:
     assert res_hi["b_star"]["feasible"] is False
     assert res_hi["b_star"]["reason"] == "c100_below_gamma_cal"
     assert res_hi["b_star"]["cal_mean_cost"] is None
+    assert res_hi["b_star"]["eval_joint_ok"] is False
 
     # Pooled pool selection picks lower-cost arm cleanly
     arm_b = {"acc": acc[[1]], "corr": corr[[1]], "tok": tok[[1]] * 0.90}

@@ -82,19 +82,25 @@ def compute_min_feasible_budget_point(
         ev_c100 = 100.0 * n_ev_y / float(max(1, n_eval))
         ev_risk = float((n_ev_acc - n_ev_y) / n_ev_acc) if n_ev_acc > 0 else None
         ev_mean_cost = float(np.mean(ev_cost))
+        cal_frac_k8 = float(cal_mean_cost[b_star_idx] / cal_k8_mean)
+        ev_frac_k8 = float(ev_mean_cost / eval_k8_mean)
+        ev_meets_gamma = bool(ev_c100 >= float(gamma) - 1e-12)
+        ev_meets_alpha = bool(ev_risk is not None and ev_risk <= float(alpha) + 1e-12)
+        ev_joint_ok = bool(ev_meets_alpha and ev_meets_gamma and (ev_frac_k8 <= cal_frac_k8 + 1e-6))
         b_star = {
             "feasible": True,
             "reason": "feasible",
             "chosen_idx": int(b_star_idx),
             "cal_mean_cost": float(cal_mean_cost[b_star_idx]),
-            "cal_frac_k8": float(cal_mean_cost[b_star_idx] / cal_k8_mean),
+            "cal_frac_k8": cal_frac_k8,
             "cal_c100": float(cal_c100[b_star_idx]),
             "eval_mean_cost": ev_mean_cost,
-            "eval_frac_k8": float(ev_mean_cost / eval_k8_mean),
+            "eval_frac_k8": ev_frac_k8,
             "eval_c100": float(ev_c100),
             "eval_risk": ev_risk,
-            "eval_meets_gamma": bool(ev_c100 >= float(gamma) - 1e-12),
-            "eval_meets_alpha": bool(ev_risk is not None and ev_risk <= float(alpha) + 1e-12),
+            "eval_meets_gamma": ev_meets_gamma,
+            "eval_meets_alpha": ev_meets_alpha,
+            "eval_joint_ok": ev_joint_ok,
         }
     else:
         b_star = {
@@ -110,6 +116,7 @@ def compute_min_feasible_budget_point(
             "eval_risk": None,
             "eval_meets_gamma": False,
             "eval_meets_alpha": False,
+            "eval_joint_ok": False,
         }
 
     # Budget-cap feasibility sweep (checking budget_fracs)
@@ -209,5 +216,5 @@ def compute_pooled_min_feasible_budget(
             best = pt
             best_arm_name = name
     if best is None:
-        return {"feasible": False, "chosen_arm": None, "reason": "no_arm_in_pool_feasible"}
+        return {"feasible": False, "chosen_arm": None, "reason": "no_arm_in_pool_feasible", "eval_joint_ok": False}
     return {"feasible": True, "chosen_arm": best_arm_name, **best}

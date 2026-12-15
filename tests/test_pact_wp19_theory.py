@@ -15,7 +15,10 @@ from ricl_experiment.pact.policy_engine import (
     replay_path_offline,
 )
 from ricl_experiment.pact.stopping_theory import (
+    assert_prefix_masses_realizable,
     certify_prefix_stopping,
+    compute_lossless_saving_bounds,
+    evaluate_lossless_certificate_schedule_p0,
     evaluate_lossless_odd_certificate_general_p0,
     exhaustive_suffix_oracle,
     find_diverging_suffix_pair,
@@ -105,19 +108,110 @@ def test_e1_sequential_p_and_s_exact_iff_and_scope_guards() -> None:
     o2 = replay_path_offline(tr_s + pair_s[2], ws_s + pair_s[3], pol_s, cfg_s, cluster_mode="legacy")
     assert (o1.accepted, o1.canonical_answer) != (o2.accepted, o2.canonical_answer)
 
-    # Scope errors for out-of-domain checkpoints
-    with pytest.raises(ValueError, match="requires k >= 2"):
+    # Generalized scope: k=1 on K2_then_Exact_Stop and k=2 on S work cleanly without raising Scope errors
+    cert_k1_het = certify_prefix_stopping(
+        build_prefix_state([_tr("A")], [1.0], horizon=6, k=1, cluster_mode="legacy"),
+        PolicySpec("K2_then_Exact_Stop", (2, 4, 6), 6, het_tier1_agree=True),
+        cfg_p,
+        exact_tie_aware=True,
+    )
+    assert cert_k1_het["action"] == "continue" and cert_k1_het["next_checkpoint"] == 2
+    cert_k1_nohet = certify_prefix_stopping(
+        build_prefix_state([_tr("A")], [1.0], horizon=6, k=1, cluster_mode="legacy"),
+        PolicySpec("K2_then_Exact_Stop", (2, 4, 6), 6, het_tier1_agree=False),
+        DecisionConfig(tau=0.30, prune_eps=0.0, gap_eps=0.0),
+        exact_tie_aware=True,
+    )
+    assert cert_k1_nohet["action"] == "accept" and cert_k1_nohet["accept_branch"] == "early"
+    cert_s_k2 = certify_prefix_stopping(
+        build_prefix_state([_tr("A"), _tr("A")], [1.0, 1.0], horizon=6, k=2, cluster_mode="legacy"),
+        PolicySpec("S", (2, 4, 6), 6, het_tier1_agree=False),
+        cfg_s,
+        exact_tie_aware=True,
+    )
+    assert cert_s_k2["next_checkpoint"] == 4 and cert_s_k2["spacing_to_next"] == 2 and cert_s_k2["action"] == "continue"
+
+    # Regression for T2 k=1 het_tier1_agree=True with low tau (later checkpoint would accept all-None)
+    tr_k1p = [_tr("B", side="A")]
+    ws_k1p = [0.75]
+    pol_k1p = PolicySpec("P", (2, 4, 6, 8), 8, het_tier1_agree=True, shrink_m=1.0)
+    cfg_k1p = DecisionConfig(tau=0.123, prune_eps=0.0, gap_eps=0.0)
+    pair_k1p = find_diverging_suffix_pair(tr_k1p, ws_k1p, pol_k1p, cfg_k1p)
+    assert pair_k1p is not None
+    ok1 = replay_path_offline(tr_k1p + pair_k1p[0], ws_k1p + pair_k1p[1], pol_k1p, cfg_k1p, cluster_mode="legacy")
+    ok2 = replay_path_offline(tr_k1p + pair_k1p[2], ws_k1p + pair_k1p[3], pol_k1p, cfg_k1p, cluster_mode="legacy")
+    assert (ok1.accepted, ok1.canonical_answer) != (ok2.accepted, ok2.canonical_answer)
+
+    # Invalid k >= horizon still raises ValueError
+    with pytest.raises(ValueError, match="requires k < horizon"):
         certify_prefix_stopping(
-            build_prefix_state([_tr("A")], [1.0], horizon=6, k=1, cluster_mode="legacy"),
-            PolicySpec("K2_then_Exact_Stop", (2, 4, 6), 6),
-            cfg_p,
-        )
-    with pytest.raises(ValueError, match="odd k >= 3"):
-        certify_prefix_stopping(
-            build_prefix_state([_tr("A"), _tr("A")], [1.0, 1.0], horizon=6, k=2, cluster_mode="legacy"),
+            build_prefix_state([_tr("A")] * 6, [1.0] * 6, horizon=6, k=6, cluster_mode="legacy"),
             PolicySpec("S", (2, 4, 6), 6),
             cfg_s,
         )
+
+
+def test_p0_1_realizability_and_witness() -> None:
+    assert_prefix_masses_realizable(4, {"A": 2.6, "B": 1.0})
+    with pytest.raises(ValueError, match="exceeding k=4"):
+        assert_prefix_masses_realizable(4, {"A": 2.6, "B": 1.4})
+    with pytest.raises(ValueError, match="Total prefix mass"):
+        assert_prefix_masses_realizable(2, {"A": 1.2, "B": 1.2})
+    with pytest.raises(ValueError, match="must be in"):
+        assert_prefix_masses_realizable(3, {"A": -0.1})
+
+    rep = verify_p1_t1_t2_t3_p2_suite(n_random_trials=20, seed=77)
+    p1 = rep["P1_one_step_stability"]
+    assert p1["mismatches"] == 0
+    w_nref = p1["p1_holds_while_s_does_not_refire_next_step"]
+    w_gap = p1["p1_s_support_ok_gap_fails_witness"]
+    assert w_nref["prefix_masses"] == {"A": 2.6, "B": 1.0}
+    assert w_nref["masses_after_k5"] == {"A": 2.6, "B": 2.0}
+    assert w_nref["support_k5_ge_tau"] is True
+    assert w_nref["s_denom_k5_plus1_ge_tau"] is False
+    assert w_nref["s_gap_still_gt_1"] is False
+    assert w_gap["support_still_ge_tau"] is True
+    assert w_gap["s_gap_at_k5_gt_1"] is False
+
+
+def test_p0_2_sparse_2_4_8_counterexample_and_arbitrary_schedules() -> None:
+    # User's 2 -> 4 -> 8 counterexample at k=5:
+    # At k=4, w_A=2.65, w_B=1.0 -> 2.65/6 = 0.4417 < 0.45 so S continues past k=4!
+    # At k=5, w_A=3.65, w_B=1.0 (gap=2.65 > 2.0, 3.65/8 = 0.456 >= 0.45):
+    # old buggy S certificate wrongly accepted at k=5, whereas c_next=8 (d=3) and 3 steps of B give w_B=4.0 > 3.65!
+    pol_248 = PolicySpec("S", (2, 4, 8), 8, het_tier1_agree=True, shrink_m=1.0)
+    cfg_248 = DecisionConfig(tau=0.45, prune_eps=0.0, gap_eps=0.0)
+    tr_248 = [_tr("A"), _tr("B"), _tr("A"), _tr("A"), _tr("A")]
+    ws_248 = [1.0, 1.0, 1.0, 0.65, 1.0]
+    st_248 = build_prefix_state(tr_248, ws_248, horizon=8, k=5, cluster_mode="legacy")
+    cert_248 = certify_prefix_stopping(st_248, pol_248, cfg_248, exact_tie_aware=True)
+    assert cert_248["next_checkpoint"] == 8 and cert_248["spacing_to_next"] == 3
+    assert cert_248["action"] == "continue"
+    oracle_248 = exhaustive_suffix_oracle(tr_248, ws_248, pol_248, cfg_248, weight_grid=(0.0, 1.0), extra_unseen=("__U1__",))
+    assert oracle_248["matched"] is True and oracle_248["oracle_constant"] is False
+
+    # At k=6 on (2, 4, 8): w_A=4.0, w_B=2.0 (A earlier, r=2): B+2=4.0 <= 4.0 so A is terminal-locked!
+    tr_lock = [_tr("A"), _tr("B"), _tr("A"), _tr("B"), _tr("A"), _tr("A")]
+    ws_lock = [1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+    st_lock = build_prefix_state(tr_lock, ws_lock, horizon=8, k=6, cluster_mode="legacy")
+    cert_lock = certify_prefix_stopping(st_lock, pol_248, DecisionConfig(tau=0.40, prune_eps=0.0, gap_eps=0.0), exact_tie_aware=True)
+    assert cert_lock["action"] == "accept" and cert_lock["accept_branch"] == "terminal"
+
+    # Sparse schedules across all policies match exhaustive_suffix_oracle with 0 mismatches
+    sparse_cases = [
+        ("S", (2, 6, 8), 8, [("A", 1.0), ("B", 0.0), ("A", 1.0), ("A", 1.0), ("A", 1.0)], 0.35),
+        ("P", (2, 6, 8), 8, [("A", 1.0), ("B", 0.0), ("A", 1.0), ("B", 0.5), ("A", 0.5)], 0.35),
+        ("Exact_Stop", (1, 4, 6), 6, [("A", 0.0), ("B", 0.0), ("A", 1.0)], 0.30),
+        ("K2_then_Exact_Stop", (2, 4, 6), 6, [("A", 0.9), ("B", 0.1), ("A", 0.8), ("A", 0.8)], 0.35),
+        ("S", (3, 6), 6, [("A", 1.0), ("B", 0.5), ("A", 0.5), ("A", 0.5)], 0.25),
+    ]
+    for pname, cps, h, seq, tau in sparse_cases:
+        tr = [_tr(c) for c, _ in seq]
+        ws = [float(w) for _, w in seq]
+        pol = PolicySpec(pname, cps, h, het_tier1_agree=False, shrink_m=1.0)
+        cfg = DecisionConfig(tau=tau, prune_eps=0.0, gap_eps=0.0)
+        rep = exhaustive_suffix_oracle(tr, ws, pol, cfg, weight_grid=(0.0, 1.0), extra_unseen=("__U1__",))
+        assert rep["matched"] is True, f"Sparse oracle mismatch on {pname} {cps}: {rep}"
 
 
 def test_e1_executable_theorem_suite_p1_t1_t2_t3_p2() -> None:
@@ -126,10 +220,11 @@ def test_e1_executable_theorem_suite_p1_t1_t2_t3_p2() -> None:
     assert rep["T1_T2_decision_equivalence_and_earliest_stop"]["exhaustive_oracle_mismatches"] == 0
     assert rep["T1_T2_decision_equivalence_and_earliest_stop"]["soundness_or_t2_mismatches"] == 0
     assert rep["T3_feasible_region_inclusion"]["verified"] is True
+    assert rep["T4_lossless_saving_bounds"]["verified"] is True
     assert rep["P2_strict_expansion_and_counterexamples"]["p2b_rethresholding_reverse_harm_counterexample_verified"] is True
 
 
-def test_e1_general_lossless_odd_certificates_zero_mismatch_all_parents() -> None:
+def test_e1_general_lossless_odd_certificates_and_t4_bounds_all_schedules() -> None:
     rng = random.Random(101)
     paths = []
     scores = []
@@ -154,29 +249,57 @@ def test_e1_general_lossless_odd_certificates_zero_mismatch_all_parents() -> Non
         pids.append(f"prob_{i}")
 
     taus = [0.25, 0.40, 0.55, 0.70]
-    for pname, cps, odds, h in (
+    for pname, cps, extras, h in (
         ("P", (2, 4, 6, 8), (3, 5, 7), 8),
         ("S", (2, 4, 6, 8), (3, 5, 7), 8),
         ("Exact_Stop", (2, 4, 6), (3, 5), 6),
         ("K2_then_Exact_Stop", (2, 4, 6, 8), (3, 5, 7), 8),
+        ("S", (2, 4, 8), (3, 5, 6, 7), 8),
+        ("P", (2, 6, 8), (3, 4, 5, 7), 8),
+        ("K2_then_Exact_Stop", (2, 4, 5), (3,), 5),
+        ("Exact_Stop", (1, 4, 6), (2, 3, 5), 6),
+        ("Full", (6,), (3, 4, 5), 6),
     ):
         sub_paths = [p[:h] for p in paths]
         sub_ws = [w[:h] for w in scores]
         base = evaluate_policy_grid_p0(
             sub_paths, sub_ws, cps, h, taus, pname, pids=pids, refs=refs
         )
-        odd = evaluate_lossless_odd_certificate_general_p0(
+        sched = evaluate_lossless_certificate_schedule_p0(
             sub_paths,
             sub_ws,
             taus,
             parent_policy_name=pname,
             horizon=h,
-            even_checkpoints=cps,
-            odd_checkpoints=odds,
+            parent_checkpoints=cps,
+            extra_checkpoints=extras,
             pids=pids,
             refs=refs,
             base_parent_arm=base,
         )
-        assert odd["integrity"]["output_mismatches"] == 0
-        assert np.all(odd["tok"] <= base["tok"] + 1e-12)
-        assert odd["integrity"]["problem_union_saved_count"] >= 0
+        assert sched["integrity"]["output_mismatches"] == 0
+        assert np.all(sched["tok"] <= base["tok"] + 1e-12)
+        assert sched["integrity"]["problem_union_saved_count"] >= 0
+
+        for t_i, tau_val in enumerate(taus):
+            b = compute_lossless_saving_bounds(
+                base["exit_k"][t_i],
+                cps,
+                h,
+                tau_val,
+                1.0,
+                policy_name=pname,
+                extra_checkpoints=extras,
+                realized_exit_k=sched["exit_k"][t_i],
+            )
+            assert b["cross_interval_violations"] == 0
+            assert b["bound_violations"] == 0
+            assert b["realized_saved_calls"] <= b["theoretical_upper_bound"] + 1e-12
+
+    # Backwards-compatible odd-overlay wrapper
+    base_s = evaluate_policy_grid_p0(paths, scores, (2, 4, 6, 8), 8, taus, "S", pids=pids, refs=refs)
+    odd_s = evaluate_lossless_odd_certificate_general_p0(
+        paths, scores, taus, parent_policy_name="S", horizon=8, even_checkpoints=(2, 4, 6, 8),
+        odd_checkpoints=(3, 5, 7), pids=pids, refs=refs, base_parent_arm=base_s,
+    )
+    assert odd_s["integrity"]["output_mismatches"] == 0

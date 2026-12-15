@@ -1,8 +1,9 @@
 # WP19 独立预注册草案与 G3 开发功效门禁报告（离线阶段 · 0 API / 0 GPU）
 
-- **Git HEAD**：`5b23f49adfa134562164a1be10f440890683e122` · **UTC**：`2026-12-15T09:11:55.441450+00:00`
+- **Git HEAD**：`7a25119fe3c724144dc56aee1a9f614153f946f5` · **UTC**：`2026-12-15T10:06:47.646204+00:00`
 - **G3 开发功效门禁裁决**：**`STOP_AT_OFFLINE_STAGE`**
-- **裁决依据摘要**：锁定主对照 `K2_then_Exact8_Odd` 在 `S0 M=320` 下：`S_Odd8` 联合可行率=100.0%、无条件主检验功效=0.0%（Tango>-2pp=97.3%，费用比上界<0.90=0.0%，均值 ρ=0.94077）；`S_Odd8_Q_lin_OOF` 联合可行率=100.0%、无条件主检验功效=11.6%（费用比上界<0.90=26.2%，均值 ρ=0.88914）；`S_Odd8_Joint_lin_OOF` 无条件主检验功效=32.9%（均值 ρ=0.87013）；参照 `S_Odd8 vs K6_Odd` 无条件主检验功效=90.9%（均值 ρ=0.80073）。未达到主检验≥80%硬门槛，严格依 Issue #87 §5–§6 停在离线阶段，不启动 T5/Cal/T9 新采集。
+- **唯一锁定主检验对（Issue #87 §4 同信息公平裁决）**：`S_Odd8_Q_lin_OOF vs K2_Exact8_Odd_Joint_lin_OOF`
+- **裁决依据摘要**：依 Issue #87 §4 唯一锁定等息主检验对 `S_Odd8_Q_lin_OOF_vs_K2_Exact8_Odd_Joint_lin_OOF` 在 `S0 M=320` 下：联合可行率=100.0%、无条件主检验功效=0.0%（Tango>-2pp=85.4%，费用比上界<0.90=0.1%，均值 ρ=0.95072）；并行诊断对照：`S_Odd8 vs K2_then_Exact8_Odd` 主功效=0.0%（ρ=0.94077），`S_Odd8_Q_lin_OOF vs K2_then_Exact8_Odd` 主功效=11.6%（ρ=0.88914），`S_Odd8_Joint_lin_OOF vs K2_Exact8_Odd_Joint_lin_OOF` 主功效=0.4%（ρ=0.93064），参照 `S_Odd8 vs K6_Odd` 主功效=90.9%（ρ=0.80073）。唯一锁定主检验未达到≥80%硬门槛，严格依 Issue #87 §5–§6 停在离线阶段，不启动 T5/Cal/T9 新采集。
 - **执行范围红线**：当前仅完成离线开发门（G3 前置模拟）与 E9 备选池只读盘点，**严禁在未经明确批准前启动 T5 / 独立 Cal / T9 在线采集或 API 计费**；历史 WP18 Pilot-300 预注册筛查结果仍维持 **FAIL**。
 
 ## 一、严格依 Issue #87 §4 规则锁定的候选臂与对照排序
@@ -47,30 +48,38 @@
 | `S0_padapt_M320 :: S_Odd8_Joint_lin_OOF_vs_K2_then_Exact8_Odd` | 100.0% | 0.0% | 78.5% | 46.6% | **32.9%** | -0.50 pp / 0.8701 | **FAIL** |
 | `S0_padapt_M320 :: S_Odd8_Joint_lin_OOF_vs_K2_Exact8_Odd_Joint_lin_OOF` | 100.0% | 0.0% | 94.5% | 0.4% | **0.4%** | -0.20 pp / 0.9306 | **FAIL** |
 | `S0_padapt_M320 :: S_Odd8_Joint_lin_OOF_vs_K6_Odd` | 100.0% | 0.0% | 93.7% | 99.5% | **93.2%** | +0.24 pp / 0.7405 | **PASS** |
-| `S0_padapt_M80 :: S_Odd8_vs_K2_then_Exact8_Odd` | 100.0% | 0.0% | 97.6% | 0.0% | **0.0%** | -0.22 pp / 0.9355 | **FAIL** |
-| `S0_padapt_M80 :: S_Odd8_vs_K6_Odd` | 100.0% | 0.0% | 99.7% | 96.1% | **95.6%** | +0.55 pp / 0.7910 | **PASS** |
-| `S0_padapt_M80 :: S_Odd8_Q_lin_OOF_vs_K2_then_Exact8_Odd` | 100.0% | 0.0% | 56.7% | 35.9% | **13.3%** | -0.93 pp / 0.8794 | **FAIL** |
-| `S0_padapt_M80 :: S_Odd8_Joint_lin_OOF_vs_K2_then_Exact8_Odd` | 100.0% | 0.0% | 70.1% | 58.0% | **36.6%** | -0.72 pp / 0.8614 | **FAIL** |
-| `S1_Tail(σ=0.829) :: S_Odd8_vs_K2_then_Exact8_Odd` | 100.0% | 0.0% | 97.4% | 0.1% | **0.1%** | -0.12 pp / 0.9402 | **FAIL** |
-| `S1_Tail(σ=0.829) :: S_Odd8_Q_lin_OOF_vs_K2_then_Exact8_Odd` | 100.0% | 0.0% | 70.4% | 28.6% | **15.7%** | -0.58 pp / 0.8690 | **FAIL** |
-| `S1_Tail(σ=0.829) :: S_Odd8_Joint_lin_OOF_vs_K2_then_Exact8_Odd` | 100.0% | 0.0% | 77.7% | 41.1% | **28.7%** | -0.52 pp / 0.8675 | **FAIL** |
-| `S1_Tail(σ=0.829) :: S_Odd8_vs_K6_Odd` | 100.0% | 0.0% | 99.5% | 83.7% | **83.4%** | +0.63 pp / 0.7900 | **PASS** |
-| `S2a_Atten20% :: S_Odd8_vs_K2_then_Exact8_Odd` | 100.0% | 0.0% | 96.5% | 0.0% | **0.0%** | -0.19 pp / 0.9609 | **FAIL** |
-| `S2a_Atten20% :: S_Odd8_Q_lin_OOF_vs_K2_then_Exact8_Odd` | 100.0% | 0.0% | 68.8% | 1.7% | **0.5%** | -0.62 pp / 0.9181 | **FAIL** |
-| `S2a_Atten20% :: S_Odd8_Joint_lin_OOF_vs_K2_then_Exact8_Odd` | 100.0% | 0.0% | 75.3% | 8.9% | **4.9%** | -0.57 pp / 0.9038 | **FAIL** |
-| `S2a_Atten20% :: S_Odd8_vs_K6_Odd` | 100.0% | 0.0% | 98.6% | 72.2% | **71.2%** | +0.44 pp / 0.8584 | **FAIL** |
-| `S2b_Atten35% :: S_Odd8_vs_K2_then_Exact8_Odd` | 100.0% | 0.0% | 96.0% | 0.0% | **0.0%** | -0.19 pp / 0.9758 | **FAIL** |
-| `S2b_Atten35% :: S_Odd8_Q_lin_OOF_vs_K2_then_Exact8_Odd` | 100.0% | 0.0% | 69.5% | 0.0% | **0.0%** | -0.64 pp / 0.9410 | **FAIL** |
-| `S2b_Atten35% :: S_Odd8_Joint_lin_OOF_vs_K2_then_Exact8_Odd` | 100.0% | 0.0% | 76.0% | 0.1% | **0.1%** | -0.58 pp / 0.9293 | **FAIL** |
-| `S2b_Atten35% :: S_Odd8_vs_K6_Odd` | 100.0% | 0.0% | 98.2% | 16.2% | **16.0%** | +0.36 pp / 0.9017 | **FAIL** |
-| `S3_pzs571_M320 :: S_Odd8_vs_K2_then_Exact8_Odd` | 99.2% | 0.3% | 87.5% | 0.0% | **0.0%** | +0.09 pp / 0.9803 | **FAIL** |
-| `S3_pzs571_M320 :: S_Odd8_vs_K6_Odd` | 99.5% | 0.1% | 88.2% | 60.5% | **56.9%** | +0.72 pp / 0.8531 | **FAIL** |
-| `S3_pzs571_M320 :: S_Odd8_vs_Stable` | 99.3% | 0.4% | 99.3% | 0.0% | **0.0%** | +1.36 pp / 0.9669 | **FAIL** |
-| `S3_pzs571_M320 :: S_Odd8_Joint_lin_OOF_vs_K2_then_Exact8_Odd` | 99.6% | 0.3% | 95.6% | 58.6% | **57.1%** | +0.87 pp / 0.8692 | **FAIL** |
-| `S4_PilotUSD_Low :: S_Odd8_vs_K2_then_Exact8_Odd` | 93.3% | 6.7% | 93.3% | 0.0% | **0.0%** | +0.17 pp / 0.9235 | **FAIL** |
-| `S4_PilotUSD_Low :: S_Odd8_vs_K6_Odd` | 100.0% | 0.0% | 100.0% | 0.0% | **0.0%** | +0.34 pp / 0.9354 | **FAIL** |
-| `S4_PilotUSD_Mid :: S_Odd8_vs_K2_then_Exact8_Odd` | 93.0% | 7.0% | 93.0% | 0.0% | **0.0%** | +0.16 pp / 0.9234 | **FAIL** |
-| `S4_PilotUSD_Mid :: S_Odd8_vs_K6_Odd` | 100.0% | 0.0% | 100.0% | 0.0% | **0.0%** | +0.33 pp / 0.9355 | **FAIL** |
+| `S0_padapt_M80 :: S_Odd8_Q_lin_OOF_vs_K2_Exact8_Odd_Joint_lin_OOF` | 100.0% | 0.0% | 79.7% | 0.1% | **0.0%** | -0.51 pp / 0.9429 | **FAIL** |
+| `S0_padapt_M80 :: S_Odd8_vs_K2_then_Exact8_Odd` | 100.0% | 0.0% | 97.7% | 0.0% | **0.0%** | -0.20 pp / 0.9355 | **FAIL** |
+| `S0_padapt_M80 :: S_Odd8_vs_K6_Odd` | 100.0% | 0.0% | 99.7% | 95.7% | **95.1%** | +0.53 pp / 0.7912 | **PASS** |
+| `S0_padapt_M80 :: S_Odd8_Q_lin_OOF_vs_K2_then_Exact8_Odd` | 100.0% | 0.0% | 56.5% | 35.8% | **13.0%** | -0.94 pp / 0.8790 | **FAIL** |
+| `S0_padapt_M80 :: S_Odd8_Joint_lin_OOF_vs_K2_Exact8_Odd_Joint_lin_OOF` | 100.0% | 0.0% | 94.7% | 0.5% | **0.4%** | -0.28 pp / 0.9248 | **FAIL** |
+| `S0_padapt_M80 :: S_Odd8_Joint_lin_OOF_vs_K2_then_Exact8_Odd` | 100.0% | 0.0% | 71.1% | 58.0% | **36.6%** | -0.70 pp / 0.8620 | **FAIL** |
+| `S1_Tail(σ=0.829) :: S_Odd8_Q_lin_OOF_vs_K2_Exact8_Odd_Joint_lin_OOF` | 100.0% | 0.0% | 85.5% | 0.0% | **0.0%** | -0.31 pp / 0.9660 | **FAIL** |
+| `S1_Tail(σ=0.829) :: S_Odd8_vs_K2_then_Exact8_Odd` | 100.0% | 0.0% | 97.2% | 0.7% | **0.7%** | -0.14 pp / 0.9210 | **FAIL** |
+| `S1_Tail(σ=0.829) :: S_Odd8_Q_lin_OOF_vs_K2_then_Exact8_Odd` | 100.0% | 0.0% | 69.3% | 1.9% | **1.4%** | -0.59 pp / 0.9183 | **FAIL** |
+| `S1_Tail(σ=0.829) :: S_Odd8_Joint_lin_OOF_vs_K2_Exact8_Odd_Joint_lin_OOF` | 100.0% | 0.0% | 94.5% | 0.4% | **0.4%** | -0.22 pp / 0.9327 | **FAIL** |
+| `S1_Tail(σ=0.829) :: S_Odd8_Joint_lin_OOF_vs_K2_then_Exact8_Odd` | 100.0% | 0.0% | 78.2% | 44.9% | **31.0%** | -0.52 pp / 0.8666 | **FAIL** |
+| `S1_Tail(σ=0.829) :: S_Odd8_vs_K6_Odd` | 100.0% | 0.0% | 99.4% | 92.4% | **91.9%** | +0.65 pp / 0.7639 | **PASS** |
+| `S2a_Atten20% :: S_Odd8_Q_lin_OOF_vs_K2_Exact8_Odd_Joint_lin_OOF` | 100.0% | 0.0% | 82.4% | 0.0% | **0.0%** | -0.41 pp / 0.9777 | **FAIL** |
+| `S2a_Atten20% :: S_Odd8_vs_K2_then_Exact8_Odd` | 100.0% | 0.0% | 97.2% | 0.0% | **0.0%** | -0.13 pp / 0.9607 | **FAIL** |
+| `S2a_Atten20% :: S_Odd8_Q_lin_OOF_vs_K2_then_Exact8_Odd` | 100.0% | 0.0% | 68.2% | 1.6% | **0.4%** | -0.63 pp / 0.9188 | **FAIL** |
+| `S2a_Atten20% :: S_Odd8_Joint_lin_OOF_vs_K2_Exact8_Odd_Joint_lin_OOF` | 100.0% | 0.0% | 93.0% | 0.0% | **0.0%** | -0.30 pp / 0.9564 | **FAIL** |
+| `S2a_Atten20% :: S_Odd8_Joint_lin_OOF_vs_K2_then_Exact8_Odd` | 100.0% | 0.0% | 74.7% | 8.1% | **4.7%** | -0.61 pp / 0.9042 | **FAIL** |
+| `S2a_Atten20% :: S_Odd8_vs_K6_Odd` | 100.0% | 0.0% | 98.0% | 71.9% | **71.2%** | +0.44 pp / 0.8582 | **FAIL** |
+| `S2b_Atten35% :: S_Odd8_Q_lin_OOF_vs_K2_Exact8_Odd_Joint_lin_OOF` | 100.0% | 0.0% | 81.3% | 0.0% | **0.0%** | -0.47 pp / 0.9972 | **FAIL** |
+| `S2b_Atten35% :: S_Odd8_vs_K2_then_Exact8_Odd` | 100.0% | 0.0% | 95.7% | 0.0% | **0.0%** | -0.24 pp / 0.9755 | **FAIL** |
+| `S2b_Atten35% :: S_Odd8_Q_lin_OOF_vs_K2_then_Exact8_Odd` | 100.0% | 0.0% | 68.4% | 0.0% | **0.0%** | -0.64 pp / 0.9413 | **FAIL** |
+| `S2b_Atten35% :: S_Odd8_Joint_lin_OOF_vs_K2_Exact8_Odd_Joint_lin_OOF` | 100.0% | 0.0% | 91.4% | 0.0% | **0.0%** | -0.37 pp / 0.9762 | **FAIL** |
+| `S2b_Atten35% :: S_Odd8_Joint_lin_OOF_vs_K2_then_Exact8_Odd` | 100.0% | 0.0% | 77.1% | 0.1% | **0.1%** | -0.54 pp / 0.9290 | **FAIL** |
+| `S2b_Atten35% :: S_Odd8_vs_K6_Odd` | 100.0% | 0.0% | 98.7% | 17.8% | **17.6%** | +0.45 pp / 0.9004 | **FAIL** |
+| `S3_pzs571_M320 :: S_Odd8_vs_K2_then_Exact8_Odd` | 99.4% | 0.2% | 87.8% | 0.1% | **0.1%** | +0.10 pp / 0.9797 | **FAIL** |
+| `S3_pzs571_M320 :: S_Odd8_vs_K6_Odd` | 99.5% | 0.1% | 88.7% | 60.2% | **56.8%** | +0.73 pp / 0.8530 | **FAIL** |
+| `S3_pzs571_M320 :: S_Odd8_vs_Stable` | 99.0% | 0.5% | 99.0% | 0.0% | **0.0%** | +1.34 pp / 0.9663 | **FAIL** |
+| `S3_pzs571_M320 :: S_Odd8_Joint_lin_OOF_vs_K2_then_Exact8_Odd` | 99.7% | 0.2% | 95.4% | 58.4% | **57.0%** | +0.87 pp / 0.8703 | **FAIL** |
+| `S4_PilotUSD_Low :: S_Odd8_vs_K2_then_Exact8_Odd` | 92.9% | 7.1% | 92.9% | 0.0% | **0.0%** | +0.17 pp / 0.9234 | **FAIL** |
+| `S4_PilotUSD_Low :: S_Odd8_vs_K6_Odd` | 100.0% | 0.0% | 100.0% | 0.0% | **0.0%** | +0.33 pp / 0.9356 | **FAIL** |
+| `S4_PilotUSD_Mid :: S_Odd8_vs_K2_then_Exact8_Odd` | 93.1% | 6.9% | 93.1% | 0.0% | **0.0%** | +0.16 pp / 0.9232 | **FAIL** |
+| `S4_PilotUSD_Mid :: S_Odd8_vs_K6_Odd` | 100.0% | 0.0% | 100.0% | 0.0% | **0.0%** | +0.33 pp / 0.9353 | **FAIL** |
 
 ## 三、E9 独立数学确认池只读库存核验（不启动采集）
 

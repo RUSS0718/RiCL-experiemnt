@@ -2,9 +2,10 @@
 
 > **重要执行边界与科学裁决**
 >
-> - **执行状态**：已完成 `E0–E8` 全部离线理论/实证研究、5 套配图生成与目视审校、以及 `G3` 前置 10,000 次联合功效模拟和 `E9` 备选池只读盘点（**0 API / 0 GPU**）。只读目录 `results/track2-frozen200/`、`results/pact_wp18/pilot300/` 与 `results/pact_wp17/` 保持未修改。
+> - **执行状态**：已完成 `E0–E8` 全部离线理论/实证研究、`P0–P4` 理论泛化/公平性审计与零泄漏样本外可行性预测验证（`P1–P4`）、6 套配图（含新增 `fig_wp19_6`）生成与目视审校、以及 `G3` 前置 10,000 次联合功效模拟和 `E9` 备选池只读盘点（**0 API / 0 GPU**）。只读目录 `results/track2-frozen200/`、`results/pact_wp18/pilot300/` 与 `results/pact_wp17/` 保持未修改。
 > - **G3 开发门禁最终裁决**：**`STOP_AT_OFFLINE_STAGE`**（**严禁**未经批准启动 `T5` / 独立 `Cal` / `T9` 新采集与在线计费）。
-> - **核心原因**：在严格对齐执行粒度与元数据隔离后，按 Issue #87 §4 确定性选出的强无元数据对照 `K2_then_Exact8_Odd`（与含学习版本 `K2_Exact8_Odd_Joint_lin_OOF`）在 `S0 M=320` 下的均费比分别为 `ρ = 0.9408`（`S_Odd8`）、`0.8891`（`S_Odd8_Q_lin_OOF`）与 `0.8701`（`S_Odd8_Joint_lin_OOF`），95% Bootstrap 均费比上界 `< 0.90` 的无条件主检验功效分别为 **0.0% / 11.6% / 32.9%**（远低于 `80%` 硬门槛）；与此同时，PACT 对固定终点基线 `K6_Odd`（主功效 **90.9% / 93.2%**）以及弱/欠适配评分器 `p_zs` 下的**可行域显著扩张与预算防超标挽救**（`9/20 -> 17/20`，挽救组全流增益 `+66.04 pp`）获得了清晰、可复现、机制完备的实证支撑。
+> - **核心原因**：在严格执行 Issue #87 §4 **单一锁定等息主检验对（equal-information single-locked-pair）**与元数据隔离后，Pool 2 晋级主臂 `S_Odd8_Q_lin_OOF` 对等息含学习基线 `K2_Exact8_Odd_Joint_lin_OOF` 在 `S0 M=320` 下的均费比为 `ρ = 0.9507`、95% Bootstrap 均费比上界 `< 0.90` 占比仅 `0.1%`（`0.05%`）、Tango 非劣 `85.4%`，无条件主检验功效为 **`0.0%`**（`0.04%`，**FAIL**）。并行诊断对照中：`S_Odd8 vs K2_then_Exact8_Odd`（`ρ = 0.9408`, **0.0%**）、`S_Odd8_Q_lin_OOF vs K2_then_Exact8_Odd`（`ρ = 0.8891`, **11.6%**）、`S_Odd8_Joint_lin_OOF vs K2_then_Exact8_Odd`（`ρ = 0.8701`, **32.9%**）及等息 `S_Odd8_Joint_lin_OOF vs K2_Exact8_Odd_Joint_lin_OOF`（`ρ = 0.9306`, **0.4%**）均远低于 `80%` 硬门槛；与此同时，PACT 对固定终点基线 `K6_Odd`（主功效 **90.9% / 93.2%**）以及弱/欠适配评分器 `p_zs` 下的**可行域显著扩张与预算防超标挽救**（`9/20 -> 17/20`，挽救组全流增益 `+66.04 pp`）获得了清晰、可复现、机制完备的实证支撑。
+> - **新增理论与预测验证（`P1–P4`）**：详见 [WP19_P1_P4_THEORY_VALIDATION_REPORT.md](file:///D:/project/RiCL-woDAG-v2/results/pact_wp19/p1_p4_theory_validation/WP19_P1_P4_THEORY_VALIDATION_REPORT.md)、[p1_p4_validation.json](file:///D:/project/RiCL-woDAG-v2/results/pact_wp19/p1_p4_theory_validation/p1_p4_validation.json) 与 [fig_wp19_6_p1_p4_general_theory_and_feas_pred.png](file:///D:/project/RiCL-woDAG-v2/results/pact_wp19/figures/fig_wp19_6_p1_p4_general_theory_and_feas_pred.png)。
 
 ---
 
@@ -25,12 +26,15 @@
 
 ## 二、`G1` 理论与无损停止验证（`E1`）
 
-详见配图 [fig_wp19_1_e1_theory_and_e4_fairness.png](file:///D:/project/RiCL-woDAG-v2/results/pact_wp19/figures/fig_wp19_1_e1_theory_and_e4_fairness.png) Panel a。
+详见配图 [fig_wp19_1_e1_theory_and_e4_fairness.png](file:///D:/project/RiCL-woDAG-v2/results/pact_wp19/figures/fig_wp19_1_e1_theory_and_e4_fairness.png) Panel a 与新增 [fig_wp19_6_p1_p4_general_theory_and_feas_pred.png](file:///D:/project/RiCL-woDAG-v2/results/pact_wp19/figures/fig_wp19_6_p1_p4_general_theory_and_feas_pred.png)。
 
-1. **命题 `P1`（一步稳定性）**：在 `48` 组离散/边界格点上全部 `0` 失配；明确构造了 `w1 - w2 = 1.2 > 1` 且支持度在 `k+1` 仍过线但不再满足 `S` 次步领先差判据的见证（`k=4, gap_k5=0.2`），以及最小两步翻盘反例（`k=2, A=1.8 -> 两步 B=+2.0 -> B=2.0 > 1.8`）。
-2. **定理 `T1` / `T2`（决策等价与最早安全停机）**：
-   - `H=2/4/6` 离散轨迹穷举 `14` 种可达配置（共 `756` 条合法后缀），`certify_prefix_stopping` 与暴力全后缀 Oracle **0 失配**。
-   - `H=2/4/6/8` 扩展随机与边界回归测试共 `1,450` 组可达前缀（已正确跳过 `556` 个母策略早停后不可达用例，验证 `903` 个非停止前缀的 `T2` 歧义后缀双见证），**0 失配**；覆盖零权重有效答案、未见答案、平局插入顺序、浮点边界、`skip_prm` 与截断槽。
+1. **命题 `P1`（一步稳定性与前缀可实现性护栏）**：新增 `assert_prefix_masses_realizable(k, masses)` 强制校验质量总和与最小样本数下界 `sum(ceil(w)) <= k`；在 `24` 组离散/边界可实现格点（已自动跳过 `13` 组不可实现组合）上全部 `0` 失配；修复并替换了原不可实现见证，改用严格可实现序列 `[("A", 0.9), ("B", 1.0), ("A", 0.9), ("A", 0.8)]`（`k=4, w_A=2.6, w_B=1.0, gap_k4=1.6 > 1.0` -> 追加 `("B", 1.0)` 后 `k=5, w_B=2.0, gap_k5=0.6 <= 1.0`，`support` 仍达 `2.6/6.0 >= 0.35` 与 `2.6/7.0 >= 0.35` 但 `S` 次步判据失效）及最小两步翻盘反例（`k=2, A=1.8 -> 两步 B=+2.0 -> B=2.0 > 1.8`）。
+2. **定理 `T1` / `T2`（任意检查点间距下的决策等价与最早安全停机）**：修复固定相邻间隔假设并显式推导下一父检查点 `c_next` 与间距 `d = c_next - k`，完善非单点间距的早停/终局双分支证书及 `k=1` 协同 `het_tier1_agree=True` 对抗后缀构造：
+   - 离散轨迹穷举 `24` 种可达配置（涵盖稀疏检查点 `(2,4)`, `(2,4,8)`, `(2,6,8)`, `(1,4,6)`, `(3,6)` 等，共 `2,509` 条合法后缀），`certify_prefix_stopping` 与暴力全后缀 Oracle **0 失配**。
+   - 扩展随机与边界回归测试共 `1,523` 组可达前缀（跳过 `489` 个母策略早停后不可达用例，验证 `1,102` 个非停止前缀的 `T2` 歧义后缀双见证），**0 失配**；覆盖零权重有效答案、未见答案、平局插入顺序、浮点边界、`skip_prm` 与截断槽。
+   - **跨策略与跨评分器 `P1` 推广验证**：在 `DevMath-711 (p_adapt)`, `DevMath-571 (p_zs)`, `Math_Omni_Disjoint (QwenPRM & AltLlamaPRM)` 与 `Pilot-300 USD` 共 `5` 套队列及稀疏调度 `(2,4,8)`, `(2,6,8)`, `(2,4,5)`, `(2,4,6,8)` 下的 `80` 组配置、`2,065,600` 个 `(policy, tau, problem)` 单元中全部 **0 失配**（详见 [WP19_P1_P4_THEORY_VALIDATION_REPORT.md](file:///D:/project/RiCL-woDAG-v2/results/pact_wp19/p1_p4_theory_validation/WP19_P1_P4_THEORY_VALIDATION_REPORT.md)）。
+   - **定理 `T4`（区间局部性与无损节流上界 · `P2`）**：在跨队列与稀疏调度 `100` 组配置 × `40` 个 `tau`（`4,000` 个阈值评估）上取得 **0 跨区间越界**、**0 上界违规**；`tau` 级可检验余量与实测节流 `Spearman ρ = 0.8953`（配置均值 `ρ = 0.8862`，平均上界利用率 `41.2%`）。
+   - **零泄漏事前可行性预测（`P3 + P4`）**：`feasibility_model.py` 在 `5` 组随机分组、`10` 折严格样本外（零 `question_group_id` 重叠，汇总 `n=155` 个评估条件）上，10 折预测均值误差达 `MAE = 0.39 pp`、`RMSE = 0.59 pp`、`Pearson r = 0.9991`、`Spearman ρ = 0.989`（其中无损成本平移 `lossless_shift_delta` `n=26` 达 `MAE = 0.59 pp, r = 0.9962`、`B*` Cal/Eval 留出预测 `MAE = 0.51 / 0.92 pp`）；同时诚实报告单折半样本自身采样波动（`n=1550` 单折 `MAE = 11.87 pp, RMSE = 20.95 pp`）。
 3. **定理 `T3` 与 `P2`（可行域包含与严格扩张）**：构造并验证了 LTT 有限样本可行域包含反例（过高验证开销打破可行性）及 `P2-A`（节流不增 `C100`: `6000 -> 5200 tok, C100=48.0 -> 48.0`）与 `P2-B`（重选门槛反向恶化反例：`C100 76.0 -> 70.0`, `tok 6400 -> 7100`）。
 4. **DevMath-711 全量奇数证书审计（0 失配）**：所有 7 个奇数无损策略在 `28,440` 个 `(problem, tau)` 对上对其母策略保持提交状态、规范答案、正误 **0 失配**：
    - `S_Odd8` vs `S`：`4,156` 次提前退出（`781` accept / `3,375` reject），均省 `0.1461` 次调用（`4,040` tok），并集覆盖 `711/711 (100%)` 题目。
@@ -55,7 +59,8 @@
 
 ### 3. 最低可行预算相图 `B*(Π, α, γ)` 与样本量缩放（`E5`）
 详见 [fig_wp19_3_e5_min_budget_phase_diagram.png](file:///D:/project/RiCL-woDAG-v2/results/pact_wp19/figures/fig_wp19_3_e5_min_budget_phase_diagram.png) 与 [E5_PHASE_DIAGRAM_REPORT.md](file:///D:/project/RiCL-woDAG-v2/results/pact_wp19/e5_phase_diagram/E5_PHASE_DIAGRAM_REPORT.md)。
-- 在 `alpha=15%, gamma=80, M=320` 下，中位最低可行预算占 `Full-K8` 比例为：`S_Odd8_Q_lin_OOF` `0.452× (13/20)`、`S_Odd8` `0.471× (12/20)`、`K2_then_Exact8_Odd` `0.488× (9/20)`、`K6_Odd` `0.564× (8/20)`。严风险档 `alpha=10%, gamma=80` 下 `K6_Odd` 与 `F2R3` 全部 `0/20 risk_uncertified`。
+- 在 `alpha=15%, gamma=80, M=320` 下，Cal 端中位最低可行预算 `B*` 占 `Full-K8` 比例与 20 切分 Cal 可行率为：`S_Odd8_Q_lin_OOF` `0.452× (13/20 -> Eval 0.466×)`、`S_Odd8` `0.471× (12/20 -> Eval 0.482×)`、`K2_Exact8_Odd_Joint_lin_OOF` `0.460× (11/20 -> Eval 0.481×)`、`K2_then_Exact8_Odd` `0.488× (9/20 -> Eval 0.499×)`、`S_Odd8_Joint_lin_OOF` `0.430× (9/20 -> Eval 0.445×)`、`K6_Odd` `0.564× (8/20 -> Eval 0.568×)`。严风险档 `alpha=10%, gamma=80` 下 `K6_Odd` 与 `F2R3` 全部 `0/20 risk_uncertified`。
+- **留出泛化审计（`P0.3`）**：在 Cal 锁定 `B*` 后，`Eval` 端仅要求 `(risk <= alpha 且 C100 >= gamma)` 的达标率为：`S_Odd8` **`8/20 (40%)`**、`S_Odd8_Q_lin_OOF` **`8/20 (40%)`**、`K2_then_Exact8_Odd` **`7/20 (35%)`**、`K2_Exact8_Odd_Joint_lin_OOF` **`7/20 (35%)`**、`S_Odd8_Joint_lin_OOF` **`6/20 (30%)`**；而同时要求留出成本不越界（`eval_frac_k8 <= cal_frac_k8 + 1e-6`）的严格联合留出率 `eval_joint_ok` 仅为 `3/20 (15%)`（`S_Odd8`, `K2_then_Exact8_Odd`, `S_Odd8_Joint_lin_OOF`）与 `1/20 (5%)`（`S_Odd8_Q_lin_OOF`, `K2_Exact8_Odd_Joint_lin_OOF`），清晰揭示了 `B*` 选后成本下行偏倚在 `Eval` 端触发的预算回弹（"winner's curse"）。此外，LOSO 审计显示 `S_Odd8` 在最差子分布 `P1_Blind120` 上答对风险升至 **`25.42%`**（高于 `alpha=15%`），因此严禁作出跨分布风险均匀稳定之超界宣称。
 - `500` 次重采显示，`N_cal` 从 `355` 增至 `600` 可把 `S_Odd8`（`gamma=80, M=320`）可行率从 **`61.4%` 提升至 `87.4%`**，而同条件下无稳定性约束的 `Odd8 (P)` 仅到 **`68.4%`**。
 
 ### 4. 配对 571 `p_adapt` vs `p_zs`、可控扰动与机制归因（`E6` / `E7`）
@@ -80,12 +85,11 @@
 详见 [fig_wp19_5_e8_loso_and_g3_power_gate.png](file:///D:/project/RiCL-woDAG-v2/results/pact_wp19/figures/fig_wp19_5_e8_loso_and_g3_power_gate.png) Panel b 与 [WP19_PREREGISTRATION_DRAFT.md](file:///D:/project/RiCL-woDAG-v2/results/pact_wp19/g3_dev_power_gate/WP19_PREREGISTRATION_DRAFT.md)。
 
 1. **向量化 LTT 严密校验**：在 `n_cal=600, alpha=0.15, budget_frac=0.65, M=320` 上对 `S_Odd8` 与 `K2_then_Exact8_Odd` 各自通过 20 轮零失配校验后运行 10,000 次蒙特卡洛模拟。
-2. **客观预锁对照排序（Pool 2, `M=320`）**：Pool 1（零训练）第 1 名为 **`K2_then_Exact8_Odd`**（`8/20` 达 `gamma=80`, 达标均费 `62,156 tok`, `C100=79.86`），Pool 2（含无元数据学习）第 1 名为 **`K2_Exact8_Odd_Joint_lin_OOF`**（`8/20`, `58,818 tok`, `79.86`）。
+2. **客观预锁对照排序与单一等息主检验对（Pool 2, `M=320` · `P0.4`）**：Pool 1（零训练）第 1 名为 **`K2_then_Exact8_Odd`**（`8/20` 达 `gamma=80`, 达标均费 `62,156 tok`, `C100=79.86`），Pool 2（含无元数据学习）第 1 名为 **`K2_Exact8_Odd_Joint_lin_OOF`**（`8/20`, `58,818 tok`, `79.86`）。依 Issue #87 §4 确定性晋级规则，唯一锁定主检验对为 **`S_Odd8_Q_lin_OOF vs K2_Exact8_Odd_Joint_lin_OOF`**（不再做多候选 `or` 拼接）。
 3. **10,000 次 `600 Cal + 1,100 Eval` 联合功效摘要 (`M=320`)**：
-   - `S0 :: S_Odd8 vs K2_then_Exact8_Odd`：联合可行 `100.0%`、Tango 非劣 `97.3%`、均值比 `ρ = 0.9408`、`95% 上界 < 0.90` 占比 **`0.0%`** -> 无条件主功效 **`0.0%`** (**FAIL**)。
-   - `S0 :: S_Odd8_Q_lin_OOF vs K2_then_Exact8_Odd`：均值 `ρ = 0.8891`、主功效 **`11.6%`** (**FAIL**)。
-   - `S0 :: S_Odd8_Joint_lin_OOF vs K2_then_Exact8_Odd`：均值 `ρ = 0.8701`、主功效 **`32.9%`** (**FAIL**)；且对同学习对照 `K2_Exact8_Odd_Joint_lin_OOF` 时 `ρ = 0.9306`、主功效仅 **`0.4%`** (**FAIL**)。
-   - `S0 :: S_Odd8 vs K6_Odd`（固定终点无损参照）：主功效 **`90.9%`** (`ρ = 0.8007`)、`S_Odd8_Joint_lin_OOF vs K6_Odd` 达 **`93.2%`** (`ρ = 0.7405`)、`S1_Tail (σ=0.8288)` 达 **`83.4%`**，但在 `S2a` 20% 衰减（`71.2%`）、`S3 p_zs`（`56.9%`）与 `S4 Pilot-300 USD`（`0.0%`, `ρ = 0.9354`）下回落。
+   - **唯一锁定主检验 `S0 :: S_Odd8_Q_lin_OOF vs K2_Exact8_Odd_Joint_lin_OOF`**：联合可行 `100.0%`、Tango 非劣 `85.4%`、均值比 `ρ = 0.9507`、`95% 上界 < 0.90` 占比 **`0.1%` (`0.05%`)** -> 无条件主功效 **`0.0%` (`0.04%`)** (**FAIL**)。
+   - **并行等息/诊断对照**：`S0 :: S_Odd8 vs K2_then_Exact8_Odd`（联合可行 `100.0%`, Tango `97.3%`, `ρ = 0.9408`, 主功效 **`0.0%`**, **FAIL**）；`S0 :: S_Odd8_Q_lin_OOF vs K2_then_Exact8_Odd`（`ρ = 0.8891`, 主功效 **`11.6%`**, **FAIL**）；`S0 :: S_Odd8_Joint_lin_OOF vs K2_then_Exact8_Odd`（`ρ = 0.8701`, 主功效 **`32.9%`**, **FAIL**）；同学习等息对照 `S_Odd8_Joint_lin_OOF vs K2_Exact8_Odd_Joint_lin_OOF`（`ρ = 0.9306`, 主功效仅 **`0.4%`**, **FAIL**）。
+   - **固定终点参照与压力体制**：`S0 :: S_Odd8 vs K6_Odd` 主功效 **`90.9%`** (`ρ = 0.8007`)、`S_Odd8_Joint_lin_OOF vs K6_Odd` 达 **`93.2%`** (`ρ = 0.7405`)、`S1_Tail (σ=0.829)` 下 `S_Odd8 vs K6_Odd` 达 **`91.9%`** (`ρ = 0.7639`)，但在 `S2a` 20% 衰减（`71.2%`, `ρ = 0.8582`）、`S3 p_zs`（`56.8%`, `ρ = 0.8530`）与 `S4 Pilot-300 USD`（`S_Odd8 vs K2_then_Exact8_Odd` `0.0%`, 联合可行 `92.9%`, `ρ = 0.9234`）下均未通过。
 4. **`E9` 备选池只读库存核验**：[pilot300_reserve_1996.jsonl](file:///D:/project/RiCL-woDAG-v2/results/pact_wp18/pilot300/dataset/pilot300_reserve_1996.jsonl) 共 `1,996` 题（唯一 GID `1,996`），与 `pilot300_problems.jsonl` 的 GID 重叠 = **`0`**、题面指纹重叠 = **`0`**；按题源 `omni_short` `1,375` (`+39`)、`olympiadbench` `335` (`+9`)、`math500` `286` (`+8`)，合计较 E9 目标 `1,940` 题余量 **`+56`** 题，库存充足但按 G3 门禁规则**保持未启用**。
 
 ---

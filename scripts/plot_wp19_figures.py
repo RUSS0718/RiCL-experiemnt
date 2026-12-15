@@ -1,4 +1,4 @@
-"""Generate 5 publication-grade multi-panel figures (PDF + 300-DPI PNG) for WP19 Issue #87.
+"""Generate 6 publication-grade multi-panel figures (PDF + 300-DPI PNG) for WP19 Issue #87.
 
 Reads exclusively from finalized JSON outputs under ``results/pact_wp19/`` (zero hardcoded arrays).
 Outputs under ``results/pact_wp19/figures/``:
@@ -7,6 +7,7 @@ Outputs under ``results/pact_wp19/figures/``:
   - ``fig_wp19_3_e5_min_budget_phase_diagram.{pdf,png}``
   - ``fig_wp19_4_e6_pzs_and_e7_four_cell.{pdf,png}``
   - ``fig_wp19_5_e8_loso_and_g3_power_gate.{pdf,png}``
+  - ``fig_wp19_6_p1_p4_general_theory_and_feas_pred.{pdf,png}``
 """
 
 from __future__ import annotations
@@ -257,31 +258,51 @@ def make_fig3(e5: dict[str, Any]) -> None:
     ax = axes[0]
     _panel_tag(ax, "a", x_off=-0.22, y_off=1.08)
     g320 = e5["phase_grid"]["m320"]
-    arm_order = ["S_Odd8_Q_lin_OOF", "S_Odd8", "Odd8", "K2_then_Exact8_Odd", "F2R3_LTT_per_trace", "K6_Odd"]
-    arm_lbls = ["S_Odd8_Q", "S_Odd8", "Odd8", "K2_Ex8_Odd", "F2R3_1by1", "K6_Odd"]
+    arm_order = [
+        "S_Odd8_Q_lin_OOF",
+        "S_Odd8",
+        "S_Odd8_Joint_lin_OOF",
+        "K2_Exact8_Odd_Joint_lin_OOF",
+        "K2_then_Exact8_Odd",
+        "Odd8",
+        "F2R3_LTT_per_trace",
+        "K6_Odd",
+    ]
+    arm_lbls = [
+        "S_Odd8_Q",
+        "S_Odd8",
+        "S_Odd8_Jnt",
+        "K2_Odd_Jnt",
+        "K2_Ex8_Odd",
+        "Odd8",
+        "F2R3_1by1",
+        "K6_Odd",
+    ]
     gammas = [("a0.15_g75.0", "γ=75", SKY), ("a0.15_g80.0", "γ=80", BLUE), ("a0.15_g85.0", "γ=85", ORANGE)]
     y = np.arange(len(arm_order))
     h = 0.25
     for idx_g, (gkey, glbl, gcol) in enumerate(gammas):
         vals = []
         feas_n = []
+        ho_n = []
         for ak in arm_order:
             rec = g320[gkey][ak]
             vals.append(rec["b_star_cal_frac_median"] if rec["b_star_cal_frac_median"] is not None else 0.0)
             feas_n.append(rec["n_b_star_feasible"])
+            ho_n.append(rec.get("n_b_star_holdout_joint_ok", 0))
         off = (idx_g - 1) * h
         ax.barh(y + off, vals, height=h, color=gcol, edgecolor=DARK, linewidth=0.45, label=glbl)
         if gkey == "a0.15_g80.0":
-            for yi, v, fn in zip(y, vals, feas_n, strict=True):
+            for yi, v, fn, hn in zip(y, vals, feas_n, ho_n, strict=True):
                 if v > 0:
-                    ax.text(v + 0.012, yi + off, f"{v:.3f} ({fn}/20)", va="center", ha="left", fontsize=6.6, fontweight="bold")
+                    ax.text(v + 0.010, yi + off, f"{v:.3f} ({fn}/20, HO {hn})", va="center", ha="left", fontsize=6.0, fontweight="bold")
     ax.axvline(0.65, color=VERMILION, linestyle="--", linewidth=0.9, label="0.65× cap")
     ax.set_yticks(y)
-    ax.set_yticklabels(arm_lbls)
+    ax.set_yticklabels(arm_lbls, fontsize=7.2)
     ax.invert_yaxis()
-    ax.set_xlim(0.30, 0.78)
+    ax.set_xlim(0.30, 0.88)
     ax.set_xlabel("Median Min Feasible Budget B* (× Full-K8)")
-    ax.set_title("Min Feasible Budget B* (α=15%, M=320)\n[Labels shown for γ=80]", pad=10)
+    ax.set_title("Min Feasible Budget B* (α=15%, M=320)\n[Labels: γ=80 (Cal feas, Eval HO pass)]", pad=10)
     ax.legend(frameon=False, loc="upper center", bbox_to_anchor=(0.48, -0.19), ncol=4, fontsize=6.9, columnspacing=1.0)
 
     # Panel b & c: N_cal sensitivity curves (feasibility rate & median B*)
@@ -475,13 +496,16 @@ def make_fig5(e8: dict[str, Any], g3: dict[str, Any]) -> None:
     regs = g3["regimes"]
     b_free = g3["locked_arms"]["B_primary_free"]
     b_lrn = g3["locked_arms"]["B_primary_with_learn"]
+    lp = g3["locked_arms"].get("locked_primary_pair", {})
+    lp_key = lp.get("pair_key", f"S_Odd8_vs_{b_free}")
     bar_rows = [
-        ("S0: S_Odd8 vs K2_Odd", regs["S0_nominal_padapt_m320"][f"S_Odd8_vs_{b_free}"]),
-        ("S0: Q_lin vs K2_Odd", regs["S0_nominal_padapt_m320"][f"S_Odd8_Q_lin_OOF_vs_{b_free}"]),
-        ("S0: Joint_lin vs K2_Odd", regs["S0_nominal_padapt_m320"][f"S_Odd8_Joint_lin_OOF_vs_{b_free}"]),
-        ("S0: Joint vs K2_Joint", regs["S0_nominal_padapt_m320"][f"S_Odd8_Joint_lin_OOF_vs_{b_lrn}"]),
-        ("S0: S_Odd8 vs K6_Odd", regs["S0_nominal_padapt_m320"]["S_Odd8_vs_K6_Odd"]),
-        ("S0: Joint_lin vs K6_Odd", regs["S0_nominal_padapt_m320"]["S_Odd8_Joint_lin_OOF_vs_K6_Odd"]),
+        (f"S0 [LOCKED]: {lp.get('A', 'S_Odd8')} vs {lp.get('B', b_free)}".replace("_lin_OOF", "").replace("_then_Exact8", "_Ex8"), regs["S0_nominal_padapt_m320"][lp_key]),
+        ("S0 [Free]: S_Odd8 vs K2_Ex8_Odd", regs["S0_nominal_padapt_m320"][f"S_Odd8_vs_{b_free}"]),
+        ("S0 [Diag]: Q_lin vs K2_Ex8_Odd", regs["S0_nominal_padapt_m320"][f"S_Odd8_Q_lin_OOF_vs_{b_free}"]),
+        ("S0 [Diag]: Joint vs K2_Ex8_Odd", regs["S0_nominal_padapt_m320"][f"S_Odd8_Joint_lin_OOF_vs_{b_free}"]),
+        ("S0 [EqInfo]: Joint vs K2_Joint", regs["S0_nominal_padapt_m320"][f"S_Odd8_Joint_lin_OOF_vs_{b_lrn}"]),
+        ("S0 [Ref]: S_Odd8 vs K6_Odd", regs["S0_nominal_padapt_m320"]["S_Odd8_vs_K6_Odd"]),
+        ("S0 [Ref]: Joint vs K6_Odd", regs["S0_nominal_padapt_m320"]["S_Odd8_Joint_lin_OOF_vs_K6_Odd"]),
         ("S1 Tail: S_Odd8 vs K6_Odd", regs["S1_cost_long_tail_m320"]["S_Odd8_vs_K6_Odd"]),
         ("S2a 20%: S_Odd8 vs K6_Odd", regs["S2a_attenuation_20pct_m320"]["S_Odd8_vs_K6_Odd"]),
         ("S3 p_zs: S_Odd8 vs K6_Odd", regs["S3_pzs_571_m320"]["S_Odd8_vs_K6_Odd"]),
@@ -497,18 +521,170 @@ def make_fig5(e8: dict[str, Any], g3: dict[str, Any]) -> None:
     ax.barh(yb + h / 2, p_pr, height=h, color=pr_cols, edgecolor=DARK, linewidth=0.5, label="Uncond. Primary Power (≥80% gate)")
     for yi, pv, rh in zip(yb, p_pr, rhos, strict=True):
         rh_s = f"ρ={rh:.3f}" if rh is not None else "NA"
-        ax.text(min(pv + 1.8, 102.0), yi + h / 2, f"{pv:.1f}% ({rh_s})", va="center", ha="left", fontsize=6.6, fontweight="bold")
+        ax.text(min(pv + 1.8, 102.0), yi + h / 2, f"{pv:.1f}% ({rh_s})", va="center", ha="left", fontsize=6.4, fontweight="bold")
     ax.axvline(80.0, color=GREEN, linestyle="--", linewidth=1.0)
     ax.axvline(90.0, color=BLUE, linestyle=":", linewidth=1.0)
     ax.set_yticks(yb)
-    ax.set_yticklabels([lb for lb, _ in bar_rows], fontsize=7.1)
+    ax.set_yticklabels([lb for lb, _ in bar_rows], fontsize=6.8)
     ax.invert_yaxis()
-    ax.set_xlim(0, 132)
+    ax.set_xlim(0, 134)
     ax.set_xlabel("Monte Carlo Success Rate Across 10,000 Replicates (%)")
     ax.set_title(f"G3 Power Gate (600 Cal + 1,100 Eval, M=320)\nDecision: {g3['g3_decision']['verdict']}", pad=10)
     ax.legend(frameon=False, loc="upper center", bbox_to_anchor=(0.45, -0.17), ncol=2, fontsize=7.0)
 
     _save_both(fig, "fig_wp19_5_e8_loso_and_g3_power_gate")
+
+
+def make_fig6(p1_p4: dict[str, Any]) -> None:
+    """Fig 6: P1-P4 Generalized Arbitrary-Schedule Stopping, T4 Bounds, & OOS Feasibility Prediction."""
+    fig, axes = plt.subplots(2, 2, figsize=(13.2, 8.8))
+    fig.subplots_adjust(wspace=0.35, hspace=0.44, bottom=0.10)
+
+    p1 = p1_p4["p1_arbitrary_schedule_invariance"]
+    p2 = p1_p4["p2_t4_saving_bounds"]
+    p34 = p1_p4["p3_p4_out_of_sample_feasibility"]
+
+    # Panel a: T4 Upper Bound vs Realized Saved Calls on DevMath-711 sparse & standard schedules
+    ax = axes[0, 0]
+    _panel_tag(ax, "a", x_off=-0.20, y_off=1.08)
+    p2_711 = [r for r in p2["rows"] if r["cohort"] == "DevMath711_padapt" and r["schedule"] in ("Sched_248", "Sched_268", "Sched_245", "Sched_2468")]
+    specs_a = [
+        ("Sched_248", "S", "(2,4,8) S"),
+        ("Sched_248", "Exact_Stop", "(2,4,8) Exact"),
+        ("Sched_268", "S", "(2,6,8) S"),
+        ("Sched_268", "P", "(2,6,8) P"),
+        ("Sched_245", "K2_then_Exact_Stop", "(2,4,5) K2-Ex"),
+        ("Sched_2468", "S", "(2,4,6,8) S"),
+        ("Sched_2468", "K2_then_Exact_Stop", "(2,4,6,8) K2-Ex"),
+    ]
+    lookup_a = {(r["schedule"], r["policy"]): r for r in p2_711}
+    ya = np.arange(len(specs_a))
+    ha = 0.34
+    ubs = [lookup_a[(s, p)]["mean_theoretical_upper_bound"] for s, p, _ in specs_a]
+    rls = [lookup_a[(s, p)]["mean_realized_saved_calls"] for s, p, _ in specs_a]
+    uts = [100.0 * lookup_a[(s, p)]["bound_utilization"] for s, p, _ in specs_a]
+    ax.barh(ya - ha / 2, ubs, height=ha, color="#D9E8F5", edgecolor=BLUE, linewidth=0.6, label="T4 Theoretical Upper Bound")
+    ax.barh(ya + ha / 2, rls, height=ha, color=BLUE, edgecolor=DARK, linewidth=0.5, label="Realized Lossless Saved Calls")
+    for yi, u, rl, ut in zip(ya, ubs, rls, uts, strict=True):
+        ax.text(max(u, rl) + 0.02, yi, f"{rl:.3f}/{u:.3f} ({ut:.0f}%)", va="center", ha="left", fontsize=6.6)
+    ax.set_yticks(ya)
+    ax.set_yticklabels([lb for _, _, lb in specs_a], fontsize=7.4)
+    ax.invert_yaxis()
+    ax.set_xlim(0.0, max(ubs) * 1.48)
+    ax.set_xlabel("Mean Calls Saved per (Problem, τ) Pair")
+    ax.set_title(
+        f"P1 & P2 (T4): Arbitrary-Schedule Savings vs Bound\n"
+        f"(DevMath-711; {p1['total_output_mismatches']} output mismatches across {p1['total_configs']} configs)",
+        pad=10,
+    )
+    ax.legend(frameon=False, loc="lower right", fontsize=6.8)
+
+    # Panel b: T4 Theoretical Ceiling vs Realized Saved Calls across all 5 scorers & schedules
+    ax = axes[0, 1]
+    _panel_tag(ax, "b", x_off=-0.16, y_off=1.08)
+    cohort_style = {
+        "DevMath711_padapt": ("DevMath-711 (p_adapt)", BLUE, "o"),
+        "DevMath571_pzs": ("DevMath-571 (p_zs)", ORANGE, "s"),
+        "Math_Omni_Disjoint_QwenPRM": ("Omni QwenPRM", GREEN, "^"),
+        "Math_Omni_Disjoint_AltLlamaPRM": ("Omni AltLlamaPRM", PURPLE, "D"),
+        "Pilot300_USD_Lower": ("Pilot-300 USD", VERMILION, "P"),
+    }
+    max_xy = max(max(r["mean_theoretical_upper_bound"] for r in p2["rows"]), 0.1) * 1.08
+    ax.plot([0, max_xy], [0, max_xy], linestyle="--", color=DARK, linewidth=1.0, label="y = x (T4 Ceiling)")
+    ax.plot([0, max_xy], [0, 0.5 * max_xy], linestyle=":", color=GRAY, linewidth=0.9, label="50% utilization")
+    for ckey, (clbl, ccol, cmk) in cohort_style.items():
+        sub_r = [r for r in p2["rows"] if r["cohort"] == ckey]
+        xs = [r["mean_theoretical_upper_bound"] for r in sub_r]
+        ys = [r["mean_realized_saved_calls"] for r in sub_r]
+        ax.scatter(xs, ys, s=34, color=ccol, marker=cmk, alpha=0.88, edgecolor=DARK, linewidth=0.4, label=clbl)
+    ax.set_xlim(0.0, max_xy)
+    ax.set_ylim(0.0, max_xy * 0.92)
+    ax.set_xlabel("T4 Schedule Upper Bound (Saved Calls / Pair)")
+    ax.set_ylabel("Realized Lossless Saved Calls / Pair")
+    ax.set_title(
+        f"T4 Cross-Scorer Bound Adherence ({p2['total_bound_violations']} Violations)\n"
+        f"τ-level Spearman ρ = {p2['tau_level_spearman_rho']:.3f}, Config ρ = {p2['config_mean_spearman_rho']:.3f}",
+        pad=10,
+    )
+    ax.grid(alpha=0.22, linewidth=0.5)
+    ax.legend(frameon=False, loc="upper left", fontsize=6.6, ncol=1)
+
+    # Panel c: P3 + P4 Out-of-Sample Ex-Ante Feasibility Calibration
+    ax = axes[1, 0]
+    _panel_tag(ax, "c", x_off=-0.16, y_off=1.08)
+    ax.fill_between([0, 100], [-10, 90], [10, 110], color="#E6EEF5", alpha=0.55, label="±10 pp band")
+    ax.plot([0, 100], [0, 100], linestyle="--", color=DARK, linewidth=1.0, label="y = x")
+    block_specs = [
+        ("N_cal 150..600", p34["ncal_sweep_rows"], BLUE, "o"),
+        ("Budget 0.45..0.90×", p34["budget_sweep_rows"], GREEN, "s"),
+        ("p_zs & Perturbations", p34["pzs_and_perturbation_rows"], ORANGE, "^"),
+        ("Omni / DS-GLM / PilotUSD", p34["cross_cohort_scorer_rows"], PURPLE, "D"),
+    ]
+    for blbl, brows, bcol, bmk in block_specs:
+        ax.scatter(
+            [r["pred_pct"] for r in brows],
+            [r["obs_pct"] for r in brows],
+            s=32,
+            color=bcol,
+            marker=bmk,
+            alpha=0.84,
+            edgecolor=DARK,
+            linewidth=0.35,
+            label=f"{blbl} (n={len(brows)})",
+        )
+    ov = p34["overall_pfeas_metrics"]
+    ax.text(
+        0.96,
+        0.06,
+        f"OOS n = {ov['n_points']}\nMAE = {ov['mae_pp']:.2f} pp\nRMSE = {ov['rmse_pp']:.2f} pp\nr = {ov['pearson_r']:.3f}, ρ = {ov['spearman_rho']:.3f}",
+        transform=ax.transAxes,
+        ha="right",
+        va="bottom",
+        fontsize=7.2,
+        bbox={"boxstyle": "round,pad=0.32", "facecolor": "white", "edgecolor": GRAY, "alpha": 0.92},
+    )
+    ax.set_xlim(-3, 103)
+    ax.set_ylim(-3, 103)
+    ax.set_xlabel("Ex-Ante Predicted Feasibility P_feas (%)")
+    ax.set_ylabel("Out-of-Sample Observed Feasibility (%)")
+    ax.set_title("P3+P4 Zero-Leakage Feasibility Calibration\n(Fit strictly on disjoint ref half -> eval on test half)", pad=10)
+    ax.grid(alpha=0.22, linewidth=0.5)
+    ax.legend(frameon=False, loc="upper left", fontsize=6.6)
+
+    # Panel d: E5 B* Cal Feasibility vs Eval Holdout Joint Success (Predicted vs E5 20-Split Observed)
+    ax = axes[1, 1]
+    _panel_tag(ax, "d", x_off=-0.22, y_off=1.08)
+    b_rows = [r for r in p34["b_star_holdout_rows"] if r["e5_20split_eval_joint_ok_pct"] is not None]
+    order_d = [
+        "S_Odd8_Q_lin_OOF",
+        "S_Odd8",
+        "S_Odd8_Joint_lin_OOF",
+        "K2_Exact8_Odd_Joint_lin_OOF",
+        "K2_then_Exact8_Odd",
+        "K6_Odd",
+        "Odd8",
+    ]
+    b_map = {r["arm"]: r for r in b_rows}
+    d_rows = [b_map[k] for k in order_d if k in b_map]
+    yd = np.arange(len(d_rows))
+    hd = 0.25
+    pred_cal = [r["pred_cal_feas_pct"] for r in d_rows]
+    pred_ho = [r["pred_eval_joint_ok_pct"] for r in d_rows]
+    obs_e5_ho = [r["e5_20split_eval_joint_ok_pct"] for r in d_rows]
+    ax.barh(yd - hd, pred_cal, height=hd, color="#D9E8F5", edgecolor=BLUE, linewidth=0.5, label="Pred Cal B* Feas")
+    ax.barh(yd, pred_ho, height=hd, color=BLUE, edgecolor=DARK, linewidth=0.5, label="Pred Eval Joint OK")
+    ax.barh(yd + hd, obs_e5_ho, height=hd, color=ORANGE, edgecolor=DARK, linewidth=0.5, label="E5 20-Split Eval Joint OK")
+    for yi, ph, eo in zip(yd, pred_ho, obs_e5_ho, strict=True):
+        ax.text(max(ph, eo) + 1.5, yi + 0.12, f"Pred {ph:.0f}% / E5 {eo:.0f}%", va="center", ha="left", fontsize=6.3)
+    ax.set_yticks(yd)
+    ax.set_yticklabels([r["arm"].replace("_lin_OOF", "").replace("_then_Exact8", "_Ex8") for r in d_rows], fontsize=7.1)
+    ax.invert_yaxis()
+    ax.set_xlim(0, 114)
+    ax.set_xlabel("Probability / Rate (%)  [α=15%, γ=80, M=320]")
+    ax.set_title("E5 B* Cal Feasibility vs Eval Holdout Joint Rate\n(Predicted out-of-sample vs E5 20-split observed)", pad=10)
+    ax.legend(frameon=False, loc="upper center", bbox_to_anchor=(0.48, -0.15), ncol=3, fontsize=6.6, columnspacing=0.9)
+
+    _save_both(fig, "fig_wp19_6_p1_p4_general_theory_and_feas_pred")
 
 
 def main() -> None:
@@ -521,13 +697,15 @@ def main() -> None:
     e7 = _load("e7_counterfactuals/e7_counterfactuals.json")
     e8 = _load("e8_historical_check/e8_historical_check.json")
     g3 = _load("g3_dev_power_gate/g3_dev_power_gate_10k.json")
+    p1_p4 = _load("p1_p4_theory_validation/p1_p4_validation.json")
 
     make_fig1(e1, e2_e4)
     make_fig2(e3)
     make_fig3(e5)
     make_fig4(e6, e7)
     make_fig5(e8, g3)
-    print(f"All 5 WP19 PDF+PNG figure pairs written to {FIG_DIR}")
+    make_fig6(p1_p4)
+    print(f"All 6 WP19 PDF+PNG figure pairs written to {FIG_DIR}")
 
 
 if __name__ == "__main__":

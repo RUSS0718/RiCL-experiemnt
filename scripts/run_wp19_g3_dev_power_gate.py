@@ -350,6 +350,7 @@ def _write_prereg_draft_md(sel_log: dict[str, Any], gate_payload: dict[str, Any]
     b_all = sel_log["locked_arms"]["B_primary_with_learn"]
     a_free = sel_log["locked_arms"]["A_free_anchor"]
     a_rule = sel_log["locked_arms"]["A_rule_selected"]
+    lp = sel_log["locked_arms"]["locked_primary_pair"]
     inv = gate_payload["e9_reserve_inventory"]
 
     lines = [
@@ -357,6 +358,7 @@ def _write_prereg_draft_md(sel_log: dict[str, Any], gate_payload: dict[str, Any]
         "",
         f"- **Git HEAD**：`{gate_payload['git_head']}` · **UTC**：`{gate_payload['generated_utc']}`",
         f"- **G3 开发功效门禁裁决**：**`{dec['verdict']}`**",
+        f"- **唯一锁定主检验对（Issue #87 §4 同信息公平裁决）**：`{lp['A']} vs {lp['B']}`",
         f"- **裁决依据摘要**：{dec['reason_zh']}",
         "- **执行范围红线**：当前仅完成离线开发门（G3 前置模拟）与 E9 备选池只读盘点，**严禁在未经明确批准前启动 T5 / 独立 Cal / T9 在线采集或 API 计费**；历史 WP18 Pilot-300 预注册筛查结果仍维持 **FAIL**。",
         "",
@@ -532,6 +534,9 @@ def main() -> None:
     e3_promo = e3_json["promotion_decision"]
     a_rule_raw = str(e3_promo["locked_A_by_rule"])
     a_rule_selected = "S_Odd8" if a_rule_raw == "PACT_Free_S_Odd8" else f"{a_rule_raw}_OOF"
+    locked_A = a_rule_selected
+    locked_B = b_primary_with_learn if locked_A != "S_Odd8" else b_primary_free
+    locked_pair_key = f"{locked_A}_vs_{locked_B}"
 
     sel_log: dict[str, Any] = {
         "schema_version": "wp19_selection_log_v1",
@@ -555,7 +560,8 @@ def main() -> None:
             "caveat_on_rule_selected_learn": (
                 "S_Odd8_Q_lin passes strict 4-way M=320 pooled C100 (76.21 vs 75.94) via 1-split feasibility rescue "
                 "with high seed SD (+/-1.52 pp), while PACT_Free_S_Odd8 leads on conditional C100 (79.94 vs 79.38), "
-                "M=80 (81.29 vs 80.61), and LOSO M=320 (82.33 vs 81.72). G3 evaluates all three PACT A arms."
+                "M=80 (81.29 vs 80.61), and LOSO M=320 (82.33 vs 81.72). Under equal-information adjudication, "
+                f"locked primary pair is {locked_A} vs {locked_B}; Free/diagnostic pairs are logged alongside."
             ),
         },
         "locked_arms": {
@@ -564,6 +570,12 @@ def main() -> None:
             "A_learn_lowest_cost": "S_Odd8_Joint_lin_OOF",
             "B_primary_free": b_primary_free,
             "B_primary_with_learn": b_primary_with_learn,
+            "locked_primary_pair": {
+                "A": locked_A,
+                "B": locked_B,
+                "pair_key": locked_pair_key,
+                "equal_information_adjudication": True,
+            },
             "auxiliary_reference_controls": [
                 "K2_then_Exact8_Odd",
                 "K6_Odd",
@@ -669,16 +681,20 @@ def main() -> None:
     print("Finished S0 M=320", flush=True)
 
     s0_m80_pairs = _dedup_pairs([
+        (locked_A, locked_B),
         ("S_Odd8", b_primary_free),
         ("S_Odd8", "K6_Odd"),
         (a_rule_selected, b_primary_free),
+        ("S_Odd8_Joint_lin_OOF", b_primary_with_learn),
         ("S_Odd8_Joint_lin_OOF", b_primary_free),
     ])
     regimes["S0_nominal_padapt_m80"] = {f"{a}_vs_{b}": _run_pair(arms, full_k8_tok, lut_m80, a, b) for a, b in s0_m80_pairs}
 
     stress_pairs = _dedup_pairs([
+        (locked_A, locked_B),
         ("S_Odd8", b_primary_free),
         (a_rule_selected, b_primary_free),
+        ("S_Odd8_Joint_lin_OOF", b_primary_with_learn),
         ("S_Odd8_Joint_lin_OOF", b_primary_free),
         ("S_Odd8", "K6_Odd"),
     ])
@@ -719,26 +735,24 @@ def main() -> None:
     # 6. Read-only E9 pool inventory audit
     inv = _audit_e9_reserve_inventory()
 
-    # 7. Honest G3 decision gate on locked primary pairs at S0 M=320
-    k_free = f"S_Odd8_vs_{b_primary_free}"
-    k_rule = f"{a_rule_selected}_vs_{b_primary_free}"
-    r_free = regimes["S0_nominal_padapt_m320"][k_free]
-    r_rule = regimes["S0_nominal_padapt_m320"][k_rule]
+    # 7. Honest G3 decision gate on single locked equal-information primary pair at S0 M=320 (Issue #87 §4)
+    r_locked = regimes["S0_nominal_padapt_m320"][locked_pair_key]
+    r_free = regimes["S0_nominal_padapt_m320"][f"S_Odd8_vs_{b_primary_free}"]
+    r_rule_vs_free = regimes["S0_nominal_padapt_m320"][f"{a_rule_selected}_vs_{b_primary_free}"]
     r_k6 = regimes["S0_nominal_padapt_m320"]["S_Odd8_vs_K6_Odd"]
-    r_jnt = regimes["S0_nominal_padapt_m320"][f"S_Odd8_Joint_lin_OOF_vs_{b_primary_free}"]
+    r_jnt_eq = regimes["S0_nominal_padapt_m320"][f"S_Odd8_Joint_lin_OOF_vs_{b_primary_with_learn}"]
 
-    primary_passes = bool(r_free["g3_primary_power_gate_pass"] or r_rule["g3_primary_power_gate_pass"])
+    primary_passes = bool(r_locked["g3_primary_power_gate_pass"])
     verdict = "READY_FOR_USER_APPROVAL_TO_LOCK_T5" if primary_passes else "STOP_AT_OFFLINE_STAGE"
     reason_zh = (
-        f"锁定主对照 `{b_primary_free}` 在 `S0 M=320` 下：`S_Odd8` 联合可行率={100*r_free['p_joint_feasible']:.1f}%、"
-        f"无条件主检验功效={100*r_free['p_wp19_primary_uncond']:.1f}%（Tango>-2pp={100*r_free['p_tango_noninf_gt_m2']:.1f}%，"
-        f"费用比上界<0.90={100*r_free['p_ratio_ci95_lt_090']:.1f}%，均值 ρ={r_free['jf_rho_mean']}）；"
-        f"`{a_rule_selected}` 联合可行率={100*r_rule['p_joint_feasible']:.1f}%、"
-        f"无条件主检验功效={100*r_rule['p_wp19_primary_uncond']:.1f}%（费用比上界<0.90={100*r_rule['p_ratio_ci95_lt_090']:.1f}%，"
-        f"均值 ρ={r_rule['jf_rho_mean']}）；"
-        f"`S_Odd8_Joint_lin_OOF` 无条件主检验功效={100*r_jnt['p_wp19_primary_uncond']:.1f}%（均值 ρ={r_jnt['jf_rho_mean']}）；"
-        f"参照 `S_Odd8 vs K6_Odd` 无条件主检验功效={100*r_k6['p_wp19_primary_uncond']:.1f}%（均值 ρ={r_k6['jf_rho_mean']}）。"
-        + ("满足联合可行≥90%与主检验≥80%，可提交用户审批是否锁定 T5。" if primary_passes else "未达到主检验≥80%硬门槛，严格依 Issue #87 §5–§6 停在离线阶段，不启动 T5/Cal/T9 新采集。")
+        f"依 Issue #87 §4 唯一锁定等息主检验对 `{locked_pair_key}` 在 `S0 M=320` 下："
+        f"联合可行率={100*r_locked['p_joint_feasible']:.1f}%、无条件主检验功效={100*r_locked['p_wp19_primary_uncond']:.1f}%"
+        f"（Tango>-2pp={100*r_locked['p_tango_noninf_gt_m2']:.1f}%，费用比上界<0.90={100*r_locked['p_ratio_ci95_lt_090']:.1f}%，均值 ρ={r_locked['jf_rho_mean']}）；"
+        f"并行诊断对照：`S_Odd8 vs {b_primary_free}` 主功效={100*r_free['p_wp19_primary_uncond']:.1f}%（ρ={r_free['jf_rho_mean']}），"
+        f"`{a_rule_selected} vs {b_primary_free}` 主功效={100*r_rule_vs_free['p_wp19_primary_uncond']:.1f}%（ρ={r_rule_vs_free['jf_rho_mean']}），"
+        f"`S_Odd8_Joint_lin_OOF vs {b_primary_with_learn}` 主功效={100*r_jnt_eq['p_wp19_primary_uncond']:.1f}%（ρ={r_jnt_eq['jf_rho_mean']}），"
+        f"参照 `S_Odd8 vs K6_Odd` 主功效={100*r_k6['p_wp19_primary_uncond']:.1f}%（ρ={r_k6['jf_rho_mean']}）。"
+        + ("满足联合可行≥90%与主检验≥80%，可提交用户审批是否锁定 T5。" if primary_passes else "唯一锁定主检验未达到≥80%硬门槛，严格依 Issue #87 §5–§6 停在离线阶段，不启动 T5/Cal/T9 新采集。")
     )
 
     gate_payload: dict[str, Any] = {
@@ -766,9 +780,11 @@ def main() -> None:
         "e9_reserve_inventory": inv,
         "g3_decision": {
             "verdict": verdict,
+            "locked_primary_pair": locked_pair_key,
+            "locked_primary_pass": primary_passes,
             "free_primary_pass": bool(r_free["g3_primary_power_gate_pass"]),
-            "rule_learn_primary_pass": bool(r_rule["g3_primary_power_gate_pass"]),
-            "joint_learn_primary_pass": bool(r_jnt["g3_primary_power_gate_pass"]),
+            "rule_learn_vs_free_diagnostic_pass": bool(r_rule_vs_free["g3_primary_power_gate_pass"]),
+            "joint_learn_equal_info_pass": bool(r_jnt_eq["g3_primary_power_gate_pass"]),
             "k6_odd_reference_pass": bool(r_k6["g3_primary_power_gate_pass"]),
             "reason_zh": reason_zh,
         },

@@ -42,6 +42,7 @@ jobs:
             src/ricl_experiment/pact/certification.py \
             src/ricl_experiment/pact/cost_aware.py \
             src/ricl_experiment/pact/external_baselines.py \
+            src/ricl_experiment/pact/feasibility_model.py \
             src/ricl_experiment/pact/integrity.py \
             src/ricl_experiment/pact/phase_diagram.py \
             src/ricl_experiment/pact/policy_engine.py \

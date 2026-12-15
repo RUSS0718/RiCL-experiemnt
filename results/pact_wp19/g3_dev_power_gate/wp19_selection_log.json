@@ -1,7 +1,7 @@
 {
   "schema_version": "wp19_selection_log_v1",
-  "generated_utc": "2026-12-15T09:10:31.333667+00:00",
-  "git_head": "5b23f49adfa134562164a1be10f440890683e122",
+  "generated_utc": "2026-12-15T10:04:47.477036+00:00",
+  "git_head": "7a25119fe3c724144dc56aee1a9f614153f946f5",
   "selection_rule_spec": {
     "source": "Issue #87 Section 4 (deterministic, zero post-hoc savings selection)",
     "tie_breaker": [
@@ -58,7 +58,7 @@
         }
       }
     },
-    "caveat_on_rule_selected_learn": "S_Odd8_Q_lin passes strict 4-way M=320 pooled C100 (76.21 vs 75.94) via 1-split feasibility rescue with high seed SD (+/-1.52 pp), while PACT_Free_S_Odd8 leads on conditional C100 (79.94 vs 79.38), M=80 (81.29 vs 80.61), and LOSO M=320 (82.33 vs 81.72). G3 evaluates all three PACT A arms."
+    "caveat_on_rule_selected_learn": "S_Odd8_Q_lin passes strict 4-way M=320 pooled C100 (76.21 vs 75.94) via 1-split feasibility rescue with high seed SD (+/-1.52 pp), while PACT_Free_S_Odd8 leads on conditional C100 (79.94 vs 79.38), M=80 (81.29 vs 80.61), and LOSO M=320 (82.33 vs 81.72). Under equal-information adjudication, locked primary pair is S_Odd8_Q_lin_OOF vs K2_Exact8_Odd_Joint_lin_OOF; Free/diagnostic pairs are logged alongside."
   },
   "locked_arms": {
     "A_free_anchor": "S_Odd8",
@@ -66,6 +66,12 @@
     "A_learn_lowest_cost": "S_Odd8_Joint_lin_OOF",
     "B_primary_free": "K2_then_Exact8_Odd",
     "B_primary_with_learn": "K2_Exact8_Odd_Joint_lin_OOF",
+    "locked_primary_pair": {
+      "A": "S_Odd8_Q_lin_OOF",
+      "B": "K2_Exact8_Odd_Joint_lin_OOF",
+      "pair_key": "S_Odd8_Q_lin_OOF_vs_K2_Exact8_Odd_Joint_lin_OOF",
+      "equal_information_adjudication": true
+    },
     "auxiliary_reference_controls": [
       "K2_then_Exact8_Odd",
       "K6_Odd",

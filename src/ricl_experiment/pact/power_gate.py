@@ -454,3 +454,230 @@ def run_joint_power_mc_pair(
         "power_gate_h_pareto_100_sup_pass": bool(p_jf >= 0.90 and p_p100 >= 0.80),
         "n_boot_boundary_validated": int(n_boot_validated),
     }
+
+
+def run_wp19_joint_power_gate_pair(
+    arm_a: Mapping[str, Any],
+    arm_b: Mapping[str, Any],
+    full_k8_cost_vec: np.ndarray,
+    max_err_lut: np.ndarray,
+    *,
+    n_cal: int = 600,
+    n_eval: int = 1100,
+    budget_frac: float = 0.65,
+    alpha: float = 0.15,
+    sim_reps: int = 10_000,
+    sim_chunk: int = 500,
+    wt: np.ndarray | None = None,
+    seed: int = 20261215,
+    cost_key: str = "tok",
+    cost_tail_sigma: float = 0.0,
+    cost_attenuation_frac: float = 0.0,
+    c100_win_attenuation_frac: float = 0.0,
+) -> dict[str, Any]:
+    """Run WP19 Issue #87 joint G3 power gate (Cal->Eval feasibility, risk, Tango >-2pp & ratio <0.90)."""
+    aa = np.asarray(arm_a["acc"], dtype=bool)
+    ay = np.asarray(arm_a["acc"], dtype=bool) & np.asarray(arm_a["corr"], dtype=bool)
+    at = np.asarray(arm_a[cost_key], dtype=np.float64).copy()
+
+    ba = np.asarray(arm_b["acc"], dtype=bool)
+    by = np.asarray(arm_b["acc"], dtype=bool) & np.asarray(arm_b["corr"], dtype=bool)
+    bt = np.asarray(arm_b[cost_key], dtype=np.float64).copy()
+
+    k8 = np.asarray(full_k8_cost_vec, dtype=np.float64).copy()
+    n_pop = k8.shape[0]
+    if max_err_lut.shape[0] <= n_cal:
+        raise ValueError(f"max_err_lut length {max_err_lut.shape[0]} must be > n_cal={n_cal}")
+    if not (0.0 <= float(cost_attenuation_frac) <= 1.0):
+        raise ValueError(f"cost_attenuation_frac must be in [0, 1], got {cost_attenuation_frac}")
+    if not (0.0 <= float(c100_win_attenuation_frac) <= 1.0):
+        raise ValueError(f"c100_win_attenuation_frac must be in [0, 1], got {c100_win_attenuation_frac}")
+
+    stress_rng = np.random.default_rng(seed + 777)
+    if cost_attenuation_frac > 0.0:
+        # Shrink positive per-cell savings of A relative to B toward B without artificially inflating B.
+        diff_save = bt - at
+        at = at + float(cost_attenuation_frac) * np.maximum(0.0, diff_save)
+    if c100_win_attenuation_frac > 0.0:
+        # Attenuate a random subset of A-only correct hits toward B (or abstain if B abstained).
+        a_only_y = ay & (~by)
+        drop_mask = a_only_y & (stress_rng.random(ay.shape) < float(c100_win_attenuation_frac))
+        ay = ay & (~drop_mask)
+        aa = aa & (~(drop_mask & (~ba)))
+
+    aa_t, ay_t, at_t = aa.T.astype(np.float64), ay.T.astype(np.float64), at.T.astype(np.float64)
+    ba_t, by_t, bt_t = ba.T.astype(np.float64), by.T.astype(np.float64), bt.T.astype(np.float64)
+
+    if wt is None:
+        wt = build_bootstrap_weights(n_eval, n_boot=2000, seed=20261214)
+    n_boot = wt.shape[0]
+    boot_thresh = n_boot // 40
+
+    # Optional lognormal heavy-tail problem cost dispersion preserving mean 1.0 on K8
+    pop_tail_scale = np.ones(n_pop, dtype=np.float64)
+    if cost_tail_sigma > 0.0:
+        sig = float(cost_tail_sigma)
+        pop_tail_scale = np.exp(stress_rng.normal(loc=-0.5 * sig * sig, scale=sig, size=n_pop))
+        at_t = at_t * pop_tail_scale[:, None]
+        bt_t = bt_t * pop_tail_scale[:, None]
+        k8 = k8 * pop_tail_scale
+        at = at_t.T
+        bt = bt_t.T
+
+    outer_rng = np.random.default_rng(seed)
+
+    a_cal_infeas_n = b_cal_infeas_n = 0
+    a_zero_cov_n = b_zero_cov_n = 0
+    a_eval_over_n = b_eval_over_n = 0
+    a_eval_risk_fail_n = b_eval_risk_fail_n = 0
+    a_feas_n = b_feas_n = j_feas_n = a_only_feas_b_infeas_n = 0
+
+    h_pareto_90_n = 0
+    wp19_primary_n = 0
+    wp19_secondary_sup_n = 0
+    tango_noninf_m2_n = 0
+    ratio_lt_090_n = 0
+    jf_deltas: list[float] = []
+    jf_rhos: list[float] = []
+    fs_deltas: list[float] = []
+
+    for start in range(0, sim_reps, sim_chunk):
+        bs = min(sim_chunk, sim_reps - start)
+        idx_cal = outer_rng.integers(0, n_pop, size=(bs, n_cal), dtype=np.int32)
+        idx_ev = outer_rng.integers(0, n_pop, size=(bs, n_eval), dtype=np.int32)
+
+        row_off = np.arange(bs, dtype=np.int64)[:, None] * n_pop
+        cm = np.bincount((idx_cal.astype(np.int64) + row_off).ravel(), minlength=bs * n_pop).reshape(
+            bs, n_pop
+        ).astype(np.float64)
+        cal_k8_mean = np.mean(k8[idx_cal], axis=1)
+        ev_k8_mean = np.mean(k8[idx_ev], axis=1)
+
+        a_cert, a_idx = vectorized_select_ltt_arm(
+            np.rint(cm @ aa_t).astype(np.int32),
+            np.rint(cm @ ay_t).astype(np.int32),
+            (cm @ at_t) / float(n_cal),
+            cal_k8_mean,
+            max_err_lut,
+            budget_frac,
+        )
+        b_cert, b_idx = vectorized_select_ltt_arm(
+            np.rint(cm @ ba_t).astype(np.int32),
+            np.rint(cm @ by_t).astype(np.int32),
+            (cm @ bt_t) / float(n_cal),
+            cal_k8_mean,
+            max_err_lut,
+            budget_frac,
+        )
+
+        a_sel = np.maximum(0, a_idx)[:, None]
+        b_sel = np.maximum(0, b_idx)[:, None]
+
+        a_ev_acc = aa[a_sel, idx_ev]
+        a_ev_y = ay[a_sel, idx_ev]
+        a_ev_cost = at[a_sel, idx_ev].astype(np.float64)
+        a_acc_sum = np.sum(a_ev_acc, axis=1)
+        a_y_sum = np.sum(a_ev_y, axis=1)
+        a_ev_mean_cost = np.mean(a_ev_cost, axis=1)
+        a_within_b = a_ev_mean_cost <= (budget_frac * ev_k8_mean + 1e-9)
+        a_feas = a_cert & (a_acc_sum > 0) & a_within_b
+        a_risk_ok = np.where(a_acc_sum > 0, (a_acc_sum - a_y_sum) <= (alpha * a_acc_sum + 1e-12), False)
+
+        b_ev_acc = ba[b_sel, idx_ev]
+        b_ev_y = by[b_sel, idx_ev]
+        b_ev_cost = bt[b_sel, idx_ev].astype(np.float64)
+        b_acc_sum = np.sum(b_ev_acc, axis=1)
+        b_y_sum = np.sum(b_ev_y, axis=1)
+        b_ev_mean_cost = np.mean(b_ev_cost, axis=1)
+        b_within_b = b_ev_mean_cost <= (budget_frac * ev_k8_mean + 1e-9)
+        b_feas = b_cert & (b_acc_sum > 0) & b_within_b
+        b_risk_ok = np.where(b_acc_sum > 0, (b_acc_sum - b_y_sum) <= (alpha * b_acc_sum + 1e-12), False)
+
+        a_cal_infeas_n += int(np.sum(~a_cert))
+        b_cal_infeas_n += int(np.sum(~b_cert))
+        a_zero_cov_n += int(np.sum(a_cert & (a_acc_sum == 0)))
+        b_zero_cov_n += int(np.sum(b_cert & (b_acc_sum == 0)))
+        a_eval_over_n += int(np.sum(a_cert & (a_acc_sum > 0) & (~a_within_b)))
+        b_eval_over_n += int(np.sum(b_cert & (b_acc_sum > 0) & (~b_within_b)))
+        a_eval_risk_fail_n += int(np.sum(a_feas & (~a_risk_ok)))
+        b_eval_risk_fail_n += int(np.sum(b_feas & (~b_risk_ok)))
+
+        a_fs_c100 = np.where(a_feas, 100.0 * a_y_sum / float(n_eval), 0.0)
+        b_fs_c100 = np.where(b_feas, 100.0 * b_y_sum / float(n_eval), 0.0)
+        fs_deltas.extend((a_fs_c100 - b_fs_c100).tolist())
+
+        both = a_feas & b_feas
+        a_feas_n += int(np.sum(a_feas))
+        b_feas_n += int(np.sum(b_feas))
+        j_feas_n += int(np.sum(both))
+        a_only_feas_b_infeas_n += int(np.sum(a_feas & (~b_feas)))
+
+        both_pos = np.flatnonzero(both)
+        if len(both_pos) == 0:
+            continue
+
+        n10_sub = np.sum(a_ev_y[both_pos] & (~b_ev_y[both_pos]), axis=1, dtype=np.int32)
+        n01_sub = np.sum((~a_ev_y[both_pos]) & b_ev_y[both_pos], axis=1, dtype=np.int32)
+        dc_sub = 100.0 * (n10_sub - n01_sub) / float(n_eval)
+
+        a_cost_sub = a_ev_cost[both_pos]
+        b_cost_sub = b_ev_cost[both_pos]
+        rho_sub = np.sum(a_cost_sub, axis=1) / np.maximum(1e-9, np.sum(b_cost_sub, axis=1))
+        jf_deltas.extend(dc_sub.tolist())
+        jf_rhos.extend(rho_sub.tolist())
+
+        tango_lo_sub = np.array(
+            [tango_lower_c100_cached(n_eval, int(n10), int(n01)) for n10, n01 in zip(n10_sub, n01_sub, strict=True)],
+            dtype=np.float64,
+        )
+        a_boot = a_cost_sub @ wt.T
+        b_boot = b_cost_sub @ wt.T
+        ok_90 = _ratio_ci95_threshold_mask(a_boot, b_boot, 0.90, inclusive=False, boot_thresh=boot_thresh)
+
+        both_risk_ok = a_risk_ok[both_pos] & b_risk_ok[both_pos]
+        tango_noninf_m2_n += int(np.sum(tango_lo_sub > -2.0))
+        ratio_lt_090_n += int(np.sum(ok_90))
+        pareto_ok = (tango_lo_sub > -2.0) & ok_90
+        h_pareto_90_n += int(np.sum(pareto_ok))
+        wp19_primary_n += int(np.sum(pareto_ok & both_risk_ok))
+        wp19_secondary_sup_n += int(np.sum((tango_lo_sub > 0.0) & (dc_sub >= 1.0) & both_risk_ok))
+
+    p_jf = j_feas_n / float(sim_reps)
+    p_prim = wp19_primary_n / float(sim_reps)
+    p_sec = wp19_secondary_sup_n / float(sim_reps)
+    return {
+        "n_cal": int(n_cal),
+        "n_eval": int(n_eval),
+        "n_total": int(n_cal + n_eval),
+        "sim_reps": int(sim_reps),
+        "n_boot": int(n_boot),
+        "cost_key": cost_key,
+        "cost_tail_sigma": float(cost_tail_sigma),
+        "cost_attenuation_frac": float(cost_attenuation_frac),
+        "c100_win_attenuation_frac": float(c100_win_attenuation_frac),
+        "p_a_feasible": round(a_feas_n / float(sim_reps), 4),
+        "p_b_feasible": round(b_feas_n / float(sim_reps), 4),
+        "p_joint_feasible": round(p_jf, 4),
+        "p_a_only_feasible_b_infeas": round(a_only_feas_b_infeas_n / float(sim_reps), 4),
+        "failure_breakdown": {
+            "p_a_cal_infeas": round(a_cal_infeas_n / float(sim_reps), 4),
+            "p_b_cal_infeas": round(b_cal_infeas_n / float(sim_reps), 4),
+            "p_a_zero_cov": round(a_zero_cov_n / float(sim_reps), 4),
+            "p_b_zero_cov": round(b_zero_cov_n / float(sim_reps), 4),
+            "p_a_eval_over_budget": round(a_eval_over_n / float(sim_reps), 4),
+            "p_b_eval_over_budget": round(b_eval_over_n / float(sim_reps), 4),
+            "p_a_eval_risk_gt_alpha": round(a_eval_risk_fail_n / float(sim_reps), 4),
+            "p_b_eval_risk_gt_alpha": round(b_eval_risk_fail_n / float(sim_reps), 4),
+        },
+        "p_tango_noninf_gt_m2": round(tango_noninf_m2_n / float(sim_reps), 4),
+        "p_ratio_ci95_lt_090": round(ratio_lt_090_n / float(sim_reps), 4),
+        "p_h_pareto_90": round(h_pareto_90_n / float(sim_reps), 4),
+        "p_wp19_primary_uncond": round(p_prim, 4),
+        "p_wp19_secondary_sup": round(p_sec, 4),
+        "jf_delta_c100_mean_pp": round(float(np.mean(jf_deltas)), 3) if jf_deltas else None,
+        "jf_rho_mean": round(float(np.mean(jf_rhos)), 5) if jf_rhos else None,
+        "full_service_delta_c100_mean_pp": round(float(np.mean(fs_deltas)), 3),
+        "g3_feas_gate_pass_90": bool(p_jf >= 0.90),
+        "g3_primary_power_gate_pass": bool(p_jf >= 0.90 and p_prim >= 0.80),
+        "g3_secondary_sup_pass": bool(p_jf >= 0.90 and p_sec >= 0.80),
+    }

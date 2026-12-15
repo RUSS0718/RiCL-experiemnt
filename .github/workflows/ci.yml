@@ -43,10 +43,13 @@ jobs:
             src/ricl_experiment/pact/cost_aware.py \
             src/ricl_experiment/pact/external_baselines.py \
             src/ricl_experiment/pact/integrity.py \
+            src/ricl_experiment/pact/phase_diagram.py \
             src/ricl_experiment/pact/policy_engine.py \
             src/ricl_experiment/pact/power_gate.py \
             src/ricl_experiment/pact/router.py \
+            src/ricl_experiment/pact/stopping_theory.py \
             src/ricl_experiment/pact/support.py \
+            src/ricl_experiment/pact/wp19_learn.py \
             src/ricl_experiment/care_study/client_pool.py \
             scripts/wp17_common.py \
             scripts/run_wp17_*.py \
@@ -60,11 +63,14 @@ jobs:
             scripts/run_wp18_issue85_b2_b3.py \
             scripts/run_wp18_issue85_g1_suite.py \
             scripts/run_wp18_issue85_layer4_power_and_ortho.py \
+            scripts/run_wp19_*.py \
+            scripts/plot_wp19_figures.py \
             tests/test_pact_certification.py \
             tests/test_pact_issue85_p0.py \
             tests/test_pact_issue85_stability.py \
             tests/test_pact_issue85_baselines.py \
             tests/test_pact_issue85_power_and_ortho.py \
+            tests/test_pact_wp19_*.py \
             tests/test_wp17_*.py \
             tests/test_repo_guardrails.py
 

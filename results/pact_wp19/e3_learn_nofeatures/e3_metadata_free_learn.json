@@ -1,0 +1,847 @@
+{
+  "schema_version": "wp19_e3_learn_v1",
+  "generated_utc": "2026-12-15T08:19:13.513974+00:00",
+  "git_head": "5b23f49adfa134562164a1be10f440890683e122",
+  "elapsed_s": 359.76,
+  "split_protocol": {
+    "eval_frac": 0.3,
+    "cal_frac_of_non_eval": 0.56,
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "zero_cal_leakage": true
+  },
+  "question_text_recovery": {
+    "n_problems": 711,
+    "n_features": 14,
+    "feature_names": [
+      "log_char_len",
+      "log_word_len",
+      "n_sentences",
+      "n_newlines",
+      "avg_word_len",
+      "n_math_spans",
+      "latex_cmd_count",
+      "math_symbol_density",
+      "n_digit_tokens",
+      "max_number_log10",
+      "has_extremal_or_count",
+      "has_nt_or_comb",
+      "has_geometry",
+      "has_algebra_calc"
+    ]
+  },
+  "strict_4way_20splits_m80": {
+    "PACT_Free_S_Odd8": {
+      "n_runs": 20,
+      "n_feasible": 20,
+      "feas_rate": 1.0,
+      "full_service_mean_c100": 81.2911,
+      "full_service_mean_tok": 58044.4,
+      "cond_feasible_mean_c100": 81.2911,
+      "cond_feasible_mean_risk_pct": 8.1593,
+      "cond_feasible_mean_tok": 58044.4,
+      "mean_tok_all_runs": 58044.4,
+      "seed_c100_sd_pp": null,
+      "seed_tok_sd": null,
+      "mean_train_ms": 0.0,
+      "mean_infer_ms_per_problem": 0.0
+    },
+    "K2_then_Exact8_Odd": {
+      "n_runs": 20,
+      "n_feasible": 20,
+      "feas_rate": 1.0,
+      "full_service_mean_c100": 80.939,
+      "full_service_mean_tok": 59966.0,
+      "cond_feasible_mean_c100": 80.939,
+      "cond_feasible_mean_risk_pct": 8.0953,
+      "cond_feasible_mean_tok": 59966.0,
+      "mean_tok_all_runs": 59966.0,
+      "seed_c100_sd_pp": null,
+      "seed_tok_sd": null,
+      "mean_train_ms": 0.0,
+      "mean_infer_ms_per_problem": 0.0
+    },
+    "S_Odd8_Q_lin": {
+      "n_runs": 100,
+      "n_feasible": 100,
+      "feas_rate": 1.0,
+      "full_service_mean_c100": 80.6056,
+      "full_service_mean_tok": 54744.0,
+      "cond_feasible_mean_c100": 80.6056,
+      "cond_feasible_mean_risk_pct": 8.1269,
+      "cond_feasible_mean_tok": 54744.0,
+      "mean_tok_all_runs": 54744.0,
+      "seed_c100_sd_pp": 0.1339,
+      "seed_tok_sd": 482.9,
+      "mean_train_ms": 268.17,
+      "mean_infer_ms_per_problem": 0.01023
+    },
+    "S_Odd8_Prefix_lin": {
+      "n_runs": 100,
+      "n_feasible": 100,
+      "feas_rate": 1.0,
+      "full_service_mean_c100": 80.6761,
+      "full_service_mean_tok": 52564.3,
+      "cond_feasible_mean_c100": 80.6761,
+      "cond_feasible_mean_risk_pct": 8.0171,
+      "cond_feasible_mean_tok": 52564.3,
+      "mean_tok_all_runs": 52564.3,
+      "seed_c100_sd_pp": 0.1237,
+      "seed_tok_sd": 729.9,
+      "mean_train_ms": 259.33,
+      "mean_infer_ms_per_problem": 0.01
+    },
+    "S_Odd8_Joint_lin": {
+      "n_runs": 100,
+      "n_feasible": 100,
+      "feas_rate": 1.0,
+      "full_service_mean_c100": 80.5352,
+      "full_service_mean_tok": 53045.6,
+      "cond_feasible_mean_c100": 80.5352,
+      "cond_feasible_mean_risk_pct": 7.967,
+      "cond_feasible_mean_tok": 53045.6,
+      "mean_tok_all_runs": 53045.6,
+      "seed_c100_sd_pp": 0.1085,
+      "seed_tok_sd": 294.0,
+      "mean_train_ms": 300.13,
+      "mean_infer_ms_per_problem": 0.01202
+    },
+    "K2_Exact8_Odd_Q_lin": {
+      "n_runs": 100,
+      "n_feasible": 100,
+      "feas_rate": 1.0,
+      "full_service_mean_c100": 80.1878,
+      "full_service_mean_tok": 57572.6,
+      "cond_feasible_mean_c100": 80.1878,
+      "cond_feasible_mean_risk_pct": 8.1783,
+      "cond_feasible_mean_tok": 57572.6,
+      "mean_tok_all_runs": 57572.6,
+      "seed_c100_sd_pp": 0.1599,
+      "seed_tok_sd": 452.6,
+      "mean_train_ms": 269.51,
+      "mean_infer_ms_per_problem": 0.01033
+    },
+    "K2_Exact8_Odd_Joint_lin": {
+      "n_runs": 100,
+      "n_feasible": 100,
+      "feas_rate": 1.0,
+      "full_service_mean_c100": 80.1502,
+      "full_service_mean_tok": 54393.1,
+      "cond_feasible_mean_c100": 80.1502,
+      "cond_feasible_mean_risk_pct": 8.0087,
+      "cond_feasible_mean_tok": 54393.1,
+      "mean_tok_all_runs": 54393.1,
+      "seed_c100_sd_pp": 0.1366,
+      "seed_tok_sd": 683.2,
+      "mean_train_ms": 304.26,
+      "mean_infer_ms_per_problem": 0.01202
+    },
+    "B2_DifficultyOnly_Odd8_extraMeta": {
+      "n_runs": 20,
+      "n_feasible": 20,
+      "feas_rate": 1.0,
+      "full_service_mean_c100": 81.0798,
+      "full_service_mean_tok": 50487.6,
+      "cond_feasible_mean_c100": 81.0798,
+      "cond_feasible_mean_risk_pct": 8.2556,
+      "cond_feasible_mean_tok": 50487.6,
+      "mean_tok_all_runs": 50487.6,
+      "seed_c100_sd_pp": null,
+      "seed_tok_sd": null,
+      "mean_train_ms": 691.51,
+      "mean_infer_ms_per_problem": 0.01531
+    }
+  },
+  "strict_4way_20splits_m320": {
+    "PACT_Free_S_Odd8": {
+      "n_runs": 20,
+      "n_feasible": 19,
+      "feas_rate": 0.95,
+      "full_service_mean_c100": 75.939,
+      "full_service_mean_tok": 56643.6,
+      "cond_feasible_mean_c100": 79.9358,
+      "cond_feasible_mean_risk_pct": 7.5108,
+      "cond_feasible_mean_tok": 59624.8,
+      "mean_tok_all_runs": 56643.6,
+      "seed_c100_sd_pp": null,
+      "seed_tok_sd": null,
+      "mean_train_ms": 0.0,
+      "mean_infer_ms_per_problem": 0.0
+    },
+    "K2_then_Exact8_Odd": {
+      "n_runs": 20,
+      "n_feasible": 20,
+      "feas_rate": 1.0,
+      "full_service_mean_c100": 79.2488,
+      "full_service_mean_tok": 60648.0,
+      "cond_feasible_mean_c100": 79.2488,
+      "cond_feasible_mean_risk_pct": 7.2797,
+      "cond_feasible_mean_tok": 60648.0,
+      "mean_tok_all_runs": 60648.0,
+      "seed_c100_sd_pp": null,
+      "seed_tok_sd": null,
+      "mean_train_ms": 0.0,
+      "mean_infer_ms_per_problem": 0.0
+    },
+    "S_Odd8_Q_lin": {
+      "n_runs": 100,
+      "n_feasible": 96,
+      "feas_rate": 0.96,
+      "full_service_mean_c100": 76.2066,
+      "full_service_mean_tok": 54173.9,
+      "cond_feasible_mean_c100": 79.3818,
+      "cond_feasible_mean_risk_pct": 7.4971,
+      "cond_feasible_mean_tok": 56431.1,
+      "mean_tok_all_runs": 54173.9,
+      "seed_c100_sd_pp": 1.5232,
+      "seed_tok_sd": 1807.8,
+      "mean_train_ms": 268.17,
+      "mean_infer_ms_per_problem": 0.01023
+    },
+    "S_Odd8_Prefix_lin": {
+      "n_runs": 100,
+      "n_feasible": 95,
+      "feas_rate": 0.95,
+      "full_service_mean_c100": 75.2958,
+      "full_service_mean_tok": 51367.7,
+      "cond_feasible_mean_c100": 79.2587,
+      "cond_feasible_mean_risk_pct": 7.2834,
+      "cond_feasible_mean_tok": 54071.3,
+      "mean_tok_all_runs": 51367.7,
+      "seed_c100_sd_pp": 0.1748,
+      "seed_tok_sd": 760.1,
+      "mean_train_ms": 259.33,
+      "mean_infer_ms_per_problem": 0.01
+    },
+    "S_Odd8_Joint_lin": {
+      "n_runs": 100,
+      "n_feasible": 95,
+      "feas_rate": 0.95,
+      "full_service_mean_c100": 75.3099,
+      "full_service_mean_tok": 52118.5,
+      "cond_feasible_mean_c100": 79.2735,
+      "cond_feasible_mean_risk_pct": 7.3594,
+      "cond_feasible_mean_tok": 54861.6,
+      "mean_tok_all_runs": 52118.5,
+      "seed_c100_sd_pp": 0.0311,
+      "seed_tok_sd": 457.1,
+      "mean_train_ms": 300.13,
+      "mean_infer_ms_per_problem": 0.01202
+    },
+    "K2_Exact8_Odd_Q_lin": {
+      "n_runs": 100,
+      "n_feasible": 100,
+      "feas_rate": 1.0,
+      "full_service_mean_c100": 78.6854,
+      "full_service_mean_tok": 58184.8,
+      "cond_feasible_mean_c100": 78.6854,
+      "cond_feasible_mean_risk_pct": 7.3109,
+      "cond_feasible_mean_tok": 58184.8,
+      "mean_tok_all_runs": 58184.8,
+      "seed_c100_sd_pp": 0.1477,
+      "seed_tok_sd": 584.4,
+      "mean_train_ms": 269.51,
+      "mean_infer_ms_per_problem": 0.01033
+    },
+    "K2_Exact8_Odd_Joint_lin": {
+      "n_runs": 100,
+      "n_feasible": 100,
+      "feas_rate": 1.0,
+      "full_service_mean_c100": 78.5634,
+      "full_service_mean_tok": 55628.4,
+      "cond_feasible_mean_c100": 78.5634,
+      "cond_feasible_mean_risk_pct": 7.1408,
+      "cond_feasible_mean_tok": 55628.4,
+      "mean_tok_all_runs": 55628.4,
+      "seed_c100_sd_pp": 0.1154,
+      "seed_tok_sd": 657.2,
+      "mean_train_ms": 304.26,
+      "mean_infer_ms_per_problem": 0.01202
+    },
+    "B2_DifficultyOnly_Odd8_extraMeta": {
+      "n_runs": 20,
+      "n_feasible": 19,
+      "feas_rate": 0.95,
+      "full_service_mean_c100": 76.3146,
+      "full_service_mean_tok": 48159.6,
+      "cond_feasible_mean_c100": 80.3311,
+      "cond_feasible_mean_risk_pct": 7.4414,
+      "cond_feasible_mean_tok": 50694.3,
+      "mean_tok_all_runs": 48159.6,
+      "seed_c100_sd_pp": null,
+      "seed_tok_sd": null,
+      "mean_train_ms": 685.69,
+      "mean_infer_ms_per_problem": 0.01522
+    }
+  },
+  "loso_strict_4way_m80": {
+    "PACT_Free_S_Odd8": {
+      "n_runs": 6,
+      "n_feasible": 6,
+      "feas_rate": 1.0,
+      "full_service_mean_c100": 83.3551,
+      "full_service_mean_tok": 54770.3,
+      "cond_feasible_mean_c100": 83.3551,
+      "cond_feasible_mean_risk_pct": 8.2369,
+      "cond_feasible_mean_tok": 54770.3,
+      "mean_tok_all_runs": 54770.3,
+      "seed_c100_sd_pp": null,
+      "seed_tok_sd": null,
+      "mean_train_ms": 0.0,
+      "mean_infer_ms_per_problem": 0.0
+    },
+    "K2_then_Exact8_Odd": {
+      "n_runs": 6,
+      "n_feasible": 6,
+      "feas_rate": 1.0,
+      "full_service_mean_c100": 83.3366,
+      "full_service_mean_tok": 56630.8,
+      "cond_feasible_mean_c100": 83.3366,
+      "cond_feasible_mean_risk_pct": 8.1884,
+      "cond_feasible_mean_tok": 56630.8,
+      "mean_tok_all_runs": 56630.8,
+      "seed_c100_sd_pp": null,
+      "seed_tok_sd": null,
+      "mean_train_ms": 0.0,
+      "mean_infer_ms_per_problem": 0.0
+    },
+    "S_Odd8_Q_lin": {
+      "n_runs": 30,
+      "n_feasible": 30,
+      "feas_rate": 1.0,
+      "full_service_mean_c100": 83.0019,
+      "full_service_mean_tok": 50892.3,
+      "cond_feasible_mean_c100": 83.0019,
+      "cond_feasible_mean_risk_pct": 7.9833,
+      "cond_feasible_mean_tok": 50892.3,
+      "mean_tok_all_runs": 50892.3,
+      "seed_c100_sd_pp": 0.3933,
+      "seed_tok_sd": 1991.5,
+      "mean_train_ms": 284.5,
+      "mean_infer_ms_per_problem": 0.01046
+    },
+    "S_Odd8_Prefix_lin": {
+      "n_runs": 30,
+      "n_feasible": 30,
+      "feas_rate": 1.0,
+      "full_service_mean_c100": 83.4114,
+      "full_service_mean_tok": 51790.3,
+      "cond_feasible_mean_c100": 83.4114,
+      "cond_feasible_mean_risk_pct": 8.3907,
+      "cond_feasible_mean_tok": 51790.3,
+      "mean_tok_all_runs": 51790.3,
+      "seed_c100_sd_pp": 0.1826,
+      "seed_tok_sd": 1894.7,
+      "mean_train_ms": 274.34,
+      "mean_infer_ms_per_problem": 0.01095
+    },
+    "S_Odd8_Joint_lin": {
+      "n_runs": 30,
+      "n_feasible": 30,
+      "feas_rate": 1.0,
+      "full_service_mean_c100": 83.1586,
+      "full_service_mean_tok": 49798.4,
+      "cond_feasible_mean_c100": 83.1586,
+      "cond_feasible_mean_risk_pct": 8.2,
+      "cond_feasible_mean_tok": 49798.4,
+      "mean_tok_all_runs": 49798.4,
+      "seed_c100_sd_pp": 0.3269,
+      "seed_tok_sd": 956.1,
+      "mean_train_ms": 325.8,
+      "mean_infer_ms_per_problem": 0.01282
+    },
+    "K2_Exact8_Odd_Q_lin": {
+      "n_runs": 30,
+      "n_feasible": 30,
+      "feas_rate": 1.0,
+      "full_service_mean_c100": 83.366,
+      "full_service_mean_tok": 54322.8,
+      "cond_feasible_mean_c100": 83.366,
+      "cond_feasible_mean_risk_pct": 8.3309,
+      "cond_feasible_mean_tok": 54322.8,
+      "mean_tok_all_runs": 54322.8,
+      "seed_c100_sd_pp": 0.5107,
+      "seed_tok_sd": 1038.7,
+      "mean_train_ms": 287.55,
+      "mean_infer_ms_per_problem": 0.0108
+    },
+    "K2_Exact8_Odd_Joint_lin": {
+      "n_runs": 30,
+      "n_feasible": 30,
+      "feas_rate": 1.0,
+      "full_service_mean_c100": 83.2606,
+      "full_service_mean_tok": 53922.3,
+      "cond_feasible_mean_c100": 83.2606,
+      "cond_feasible_mean_risk_pct": 8.4588,
+      "cond_feasible_mean_tok": 53922.3,
+      "mean_tok_all_runs": 53922.3,
+      "seed_c100_sd_pp": 0.2905,
+      "seed_tok_sd": 529.4,
+      "mean_train_ms": 320.54,
+      "mean_infer_ms_per_problem": 0.01279
+    },
+    "B2_DifficultyOnly_Odd8_extraMeta": {
+      "n_runs": 6,
+      "n_feasible": 6,
+      "feas_rate": 1.0,
+      "full_service_mean_c100": 84.4197,
+      "full_service_mean_tok": 49640.1,
+      "cond_feasible_mean_c100": 84.4197,
+      "cond_feasible_mean_risk_pct": 8.2738,
+      "cond_feasible_mean_tok": 49640.1,
+      "mean_tok_all_runs": 49640.1,
+      "seed_c100_sd_pp": null,
+      "seed_tok_sd": null,
+      "mean_train_ms": 735.62,
+      "mean_infer_ms_per_problem": 0.02858
+    }
+  },
+  "loso_strict_4way_m320": {
+    "PACT_Free_S_Odd8": {
+      "n_runs": 6,
+      "n_feasible": 6,
+      "feas_rate": 1.0,
+      "full_service_mean_c100": 82.3274,
+      "full_service_mean_tok": 55447.5,
+      "cond_feasible_mean_c100": 82.3274,
+      "cond_feasible_mean_risk_pct": 7.5115,
+      "cond_feasible_mean_tok": 55447.5,
+      "mean_tok_all_runs": 55447.5,
+      "seed_c100_sd_pp": null,
+      "seed_tok_sd": null,
+      "mean_train_ms": 0.0,
+      "mean_infer_ms_per_problem": 0.0
+    },
+    "K2_then_Exact8_Odd": {
+      "n_runs": 6,
+      "n_feasible": 6,
+      "feas_rate": 1.0,
+      "full_service_mean_c100": 81.7726,
+      "full_service_mean_tok": 58706.5,
+      "cond_feasible_mean_c100": 81.7726,
+      "cond_feasible_mean_risk_pct": 7.3982,
+      "cond_feasible_mean_tok": 58706.5,
+      "mean_tok_all_runs": 58706.5,
+      "seed_c100_sd_pp": null,
+      "seed_tok_sd": null,
+      "mean_train_ms": 0.0,
+      "mean_infer_ms_per_problem": 0.0
+    },
+    "S_Odd8_Q_lin": {
+      "n_runs": 30,
+      "n_feasible": 30,
+      "feas_rate": 1.0,
+      "full_service_mean_c100": 81.7183,
+      "full_service_mean_tok": 53005.1,
+      "cond_feasible_mean_c100": 81.7183,
+      "cond_feasible_mean_risk_pct": 7.48,
+      "cond_feasible_mean_tok": 53005.1,
+      "mean_tok_all_runs": 53005.1,
+      "seed_c100_sd_pp": 0.2838,
+      "seed_tok_sd": 1928.5,
+      "mean_train_ms": 284.5,
+      "mean_infer_ms_per_problem": 0.01046
+    },
+    "S_Odd8_Prefix_lin": {
+      "n_runs": 30,
+      "n_feasible": 30,
+      "feas_rate": 1.0,
+      "full_service_mean_c100": 82.3685,
+      "full_service_mean_tok": 52542.0,
+      "cond_feasible_mean_c100": 82.3685,
+      "cond_feasible_mean_risk_pct": 7.5231,
+      "cond_feasible_mean_tok": 52542.0,
+      "mean_tok_all_runs": 52542.0,
+      "seed_c100_sd_pp": 0.1405,
+      "seed_tok_sd": 2010.2,
+      "mean_train_ms": 274.34,
+      "mean_infer_ms_per_problem": 0.01095
+    },
+    "S_Odd8_Joint_lin": {
+      "n_runs": 30,
+      "n_feasible": 30,
+      "feas_rate": 1.0,
+      "full_service_mean_c100": 81.8249,
+      "full_service_mean_tok": 52220.5,
+      "cond_feasible_mean_c100": 81.8249,
+      "cond_feasible_mean_risk_pct": 7.6298,
+      "cond_feasible_mean_tok": 52220.5,
+      "mean_tok_all_runs": 52220.5,
+      "seed_c100_sd_pp": 0.3416,
+      "seed_tok_sd": 516.4,
+      "mean_train_ms": 325.8,
+      "mean_infer_ms_per_problem": 0.01282
+    },
+    "K2_Exact8_Odd_Q_lin": {
+      "n_runs": 30,
+      "n_feasible": 30,
+      "feas_rate": 1.0,
+      "full_service_mean_c100": 81.6789,
+      "full_service_mean_tok": 56372.2,
+      "cond_feasible_mean_c100": 81.6789,
+      "cond_feasible_mean_risk_pct": 7.5684,
+      "cond_feasible_mean_tok": 56372.2,
+      "mean_tok_all_runs": 56372.2,
+      "seed_c100_sd_pp": 0.3321,
+      "seed_tok_sd": 1413.1,
+      "mean_train_ms": 287.55,
+      "mean_infer_ms_per_problem": 0.0108
+    },
+    "K2_Exact8_Odd_Joint_lin": {
+      "n_runs": 30,
+      "n_feasible": 30,
+      "feas_rate": 1.0,
+      "full_service_mean_c100": 81.803,
+      "full_service_mean_tok": 55797.9,
+      "cond_feasible_mean_c100": 81.803,
+      "cond_feasible_mean_risk_pct": 7.702,
+      "cond_feasible_mean_tok": 55797.9,
+      "mean_tok_all_runs": 55797.9,
+      "seed_c100_sd_pp": 0.4426,
+      "seed_tok_sd": 895.8,
+      "mean_train_ms": 320.54,
+      "mean_infer_ms_per_problem": 0.01279
+    },
+    "B2_DifficultyOnly_Odd8_extraMeta": {
+      "n_runs": 6,
+      "n_feasible": 6,
+      "feas_rate": 1.0,
+      "full_service_mean_c100": 82.5316,
+      "full_service_mean_tok": 49425.1,
+      "cond_feasible_mean_c100": 82.5316,
+      "cond_feasible_mean_risk_pct": 7.4683,
+      "cond_feasible_mean_tok": 49425.1,
+      "mean_tok_all_runs": 49425.1,
+      "seed_c100_sd_pp": null,
+      "seed_tok_sd": null,
+      "mean_train_ms": 724.34,
+      "mean_infer_ms_per_problem": 0.02647
+    }
+  },
+  "poly2_sensitivity_m320": {
+    "S_Odd8_Q_poly2": {
+      "scope": "3_splits_plus_6_loso",
+      "poly2": {
+        "n_runs": 9,
+        "n_feasible": 9,
+        "feas_rate": 1.0,
+        "full_service_mean_c100": 81.743,
+        "full_service_mean_tok": 54773.8,
+        "cond_feasible_mean_c100": 81.743,
+        "cond_feasible_mean_risk_pct": 6.6778,
+        "cond_feasible_mean_tok": 54773.8,
+        "mean_tok_all_runs": 54773.8,
+        "seed_c100_sd_pp": null,
+        "seed_tok_sd": null,
+        "mean_train_ms": 1128.92,
+        "mean_infer_ms_per_problem": 0.0936
+      },
+      "matched_linear": {
+        "n_runs": 9,
+        "n_feasible": 9,
+        "feas_rate": 1.0,
+        "full_service_mean_c100": 81.6106,
+        "full_service_mean_tok": 53095.9,
+        "cond_feasible_mean_c100": 81.6106,
+        "cond_feasible_mean_risk_pct": 7.1991,
+        "cond_feasible_mean_tok": 53095.9,
+        "mean_tok_all_runs": 53095.9,
+        "seed_c100_sd_pp": null,
+        "seed_tok_sd": null,
+        "mean_train_ms": 286.19,
+        "mean_infer_ms_per_problem": 0.01114
+      }
+    },
+    "S_Odd8_Prefix_poly2": {
+      "scope": "3_splits_plus_6_loso",
+      "poly2": {
+        "n_runs": 9,
+        "n_feasible": 9,
+        "feas_rate": 1.0,
+        "full_service_mean_c100": 81.4671,
+        "full_service_mean_tok": 51984.0,
+        "cond_feasible_mean_c100": 81.4671,
+        "cond_feasible_mean_risk_pct": 6.8485,
+        "cond_feasible_mean_tok": 51984.0,
+        "mean_tok_all_runs": 51984.0,
+        "seed_c100_sd_pp": null,
+        "seed_tok_sd": null,
+        "mean_train_ms": 950.13,
+        "mean_infer_ms_per_problem": 0.09453
+      },
+      "matched_linear": {
+        "n_runs": 9,
+        "n_feasible": 9,
+        "feas_rate": 1.0,
+        "full_service_mean_c100": 81.3411,
+        "full_service_mean_tok": 53705.5,
+        "cond_feasible_mean_c100": 81.3411,
+        "cond_feasible_mean_risk_pct": 6.8164,
+        "cond_feasible_mean_tok": 53705.5,
+        "mean_tok_all_runs": 53705.5,
+        "seed_c100_sd_pp": null,
+        "seed_tok_sd": null,
+        "mean_train_ms": 276.64,
+        "mean_infer_ms_per_problem": 0.0109
+      }
+    },
+    "S_Odd8_Joint_poly2": {
+      "scope": "3_splits_seed0",
+      "poly2": {
+        "n_runs": 3,
+        "n_feasible": 3,
+        "feas_rate": 1.0,
+        "full_service_mean_c100": 81.0642,
+        "full_service_mean_tok": 56812.8,
+        "cond_feasible_mean_c100": 81.0642,
+        "cond_feasible_mean_risk_pct": 5.7248,
+        "cond_feasible_mean_tok": 56812.8,
+        "mean_tok_all_runs": 56812.8,
+        "seed_c100_sd_pp": null,
+        "seed_tok_sd": null,
+        "mean_train_ms": 19131.9,
+        "mean_infer_ms_per_problem": 0.8252
+      },
+      "matched_linear": {
+        "n_runs": 3,
+        "n_feasible": 3,
+        "feas_rate": 1.0,
+        "full_service_mean_c100": 80.2817,
+        "full_service_mean_tok": 55441.5,
+        "cond_feasible_mean_c100": 80.2817,
+        "cond_feasible_mean_risk_pct": 5.6401,
+        "cond_feasible_mean_tok": 55441.5,
+        "mean_tok_all_runs": 55441.5,
+        "seed_c100_sd_pp": null,
+        "seed_tok_sd": null,
+        "mean_train_ms": 356.28,
+        "mean_infer_ms_per_problem": 0.01459
+      }
+    }
+  },
+  "oof_frozen_meta": {
+    "S_Odd8_Q_lin": {
+      "seed0_oof_meta": {
+        "n_outer_folds": 5,
+        "fold_sizes": [
+          143,
+          142,
+          142,
+          142,
+          142
+        ],
+        "fold_hyperparams": [
+          {
+            "l2_reg": 2.5,
+            "lam": 1.0,
+            "mu": 0.25
+          },
+          {
+            "l2_reg": 12.5,
+            "lam": 0.5,
+            "mu": 0.0
+          },
+          {
+            "l2_reg": 12.5,
+            "lam": 0.5,
+            "mu": 0.0
+          },
+          {
+            "l2_reg": 12.5,
+            "lam": 0.5,
+            "mu": 0.0
+          },
+          {
+            "l2_reg": 12.5,
+            "lam": 0.5,
+            "mu": 0.25
+          }
+        ],
+        "mean_train_ms": 405.69,
+        "mean_infer_ms_per_problem": 0.03155,
+        "seed": 2026500,
+        "basis": "linear"
+      },
+      "n_seeds": 5
+    },
+    "S_Odd8_Prefix_lin": {
+      "seed0_oof_meta": {
+        "n_outer_folds": 5,
+        "fold_sizes": [
+          143,
+          142,
+          142,
+          142,
+          142
+        ],
+        "fold_hyperparams": [
+          {
+            "l2_reg": 12.5,
+            "lam": 1.0,
+            "mu": 0.25
+          },
+          {
+            "l2_reg": 12.5,
+            "lam": 0.5,
+            "mu": 0.0
+          },
+          {
+            "l2_reg": 12.5,
+            "lam": 0.5,
+            "mu": 0.0
+          },
+          {
+            "l2_reg": 12.5,
+            "lam": 0.5,
+            "mu": 0.1
+          },
+          {
+            "l2_reg": 12.5,
+            "lam": 0.5,
+            "mu": 0.0
+          }
+        ],
+        "mean_train_ms": 331.87,
+        "mean_infer_ms_per_problem": 0.02162,
+        "seed": 2026500,
+        "basis": "linear"
+      },
+      "n_seeds": 5
+    },
+    "S_Odd8_Joint_lin": {
+      "seed0_oof_meta": {
+        "n_outer_folds": 5,
+        "fold_sizes": [
+          143,
+          142,
+          142,
+          142,
+          142
+        ],
+        "fold_hyperparams": [
+          {
+            "l2_reg": 0.5,
+            "lam": 0.5,
+            "mu": 0.25
+          },
+          {
+            "l2_reg": 12.5,
+            "lam": 0.5,
+            "mu": 0.0
+          },
+          {
+            "l2_reg": 12.5,
+            "lam": 0.5,
+            "mu": 0.0
+          },
+          {
+            "l2_reg": 12.5,
+            "lam": 1.0,
+            "mu": 0.0
+          },
+          {
+            "l2_reg": 2.5,
+            "lam": 0.5,
+            "mu": 0.1
+          }
+        ],
+        "mean_train_ms": 420.36,
+        "mean_infer_ms_per_problem": 0.0282,
+        "seed": 2026500,
+        "basis": "linear"
+      },
+      "n_seeds": 5
+    },
+    "K2_Exact8_Odd_Joint_lin": {
+      "seed0_oof_meta": {
+        "n_outer_folds": 5,
+        "fold_sizes": [
+          143,
+          142,
+          142,
+          142,
+          142
+        ],
+        "fold_hyperparams": [
+          {
+            "l2_reg": 12.5,
+            "lam": 1.0,
+            "mu": 0.1
+          },
+          {
+            "l2_reg": 2.5,
+            "lam": 0.5,
+            "mu": 0.0
+          },
+          {
+            "l2_reg": 12.5,
+            "lam": 0.5,
+            "mu": 0.0
+          },
+          {
+            "l2_reg": 2.5,
+            "lam": 0.5,
+            "mu": 0.0
+          },
+          {
+            "l2_reg": 2.5,
+            "lam": 0.5,
+            "mu": 0.1
+          }
+        ],
+        "mean_train_ms": 428.58,
+        "mean_infer_ms_per_problem": 0.02683,
+        "seed": 2026500,
+        "basis": "linear"
+      },
+      "n_seeds": 5
+    }
+  },
+  "promotion_decision": {
+    "decision": "PROMOTE_LEARN (S_Odd8_Q_lin)",
+    "locked_A_by_rule": "S_Odd8_Q_lin",
+    "candidate_checks_m320": {
+      "S_Odd8_Q_lin": {
+        "loso_feas_rate": 1.0,
+        "free_loso_feas_rate": 1.0,
+        "pooled_c100": 76.2066,
+        "free_pooled_c100": 75.939,
+        "mean_tok": 54173.9,
+        "free_mean_tok": 56643.6,
+        "loso_feas_nondec": true,
+        "pooled_c100_nondec": true,
+        "full_cost_strictly_lower": true,
+        "passes_promotion_rule": true
+      },
+      "S_Odd8_Prefix_lin": {
+        "loso_feas_rate": 1.0,
+        "free_loso_feas_rate": 1.0,
+        "pooled_c100": 75.2958,
+        "free_pooled_c100": 75.939,
+        "mean_tok": 51367.7,
+        "free_mean_tok": 56643.6,
+        "loso_feas_nondec": true,
+        "pooled_c100_nondec": false,
+        "full_cost_strictly_lower": true,
+        "passes_promotion_rule": false
+      },
+      "S_Odd8_Joint_lin": {
+        "loso_feas_rate": 1.0,
+        "free_loso_feas_rate": 1.0,
+        "pooled_c100": 75.3099,
+        "free_pooled_c100": 75.939,
+        "mean_tok": 52118.5,
+        "free_mean_tok": 56643.6,
+        "loso_feas_nondec": true,
+        "pooled_c100_nondec": false,
+        "full_cost_strictly_lower": true,
+        "passes_promotion_rule": false
+      }
+    }
+  }
+}

@@ -1,0 +1,317 @@
+{
+  "schema_version": "wp19_e1_theory_v1",
+  "generated_utc": "2026-12-15T07:56:37.346524+00:00",
+  "git_head": "5b23f49adfa134562164a1be10f440890683e122",
+  "elapsed_s": 59.77,
+  "theorems": {
+    "P1_one_step_stability": {
+      "grid_checks": 48,
+      "mismatches": 0,
+      "p1_holds_while_s_does_not_refire_next_step": {
+        "k": 4,
+        "horizon": 8,
+        "m": 1.0,
+        "tau": 0.4,
+        "prefix_masses": {
+          "A": 2.6,
+          "B": 1.4
+        },
+        "gap_at_k4": 1.2,
+        "support_k4_plus1": 0.43333333333333335,
+        "trace_k5": [
+          "B",
+          1.0
+        ],
+        "masses_after_k5": {
+          "A": 2.6,
+          "B": 2.4
+        },
+        "gap_at_k5": 0.2,
+        "winner_preserved": true,
+        "support_still_ge_tau": true,
+        "s_gap_still_gt_1": false
+      },
+      "p1_s_support_ok_gap_fails_witness": {
+        "k": 4,
+        "horizon": 8,
+        "m": 1.0,
+        "tau": 0.35,
+        "prefix_masses": {
+          "A": 2.6,
+          "B": 1.4
+        },
+        "support_k5_plus1": 0.37142857142857144,
+        "trace_k5": [
+          "B",
+          1.0
+        ],
+        "winner_preserved": true,
+        "support_still_ge_tau": true,
+        "s_gap_at_k5_gt_1": false
+      },
+      "minimal_two_step_flip_counterexample": {
+        "k": 2,
+        "m": 1.0,
+        "tau": 0.45,
+        "prefix": [
+          [
+            "A",
+            0.9
+          ],
+          [
+            "A",
+            0.9
+          ]
+        ],
+        "w1_k2": 1.8,
+        "p1_holds_at_k2": true,
+        "adversary_two_steps": [
+          [
+            "B",
+            1.0
+          ],
+          [
+            "B",
+            1.0
+          ]
+        ],
+        "final_masses": {
+          "A": 1.8,
+          "B": 2.0
+        },
+        "winner_flipped_to": "B"
+      }
+    },
+    "T1_T2_decision_equivalence_and_earliest_stop": {
+      "exhaustive_discrete_cases": 14,
+      "exhaustive_total_suffixes": 756,
+      "exhaustive_oracle_mismatches": 0,
+      "random_and_boundary_cases": 1450,
+      "unreachable_parent_halted_skipped": 556,
+      "t2_diverging_suffix_witnesses_verified": 903,
+      "soundness_or_t2_mismatches": 0
+    },
+    "T3_feasible_region_inclusion": {
+      "verified": true,
+      "parent_certified": true,
+      "opt_certified": true,
+      "opt_breaks_under_excess_verification_overhead": true
+    },
+    "P2_strict_expansion_and_counterexamples": {
+      "p2a_cost_saving_zero_c100_gain_witness": {
+        "parent_eval_c100": 48.0,
+        "parent_eval_tok": 6000.0,
+        "opt_eval_c100": 48.0,
+        "opt_eval_tok": 5200.0
+      },
+      "p2b_rethresholding_reverse_harm_counterexample_verified": true,
+      "p2b_parent": {
+        "chosen_idx": 0,
+        "eval_c100": 76.0,
+        "eval_tok": 6400.0
+      },
+      "p2b_opt": {
+        "chosen_idx": 1,
+        "eval_c100": 70.0,
+        "eval_tok": 7100.0
+      }
+    }
+  },
+  "devmath711_lossless_odd_certificates": {
+    "Odd8": {
+      "parent_policy": "P",
+      "horizon": 8,
+      "even_checkpoints": [
+        2,
+        4,
+        6,
+        8
+      ],
+      "odd_checkpoints": [
+        3,
+        5,
+        7
+      ],
+      "integrity": {
+        "arm_threshold_pairs": 28440,
+        "certified_exits": 3646,
+        "odd_accept_exits": 354,
+        "odd_reject_exits": 3292,
+        "saved_calls": 3646,
+        "mean_saved_calls_per_pair": 0.1282,
+        "mean_saved_tok_per_pair": 3845.84,
+        "n_problems": 711,
+        "problem_union_saved_count": 575,
+        "problem_union_saved_frac": 0.80872,
+        "mean_max_saved_calls_per_problem": 0.8087,
+        "output_mismatches": 0
+      }
+    },
+    "S_Odd8": {
+      "parent_policy": "S",
+      "horizon": 8,
+      "even_checkpoints": [
+        2,
+        4,
+        6,
+        8
+      ],
+      "odd_checkpoints": [
+        3,
+        5,
+        7
+      ],
+      "integrity": {
+        "arm_threshold_pairs": 28440,
+        "certified_exits": 4156,
+        "odd_accept_exits": 781,
+        "odd_reject_exits": 3375,
+        "saved_calls": 4156,
+        "mean_saved_calls_per_pair": 0.14613,
+        "mean_saved_tok_per_pair": 4040.08,
+        "n_problems": 711,
+        "problem_union_saved_count": 711,
+        "problem_union_saved_frac": 1.0,
+        "mean_max_saved_calls_per_problem": 1.0,
+        "output_mismatches": 0
+      }
+    },
+    "K8_Odd": {
+      "parent_policy": "Exact_Stop",
+      "horizon": 8,
+      "even_checkpoints": [
+        2,
+        4,
+        6,
+        8
+      ],
+      "odd_checkpoints": [
+        3,
+        5,
+        7
+      ],
+      "integrity": {
+        "arm_threshold_pairs": 28440,
+        "certified_exits": 16646,
+        "odd_accept_exits": 13263,
+        "odd_reject_exits": 3383,
+        "saved_calls": 16646,
+        "mean_saved_calls_per_pair": 0.5853,
+        "mean_saved_tok_per_pair": 10985.58,
+        "n_problems": 711,
+        "problem_union_saved_count": 711,
+        "problem_union_saved_frac": 1.0,
+        "mean_max_saved_calls_per_problem": 1.0,
+        "output_mismatches": 0
+      }
+    },
+    "K6_Odd": {
+      "parent_policy": "Exact_Stop",
+      "horizon": 6,
+      "even_checkpoints": [
+        2,
+        4,
+        6
+      ],
+      "odd_checkpoints": [
+        3,
+        5
+      ],
+      "integrity": {
+        "arm_threshold_pairs": 28440,
+        "certified_exits": 7279,
+        "odd_accept_exits": 4298,
+        "odd_reject_exits": 2981,
+        "saved_calls": 7279,
+        "mean_saved_calls_per_pair": 0.25594,
+        "mean_saved_tok_per_pair": 6088.05,
+        "n_problems": 711,
+        "problem_union_saved_count": 711,
+        "problem_union_saved_frac": 1.0,
+        "mean_max_saved_calls_per_problem": 1.0,
+        "output_mismatches": 0
+      }
+    },
+    "K4_Odd": {
+      "parent_policy": "Exact_Stop",
+      "horizon": 4,
+      "even_checkpoints": [
+        2,
+        4
+      ],
+      "odd_checkpoints": [
+        3
+      ],
+      "integrity": {
+        "arm_threshold_pairs": 28440,
+        "certified_exits": 16188,
+        "odd_accept_exits": 13956,
+        "odd_reject_exits": 2232,
+        "saved_calls": 16188,
+        "mean_saved_calls_per_pair": 0.5692,
+        "mean_saved_tok_per_pair": 10135.98,
+        "n_problems": 711,
+        "problem_union_saved_count": 708,
+        "problem_union_saved_frac": 0.99578,
+        "mean_max_saved_calls_per_problem": 0.9958,
+        "output_mismatches": 0
+      }
+    },
+    "K2_then_Exact8_Odd": {
+      "parent_policy": "K2_then_Exact_Stop",
+      "horizon": 8,
+      "even_checkpoints": [
+        2,
+        4,
+        6,
+        8
+      ],
+      "odd_checkpoints": [
+        3,
+        5,
+        7
+      ],
+      "integrity": {
+        "arm_threshold_pairs": 28440,
+        "certified_exits": 5863,
+        "odd_accept_exits": 2511,
+        "odd_reject_exits": 3352,
+        "saved_calls": 5863,
+        "mean_saved_calls_per_pair": 0.20615,
+        "mean_saved_tok_per_pair": 5088.82,
+        "n_problems": 711,
+        "problem_union_saved_count": 710,
+        "problem_union_saved_frac": 0.99859,
+        "mean_max_saved_calls_per_problem": 0.9986,
+        "output_mismatches": 0
+      }
+    },
+    "K2_then_Exact6_Odd": {
+      "parent_policy": "K2_then_Exact_Stop",
+      "horizon": 6,
+      "even_checkpoints": [
+        2,
+        4,
+        6
+      ],
+      "odd_checkpoints": [
+        3,
+        5
+      ],
+      "integrity": {
+        "arm_threshold_pairs": 28440,
+        "certified_exits": 4642,
+        "odd_accept_exits": 1689,
+        "odd_reject_exits": 2953,
+        "saved_calls": 4642,
+        "mean_saved_calls_per_pair": 0.16322,
+        "mean_saved_tok_per_pair": 4508.84,
+        "n_problems": 711,
+        "problem_union_saved_count": 710,
+        "problem_union_saved_frac": 0.99859,
+        "mean_max_saved_calls_per_problem": 0.9986,
+        "output_mismatches": 0
+      }
+    }
+  }
+}

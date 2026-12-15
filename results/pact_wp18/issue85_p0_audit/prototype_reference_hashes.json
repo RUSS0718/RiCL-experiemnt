@@ -1,0 +1,42 @@
+{
+  "present": true,
+  "all_matched": true,
+  "prototype_dir_name": "FullPACT-baselines",
+  "files": {
+    "dev_baselines.py": {
+      "exists": true,
+      "sha256": "7e720dcd391a9f353aeade577cef43e405470e9765cf792ada5ccc8c8ad94cde",
+      "prefix12": "7e720dcd391a",
+      "expected_prefix": "7e720dcd391a",
+      "matched": true
+    },
+    "dev_baselines.json": {
+      "exists": true,
+      "sha256": "ea6c5d3817d54987a84e5fb8715feb86705a6dd0dbe344340649331712dd13c8",
+      "prefix12": "ea6c5d3817d5",
+      "expected_prefix": "ea6c5d3817d5",
+      "matched": true
+    },
+    "auditlib.py": {
+      "exists": true,
+      "sha256": "50863043e62509ff53c696a0b5756f24adcec7a67253dc0019ab0994577c744b",
+      "prefix12": "50863043e625",
+      "expected_prefix": "50863043e625",
+      "matched": true
+    },
+    "dev_arch.py": {
+      "exists": true,
+      "sha256": "fe7f09702e008b691ff42da9c5938fcaee9ccbaf9bfbf1f8f3210f32b735b72d",
+      "prefix12": "fe7f09702e00",
+      "expected_prefix": "fe7f09702e00",
+      "matched": true
+    },
+    "stable.py": {
+      "exists": true,
+      "sha256": "aed25d67a7ee4045464f3dde1adb2590e312ed10a5bcb3ce2562d745364c5899",
+      "prefix12": "aed25d67a7ee",
+      "expected_prefix": "aed25d67a7ee",
+      "matched": true
+    }
+  }
+}

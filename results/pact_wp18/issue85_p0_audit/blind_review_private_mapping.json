@@ -1,0 +1,1572 @@
+{
+  "DO_NOT_OPEN_BEFORE_BLIND_SIGNOFF": true,
+  "adjudication_status": "PENDING_HUMAN_SIGNOFF",
+  "n_unique_problems": 39,
+  "n_unique_candidate_pairs": 62,
+  "n_raw_observations": 117,
+  "category_problem_counts": {
+    "pilot300_needs_audit_traces": 25,
+    "pilot300_needs_audit_winning_cluster": 6,
+    "pilot300_missed_submission": 6,
+    "t9_missed_submission": 9
+  },
+  "entries": [
+    {
+      "review_id": "BRV_0001",
+      "problem_id": "wp18_p300_omni__0297",
+      "question_group_id": "omni_math:test:02996",
+      "categories": [
+        "pilot300_needs_audit_traces",
+        "pilot300_needs_audit_winning_cluster"
+      ],
+      "cohort_tags": [
+        "omni_short",
+        "pilot300"
+      ],
+      "candidates": [
+        {
+          "cand_id": "CAND_001",
+          "extracted_answer": "\\frac{3}{8}",
+          "sources": [
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "glm53|wp18_p300_omni__0297|0",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0297|0",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "glm53|wp18_p300_omni__0297|1",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0297|1",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "glm53|wp18_p300_omni__0297|2",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0297|2",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "glm53|wp18_p300_omni__0297|3",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0297|3",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_winning_cluster",
+              "auto_reason": "winning_cluster_needs_audit:outside_safe_symbolic_rules",
+              "in_pact_arm": true,
+              "in_k6_arm": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "review_id": "BRV_0002",
+      "problem_id": "wp18_p300_omni__0159",
+      "question_group_id": "omni_math:test:00976",
+      "categories": [
+        "pilot300_needs_audit_traces"
+      ],
+      "cohort_tags": [
+        "omni_short"
+      ],
+      "candidates": [
+        {
+          "cand_id": "CAND_001",
+          "extracted_answer": "1-\\frac{65}{24e}\n\\approx 0.00365985",
+          "sources": [
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0159|2",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "review_id": "BRV_0003",
+      "problem_id": "wp18_p300_omni__0156",
+      "question_group_id": "omni_math:test:02113",
+      "categories": [
+        "pilot300_missed_submission"
+      ],
+      "cohort_tags": [
+        "pilot300"
+      ],
+      "candidates": [
+        {
+          "cand_id": "CAND_001",
+          "extracted_answer": "42",
+          "sources": [
+            {
+              "category": "pilot300_missed_submission",
+              "source_comparison": "pilot300_k6_vs_k8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "review_id": "BRV_0004",
+      "problem_id": "wp18_p300_omni__0112",
+      "question_group_id": "omni_math:test:02994",
+      "categories": [
+        "pilot300_needs_audit_traces",
+        "pilot300_needs_audit_winning_cluster"
+      ],
+      "cohort_tags": [
+        "omni_short",
+        "pilot300"
+      ],
+      "candidates": [
+        {
+          "cand_id": "CAND_001",
+          "extracted_answer": "176",
+          "sources": [
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "glm53|wp18_p300_omni__0112|0",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0112|0",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "glm53|wp18_p300_omni__0112|1",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0112|1",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "glm53|wp18_p300_omni__0112|2",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0112|2",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "glm53|wp18_p300_omni__0112|3",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0112|3",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_winning_cluster",
+              "auto_reason": "winning_cluster_needs_audit:outside_safe_symbolic_rules",
+              "in_pact_arm": true,
+              "in_k6_arm": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "review_id": "BRV_0005",
+      "problem_id": "wp18_p300_omni__0237",
+      "question_group_id": "omni_math:test:03845",
+      "categories": [
+        "pilot300_needs_audit_traces"
+      ],
+      "cohort_tags": [
+        "omni_short"
+      ],
+      "candidates": [
+        {
+          "cand_id": "CAND_001",
+          "extracted_answer": "\\frac{8}{\\sqrt[3]7}",
+          "sources": [
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0237|0",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "review_id": "BRV_0006",
+      "problem_id": "wp18_p300_omni__0106",
+      "question_group_id": "omni_math:test:02884",
+      "categories": [
+        "pilot300_needs_audit_traces"
+      ],
+      "cohort_tags": [
+        "omni_short"
+      ],
+      "candidates": [
+        {
+          "cand_id": "CAND_001",
+          "extracted_answer": "\\text{Insufficient information; the chart is required.}",
+          "sources": [
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0106|0",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            }
+          ]
+        },
+        {
+          "cand_id": "CAND_002",
+          "extracted_answer": "\\text{\\(z\\) cannot be determined without the chart}",
+          "sources": [
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0106|1",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            }
+          ]
+        },
+        {
+          "cand_id": "CAND_003",
+          "extracted_answer": "\\text{Insufficient information without the chart}",
+          "sources": [
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0106|3",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            }
+          ]
+        },
+        {
+          "cand_id": "CAND_004",
+          "extracted_answer": "\\text{\\(z\\) cannot be determined from the information provided.}",
+          "sources": [
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0106|2",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "review_id": "BRV_0007",
+      "problem_id": "wp18_p300_omni__0195",
+      "question_group_id": "omni_math:test:03093",
+      "categories": [
+        "pilot300_needs_audit_traces",
+        "pilot300_needs_audit_winning_cluster"
+      ],
+      "cohort_tags": [
+        "omni_short",
+        "pilot300"
+      ],
+      "candidates": [
+        {
+          "cand_id": "CAND_001",
+          "extracted_answer": "400\\text{ cm}^2",
+          "sources": [
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0195|0",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0195|1",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0195|2",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0195|3",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            }
+          ]
+        },
+        {
+          "cand_id": "CAND_002",
+          "extracted_answer": "400 \\text{ cm}^2",
+          "sources": [
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "glm53|wp18_p300_omni__0195|0",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "glm53|wp18_p300_omni__0195|1",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "glm53|wp18_p300_omni__0195|2",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "glm53|wp18_p300_omni__0195|3",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_winning_cluster",
+              "auto_reason": "winning_cluster_needs_audit:outside_safe_symbolic_rules",
+              "in_pact_arm": true,
+              "in_k6_arm": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "review_id": "BRV_0008",
+      "problem_id": "wp18_p300_m500__0214",
+      "question_group_id": "math500:test/geometry/473.json",
+      "categories": [
+        "pilot300_needs_audit_traces",
+        "pilot300_needs_audit_winning_cluster"
+      ],
+      "cohort_tags": [
+        "math500",
+        "pilot300"
+      ],
+      "candidates": [
+        {
+          "cand_id": "CAND_001",
+          "extracted_answer": "864",
+          "sources": [
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "glm53|wp18_p300_m500__0214|0",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_m500__0214|0",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "glm53|wp18_p300_m500__0214|1",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_m500__0214|1",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "glm53|wp18_p300_m500__0214|2",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_m500__0214|2",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "glm53|wp18_p300_m500__0214|3",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_m500__0214|3",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_winning_cluster",
+              "auto_reason": "winning_cluster_needs_audit:outside_safe_symbolic_rules",
+              "in_pact_arm": true,
+              "in_k6_arm": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "review_id": "BRV_0009",
+      "problem_id": "wp18_p300_omni__0162",
+      "question_group_id": "omni_math:test:01068",
+      "categories": [
+        "pilot300_needs_audit_traces"
+      ],
+      "cohort_tags": [
+        "omni_short"
+      ],
+      "candidates": [
+        {
+          "cand_id": "CAND_001",
+          "extracted_answer": "\\text{Cannot be determined from the information given}",
+          "sources": [
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "glm53|wp18_p300_omni__0162|2",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            }
+          ]
+        },
+        {
+          "cand_id": "CAND_002",
+          "extracted_answer": "\\text{Not determinable from the given information}",
+          "sources": [
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0162|2",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "review_id": "BRV_0010",
+      "problem_id": "wp18_p300_omni__0180",
+      "question_group_id": "omni_math:test:01121",
+      "categories": [
+        "pilot300_needs_audit_traces"
+      ],
+      "cohort_tags": [
+        "omni_short"
+      ],
+      "candidates": [
+        {
+          "cand_id": "CAND_001",
+          "extracted_answer": "(1.01)^{100} \\approx 2.7048 \\text{ coins}",
+          "sources": [
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0180|3",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            }
+          ]
+        },
+        {
+          "cand_id": "CAND_002",
+          "extracted_answer": "(\\frac{101}{100})^{100} \\approx 2.7048",
+          "sources": [
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0180|2",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            }
+          ]
+        },
+        {
+          "cand_id": "CAND_003",
+          "extracted_answer": "(\\frac{101}{100})^{100} \\approx 2.70",
+          "sources": [
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "glm53|wp18_p300_omni__0180|0",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "glm53|wp18_p300_omni__0180|2",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            }
+          ]
+        },
+        {
+          "cand_id": "CAND_004",
+          "extracted_answer": "(1.01)^{100} \\approx 2.7048",
+          "sources": [
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0180|0",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0180|1",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            }
+          ]
+        },
+        {
+          "cand_id": "CAND_005",
+          "extracted_answer": "1.01^{100} \\approx 2.70",
+          "sources": [
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "glm53|wp18_p300_omni__0180|1",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "review_id": "BRV_0011",
+      "problem_id": "wp18_p300_oly__0269",
+      "question_group_id": "oly:2640",
+      "categories": [
+        "pilot300_needs_audit_traces"
+      ],
+      "cohort_tags": [
+        "olympiadbench"
+      ],
+      "candidates": [
+        {
+          "cand_id": "CAND_001",
+          "extracted_answer": "\\frac{2\\sqrt{53}}7",
+          "sources": [
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_oly__0269|1",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_oly__0269|3",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "review_id": "BRV_0012",
+      "problem_id": "Homogeneous_Qwen36_35B__0182",
+      "question_group_id": "omni_math:test:02301",
+      "categories": [
+        "t9_missed_submission"
+      ],
+      "cohort_tags": [
+        "t9_math_pool"
+      ],
+      "candidates": [
+        {
+          "cand_id": "CAND_001",
+          "extracted_answer": "408",
+          "sources": [
+            {
+              "category": "t9_missed_submission",
+              "source_comparison": "t9_homo_k6_vs_k8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "review_id": "BRV_0013",
+      "problem_id": "wp18_p300_omni__0296",
+      "question_group_id": "omni_math:test:01585",
+      "categories": [
+        "pilot300_missed_submission"
+      ],
+      "cohort_tags": [
+        "pilot300"
+      ],
+      "candidates": [
+        {
+          "cand_id": "CAND_001",
+          "extracted_answer": "13",
+          "sources": [
+            {
+              "category": "pilot300_missed_submission",
+              "source_comparison": "pilot300_k6_vs_k8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "review_id": "BRV_0014",
+      "problem_id": "wp18_p300_omni__0082",
+      "question_group_id": "omni_math:test:03399",
+      "categories": [
+        "pilot300_needs_audit_traces"
+      ],
+      "cohort_tags": [
+        "omni_short"
+      ],
+      "candidates": [
+        {
+          "cand_id": "CAND_001",
+          "extracted_answer": "\\text{Insufficient information—the star diagram is required.}",
+          "sources": [
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0082|2",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            }
+          ]
+        },
+        {
+          "cand_id": "CAND_002",
+          "extracted_answer": "\\text{The star diagram is required to determine }q",
+          "sources": [
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0082|0",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "review_id": "BRV_0015",
+      "problem_id": "wp18_p300_omni__0034",
+      "question_group_id": "omni_math:test:03453",
+      "categories": [
+        "pilot300_needs_audit_traces",
+        "pilot300_needs_audit_winning_cluster"
+      ],
+      "cohort_tags": [
+        "omni_short",
+        "pilot300"
+      ],
+      "candidates": [
+        {
+          "cand_id": "CAND_001",
+          "extracted_answer": "150",
+          "sources": [
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "glm53|wp18_p300_omni__0034|0",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0034|0",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "glm53|wp18_p300_omni__0034|1",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0034|1",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "glm53|wp18_p300_omni__0034|2",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0034|2",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "glm53|wp18_p300_omni__0034|3",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0034|3",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_winning_cluster",
+              "auto_reason": "winning_cluster_needs_audit:outside_safe_symbolic_rules",
+              "in_pact_arm": true,
+              "in_k6_arm": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "review_id": "BRV_0016",
+      "problem_id": "wp18_p300_omni__0014",
+      "question_group_id": "omni_math:test:00680",
+      "categories": [
+        "pilot300_needs_audit_traces"
+      ],
+      "cohort_tags": [
+        "omni_short"
+      ],
+      "candidates": [
+        {
+          "cand_id": "CAND_001",
+          "extracted_answer": "\\frac{149}{12}\\text{ rolls}",
+          "sources": [
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0014|2",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "review_id": "BRV_0017",
+      "problem_id": "wp18_p300_omni__0245",
+      "question_group_id": "omni_math:test:03038",
+      "categories": [
+        "pilot300_needs_audit_traces"
+      ],
+      "cohort_tags": [
+        "omni_short"
+      ],
+      "candidates": [
+        {
+          "cand_id": "CAND_001",
+          "extracted_answer": "\\$3.25",
+          "sources": [
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0245|0",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0245|1",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0245|2",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0245|3",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "review_id": "BRV_0018",
+      "problem_id": "wp18_p300_omni__0264",
+      "question_group_id": "omni_math:test:01017",
+      "categories": [
+        "pilot300_needs_audit_traces"
+      ],
+      "cohort_tags": [
+        "omni_short"
+      ],
+      "candidates": [
+        {
+          "cand_id": "CAND_001",
+          "extracted_answer": "2^{2015}",
+          "sources": [
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "glm53|wp18_p300_omni__0264|0",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "review_id": "BRV_0019",
+      "problem_id": "wp18_p300_omni__0252",
+      "question_group_id": "omni_math:test:00867",
+      "categories": [
+        "pilot300_needs_audit_traces"
+      ],
+      "cohort_tags": [
+        "omni_short"
+      ],
+      "candidates": [
+        {
+          "cand_id": "CAND_001",
+          "extracted_answer": "\\text{\\(N\\) cannot be determined from the given information; it requires the tournament submissions.}",
+          "sources": [
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0252|1",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            }
+          ]
+        },
+        {
+          "cand_id": "CAND_002",
+          "extracted_answer": "\\text{\\(N\\) cannot be determined from the information given; it must be found from the submitted answers.}",
+          "sources": [
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0252|3",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            }
+          ]
+        },
+        {
+          "cand_id": "CAND_003",
+          "extracted_answer": "\\text{\\(N\\) is data-dependent; the best possible submission is }E=N\\pm1,\\text{ giving }20\\text{ points.}",
+          "sources": [
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0252|2",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "review_id": "BRV_0020",
+      "problem_id": "Homogeneous_Qwen36_35B__0199",
+      "question_group_id": "omni_math:test:01016",
+      "categories": [
+        "t9_missed_submission"
+      ],
+      "cohort_tags": [
+        "t9_math_pool"
+      ],
+      "candidates": [
+        {
+          "cand_id": "CAND_001",
+          "extracted_answer": "273",
+          "sources": [
+            {
+              "category": "t9_missed_submission",
+              "source_comparison": "t9_homo_k6_vs_k8"
+            }
+          ]
+        },
+        {
+          "cand_id": "CAND_002",
+          "extracted_answer": "240",
+          "sources": [
+            {
+              "category": "t9_missed_submission",
+              "source_comparison": "t9_homo_k6_vs_k8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "review_id": "BRV_0021",
+      "problem_id": "wp18_p300_omni__0142",
+      "question_group_id": "omni_math:test:03862",
+      "categories": [
+        "pilot300_needs_audit_traces"
+      ],
+      "cohort_tags": [
+        "omni_short"
+      ],
+      "candidates": [
+        {
+          "cand_id": "CAND_001",
+          "extracted_answer": "a_{2004}=4018021",
+          "sources": [
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0142|1",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "review_id": "BRV_0022",
+      "problem_id": "Homogeneous_Qwen36_35B__0061",
+      "question_group_id": "omni_math:test:02427",
+      "categories": [
+        "t9_missed_submission"
+      ],
+      "cohort_tags": [
+        "t9_math_pool"
+      ],
+      "candidates": [
+        {
+          "cand_id": "CAND_001",
+          "extracted_answer": "199\\pi",
+          "sources": [
+            {
+              "category": "t9_missed_submission",
+              "source_comparison": "t9_homo_k6_vs_k8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "review_id": "BRV_0023",
+      "problem_id": "wp18_p300_omni__0248",
+      "question_group_id": "omni_math:test:01772",
+      "categories": [
+        "pilot300_missed_submission"
+      ],
+      "cohort_tags": [
+        "pilot300"
+      ],
+      "candidates": [
+        {
+          "cand_id": "CAND_001",
+          "extracted_answer": "1201",
+          "sources": [
+            {
+              "category": "pilot300_missed_submission",
+              "source_comparison": "pilot300_k6_vs_k8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "review_id": "BRV_0024",
+      "problem_id": "Homogeneous_Qwen36_35B__0003",
+      "question_group_id": "omni_math:test:01920",
+      "categories": [
+        "t9_missed_submission"
+      ],
+      "cohort_tags": [
+        "t9_math_pool"
+      ],
+      "candidates": [
+        {
+          "cand_id": "CAND_001",
+          "extracted_answer": "(10,210)",
+          "sources": [
+            {
+              "category": "t9_missed_submission",
+              "source_comparison": "t9_homo_k6_vs_k8"
+            }
+          ]
+        },
+        {
+          "cand_id": "CAND_002",
+          "extracted_answer": "(12, 2)",
+          "sources": [
+            {
+              "category": "t9_missed_submission",
+              "source_comparison": "t9_homo_k6_vs_k8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "review_id": "BRV_0025",
+      "problem_id": "Homogeneous_Qwen36_35B__0105",
+      "question_group_id": "omni_math:test:01506",
+      "categories": [
+        "t9_missed_submission"
+      ],
+      "cohort_tags": [
+        "t9_math_pool"
+      ],
+      "candidates": [
+        {
+          "cand_id": "CAND_001",
+          "extracted_answer": "14034",
+          "sources": [
+            {
+              "category": "t9_missed_submission",
+              "source_comparison": "t9_homo_k6_vs_k8"
+            }
+          ]
+        },
+        {
+          "cand_id": "CAND_002",
+          "extracted_answer": "13026",
+          "sources": [
+            {
+              "category": "t9_missed_submission",
+              "source_comparison": "t9_homo_k6_vs_k8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "review_id": "BRV_0026",
+      "problem_id": "wp18_p300_omni__0230",
+      "question_group_id": "omni_math:test:03068",
+      "categories": [
+        "pilot300_needs_audit_traces"
+      ],
+      "cohort_tags": [
+        "omni_short"
+      ],
+      "candidates": [
+        {
+          "cand_id": "CAND_001",
+          "extracted_answer": "\\text{There is not enough information to determine the number of cookies left.}",
+          "sources": [
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0230|3",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            }
+          ]
+        },
+        {
+          "cand_id": "CAND_002",
+          "extracted_answer": "\\text{Insufficient information}",
+          "sources": [
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0230|0",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0230|1",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0230|2",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "review_id": "BRV_0027",
+      "problem_id": "Homogeneous_Qwen36_35B__0097",
+      "question_group_id": "omni_math:test:00127",
+      "categories": [
+        "t9_missed_submission"
+      ],
+      "cohort_tags": [
+        "t9_math_pool"
+      ],
+      "candidates": [
+        {
+          "cand_id": "CAND_001",
+          "extracted_answer": "3n",
+          "sources": [
+            {
+              "category": "t9_missed_submission",
+              "source_comparison": "t9_homo_k6_vs_k8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "review_id": "BRV_0028",
+      "problem_id": "Homogeneous_Qwen36_35B__0153",
+      "question_group_id": "omni_math:test:01192",
+      "categories": [
+        "t9_missed_submission"
+      ],
+      "cohort_tags": [
+        "t9_math_pool"
+      ],
+      "candidates": [
+        {
+          "cand_id": "CAND_001",
+          "extracted_answer": "3384",
+          "sources": [
+            {
+              "category": "t9_missed_submission",
+              "source_comparison": "t9_homo_k6_vs_k8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "review_id": "BRV_0029",
+      "problem_id": "wp18_p300_omni__0055",
+      "question_group_id": "omni_math:test:03523",
+      "categories": [
+        "pilot300_needs_audit_traces"
+      ],
+      "cohort_tags": [
+        "omni_short"
+      ],
+      "candidates": [
+        {
+          "cand_id": "CAND_001",
+          "extracted_answer": "S\\in\\{12,13,14,15,16,17,18\\}; \\text{so }S\\text{ cannot equal any value outside this set.}",
+          "sources": [
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0055|2",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            }
+          ]
+        },
+        {
+          "cand_id": "CAND_002",
+          "extracted_answer": "S\\in\\{12,13,14,15,16,17,18\\},\\text{ so }S\\text{ cannot equal any value outside this set.}",
+          "sources": [
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0055|3",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "review_id": "BRV_0030",
+      "problem_id": "wp18_p300_oly__0140",
+      "question_group_id": "oly:2361",
+      "categories": [
+        "pilot300_missed_submission"
+      ],
+      "cohort_tags": [
+        "pilot300"
+      ],
+      "candidates": [
+        {
+          "cand_id": "CAND_001",
+          "extracted_answer": "6",
+          "sources": [
+            {
+              "category": "pilot300_missed_submission",
+              "source_comparison": "pilot300_k6_vs_k8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "review_id": "BRV_0031",
+      "problem_id": "wp18_p300_omni__0001",
+      "question_group_id": "omni_math:test:00498",
+      "categories": [
+        "pilot300_needs_audit_traces"
+      ],
+      "cohort_tags": [
+        "omni_short"
+      ],
+      "candidates": [
+        {
+          "cand_id": "CAND_001",
+          "extracted_answer": "\\frac{43,046,721}{43,046,722}",
+          "sources": [
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0001|0",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0001|2",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            }
+          ]
+        },
+        {
+          "cand_id": "CAND_002",
+          "extracted_answer": "\\frac{43,046,721}{43,046,722}\n\\approx 0.9999999768",
+          "sources": [
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0001|1",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "review_id": "BRV_0032",
+      "problem_id": "Homogeneous_Qwen36_35B__0106",
+      "question_group_id": "omni_math:test:02264",
+      "categories": [
+        "t9_missed_submission"
+      ],
+      "cohort_tags": [
+        "t9_math_pool"
+      ],
+      "candidates": [
+        {
+          "cand_id": "CAND_001",
+          "extracted_answer": "42648",
+          "sources": [
+            {
+              "category": "t9_missed_submission",
+              "source_comparison": "t9_homo_k6_vs_k8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "review_id": "BRV_0033",
+      "problem_id": "Homogeneous_Qwen36_35B__0065",
+      "question_group_id": "omni_math:test:00006",
+      "categories": [
+        "t9_missed_submission"
+      ],
+      "cohort_tags": [
+        "t9_math_pool"
+      ],
+      "candidates": [
+        {
+          "cand_id": "CAND_001",
+          "extracted_answer": "2042222",
+          "sources": [
+            {
+              "category": "t9_missed_submission",
+              "source_comparison": "t9_homo_k6_vs_k8"
+            }
+          ]
+        },
+        {
+          "cand_id": "CAND_002",
+          "extracted_answer": "2043230",
+          "sources": [
+            {
+              "category": "t9_missed_submission",
+              "source_comparison": "t9_homo_k6_vs_k8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "review_id": "BRV_0034",
+      "problem_id": "wp18_p300_oly__0062",
+      "question_group_id": "oly:2916",
+      "categories": [
+        "pilot300_needs_audit_traces"
+      ],
+      "cohort_tags": [
+        "olympiadbench"
+      ],
+      "candidates": [
+        {
+          "cand_id": "CAND_001",
+          "extracted_answer": "72\\arccos(\\frac{2}{3}) - 36\\pi - 16\\sqrt{5}",
+          "sources": [
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "glm53|wp18_p300_oly__0062|1",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            }
+          ]
+        },
+        {
+          "cand_id": "CAND_002",
+          "extracted_answer": "24\\pi - 72\\arccos\\frac{2}{3} - 18\\sqrt{3} + 16\\sqrt{5} + 48",
+          "sources": [
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "glm53|wp18_p300_oly__0062|0",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "review_id": "BRV_0035",
+      "problem_id": "wp18_p300_oly__0003",
+      "question_group_id": "oly:2709",
+      "categories": [
+        "pilot300_missed_submission"
+      ],
+      "cohort_tags": [
+        "pilot300"
+      ],
+      "candidates": [
+        {
+          "cand_id": "CAND_001",
+          "extracted_answer": "1525",
+          "sources": [
+            {
+              "category": "pilot300_missed_submission",
+              "source_comparison": "pilot300_k6_vs_k8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "review_id": "BRV_0036",
+      "problem_id": "wp18_p300_omni__0177",
+      "question_group_id": "omni_math:test:03489",
+      "categories": [
+        "pilot300_needs_audit_traces"
+      ],
+      "cohort_tags": [
+        "omni_short"
+      ],
+      "candidates": [
+        {
+          "cand_id": "CAND_001",
+          "extracted_answer": "3+11n  (n=0,1,2,\\ldots)",
+          "sources": [
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0177|1",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            }
+          ]
+        },
+        {
+          "cand_id": "CAND_002",
+          "extracted_answer": "\\{3,14,25,36,47,58,\\ldots\\}, \\text{where }a_n=3+11(n-1)",
+          "sources": [
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0177|0",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "review_id": "BRV_0037",
+      "problem_id": "wp18_p300_omni__0052",
+      "question_group_id": "omni_math:test:01178",
+      "categories": [
+        "pilot300_needs_audit_traces",
+        "pilot300_needs_audit_winning_cluster"
+      ],
+      "cohort_tags": [
+        "omni_short",
+        "pilot300"
+      ],
+      "candidates": [
+        {
+          "cand_id": "CAND_001",
+          "extracted_answer": "k\\in\\{-\\frac{9}{4},\\frac{9}{4}\\}",
+          "sources": [
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0052|0",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0052|1",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0052|2",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0052|3",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_winning_cluster",
+              "auto_reason": "winning_cluster_needs_audit:outside_safe_symbolic_rules",
+              "in_pact_arm": true,
+              "in_k6_arm": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "review_id": "BRV_0038",
+      "problem_id": "wp18_p300_omni__0250",
+      "question_group_id": "omni_math:test:03468",
+      "categories": [
+        "pilot300_needs_audit_traces",
+        "pilot300_missed_submission"
+      ],
+      "cohort_tags": [
+        "omni_short",
+        "pilot300"
+      ],
+      "candidates": [
+        {
+          "cand_id": "CAND_001",
+          "extracted_answer": "90",
+          "sources": [
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "glm53|wp18_p300_omni__0250|0",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "glm53|wp18_p300_omni__0250|1",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "glm53|wp18_p300_omni__0250|2",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "glm53|wp18_p300_omni__0250|3",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            }
+          ]
+        },
+        {
+          "cand_id": "CAND_002",
+          "extracted_answer": "\\$90",
+          "sources": [
+            {
+              "category": "pilot300_missed_submission",
+              "source_comparison": "pilot300_k6_vs_k8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "review_id": "BRV_0039",
+      "problem_id": "wp18_p300_omni__0040",
+      "question_group_id": "omni_math:test:01904",
+      "categories": [
+        "pilot300_needs_audit_traces"
+      ],
+      "cohort_tags": [
+        "omni_short"
+      ],
+      "candidates": [
+        {
+          "cand_id": "CAND_001",
+          "extracted_answer": "\\text{Cannot be determined from the given information}",
+          "sources": [
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0040|1",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            }
+          ]
+        },
+        {
+          "cand_id": "CAND_002",
+          "extracted_answer": "\\text{Not determinable from the information given}",
+          "sources": [
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0040|2",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

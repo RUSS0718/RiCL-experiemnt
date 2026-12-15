@@ -1,0 +1,3843 @@
+{
+  "adjudication_status": "SIGNED_OFF_SINGLE_REVIEWER",
+  "signed_off_utc": "2026-12-15T04:26:15.689435+00:00",
+  "reviewer_mode": "single_reviewer_a",
+  "source_hashes_sha256": {
+    "adjudicated_csv": "b3d579058f71c4426b54a88232a389a6c1ba502c0247df785e36b152ba71a980",
+    "blind_review_pack_jsonl": "532ffbad23292cddab57f0af184f359c10a90a697e97a382bd7e13e558e02569",
+    "blind_review_private_mapping_json": "1dd36e269c40a695c65cd7dfdc4b792e67c18c510ca098b1f81dbd68dd3b43bd",
+    "math_equivalence_py": "b2cc191c73ddc56fa5975d356ac42dc5f23bc3acb9c88ff861045deca0ca2078"
+  },
+  "candidate_verdict_counts": {
+    "CORRECT": 40,
+    "BAD_KEY_OR_UNSOLVABLE": 15,
+    "INCORRECT": 7
+  },
+  "problem_verdict_counts": {
+    "n_unique_problems": 39,
+    "n_all_correct": 27,
+    "n_all_incorrect": 2,
+    "n_mixed_correct_incorrect": 4,
+    "n_bad_key_or_unsolvable": 6
+  },
+  "by_category_observation_verdicts": {
+    "pilot300_missed_submission": {
+      "CORRECT": 6
+    },
+    "pilot300_needs_audit_traces": {
+      "CORRECT": 25,
+      "BAD_KEY_OR_UNSOLVABLE": 15,
+      "INCORRECT": 3
+    },
+    "pilot300_needs_audit_winning_cluster": {
+      "CORRECT": 6
+    },
+    "t9_missed_submission": {
+      "CORRECT": 9,
+      "INCORRECT": 4
+    }
+  },
+  "excluded_bad_key_problems": [
+    {
+      "review_id": "BRV_0006",
+      "problem_id": "wp18_p300_omni__0106",
+      "question_group_id": "omni_math:test:02884",
+      "categories": [
+        "pilot300_needs_audit_traces"
+      ],
+      "cohort_tags": [
+        "omni_short"
+      ],
+      "reference_answer": "1261.40",
+      "notes": [
+        "CAND_001: 题面缺失必要图表（Missing chart），无法独立求解",
+        "CAND_002: 题面缺失必要图表（Missing chart），无法独立求解题面缺失必要图表（Missing chart），无法独立求解",
+        "CAND_003: 题面缺失必要图表（Missing chart），无法独立求解",
+        "CAND_004: 题面缺失必要图表（Missing chart），无法独立求解"
+      ]
+    },
+    {
+      "review_id": "BRV_0009",
+      "problem_id": "wp18_p300_omni__0162",
+      "question_group_id": "omni_math:test:01068",
+      "categories": [
+        "pilot300_needs_audit_traces"
+      ],
+      "cohort_tags": [
+        "omni_short"
+      ],
+      "reference_answer": "1661",
+      "notes": [
+        "CAND_001: 缺失必要上下文及完整竞赛题目，题面不可独立求解。",
+        "CAND_002: 缺失必要上下文及完整竞赛题目，题面不可独立求解。"
+      ]
+    },
+    {
+      "review_id": "BRV_0014",
+      "problem_id": "wp18_p300_omni__0082",
+      "question_group_id": "omni_math:test:03399",
+      "categories": [
+        "pilot300_needs_audit_traces"
+      ],
+      "cohort_tags": [
+        "omni_short"
+      ],
+      "reference_answer": "27",
+      "notes": [
+        "CAND_001: 缺失必要图形（Missing star diagram），题目不可解",
+        "CAND_002: 缺失必要图形（Missing star diagram），题目不可解"
+      ]
+    },
+    {
+      "review_id": "BRV_0019",
+      "problem_id": "wp18_p300_omni__0252",
+      "question_group_id": "omni_math:test:00867",
+      "categories": [
+        "pilot300_needs_audit_traces"
+      ],
+      "cohort_tags": [
+        "omni_short"
+      ],
+      "reference_answer": "139",
+      "notes": [
+        "CAND_001: 估计类题目，答案依赖外部竞赛提交数据，不适用于确定性数学答案评估",
+        "CAND_002: 估计类题目，答案依赖外部竞赛提交数据，不适用于确定性数学答案评估",
+        "CAND_003: 估计类题目，答案依赖外部竞赛提交数据，不适用于确定性数学答案评估"
+      ]
+    },
+    {
+      "review_id": "BRV_0026",
+      "problem_id": "wp18_p300_omni__0230",
+      "question_group_id": "omni_math:test:03068",
+      "categories": [
+        "pilot300_needs_audit_traces"
+      ],
+      "cohort_tags": [
+        "omni_short"
+      ],
+      "reference_answer": "15",
+      "notes": [
+        "CAND_001: 缺失饼干消耗数量或相关图表，题目条件不足。",
+        "CAND_002: 缺失饼干消耗数量或相关图表，题目条件不足。"
+      ]
+    },
+    {
+      "review_id": "BRV_0039",
+      "problem_id": "wp18_p300_omni__0040",
+      "question_group_id": "omni_math:test:01904",
+      "categories": [
+        "pilot300_needs_audit_traces"
+      ],
+      "cohort_tags": [
+        "omni_short"
+      ],
+      "reference_answer": "258",
+      "notes": [
+        "CAND_001: 估计类题目，依赖外部人员年龄数据，无法独立求解。",
+        "CAND_002: 估计类题目，依赖外部人员年龄数据，无法独立求解。"
+      ]
+    }
+  ],
+  "pilot300_bad_key_pids": [
+    "wp18_p300_omni__0040",
+    "wp18_p300_omni__0082",
+    "wp18_p300_omni__0106",
+    "wp18_p300_omni__0162",
+    "wp18_p300_omni__0230",
+    "wp18_p300_omni__0252"
+  ],
+  "t9_missed_submission_verdicts": [
+    {
+      "review_id": "BRV_0012",
+      "problem_id": "Homogeneous_Qwen36_35B__0182",
+      "question_group_id": "omni_math:test:02301",
+      "reference_answer": "408",
+      "is_bad_key_or_unsolvable": false,
+      "any_candidate_correct": true,
+      "verdict_set": [
+        "CORRECT"
+      ],
+      "notes": []
+    },
+    {
+      "review_id": "BRV_0020",
+      "problem_id": "Homogeneous_Qwen36_35B__0199",
+      "question_group_id": "omni_math:test:01016",
+      "reference_answer": "240",
+      "is_bad_key_or_unsolvable": false,
+      "any_candidate_correct": true,
+      "verdict_set": [
+        "CORRECT",
+        "INCORRECT"
+      ],
+      "notes": [
+        "CAND_001: 满足条件，但不是最小值。"
+      ]
+    },
+    {
+      "review_id": "BRV_0022",
+      "problem_id": "Homogeneous_Qwen36_35B__0061",
+      "question_group_id": "omni_math:test:02427",
+      "reference_answer": "199 \\pi",
+      "is_bad_key_or_unsolvable": false,
+      "any_candidate_correct": true,
+      "verdict_set": [
+        "CORRECT"
+      ],
+      "notes": []
+    },
+    {
+      "review_id": "BRV_0024",
+      "problem_id": "Homogeneous_Qwen36_35B__0003",
+      "question_group_id": "omni_math:test:01920",
+      "reference_answer": "(12,2)",
+      "is_bad_key_or_unsolvable": false,
+      "any_candidate_correct": true,
+      "verdict_set": [
+        "CORRECT",
+        "INCORRECT"
+      ],
+      "notes": [
+        "CAND_001: 最大复杂度及对应数量均错误。"
+      ]
+    },
+    {
+      "review_id": "BRV_0025",
+      "problem_id": "Homogeneous_Qwen36_35B__0105",
+      "question_group_id": "omni_math:test:01506",
+      "reference_answer": "14034",
+      "is_bad_key_or_unsolvable": false,
+      "any_candidate_correct": true,
+      "verdict_set": [
+        "CORRECT",
+        "INCORRECT"
+      ],
+      "notes": []
+    },
+    {
+      "review_id": "BRV_0027",
+      "problem_id": "Homogeneous_Qwen36_35B__0097",
+      "question_group_id": "omni_math:test:00127",
+      "reference_answer": "3n",
+      "is_bad_key_or_unsolvable": false,
+      "any_candidate_correct": true,
+      "verdict_set": [
+        "CORRECT"
+      ],
+      "notes": []
+    },
+    {
+      "review_id": "BRV_0028",
+      "problem_id": "Homogeneous_Qwen36_35B__0153",
+      "question_group_id": "omni_math:test:01192",
+      "reference_answer": "3384",
+      "is_bad_key_or_unsolvable": false,
+      "any_candidate_correct": true,
+      "verdict_set": [
+        "CORRECT"
+      ],
+      "notes": []
+    },
+    {
+      "review_id": "BRV_0032",
+      "problem_id": "Homogeneous_Qwen36_35B__0106",
+      "question_group_id": "omni_math:test:02264",
+      "reference_answer": "42648",
+      "is_bad_key_or_unsolvable": false,
+      "any_candidate_correct": true,
+      "verdict_set": [
+        "CORRECT"
+      ],
+      "notes": []
+    },
+    {
+      "review_id": "BRV_0033",
+      "problem_id": "Homogeneous_Qwen36_35B__0065",
+      "question_group_id": "omni_math:test:00006",
+      "reference_answer": "2042222",
+      "is_bad_key_or_unsolvable": false,
+      "any_candidate_correct": true,
+      "verdict_set": [
+        "CORRECT",
+        "INCORRECT"
+      ],
+      "notes": [
+        "CAND_002: 超出理论最大值。无需修改当前标注。"
+      ]
+    }
+  ],
+  "pilot300_missed_submission_verdicts": [
+    {
+      "review_id": "BRV_0003",
+      "problem_id": "wp18_p300_omni__0156",
+      "question_group_id": "omni_math:test:02113",
+      "reference_answer": "42",
+      "is_bad_key_or_unsolvable": false,
+      "verdict_set": [
+        "CORRECT"
+      ],
+      "notes": []
+    },
+    {
+      "review_id": "BRV_0013",
+      "problem_id": "wp18_p300_omni__0296",
+      "question_group_id": "omni_math:test:01585",
+      "reference_answer": "13",
+      "is_bad_key_or_unsolvable": false,
+      "verdict_set": [
+        "CORRECT"
+      ],
+      "notes": []
+    },
+    {
+      "review_id": "BRV_0023",
+      "problem_id": "wp18_p300_omni__0248",
+      "question_group_id": "omni_math:test:01772",
+      "reference_answer": "1201",
+      "is_bad_key_or_unsolvable": false,
+      "verdict_set": [
+        "CORRECT"
+      ],
+      "notes": []
+    },
+    {
+      "review_id": "BRV_0030",
+      "problem_id": "wp18_p300_oly__0140",
+      "question_group_id": "oly:2361",
+      "reference_answer": "6",
+      "is_bad_key_or_unsolvable": false,
+      "verdict_set": [
+        "CORRECT"
+      ],
+      "notes": []
+    },
+    {
+      "review_id": "BRV_0035",
+      "problem_id": "wp18_p300_oly__0003",
+      "question_group_id": "oly:2709",
+      "reference_answer": "1525",
+      "is_bad_key_or_unsolvable": false,
+      "verdict_set": [
+        "CORRECT"
+      ],
+      "notes": []
+    },
+    {
+      "review_id": "BRV_0038",
+      "problem_id": "wp18_p300_omni__0250",
+      "question_group_id": "omni_math:test:03468",
+      "reference_answer": "\\$90",
+      "is_bad_key_or_unsolvable": false,
+      "verdict_set": [
+        "CORRECT"
+      ],
+      "notes": []
+    }
+  ],
+  "post_adjudication_pilot300_or_conflict_clusters": 0,
+  "post_adjudication_pilot300_three_track": {
+    "track1_frozen_conservative_n300": {
+      "track": "track1_frozen_conservative_n300",
+      "n_problems": 300,
+      "primary_recorded_lower": {
+        "full_k8_total_usd": 4.89018,
+        "full_pact_h8": {
+          "arm": "Full_PACT_H8",
+          "n": 300,
+          "accepted_n": 262,
+          "correct_n": 252,
+          "wrong_n": 10,
+          "abstain_n": 38,
+          "coverage_pct": 87.33,
+          "c100": 84.0,
+          "w100": 3.33,
+          "risk_pct": 3.82,
+          "mean_usd": 0.009121,
+          "total_usd": 2.73638,
+          "usd_frac_of_full_k8": 0.5596,
+          "mean_tokens": 17947.1,
+          "tok_frac_of_full_k8": 0.5563,
+          "mean_stop_k": 3.02
+        },
+        "fixed_k6_h6": {
+          "arm": "Fixed_K6_ExactStop_H6",
+          "n": 300,
+          "accepted_n": 266,
+          "correct_n": 257,
+          "wrong_n": 9,
+          "abstain_n": 34,
+          "coverage_pct": 88.67,
+          "c100": 85.67,
+          "w100": 3.0,
+          "risk_pct": 3.38,
+          "mean_usd": 0.009631,
+          "total_usd": 2.88935,
+          "usd_frac_of_full_k8": 0.5908,
+          "mean_tokens": 19025.9,
+          "tok_frac_of_full_k8": 0.5897,
+          "mean_stop_k": 4.46
+        },
+        "paired": {
+          "n": 300,
+          "n11": 250,
+          "n10": 2,
+          "n01": 7,
+          "n00": 41,
+          "discordant_n": 9,
+          "discordant_rate": 0.03,
+          "delta_c100_pp": -1.67,
+          "tango_ci95_c100": [
+            -4.16,
+            0.36
+          ],
+          "mean_usd_diff_pact_minus_k6": -0.00051,
+          "rho_usd": 0.9471,
+          "rho_usd_boot95_ci": [
+            0.8603,
+            1.0253
+          ],
+          "rho_tok": 0.9433,
+          "rho_tok_boot95_ci": [
+            0.8563,
+            1.0218
+          ]
+        },
+        "gates": {
+          "all_passed": false,
+          "gates": {
+            "positive_coverage_both_arms": true,
+            "eval_observed_risk_le_10pct": true,
+            "mean_actual_usd_le_065_k8": true,
+            "paired_delta_c100_gt_minus2pp": true,
+            "actual_usd_cost_ratio_le_090": false
+          },
+          "budget_cap_usd": 0.010595
+        }
+      },
+      "by_retry_bound": {
+        "recorded_lower": {
+          "full_k8_total_usd": 4.89018,
+          "full_pact_h8": {
+            "arm": "Full_PACT_H8",
+            "n": 300,
+            "accepted_n": 262,
+            "correct_n": 252,
+            "wrong_n": 10,
+            "abstain_n": 38,
+            "coverage_pct": 87.33,
+            "c100": 84.0,
+            "w100": 3.33,
+            "risk_pct": 3.82,
+            "mean_usd": 0.009121,
+            "total_usd": 2.73638,
+            "usd_frac_of_full_k8": 0.5596,
+            "mean_tokens": 17947.1,
+            "tok_frac_of_full_k8": 0.5563,
+            "mean_stop_k": 3.02
+          },
+          "fixed_k6_h6": {
+            "arm": "Fixed_K6_ExactStop_H6",
+            "n": 300,
+            "accepted_n": 266,
+            "correct_n": 257,
+            "wrong_n": 9,
+            "abstain_n": 34,
+            "coverage_pct": 88.67,
+            "c100": 85.67,
+            "w100": 3.0,
+            "risk_pct": 3.38,
+            "mean_usd": 0.009631,
+            "total_usd": 2.88935,
+            "usd_frac_of_full_k8": 0.5908,
+            "mean_tokens": 19025.9,
+            "tok_frac_of_full_k8": 0.5897,
+            "mean_stop_k": 4.46
+          },
+          "paired": {
+            "n": 300,
+            "n11": 250,
+            "n10": 2,
+            "n01": 7,
+            "n00": 41,
+            "discordant_n": 9,
+            "discordant_rate": 0.03,
+            "delta_c100_pp": -1.67,
+            "tango_ci95_c100": [
+              -4.16,
+              0.36
+            ],
+            "mean_usd_diff_pact_minus_k6": -0.00051,
+            "rho_usd": 0.9471,
+            "rho_usd_boot95_ci": [
+              0.8603,
+              1.0253
+            ],
+            "rho_tok": 0.9433,
+            "rho_tok_boot95_ci": [
+              0.8563,
+              1.0218
+            ]
+          },
+          "gates": {
+            "all_passed": false,
+            "gates": {
+              "positive_coverage_both_arms": true,
+              "eval_observed_risk_le_10pct": true,
+              "mean_actual_usd_le_065_k8": true,
+              "paired_delta_c100_gt_minus2pp": true,
+              "actual_usd_cost_ratio_le_090": false
+            },
+            "budget_cap_usd": 0.010595
+          }
+        },
+        "median_retry_mid": {
+          "full_k8_total_usd": 4.96994,
+          "full_pact_h8": {
+            "arm": "Full_PACT_H8",
+            "n": 300,
+            "accepted_n": 262,
+            "correct_n": 252,
+            "wrong_n": 10,
+            "abstain_n": 38,
+            "coverage_pct": 87.33,
+            "c100": 84.0,
+            "w100": 3.33,
+            "risk_pct": 3.82,
+            "mean_usd": 0.00927,
+            "total_usd": 2.78104,
+            "usd_frac_of_full_k8": 0.5596,
+            "mean_tokens": 17947.1,
+            "tok_frac_of_full_k8": 0.5563,
+            "mean_stop_k": 3.02
+          },
+          "fixed_k6_h6": {
+            "arm": "Fixed_K6_ExactStop_H6",
+            "n": 300,
+            "accepted_n": 266,
+            "correct_n": 257,
+            "wrong_n": 9,
+            "abstain_n": 34,
+            "coverage_pct": 88.67,
+            "c100": 85.67,
+            "w100": 3.0,
+            "risk_pct": 3.38,
+            "mean_usd": 0.009794,
+            "total_usd": 2.93822,
+            "usd_frac_of_full_k8": 0.5912,
+            "mean_tokens": 19025.9,
+            "tok_frac_of_full_k8": 0.5897,
+            "mean_stop_k": 4.46
+          },
+          "paired": {
+            "n": 300,
+            "n11": 250,
+            "n10": 2,
+            "n01": 7,
+            "n00": 41,
+            "discordant_n": 9,
+            "discordant_rate": 0.03,
+            "delta_c100_pp": -1.67,
+            "tango_ci95_c100": [
+              -4.16,
+              0.36
+            ],
+            "mean_usd_diff_pact_minus_k6": -0.000524,
+            "rho_usd": 0.9465,
+            "rho_usd_boot95_ci": [
+              0.8601,
+              1.0246
+            ],
+            "rho_tok": 0.9433,
+            "rho_tok_boot95_ci": [
+              0.8563,
+              1.0218
+            ]
+          },
+          "gates": {
+            "all_passed": false,
+            "gates": {
+              "positive_coverage_both_arms": true,
+              "eval_observed_risk_le_10pct": true,
+              "mean_actual_usd_le_065_k8": true,
+              "paired_delta_c100_gt_minus2pp": true,
+              "actual_usd_cost_ratio_le_090": false
+            },
+            "budget_cap_usd": 0.010768
+          }
+        },
+        "conservative_upper": {
+          "full_k8_total_usd": 5.80019,
+          "full_pact_h8": {
+            "arm": "Full_PACT_H8",
+            "n": 300,
+            "accepted_n": 262,
+            "correct_n": 252,
+            "wrong_n": 10,
+            "abstain_n": 38,
+            "coverage_pct": 87.33,
+            "c100": 84.0,
+            "w100": 3.33,
+            "risk_pct": 3.82,
+            "mean_usd": 0.010806,
+            "total_usd": 3.24176,
+            "usd_frac_of_full_k8": 0.5589,
+            "mean_tokens": 17947.1,
+            "tok_frac_of_full_k8": 0.5563,
+            "mean_stop_k": 3.02
+          },
+          "fixed_k6_h6": {
+            "arm": "Fixed_K6_ExactStop_H6",
+            "n": 300,
+            "accepted_n": 266,
+            "correct_n": 257,
+            "wrong_n": 9,
+            "abstain_n": 34,
+            "coverage_pct": 88.67,
+            "c100": 85.67,
+            "w100": 3.0,
+            "risk_pct": 3.38,
+            "mean_usd": 0.011484,
+            "total_usd": 3.44532,
+            "usd_frac_of_full_k8": 0.594,
+            "mean_tokens": 19025.9,
+            "tok_frac_of_full_k8": 0.5897,
+            "mean_stop_k": 4.46
+          },
+          "paired": {
+            "n": 300,
+            "n11": 250,
+            "n10": 2,
+            "n01": 7,
+            "n00": 41,
+            "discordant_n": 9,
+            "discordant_rate": 0.03,
+            "delta_c100_pp": -1.67,
+            "tango_ci95_c100": [
+              -4.16,
+              0.36
+            ],
+            "mean_usd_diff_pact_minus_k6": -0.000679,
+            "rho_usd": 0.9409,
+            "rho_usd_boot95_ci": [
+              0.8521,
+              1.0213
+            ],
+            "rho_tok": 0.9433,
+            "rho_tok_boot95_ci": [
+              0.8563,
+              1.0218
+            ]
+          },
+          "gates": {
+            "all_passed": false,
+            "gates": {
+              "positive_coverage_both_arms": true,
+              "eval_observed_risk_le_10pct": true,
+              "mean_actual_usd_le_065_k8": true,
+              "paired_delta_c100_gt_minus2pp": true,
+              "actual_usd_cost_ratio_le_090": false
+            },
+            "budget_cap_usd": 0.012567
+          }
+        }
+      },
+      "any_retry_bound_passes_all_gates": false
+    },
+    "track2_post_adjudication_full_n300": {
+      "track": "track2_post_adjudication_full_n300",
+      "n_problems": 300,
+      "primary_recorded_lower": {
+        "full_k8_total_usd": 4.89018,
+        "full_pact_h8": {
+          "arm": "Full_PACT_H8",
+          "n": 300,
+          "accepted_n": 262,
+          "correct_n": 258,
+          "wrong_n": 4,
+          "abstain_n": 38,
+          "coverage_pct": 87.33,
+          "c100": 86.0,
+          "w100": 1.33,
+          "risk_pct": 1.53,
+          "mean_usd": 0.009121,
+          "total_usd": 2.73638,
+          "usd_frac_of_full_k8": 0.5596,
+          "mean_tokens": 17947.1,
+          "tok_frac_of_full_k8": 0.5563,
+          "mean_stop_k": 3.02
+        },
+        "fixed_k6_h6": {
+          "arm": "Fixed_K6_ExactStop_H6",
+          "n": 300,
+          "accepted_n": 266,
+          "correct_n": 263,
+          "wrong_n": 3,
+          "abstain_n": 34,
+          "coverage_pct": 88.67,
+          "c100": 87.67,
+          "w100": 1.0,
+          "risk_pct": 1.13,
+          "mean_usd": 0.009631,
+          "total_usd": 2.88935,
+          "usd_frac_of_full_k8": 0.5908,
+          "mean_tokens": 19025.9,
+          "tok_frac_of_full_k8": 0.5897,
+          "mean_stop_k": 4.46
+        },
+        "paired": {
+          "n": 300,
+          "n11": 256,
+          "n10": 2,
+          "n01": 7,
+          "n00": 35,
+          "discordant_n": 9,
+          "discordant_rate": 0.03,
+          "delta_c100_pp": -1.67,
+          "tango_ci95_c100": [
+            -4.16,
+            0.36
+          ],
+          "mean_usd_diff_pact_minus_k6": -0.00051,
+          "rho_usd": 0.9471,
+          "rho_usd_boot95_ci": [
+            0.8603,
+            1.0253
+          ],
+          "rho_tok": 0.9433,
+          "rho_tok_boot95_ci": [
+            0.8563,
+            1.0218
+          ]
+        },
+        "gates": {
+          "all_passed": false,
+          "gates": {
+            "positive_coverage_both_arms": true,
+            "eval_observed_risk_le_10pct": true,
+            "mean_actual_usd_le_065_k8": true,
+            "paired_delta_c100_gt_minus2pp": true,
+            "actual_usd_cost_ratio_le_090": false
+          },
+          "budget_cap_usd": 0.010595
+        }
+      },
+      "by_retry_bound": {
+        "recorded_lower": {
+          "full_k8_total_usd": 4.89018,
+          "full_pact_h8": {
+            "arm": "Full_PACT_H8",
+            "n": 300,
+            "accepted_n": 262,
+            "correct_n": 258,
+            "wrong_n": 4,
+            "abstain_n": 38,
+            "coverage_pct": 87.33,
+            "c100": 86.0,
+            "w100": 1.33,
+            "risk_pct": 1.53,
+            "mean_usd": 0.009121,
+            "total_usd": 2.73638,
+            "usd_frac_of_full_k8": 0.5596,
+            "mean_tokens": 17947.1,
+            "tok_frac_of_full_k8": 0.5563,
+            "mean_stop_k": 3.02
+          },
+          "fixed_k6_h6": {
+            "arm": "Fixed_K6_ExactStop_H6",
+            "n": 300,
+            "accepted_n": 266,
+            "correct_n": 263,
+            "wrong_n": 3,
+            "abstain_n": 34,
+            "coverage_pct": 88.67,
+            "c100": 87.67,
+            "w100": 1.0,
+            "risk_pct": 1.13,
+            "mean_usd": 0.009631,
+            "total_usd": 2.88935,
+            "usd_frac_of_full_k8": 0.5908,
+            "mean_tokens": 19025.9,
+            "tok_frac_of_full_k8": 0.5897,
+            "mean_stop_k": 4.46
+          },
+          "paired": {
+            "n": 300,
+            "n11": 256,
+            "n10": 2,
+            "n01": 7,
+            "n00": 35,
+            "discordant_n": 9,
+            "discordant_rate": 0.03,
+            "delta_c100_pp": -1.67,
+            "tango_ci95_c100": [
+              -4.16,
+              0.36
+            ],
+            "mean_usd_diff_pact_minus_k6": -0.00051,
+            "rho_usd": 0.9471,
+            "rho_usd_boot95_ci": [
+              0.8603,
+              1.0253
+            ],
+            "rho_tok": 0.9433,
+            "rho_tok_boot95_ci": [
+              0.8563,
+              1.0218
+            ]
+          },
+          "gates": {
+            "all_passed": false,
+            "gates": {
+              "positive_coverage_both_arms": true,
+              "eval_observed_risk_le_10pct": true,
+              "mean_actual_usd_le_065_k8": true,
+              "paired_delta_c100_gt_minus2pp": true,
+              "actual_usd_cost_ratio_le_090": false
+            },
+            "budget_cap_usd": 0.010595
+          }
+        },
+        "median_retry_mid": {
+          "full_k8_total_usd": 4.96994,
+          "full_pact_h8": {
+            "arm": "Full_PACT_H8",
+            "n": 300,
+            "accepted_n": 262,
+            "correct_n": 258,
+            "wrong_n": 4,
+            "abstain_n": 38,
+            "coverage_pct": 87.33,
+            "c100": 86.0,
+            "w100": 1.33,
+            "risk_pct": 1.53,
+            "mean_usd": 0.00927,
+            "total_usd": 2.78104,
+            "usd_frac_of_full_k8": 0.5596,
+            "mean_tokens": 17947.1,
+            "tok_frac_of_full_k8": 0.5563,
+            "mean_stop_k": 3.02
+          },
+          "fixed_k6_h6": {
+            "arm": "Fixed_K6_ExactStop_H6",
+            "n": 300,
+            "accepted_n": 266,
+            "correct_n": 263,
+            "wrong_n": 3,
+            "abstain_n": 34,
+            "coverage_pct": 88.67,
+            "c100": 87.67,
+            "w100": 1.0,
+            "risk_pct": 1.13,
+            "mean_usd": 0.009794,
+            "total_usd": 2.93822,
+            "usd_frac_of_full_k8": 0.5912,
+            "mean_tokens": 19025.9,
+            "tok_frac_of_full_k8": 0.5897,
+            "mean_stop_k": 4.46
+          },
+          "paired": {
+            "n": 300,
+            "n11": 256,
+            "n10": 2,
+            "n01": 7,
+            "n00": 35,
+            "discordant_n": 9,
+            "discordant_rate": 0.03,
+            "delta_c100_pp": -1.67,
+            "tango_ci95_c100": [
+              -4.16,
+              0.36
+            ],
+            "mean_usd_diff_pact_minus_k6": -0.000524,
+            "rho_usd": 0.9465,
+            "rho_usd_boot95_ci": [
+              0.8601,
+              1.0246
+            ],
+            "rho_tok": 0.9433,
+            "rho_tok_boot95_ci": [
+              0.8563,
+              1.0218
+            ]
+          },
+          "gates": {
+            "all_passed": false,
+            "gates": {
+              "positive_coverage_both_arms": true,
+              "eval_observed_risk_le_10pct": true,
+              "mean_actual_usd_le_065_k8": true,
+              "paired_delta_c100_gt_minus2pp": true,
+              "actual_usd_cost_ratio_le_090": false
+            },
+            "budget_cap_usd": 0.010768
+          }
+        },
+        "conservative_upper": {
+          "full_k8_total_usd": 5.80019,
+          "full_pact_h8": {
+            "arm": "Full_PACT_H8",
+            "n": 300,
+            "accepted_n": 262,
+            "correct_n": 258,
+            "wrong_n": 4,
+            "abstain_n": 38,
+            "coverage_pct": 87.33,
+            "c100": 86.0,
+            "w100": 1.33,
+            "risk_pct": 1.53,
+            "mean_usd": 0.010806,
+            "total_usd": 3.24176,
+            "usd_frac_of_full_k8": 0.5589,
+            "mean_tokens": 17947.1,
+            "tok_frac_of_full_k8": 0.5563,
+            "mean_stop_k": 3.02
+          },
+          "fixed_k6_h6": {
+            "arm": "Fixed_K6_ExactStop_H6",
+            "n": 300,
+            "accepted_n": 266,
+            "correct_n": 263,
+            "wrong_n": 3,
+            "abstain_n": 34,
+            "coverage_pct": 88.67,
+            "c100": 87.67,
+            "w100": 1.0,
+            "risk_pct": 1.13,
+            "mean_usd": 0.011484,
+            "total_usd": 3.44532,
+            "usd_frac_of_full_k8": 0.594,
+            "mean_tokens": 19025.9,
+            "tok_frac_of_full_k8": 0.5897,
+            "mean_stop_k": 4.46
+          },
+          "paired": {
+            "n": 300,
+            "n11": 256,
+            "n10": 2,
+            "n01": 7,
+            "n00": 35,
+            "discordant_n": 9,
+            "discordant_rate": 0.03,
+            "delta_c100_pp": -1.67,
+            "tango_ci95_c100": [
+              -4.16,
+              0.36
+            ],
+            "mean_usd_diff_pact_minus_k6": -0.000679,
+            "rho_usd": 0.9409,
+            "rho_usd_boot95_ci": [
+              0.8521,
+              1.0213
+            ],
+            "rho_tok": 0.9433,
+            "rho_tok_boot95_ci": [
+              0.8563,
+              1.0218
+            ]
+          },
+          "gates": {
+            "all_passed": false,
+            "gates": {
+              "positive_coverage_both_arms": true,
+              "eval_observed_risk_le_10pct": true,
+              "mean_actual_usd_le_065_k8": true,
+              "paired_delta_c100_gt_minus2pp": true,
+              "actual_usd_cost_ratio_le_090": false
+            },
+            "budget_cap_usd": 0.012567
+          }
+        }
+      },
+      "any_retry_bound_passes_all_gates": false
+    },
+    "track3_post_adjudication_valid_keys_only": {
+      "track": "track3_post_adjudication_valid_keys_only",
+      "n_problems": 294,
+      "primary_recorded_lower": {
+        "full_k8_total_usd": 4.67206,
+        "full_pact_h8": {
+          "arm": "Full_PACT_H8",
+          "n": 294,
+          "accepted_n": 262,
+          "correct_n": 258,
+          "wrong_n": 4,
+          "abstain_n": 32,
+          "coverage_pct": 89.12,
+          "c100": 87.76,
+          "w100": 1.36,
+          "risk_pct": 1.53,
+          "mean_usd": 0.008747,
+          "total_usd": 2.57171,
+          "usd_frac_of_full_k8": 0.5504,
+          "mean_tokens": 17267.4,
+          "tok_frac_of_full_k8": 0.5476,
+          "mean_stop_k": 2.959
+        },
+        "fixed_k6_h6": {
+          "arm": "Fixed_K6_ExactStop_H6",
+          "n": 294,
+          "accepted_n": 266,
+          "correct_n": 263,
+          "wrong_n": 3,
+          "abstain_n": 28,
+          "coverage_pct": 90.48,
+          "c100": 89.46,
+          "w100": 1.02,
+          "risk_pct": 1.13,
+          "mean_usd": 0.009438,
+          "total_usd": 2.77469,
+          "usd_frac_of_full_k8": 0.5939,
+          "mean_tokens": 18685.8,
+          "tok_frac_of_full_k8": 0.5925,
+          "mean_stop_k": 4.456
+        },
+        "paired": {
+          "n": 294,
+          "n11": 256,
+          "n10": 2,
+          "n01": 7,
+          "n00": 29,
+          "discordant_n": 9,
+          "discordant_rate": 0.0306,
+          "delta_c100_pp": -1.7,
+          "tango_ci95_c100": [
+            -4.24,
+            0.37
+          ],
+          "mean_usd_diff_pact_minus_k6": -0.00069,
+          "rho_usd": 0.9268,
+          "rho_usd_boot95_ci": [
+            0.8367,
+            1.0065
+          ],
+          "rho_tok": 0.9241,
+          "rho_tok_boot95_ci": [
+            0.8341,
+            1.0036
+          ]
+        },
+        "gates": {
+          "all_passed": false,
+          "gates": {
+            "positive_coverage_both_arms": true,
+            "eval_observed_risk_le_10pct": true,
+            "mean_actual_usd_le_065_k8": true,
+            "paired_delta_c100_gt_minus2pp": true,
+            "actual_usd_cost_ratio_le_090": false
+          },
+          "budget_cap_usd": 0.010329
+        }
+      },
+      "by_retry_bound": {
+        "recorded_lower": {
+          "full_k8_total_usd": 4.67206,
+          "full_pact_h8": {
+            "arm": "Full_PACT_H8",
+            "n": 294,
+            "accepted_n": 262,
+            "correct_n": 258,
+            "wrong_n": 4,
+            "abstain_n": 32,
+            "coverage_pct": 89.12,
+            "c100": 87.76,
+            "w100": 1.36,
+            "risk_pct": 1.53,
+            "mean_usd": 0.008747,
+            "total_usd": 2.57171,
+            "usd_frac_of_full_k8": 0.5504,
+            "mean_tokens": 17267.4,
+            "tok_frac_of_full_k8": 0.5476,
+            "mean_stop_k": 2.959
+          },
+          "fixed_k6_h6": {
+            "arm": "Fixed_K6_ExactStop_H6",
+            "n": 294,
+            "accepted_n": 266,
+            "correct_n": 263,
+            "wrong_n": 3,
+            "abstain_n": 28,
+            "coverage_pct": 90.48,
+            "c100": 89.46,
+            "w100": 1.02,
+            "risk_pct": 1.13,
+            "mean_usd": 0.009438,
+            "total_usd": 2.77469,
+            "usd_frac_of_full_k8": 0.5939,
+            "mean_tokens": 18685.8,
+            "tok_frac_of_full_k8": 0.5925,
+            "mean_stop_k": 4.456
+          },
+          "paired": {
+            "n": 294,
+            "n11": 256,
+            "n10": 2,
+            "n01": 7,
+            "n00": 29,
+            "discordant_n": 9,
+            "discordant_rate": 0.0306,
+            "delta_c100_pp": -1.7,
+            "tango_ci95_c100": [
+              -4.24,
+              0.37
+            ],
+            "mean_usd_diff_pact_minus_k6": -0.00069,
+            "rho_usd": 0.9268,
+            "rho_usd_boot95_ci": [
+              0.8367,
+              1.0065
+            ],
+            "rho_tok": 0.9241,
+            "rho_tok_boot95_ci": [
+              0.8341,
+              1.0036
+            ]
+          },
+          "gates": {
+            "all_passed": false,
+            "gates": {
+              "positive_coverage_both_arms": true,
+              "eval_observed_risk_le_10pct": true,
+              "mean_actual_usd_le_065_k8": true,
+              "paired_delta_c100_gt_minus2pp": true,
+              "actual_usd_cost_ratio_le_090": false
+            },
+            "budget_cap_usd": 0.010329
+          }
+        },
+        "median_retry_mid": {
+          "full_k8_total_usd": 4.74822,
+          "full_pact_h8": {
+            "arm": "Full_PACT_H8",
+            "n": 294,
+            "accepted_n": 262,
+            "correct_n": 258,
+            "wrong_n": 4,
+            "abstain_n": 32,
+            "coverage_pct": 89.12,
+            "c100": 87.76,
+            "w100": 1.36,
+            "risk_pct": 1.53,
+            "mean_usd": 0.008887,
+            "total_usd": 2.61276,
+            "usd_frac_of_full_k8": 0.5503,
+            "mean_tokens": 17267.4,
+            "tok_frac_of_full_k8": 0.5476,
+            "mean_stop_k": 2.959
+          },
+          "fixed_k6_h6": {
+            "arm": "Fixed_K6_ExactStop_H6",
+            "n": 294,
+            "accepted_n": 266,
+            "correct_n": 263,
+            "wrong_n": 3,
+            "abstain_n": 28,
+            "coverage_pct": 90.48,
+            "c100": 89.46,
+            "w100": 1.02,
+            "risk_pct": 1.13,
+            "mean_usd": 0.009594,
+            "total_usd": 2.82056,
+            "usd_frac_of_full_k8": 0.594,
+            "mean_tokens": 18685.8,
+            "tok_frac_of_full_k8": 0.5925,
+            "mean_stop_k": 4.456
+          },
+          "paired": {
+            "n": 294,
+            "n11": 256,
+            "n10": 2,
+            "n01": 7,
+            "n00": 29,
+            "discordant_n": 9,
+            "discordant_rate": 0.0306,
+            "delta_c100_pp": -1.7,
+            "tango_ci95_c100": [
+              -4.24,
+              0.37
+            ],
+            "mean_usd_diff_pact_minus_k6": -0.000707,
+            "rho_usd": 0.9263,
+            "rho_usd_boot95_ci": [
+              0.8361,
+              1.0058
+            ],
+            "rho_tok": 0.9241,
+            "rho_tok_boot95_ci": [
+              0.8341,
+              1.0036
+            ]
+          },
+          "gates": {
+            "all_passed": false,
+            "gates": {
+              "positive_coverage_both_arms": true,
+              "eval_observed_risk_le_10pct": true,
+              "mean_actual_usd_le_065_k8": true,
+              "paired_delta_c100_gt_minus2pp": true,
+              "actual_usd_cost_ratio_le_090": false
+            },
+            "budget_cap_usd": 0.010498
+          }
+        },
+        "conservative_upper": {
+          "full_k8_total_usd": 5.54097,
+          "full_pact_h8": {
+            "arm": "Full_PACT_H8",
+            "n": 294,
+            "accepted_n": 262,
+            "correct_n": 258,
+            "wrong_n": 4,
+            "abstain_n": 32,
+            "coverage_pct": 89.12,
+            "c100": 87.76,
+            "w100": 1.36,
+            "risk_pct": 1.53,
+            "mean_usd": 0.010327,
+            "total_usd": 3.036,
+            "usd_frac_of_full_k8": 0.5479,
+            "mean_tokens": 17267.4,
+            "tok_frac_of_full_k8": 0.5476,
+            "mean_stop_k": 2.959
+          },
+          "fixed_k6_h6": {
+            "arm": "Fixed_K6_ExactStop_H6",
+            "n": 294,
+            "accepted_n": 266,
+            "correct_n": 263,
+            "wrong_n": 3,
+            "abstain_n": 28,
+            "coverage_pct": 90.48,
+            "c100": 89.46,
+            "w100": 1.02,
+            "risk_pct": 1.13,
+            "mean_usd": 0.011215,
+            "total_usd": 3.2973,
+            "usd_frac_of_full_k8": 0.5951,
+            "mean_tokens": 18685.8,
+            "tok_frac_of_full_k8": 0.5925,
+            "mean_stop_k": 4.456
+          },
+          "paired": {
+            "n": 294,
+            "n11": 256,
+            "n10": 2,
+            "n01": 7,
+            "n00": 29,
+            "discordant_n": 9,
+            "discordant_rate": 0.0306,
+            "delta_c100_pp": -1.7,
+            "tango_ci95_c100": [
+              -4.24,
+              0.37
+            ],
+            "mean_usd_diff_pact_minus_k6": -0.000889,
+            "rho_usd": 0.9208,
+            "rho_usd_boot95_ci": [
+              0.8285,
+              1.0019
+            ],
+            "rho_tok": 0.9241,
+            "rho_tok_boot95_ci": [
+              0.8341,
+              1.0036
+            ]
+          },
+          "gates": {
+            "all_passed": false,
+            "gates": {
+              "positive_coverage_both_arms": true,
+              "eval_observed_risk_le_10pct": true,
+              "mean_actual_usd_le_065_k8": true,
+              "paired_delta_c100_gt_minus2pp": true,
+              "actual_usd_cost_ratio_le_090": false
+            },
+            "budget_cap_usd": 0.01225
+          }
+        }
+      },
+      "any_retry_bound_passes_all_gates": false
+    }
+  },
+  "candidate_overrides": {
+    "Homogeneous_Qwen36_35B__0003": {
+      "(10,210)": {
+        "verdict": "INCORRECT",
+        "review_id": "BRV_0024",
+        "cand_id": "CAND_001",
+        "reviewer_a_verdict": "INCORRECT",
+        "reviewer_b_verdict": null,
+        "adjudicated_verdict": null,
+        "adjudication_rule_id": null,
+        "notes": "最大复杂度及对应数量均错误。"
+      },
+      "(12, 2)": {
+        "verdict": "CORRECT",
+        "review_id": "BRV_0024",
+        "cand_id": "CAND_002",
+        "reviewer_a_verdict": "CORRECT",
+        "reviewer_b_verdict": null,
+        "adjudicated_verdict": null,
+        "adjudication_rule_id": null,
+        "notes": null
+      }
+    },
+    "Homogeneous_Qwen36_35B__0061": {
+      "199\\pi": {
+        "verdict": "CORRECT",
+        "review_id": "BRV_0022",
+        "cand_id": "CAND_001",
+        "reviewer_a_verdict": "CORRECT",
+        "reviewer_b_verdict": null,
+        "adjudicated_verdict": null,
+        "adjudication_rule_id": null,
+        "notes": null
+      }
+    },
+    "Homogeneous_Qwen36_35B__0065": {
+      "2042222": {
+        "verdict": "CORRECT",
+        "review_id": "BRV_0033",
+        "cand_id": "CAND_001",
+        "reviewer_a_verdict": "CORRECT",
+        "reviewer_b_verdict": null,
+        "adjudicated_verdict": null,
+        "adjudication_rule_id": null,
+        "notes": null
+      },
+      "2043230": {
+        "verdict": "INCORRECT",
+        "review_id": "BRV_0033",
+        "cand_id": "CAND_002",
+        "reviewer_a_verdict": "INCORRECT",
+        "reviewer_b_verdict": null,
+        "adjudicated_verdict": null,
+        "adjudication_rule_id": null,
+        "notes": "超出理论最大值。无需修改当前标注。"
+      }
+    },
+    "Homogeneous_Qwen36_35B__0097": {
+      "3n": {
+        "verdict": "CORRECT",
+        "review_id": "BRV_0027",
+        "cand_id": "CAND_001",
+        "reviewer_a_verdict": "CORRECT",
+        "reviewer_b_verdict": null,
+        "adjudicated_verdict": null,
+        "adjudication_rule_id": null,
+        "notes": null
+      }
+    },
+    "Homogeneous_Qwen36_35B__0105": {
+      "14034": {
+        "verdict": "CORRECT",
+        "review_id": "BRV_0025",
+        "cand_id": "CAND_001",
+        "reviewer_a_verdict": "CORRECT",
+        "reviewer_b_verdict": null,
+        "adjudicated_verdict": null,
+        "adjudication_rule_id": null,
+        "notes": null
+      },
+      "13026": {
+        "verdict": "INCORRECT",
+        "review_id": "BRV_0025",
+        "cand_id": "CAND_002",
+        "reviewer_a_verdict": "INCORRECT",
+        "reviewer_b_verdict": null,
+        "adjudicated_verdict": null,
+        "adjudication_rule_id": null,
+        "notes": null
+      }
+    },
+    "Homogeneous_Qwen36_35B__0106": {
+      "42648": {
+        "verdict": "CORRECT",
+        "review_id": "BRV_0032",
+        "cand_id": "CAND_001",
+        "reviewer_a_verdict": "CORRECT",
+        "reviewer_b_verdict": null,
+        "adjudicated_verdict": null,
+        "adjudication_rule_id": null,
+        "notes": null
+      }
+    },
+    "Homogeneous_Qwen36_35B__0153": {
+      "3384": {
+        "verdict": "CORRECT",
+        "review_id": "BRV_0028",
+        "cand_id": "CAND_001",
+        "reviewer_a_verdict": "CORRECT",
+        "reviewer_b_verdict": null,
+        "adjudicated_verdict": null,
+        "adjudication_rule_id": null,
+        "notes": null
+      }
+    },
+    "Homogeneous_Qwen36_35B__0182": {
+      "408": {
+        "verdict": "CORRECT",
+        "review_id": "BRV_0012",
+        "cand_id": "CAND_001",
+        "reviewer_a_verdict": "CORRECT",
+        "reviewer_b_verdict": null,
+        "adjudicated_verdict": null,
+        "adjudication_rule_id": null,
+        "notes": null
+      }
+    },
+    "Homogeneous_Qwen36_35B__0199": {
+      "273": {
+        "verdict": "INCORRECT",
+        "review_id": "BRV_0020",
+        "cand_id": "CAND_001",
+        "reviewer_a_verdict": "INCORRECT",
+        "reviewer_b_verdict": null,
+        "adjudicated_verdict": null,
+        "adjudication_rule_id": null,
+        "notes": "满足条件，但不是最小值。"
+      },
+      "240": {
+        "verdict": "CORRECT",
+        "review_id": "BRV_0020",
+        "cand_id": "CAND_002",
+        "reviewer_a_verdict": "CORRECT",
+        "reviewer_b_verdict": null,
+        "adjudicated_verdict": null,
+        "adjudication_rule_id": null,
+        "notes": null
+      }
+    },
+    "wp18_p300_m500__0214": {
+      "864": {
+        "verdict": "CORRECT",
+        "review_id": "BRV_0008",
+        "cand_id": "CAND_001",
+        "reviewer_a_verdict": "CORRECT",
+        "reviewer_b_verdict": null,
+        "adjudicated_verdict": null,
+        "adjudication_rule_id": null,
+        "notes": null
+      }
+    },
+    "wp18_p300_oly__0003": {
+      "1525": {
+        "verdict": "CORRECT",
+        "review_id": "BRV_0035",
+        "cand_id": "CAND_001",
+        "reviewer_a_verdict": "CORRECT",
+        "reviewer_b_verdict": null,
+        "adjudicated_verdict": null,
+        "adjudication_rule_id": null,
+        "notes": null
+      }
+    },
+    "wp18_p300_oly__0062": {
+      "72\\arccos(\\frac{2}{3}) - 36\\pi - 16\\sqrt{5}": {
+        "verdict": "INCORRECT",
+        "review_id": "BRV_0034",
+        "cand_id": "CAND_001",
+        "reviewer_a_verdict": "INCORRECT",
+        "reviewer_b_verdict": null,
+        "adjudicated_verdict": null,
+        "adjudication_rule_id": null,
+        "notes": "区域面积计算错误。"
+      },
+      "24\\pi - 72\\arccos\\frac{2}{3} - 18\\sqrt{3} + 16\\sqrt{5} + 48": {
+        "verdict": "INCORRECT",
+        "review_id": "BRV_0034",
+        "cand_id": "CAND_002",
+        "reviewer_a_verdict": "INCORRECT",
+        "reviewer_b_verdict": null,
+        "adjudicated_verdict": null,
+        "adjudication_rule_id": null,
+        "notes": "区域面积计算错误。"
+      }
+    },
+    "wp18_p300_oly__0140": {
+      "6": {
+        "verdict": "CORRECT",
+        "review_id": "BRV_0030",
+        "cand_id": "CAND_001",
+        "reviewer_a_verdict": "CORRECT",
+        "reviewer_b_verdict": null,
+        "adjudicated_verdict": null,
+        "adjudication_rule_id": null,
+        "notes": null
+      }
+    },
+    "wp18_p300_oly__0269": {
+      "\\frac{2\\sqrt{53}}7": {
+        "verdict": "CORRECT",
+        "review_id": "BRV_0011",
+        "cand_id": "CAND_001",
+        "reviewer_a_verdict": "CORRECT",
+        "reviewer_b_verdict": null,
+        "adjudicated_verdict": null,
+        "adjudication_rule_id": null,
+        "notes": null
+      }
+    },
+    "wp18_p300_omni__0001": {
+      "\\frac{43,046,721}{43,046,722}": {
+        "verdict": "CORRECT",
+        "review_id": "BRV_0031",
+        "cand_id": "CAND_001",
+        "reviewer_a_verdict": "CORRECT",
+        "reviewer_b_verdict": null,
+        "adjudicated_verdict": null,
+        "adjudication_rule_id": null,
+        "notes": null
+      },
+      "\\frac{43,046,721}{43,046,722}\n\\approx 0.9999999768": {
+        "verdict": "CORRECT",
+        "review_id": "BRV_0031",
+        "cand_id": "CAND_002",
+        "reviewer_a_verdict": "CORRECT",
+        "reviewer_b_verdict": null,
+        "adjudicated_verdict": null,
+        "adjudication_rule_id": null,
+        "notes": null
+      }
+    },
+    "wp18_p300_omni__0014": {
+      "\\frac{149}{12}\\text{ rolls}": {
+        "verdict": "CORRECT",
+        "review_id": "BRV_0016",
+        "cand_id": "CAND_001",
+        "reviewer_a_verdict": "CORRECT",
+        "reviewer_b_verdict": null,
+        "adjudicated_verdict": null,
+        "adjudication_rule_id": null,
+        "notes": null
+      }
+    },
+    "wp18_p300_omni__0034": {
+      "150": {
+        "verdict": "CORRECT",
+        "review_id": "BRV_0015",
+        "cand_id": "CAND_001",
+        "reviewer_a_verdict": "CORRECT",
+        "reviewer_b_verdict": null,
+        "adjudicated_verdict": null,
+        "adjudication_rule_id": null,
+        "notes": null
+      }
+    },
+    "wp18_p300_omni__0040": {
+      "\\text{Cannot be determined from the given information}": {
+        "verdict": "BAD_KEY_OR_UNSOLVABLE",
+        "review_id": "BRV_0039",
+        "cand_id": "CAND_001",
+        "reviewer_a_verdict": "BAD_KEY_OR_UNSOLVABLE",
+        "reviewer_b_verdict": null,
+        "adjudicated_verdict": null,
+        "adjudication_rule_id": null,
+        "notes": "估计类题目，依赖外部人员年龄数据，无法独立求解。"
+      },
+      "\\text{Not determinable from the information given}": {
+        "verdict": "BAD_KEY_OR_UNSOLVABLE",
+        "review_id": "BRV_0039",
+        "cand_id": "CAND_002",
+        "reviewer_a_verdict": "BAD_KEY_OR_UNSOLVABLE",
+        "reviewer_b_verdict": null,
+        "adjudicated_verdict": null,
+        "adjudication_rule_id": null,
+        "notes": "估计类题目，依赖外部人员年龄数据，无法独立求解。"
+      }
+    },
+    "wp18_p300_omni__0052": {
+      "k\\in\\{-\\frac{9}{4},\\frac{9}{4}\\}": {
+        "verdict": "CORRECT",
+        "review_id": "BRV_0037",
+        "cand_id": "CAND_001",
+        "reviewer_a_verdict": "CORRECT",
+        "reviewer_b_verdict": null,
+        "adjudicated_verdict": null,
+        "adjudication_rule_id": null,
+        "notes": null
+      }
+    },
+    "wp18_p300_omni__0055": {
+      "S\\in\\{12,13,14,15,16,17,18\\}; \\text{so }S\\text{ cannot equal any value outside this set.}": {
+        "verdict": "CORRECT",
+        "review_id": "BRV_0029",
+        "cand_id": "CAND_001",
+        "reviewer_a_verdict": "CORRECT",
+        "reviewer_b_verdict": null,
+        "adjudicated_verdict": null,
+        "adjudication_rule_id": null,
+        "notes": "缺失选项，但候选答案的完整值域正确，涵盖参考答案。"
+      },
+      "S\\in\\{12,13,14,15,16,17,18\\},\\text{ so }S\\text{ cannot equal any value outside this set.}": {
+        "verdict": "CORRECT",
+        "review_id": "BRV_0029",
+        "cand_id": "CAND_002",
+        "reviewer_a_verdict": "CORRECT",
+        "reviewer_b_verdict": null,
+        "adjudicated_verdict": null,
+        "adjudication_rule_id": null,
+        "notes": "缺失选项，但候选答案的完整值域正确，涵盖参考答案。"
+      }
+    },
+    "wp18_p300_omni__0082": {
+      "\\text{Insufficient information—the star diagram is required.}": {
+        "verdict": "BAD_KEY_OR_UNSOLVABLE",
+        "review_id": "BRV_0014",
+        "cand_id": "CAND_001",
+        "reviewer_a_verdict": "BAD_KEY_OR_UNSOLVABLE",
+        "reviewer_b_verdict": null,
+        "adjudicated_verdict": null,
+        "adjudication_rule_id": null,
+        "notes": "缺失必要图形（Missing star diagram），题目不可解"
+      },
+      "\\text{The star diagram is required to determine }q": {
+        "verdict": "BAD_KEY_OR_UNSOLVABLE",
+        "review_id": "BRV_0014",
+        "cand_id": "CAND_002",
+        "reviewer_a_verdict": "BAD_KEY_OR_UNSOLVABLE",
+        "reviewer_b_verdict": null,
+        "adjudicated_verdict": null,
+        "adjudication_rule_id": null,
+        "notes": "缺失必要图形（Missing star diagram），题目不可解"
+      }
+    },
+    "wp18_p300_omni__0106": {
+      "\\text{Insufficient information; the chart is required.}": {
+        "verdict": "BAD_KEY_OR_UNSOLVABLE",
+        "review_id": "BRV_0006",
+        "cand_id": "CAND_001",
+        "reviewer_a_verdict": "BAD_KEY_OR_UNSOLVABLE",
+        "reviewer_b_verdict": null,
+        "adjudicated_verdict": null,
+        "adjudication_rule_id": null,
+        "notes": "题面缺失必要图表（Missing chart），无法独立求解"
+      },
+      "\\text{\\(z\\) cannot be determined without the chart}": {
+        "verdict": "BAD_KEY_OR_UNSOLVABLE",
+        "review_id": "BRV_0006",
+        "cand_id": "CAND_002",
+        "reviewer_a_verdict": "BAD_KEY_OR_UNSOLVABLE",
+        "reviewer_b_verdict": null,
+        "adjudicated_verdict": null,
+        "adjudication_rule_id": null,
+        "notes": "题面缺失必要图表（Missing chart），无法独立求解题面缺失必要图表（Missing chart），无法独立求解"
+      },
+      "\\text{Insufficient information without the chart}": {
+        "verdict": "BAD_KEY_OR_UNSOLVABLE",
+        "review_id": "BRV_0006",
+        "cand_id": "CAND_003",
+        "reviewer_a_verdict": "BAD_KEY_OR_UNSOLVABLE",
+        "reviewer_b_verdict": null,
+        "adjudicated_verdict": null,
+        "adjudication_rule_id": null,
+        "notes": "题面缺失必要图表（Missing chart），无法独立求解"
+      },
+      "\\text{\\(z\\) cannot be determined from the information provided.}": {
+        "verdict": "BAD_KEY_OR_UNSOLVABLE",
+        "review_id": "BRV_0006",
+        "cand_id": "CAND_004",
+        "reviewer_a_verdict": "BAD_KEY_OR_UNSOLVABLE",
+        "reviewer_b_verdict": null,
+        "adjudicated_verdict": null,
+        "adjudication_rule_id": null,
+        "notes": "题面缺失必要图表（Missing chart），无法独立求解"
+      }
+    },
+    "wp18_p300_omni__0112": {
+      "176": {
+        "verdict": "CORRECT",
+        "review_id": "BRV_0004",
+        "cand_id": "CAND_001",
+        "reviewer_a_verdict": "CORRECT",
+        "reviewer_b_verdict": null,
+        "adjudicated_verdict": null,
+        "adjudication_rule_id": null,
+        "notes": null
+      }
+    },
+    "wp18_p300_omni__0142": {
+      "a_{2004}=4018021": {
+        "verdict": "CORRECT",
+        "review_id": "BRV_0021",
+        "cand_id": "CAND_001",
+        "reviewer_a_verdict": "CORRECT",
+        "reviewer_b_verdict": null,
+        "adjudicated_verdict": null,
+        "adjudication_rule_id": null,
+        "notes": null
+      }
+    },
+    "wp18_p300_omni__0156": {
+      "42": {
+        "verdict": "CORRECT",
+        "review_id": "BRV_0003",
+        "cand_id": "CAND_001",
+        "reviewer_a_verdict": "CORRECT",
+        "reviewer_b_verdict": null,
+        "adjudicated_verdict": null,
+        "adjudication_rule_id": null,
+        "notes": null
+      }
+    },
+    "wp18_p300_omni__0159": {
+      "1-\\frac{65}{24e}\n\\approx 0.00365985": {
+        "verdict": "CORRECT",
+        "review_id": "BRV_0002",
+        "cand_id": "CAND_001",
+        "reviewer_a_verdict": "CORRECT",
+        "reviewer_b_verdict": null,
+        "adjudicated_verdict": null,
+        "adjudication_rule_id": null,
+        "notes": null
+      }
+    },
+    "wp18_p300_omni__0162": {
+      "\\text{Cannot be determined from the information given}": {
+        "verdict": "BAD_KEY_OR_UNSOLVABLE",
+        "review_id": "BRV_0009",
+        "cand_id": "CAND_001",
+        "reviewer_a_verdict": "BAD_KEY_OR_UNSOLVABLE",
+        "reviewer_b_verdict": null,
+        "adjudicated_verdict": null,
+        "adjudication_rule_id": null,
+        "notes": "缺失必要上下文及完整竞赛题目，题面不可独立求解。"
+      },
+      "\\text{Not determinable from the given information}": {
+        "verdict": "BAD_KEY_OR_UNSOLVABLE",
+        "review_id": "BRV_0009",
+        "cand_id": "CAND_002",
+        "reviewer_a_verdict": "BAD_KEY_OR_UNSOLVABLE",
+        "reviewer_b_verdict": null,
+        "adjudicated_verdict": null,
+        "adjudication_rule_id": null,
+        "notes": "缺失必要上下文及完整竞赛题目，题面不可独立求解。"
+      }
+    },
+    "wp18_p300_omni__0177": {
+      "3+11n  (n=0,1,2,\\ldots)": {
+        "verdict": "CORRECT",
+        "review_id": "BRV_0036",
+        "cand_id": "CAND_001",
+        "reviewer_a_verdict": "CORRECT",
+        "reviewer_b_verdict": null,
+        "adjudicated_verdict": null,
+        "adjudication_rule_id": null,
+        "notes": null
+      },
+      "\\{3,14,25,36,47,58,\\ldots\\}, \\text{where }a_n=3+11(n-1)": {
+        "verdict": "CORRECT",
+        "review_id": "BRV_0036",
+        "cand_id": "CAND_002",
+        "reviewer_a_verdict": "CORRECT",
+        "reviewer_b_verdict": null,
+        "adjudicated_verdict": null,
+        "adjudication_rule_id": null,
+        "notes": null
+      }
+    },
+    "wp18_p300_omni__0180": {
+      "(1.01)^{100} \\approx 2.7048 \\text{ coins}": {
+        "verdict": "CORRECT",
+        "review_id": "BRV_0010",
+        "cand_id": "CAND_001",
+        "reviewer_a_verdict": "CORRECT",
+        "reviewer_b_verdict": null,
+        "adjudicated_verdict": null,
+        "adjudication_rule_id": null,
+        "notes": null
+      },
+      "(\\frac{101}{100})^{100} \\approx 2.7048": {
+        "verdict": "CORRECT",
+        "review_id": "BRV_0010",
+        "cand_id": "CAND_002",
+        "reviewer_a_verdict": "CORRECT",
+        "reviewer_b_verdict": null,
+        "adjudicated_verdict": null,
+        "adjudication_rule_id": null,
+        "notes": null
+      },
+      "(\\frac{101}{100})^{100} \\approx 2.70": {
+        "verdict": "CORRECT",
+        "review_id": "BRV_0010",
+        "cand_id": "CAND_003",
+        "reviewer_a_verdict": "CORRECT",
+        "reviewer_b_verdict": null,
+        "adjudicated_verdict": null,
+        "adjudication_rule_id": null,
+        "notes": null
+      },
+      "(1.01)^{100} \\approx 2.7048": {
+        "verdict": "CORRECT",
+        "review_id": "BRV_0010",
+        "cand_id": "CAND_004",
+        "reviewer_a_verdict": "CORRECT",
+        "reviewer_b_verdict": null,
+        "adjudicated_verdict": null,
+        "adjudication_rule_id": null,
+        "notes": null
+      },
+      "1.01^{100} \\approx 2.70": {
+        "verdict": "CORRECT",
+        "review_id": "BRV_0010",
+        "cand_id": "CAND_005",
+        "reviewer_a_verdict": "CORRECT",
+        "reviewer_b_verdict": null,
+        "adjudicated_verdict": null,
+        "adjudication_rule_id": null,
+        "notes": null
+      }
+    },
+    "wp18_p300_omni__0195": {
+      "400\\text{ cm}^2": {
+        "verdict": "CORRECT",
+        "review_id": "BRV_0007",
+        "cand_id": "CAND_001",
+        "reviewer_a_verdict": "CORRECT",
+        "reviewer_b_verdict": null,
+        "adjudicated_verdict": null,
+        "adjudication_rule_id": null,
+        "notes": null
+      },
+      "400 \\text{ cm}^2": {
+        "verdict": "CORRECT",
+        "review_id": "BRV_0007",
+        "cand_id": "CAND_002",
+        "reviewer_a_verdict": "CORRECT",
+        "reviewer_b_verdict": null,
+        "adjudicated_verdict": null,
+        "adjudication_rule_id": null,
+        "notes": null
+      }
+    },
+    "wp18_p300_omni__0230": {
+      "\\text{There is not enough information to determine the number of cookies left.}": {
+        "verdict": "BAD_KEY_OR_UNSOLVABLE",
+        "review_id": "BRV_0026",
+        "cand_id": "CAND_001",
+        "reviewer_a_verdict": "BAD_KEY_OR_UNSOLVABLE",
+        "reviewer_b_verdict": null,
+        "adjudicated_verdict": null,
+        "adjudication_rule_id": null,
+        "notes": "缺失饼干消耗数量或相关图表，题目条件不足。"
+      },
+      "\\text{Insufficient information}": {
+        "verdict": "BAD_KEY_OR_UNSOLVABLE",
+        "review_id": "BRV_0026",
+        "cand_id": "CAND_002",
+        "reviewer_a_verdict": "BAD_KEY_OR_UNSOLVABLE",
+        "reviewer_b_verdict": null,
+        "adjudicated_verdict": null,
+        "adjudication_rule_id": null,
+        "notes": "缺失饼干消耗数量或相关图表，题目条件不足。"
+      }
+    },
+    "wp18_p300_omni__0237": {
+      "\\frac{8}{\\sqrt[3]7}": {
+        "verdict": "CORRECT",
+        "review_id": "BRV_0005",
+        "cand_id": "CAND_001",
+        "reviewer_a_verdict": "CORRECT",
+        "reviewer_b_verdict": null,
+        "adjudicated_verdict": null,
+        "adjudication_rule_id": null,
+        "notes": null
+      }
+    },
+    "wp18_p300_omni__0245": {
+      "\\$3.25": {
+        "verdict": "CORRECT",
+        "review_id": "BRV_0017",
+        "cand_id": "CAND_001",
+        "reviewer_a_verdict": "CORRECT",
+        "reviewer_b_verdict": null,
+        "adjudicated_verdict": null,
+        "adjudication_rule_id": null,
+        "notes": null
+      }
+    },
+    "wp18_p300_omni__0248": {
+      "1201": {
+        "verdict": "CORRECT",
+        "review_id": "BRV_0023",
+        "cand_id": "CAND_001",
+        "reviewer_a_verdict": "CORRECT",
+        "reviewer_b_verdict": null,
+        "adjudicated_verdict": null,
+        "adjudication_rule_id": null,
+        "notes": null
+      }
+    },
+    "wp18_p300_omni__0250": {
+      "90": {
+        "verdict": "CORRECT",
+        "review_id": "BRV_0038",
+        "cand_id": "CAND_001",
+        "reviewer_a_verdict": "CORRECT",
+        "reviewer_b_verdict": null,
+        "adjudicated_verdict": null,
+        "adjudication_rule_id": null,
+        "notes": null
+      },
+      "\\$90": {
+        "verdict": "CORRECT",
+        "review_id": "BRV_0038",
+        "cand_id": "CAND_002",
+        "reviewer_a_verdict": "CORRECT",
+        "reviewer_b_verdict": null,
+        "adjudicated_verdict": null,
+        "adjudication_rule_id": null,
+        "notes": null
+      }
+    },
+    "wp18_p300_omni__0252": {
+      "\\text{\\(N\\) cannot be determined from the given information; it requires the tournament submissions.}": {
+        "verdict": "BAD_KEY_OR_UNSOLVABLE",
+        "review_id": "BRV_0019",
+        "cand_id": "CAND_001",
+        "reviewer_a_verdict": "BAD_KEY_OR_UNSOLVABLE",
+        "reviewer_b_verdict": null,
+        "adjudicated_verdict": null,
+        "adjudication_rule_id": null,
+        "notes": "估计类题目，答案依赖外部竞赛提交数据，不适用于确定性数学答案评估"
+      },
+      "\\text{\\(N\\) cannot be determined from the information given; it must be found from the submitted answers.}": {
+        "verdict": "BAD_KEY_OR_UNSOLVABLE",
+        "review_id": "BRV_0019",
+        "cand_id": "CAND_002",
+        "reviewer_a_verdict": "BAD_KEY_OR_UNSOLVABLE",
+        "reviewer_b_verdict": null,
+        "adjudicated_verdict": null,
+        "adjudication_rule_id": null,
+        "notes": "估计类题目，答案依赖外部竞赛提交数据，不适用于确定性数学答案评估"
+      },
+      "\\text{\\(N\\) is data-dependent; the best possible submission is }E=N\\pm1,\\text{ giving }20\\text{ points.}": {
+        "verdict": "BAD_KEY_OR_UNSOLVABLE",
+        "review_id": "BRV_0019",
+        "cand_id": "CAND_003",
+        "reviewer_a_verdict": "BAD_KEY_OR_UNSOLVABLE",
+        "reviewer_b_verdict": null,
+        "adjudicated_verdict": null,
+        "adjudication_rule_id": null,
+        "notes": "估计类题目，答案依赖外部竞赛提交数据，不适用于确定性数学答案评估"
+      }
+    },
+    "wp18_p300_omni__0264": {
+      "2^{2015}": {
+        "verdict": "INCORRECT",
+        "review_id": "BRV_0018",
+        "cand_id": "CAND_001",
+        "reviewer_a_verdict": "INCORRECT",
+        "reviewer_b_verdict": null,
+        "adjudicated_verdict": null,
+        "adjudication_rule_id": null,
+        "notes": "组合计数错误，低估了合法路径数量。"
+      }
+    },
+    "wp18_p300_omni__0296": {
+      "13": {
+        "verdict": "CORRECT",
+        "review_id": "BRV_0013",
+        "cand_id": "CAND_001",
+        "reviewer_a_verdict": "CORRECT",
+        "reviewer_b_verdict": null,
+        "adjudicated_verdict": null,
+        "adjudication_rule_id": null,
+        "notes": null
+      }
+    },
+    "wp18_p300_omni__0297": {
+      "\\frac{3}{8}": {
+        "verdict": "CORRECT",
+        "review_id": "BRV_0001",
+        "cand_id": "CAND_001",
+        "reviewer_a_verdict": "CORRECT",
+        "reviewer_b_verdict": null,
+        "adjudicated_verdict": null,
+        "adjudication_rule_id": null,
+        "notes": null
+      }
+    }
+  },
+  "unblinded_problem_records": [
+    {
+      "review_id": "BRV_0001",
+      "problem_id": "wp18_p300_omni__0297",
+      "question_group_id": "omni_math:test:02996",
+      "categories": [
+        "pilot300_needs_audit_traces",
+        "pilot300_needs_audit_winning_cluster"
+      ],
+      "cohort_tags": [
+        "omni_short",
+        "pilot300"
+      ],
+      "reference_answer": "rac{3}{8}",
+      "is_bad_key_or_unsolvable": false,
+      "problem_verdict_set": [
+        "CORRECT"
+      ],
+      "candidates": [
+        {
+          "cand_id": "CAND_001",
+          "extracted_answer": "\\frac{3}{8}",
+          "effective_verdict": "CORRECT",
+          "notes": null,
+          "sources": [
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "glm53|wp18_p300_omni__0297|0",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0297|0",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "glm53|wp18_p300_omni__0297|1",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0297|1",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "glm53|wp18_p300_omni__0297|2",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0297|2",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "glm53|wp18_p300_omni__0297|3",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0297|3",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_winning_cluster",
+              "auto_reason": "winning_cluster_needs_audit:outside_safe_symbolic_rules",
+              "in_pact_arm": true,
+              "in_k6_arm": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "review_id": "BRV_0002",
+      "problem_id": "wp18_p300_omni__0159",
+      "question_group_id": "omni_math:test:00976",
+      "categories": [
+        "pilot300_needs_audit_traces"
+      ],
+      "cohort_tags": [
+        "omni_short"
+      ],
+      "reference_answer": "1-65 / 24 e",
+      "is_bad_key_or_unsolvable": false,
+      "problem_verdict_set": [
+        "CORRECT"
+      ],
+      "candidates": [
+        {
+          "cand_id": "CAND_001",
+          "extracted_answer": "1-\\frac{65}{24e}\n\\approx 0.00365985",
+          "effective_verdict": "CORRECT",
+          "notes": null,
+          "sources": [
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0159|2",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "review_id": "BRV_0003",
+      "problem_id": "wp18_p300_omni__0156",
+      "question_group_id": "omni_math:test:02113",
+      "categories": [
+        "pilot300_missed_submission"
+      ],
+      "cohort_tags": [
+        "pilot300"
+      ],
+      "reference_answer": "42",
+      "is_bad_key_or_unsolvable": false,
+      "problem_verdict_set": [
+        "CORRECT"
+      ],
+      "candidates": [
+        {
+          "cand_id": "CAND_001",
+          "extracted_answer": "42",
+          "effective_verdict": "CORRECT",
+          "notes": null,
+          "sources": [
+            {
+              "category": "pilot300_missed_submission",
+              "source_comparison": "pilot300_k6_vs_k8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "review_id": "BRV_0004",
+      "problem_id": "wp18_p300_omni__0112",
+      "question_group_id": "omni_math:test:02994",
+      "categories": [
+        "pilot300_needs_audit_traces",
+        "pilot300_needs_audit_winning_cluster"
+      ],
+      "cohort_tags": [
+        "omni_short",
+        "pilot300"
+      ],
+      "reference_answer": "176 \\text{ cm}",
+      "is_bad_key_or_unsolvable": false,
+      "problem_verdict_set": [
+        "CORRECT"
+      ],
+      "candidates": [
+        {
+          "cand_id": "CAND_001",
+          "extracted_answer": "176",
+          "effective_verdict": "CORRECT",
+          "notes": null,
+          "sources": [
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "glm53|wp18_p300_omni__0112|0",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0112|0",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "glm53|wp18_p300_omni__0112|1",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0112|1",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "glm53|wp18_p300_omni__0112|2",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0112|2",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "glm53|wp18_p300_omni__0112|3",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0112|3",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_winning_cluster",
+              "auto_reason": "winning_cluster_needs_audit:outside_safe_symbolic_rules",
+              "in_pact_arm": true,
+              "in_k6_arm": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "review_id": "BRV_0005",
+      "problem_id": "wp18_p300_omni__0237",
+      "question_group_id": "omni_math:test:03845",
+      "categories": [
+        "pilot300_needs_audit_traces"
+      ],
+      "cohort_tags": [
+        "omni_short"
+      ],
+      "reference_answer": "{\\frac{8}{\\sqrt[3]{7}}}",
+      "is_bad_key_or_unsolvable": false,
+      "problem_verdict_set": [
+        "CORRECT"
+      ],
+      "candidates": [
+        {
+          "cand_id": "CAND_001",
+          "extracted_answer": "\\frac{8}{\\sqrt[3]7}",
+          "effective_verdict": "CORRECT",
+          "notes": null,
+          "sources": [
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0237|0",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "review_id": "BRV_0006",
+      "problem_id": "wp18_p300_omni__0106",
+      "question_group_id": "omni_math:test:02884",
+      "categories": [
+        "pilot300_needs_audit_traces"
+      ],
+      "cohort_tags": [
+        "omni_short"
+      ],
+      "reference_answer": "1261.40",
+      "is_bad_key_or_unsolvable": true,
+      "problem_verdict_set": [
+        "BAD_KEY_OR_UNSOLVABLE"
+      ],
+      "candidates": [
+        {
+          "cand_id": "CAND_001",
+          "extracted_answer": "\\text{Insufficient information; the chart is required.}",
+          "effective_verdict": "BAD_KEY_OR_UNSOLVABLE",
+          "notes": "题面缺失必要图表（Missing chart），无法独立求解",
+          "sources": [
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0106|0",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            }
+          ]
+        },
+        {
+          "cand_id": "CAND_002",
+          "extracted_answer": "\\text{\\(z\\) cannot be determined without the chart}",
+          "effective_verdict": "BAD_KEY_OR_UNSOLVABLE",
+          "notes": "题面缺失必要图表（Missing chart），无法独立求解题面缺失必要图表（Missing chart），无法独立求解",
+          "sources": [
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0106|1",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            }
+          ]
+        },
+        {
+          "cand_id": "CAND_003",
+          "extracted_answer": "\\text{Insufficient information without the chart}",
+          "effective_verdict": "BAD_KEY_OR_UNSOLVABLE",
+          "notes": "题面缺失必要图表（Missing chart），无法独立求解",
+          "sources": [
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0106|3",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            }
+          ]
+        },
+        {
+          "cand_id": "CAND_004",
+          "extracted_answer": "\\text{\\(z\\) cannot be determined from the information provided.}",
+          "effective_verdict": "BAD_KEY_OR_UNSOLVABLE",
+          "notes": "题面缺失必要图表（Missing chart），无法独立求解",
+          "sources": [
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0106|2",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "review_id": "BRV_0007",
+      "problem_id": "wp18_p300_omni__0195",
+      "question_group_id": "omni_math:test:03093",
+      "categories": [
+        "pilot300_needs_audit_traces",
+        "pilot300_needs_audit_winning_cluster"
+      ],
+      "cohort_tags": [
+        "omni_short",
+        "pilot300"
+      ],
+      "reference_answer": "400 \\mathrm{~cm}^{2}",
+      "is_bad_key_or_unsolvable": false,
+      "problem_verdict_set": [
+        "CORRECT"
+      ],
+      "candidates": [
+        {
+          "cand_id": "CAND_001",
+          "extracted_answer": "400\\text{ cm}^2",
+          "effective_verdict": "CORRECT",
+          "notes": null,
+          "sources": [
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0195|0",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0195|1",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0195|2",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0195|3",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            }
+          ]
+        },
+        {
+          "cand_id": "CAND_002",
+          "extracted_answer": "400 \\text{ cm}^2",
+          "effective_verdict": "CORRECT",
+          "notes": null,
+          "sources": [
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "glm53|wp18_p300_omni__0195|0",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "glm53|wp18_p300_omni__0195|1",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "glm53|wp18_p300_omni__0195|2",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "glm53|wp18_p300_omni__0195|3",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_winning_cluster",
+              "auto_reason": "winning_cluster_needs_audit:outside_safe_symbolic_rules",
+              "in_pact_arm": true,
+              "in_k6_arm": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "review_id": "BRV_0008",
+      "problem_id": "wp18_p300_m500__0214",
+      "question_group_id": "math500:test/geometry/473.json",
+      "categories": [
+        "pilot300_needs_audit_traces",
+        "pilot300_needs_audit_winning_cluster"
+      ],
+      "cohort_tags": [
+        "math500",
+        "pilot300"
+      ],
+      "reference_answer": "864 \\mbox{ inches}^2",
+      "is_bad_key_or_unsolvable": false,
+      "problem_verdict_set": [
+        "CORRECT"
+      ],
+      "candidates": [
+        {
+          "cand_id": "CAND_001",
+          "extracted_answer": "864",
+          "effective_verdict": "CORRECT",
+          "notes": null,
+          "sources": [
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "glm53|wp18_p300_m500__0214|0",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_m500__0214|0",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "glm53|wp18_p300_m500__0214|1",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_m500__0214|1",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "glm53|wp18_p300_m500__0214|2",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_m500__0214|2",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "glm53|wp18_p300_m500__0214|3",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_m500__0214|3",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_winning_cluster",
+              "auto_reason": "winning_cluster_needs_audit:outside_safe_symbolic_rules",
+              "in_pact_arm": true,
+              "in_k6_arm": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "review_id": "BRV_0009",
+      "problem_id": "wp18_p300_omni__0162",
+      "question_group_id": "omni_math:test:01068",
+      "categories": [
+        "pilot300_needs_audit_traces"
+      ],
+      "cohort_tags": [
+        "omni_short"
+      ],
+      "reference_answer": "1661",
+      "is_bad_key_or_unsolvable": true,
+      "problem_verdict_set": [
+        "BAD_KEY_OR_UNSOLVABLE"
+      ],
+      "candidates": [
+        {
+          "cand_id": "CAND_001",
+          "extracted_answer": "\\text{Cannot be determined from the information given}",
+          "effective_verdict": "BAD_KEY_OR_UNSOLVABLE",
+          "notes": "缺失必要上下文及完整竞赛题目，题面不可独立求解。",
+          "sources": [
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "glm53|wp18_p300_omni__0162|2",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            }
+          ]
+        },
+        {
+          "cand_id": "CAND_002",
+          "extracted_answer": "\\text{Not determinable from the given information}",
+          "effective_verdict": "BAD_KEY_OR_UNSOLVABLE",
+          "notes": "缺失必要上下文及完整竞赛题目，题面不可独立求解。",
+          "sources": [
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0162|2",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "review_id": "BRV_0010",
+      "problem_id": "wp18_p300_omni__0180",
+      "question_group_id": "omni_math:test:01121",
+      "categories": [
+        "pilot300_needs_audit_traces"
+      ],
+      "cohort_tags": [
+        "omni_short"
+      ],
+      "reference_answer": "1.01^{100}",
+      "is_bad_key_or_unsolvable": false,
+      "problem_verdict_set": [
+        "CORRECT"
+      ],
+      "candidates": [
+        {
+          "cand_id": "CAND_001",
+          "extracted_answer": "(1.01)^{100} \\approx 2.7048 \\text{ coins}",
+          "effective_verdict": "CORRECT",
+          "notes": null,
+          "sources": [
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0180|3",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            }
+          ]
+        },
+        {
+          "cand_id": "CAND_002",
+          "extracted_answer": "(\\frac{101}{100})^{100} \\approx 2.7048",
+          "effective_verdict": "CORRECT",
+          "notes": null,
+          "sources": [
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0180|2",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            }
+          ]
+        },
+        {
+          "cand_id": "CAND_003",
+          "extracted_answer": "(\\frac{101}{100})^{100} \\approx 2.70",
+          "effective_verdict": "CORRECT",
+          "notes": null,
+          "sources": [
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "glm53|wp18_p300_omni__0180|0",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "glm53|wp18_p300_omni__0180|2",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            }
+          ]
+        },
+        {
+          "cand_id": "CAND_004",
+          "extracted_answer": "(1.01)^{100} \\approx 2.7048",
+          "effective_verdict": "CORRECT",
+          "notes": null,
+          "sources": [
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0180|0",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0180|1",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            }
+          ]
+        },
+        {
+          "cand_id": "CAND_005",
+          "extracted_answer": "1.01^{100} \\approx 2.70",
+          "effective_verdict": "CORRECT",
+          "notes": null,
+          "sources": [
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "glm53|wp18_p300_omni__0180|1",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "review_id": "BRV_0011",
+      "problem_id": "wp18_p300_oly__0269",
+      "question_group_id": "oly:2640",
+      "categories": [
+        "pilot300_needs_audit_traces"
+      ],
+      "cohort_tags": [
+        "olympiadbench"
+      ],
+      "reference_answer": "$\\frac{2}{7} \\sqrt{53}$",
+      "is_bad_key_or_unsolvable": false,
+      "problem_verdict_set": [
+        "CORRECT"
+      ],
+      "candidates": [
+        {
+          "cand_id": "CAND_001",
+          "extracted_answer": "\\frac{2\\sqrt{53}}7",
+          "effective_verdict": "CORRECT",
+          "notes": null,
+          "sources": [
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_oly__0269|1",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_oly__0269|3",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "review_id": "BRV_0012",
+      "problem_id": "Homogeneous_Qwen36_35B__0182",
+      "question_group_id": "omni_math:test:02301",
+      "categories": [
+        "t9_missed_submission"
+      ],
+      "cohort_tags": [
+        "t9_math_pool"
+      ],
+      "reference_answer": "408",
+      "is_bad_key_or_unsolvable": false,
+      "problem_verdict_set": [
+        "CORRECT"
+      ],
+      "candidates": [
+        {
+          "cand_id": "CAND_001",
+          "extracted_answer": "408",
+          "effective_verdict": "CORRECT",
+          "notes": null,
+          "sources": [
+            {
+              "category": "t9_missed_submission",
+              "source_comparison": "t9_homo_k6_vs_k8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "review_id": "BRV_0013",
+      "problem_id": "wp18_p300_omni__0296",
+      "question_group_id": "omni_math:test:01585",
+      "categories": [
+        "pilot300_missed_submission"
+      ],
+      "cohort_tags": [
+        "pilot300"
+      ],
+      "reference_answer": "13",
+      "is_bad_key_or_unsolvable": false,
+      "problem_verdict_set": [
+        "CORRECT"
+      ],
+      "candidates": [
+        {
+          "cand_id": "CAND_001",
+          "extracted_answer": "13",
+          "effective_verdict": "CORRECT",
+          "notes": null,
+          "sources": [
+            {
+              "category": "pilot300_missed_submission",
+              "source_comparison": "pilot300_k6_vs_k8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "review_id": "BRV_0014",
+      "problem_id": "wp18_p300_omni__0082",
+      "question_group_id": "omni_math:test:03399",
+      "categories": [
+        "pilot300_needs_audit_traces"
+      ],
+      "cohort_tags": [
+        "omni_short"
+      ],
+      "reference_answer": "27",
+      "is_bad_key_or_unsolvable": true,
+      "problem_verdict_set": [
+        "BAD_KEY_OR_UNSOLVABLE"
+      ],
+      "candidates": [
+        {
+          "cand_id": "CAND_001",
+          "extracted_answer": "\\text{Insufficient information—the star diagram is required.}",
+          "effective_verdict": "BAD_KEY_OR_UNSOLVABLE",
+          "notes": "缺失必要图形（Missing star diagram），题目不可解",
+          "sources": [
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0082|2",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            }
+          ]
+        },
+        {
+          "cand_id": "CAND_002",
+          "extracted_answer": "\\text{The star diagram is required to determine }q",
+          "effective_verdict": "BAD_KEY_OR_UNSOLVABLE",
+          "notes": "缺失必要图形（Missing star diagram），题目不可解",
+          "sources": [
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0082|0",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "review_id": "BRV_0015",
+      "problem_id": "wp18_p300_omni__0034",
+      "question_group_id": "omni_math:test:03453",
+      "categories": [
+        "pilot300_needs_audit_traces",
+        "pilot300_needs_audit_winning_cluster"
+      ],
+      "cohort_tags": [
+        "omni_short",
+        "pilot300"
+      ],
+      "reference_answer": "150 \\text{ mL}",
+      "is_bad_key_or_unsolvable": false,
+      "problem_verdict_set": [
+        "CORRECT"
+      ],
+      "candidates": [
+        {
+          "cand_id": "CAND_001",
+          "extracted_answer": "150",
+          "effective_verdict": "CORRECT",
+          "notes": null,
+          "sources": [
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "glm53|wp18_p300_omni__0034|0",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0034|0",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "glm53|wp18_p300_omni__0034|1",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0034|1",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "glm53|wp18_p300_omni__0034|2",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0034|2",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "glm53|wp18_p300_omni__0034|3",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0034|3",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_winning_cluster",
+              "auto_reason": "winning_cluster_needs_audit:outside_safe_symbolic_rules",
+              "in_pact_arm": true,
+              "in_k6_arm": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "review_id": "BRV_0016",
+      "problem_id": "wp18_p300_omni__0014",
+      "question_group_id": "omni_math:test:00680",
+      "categories": [
+        "pilot300_needs_audit_traces"
+      ],
+      "cohort_tags": [
+        "omni_short"
+      ],
+      "reference_answer": "\\frac{149}{12}",
+      "is_bad_key_or_unsolvable": false,
+      "problem_verdict_set": [
+        "CORRECT"
+      ],
+      "candidates": [
+        {
+          "cand_id": "CAND_001",
+          "extracted_answer": "\\frac{149}{12}\\text{ rolls}",
+          "effective_verdict": "CORRECT",
+          "notes": null,
+          "sources": [
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0014|2",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "review_id": "BRV_0017",
+      "problem_id": "wp18_p300_omni__0245",
+      "question_group_id": "omni_math:test:03038",
+      "categories": [
+        "pilot300_needs_audit_traces"
+      ],
+      "cohort_tags": [
+        "omni_short"
+      ],
+      "reference_answer": "\\frac{26}{8}",
+      "is_bad_key_or_unsolvable": false,
+      "problem_verdict_set": [
+        "CORRECT"
+      ],
+      "candidates": [
+        {
+          "cand_id": "CAND_001",
+          "extracted_answer": "\\$3.25",
+          "effective_verdict": "CORRECT",
+          "notes": null,
+          "sources": [
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0245|0",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0245|1",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0245|2",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0245|3",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "review_id": "BRV_0018",
+      "problem_id": "wp18_p300_omni__0264",
+      "question_group_id": "omni_math:test:01017",
+      "categories": [
+        "pilot300_needs_audit_traces"
+      ],
+      "cohort_tags": [
+        "omni_short"
+      ],
+      "reference_answer": "\\binom{4030}{2015}",
+      "is_bad_key_or_unsolvable": false,
+      "problem_verdict_set": [
+        "INCORRECT"
+      ],
+      "candidates": [
+        {
+          "cand_id": "CAND_001",
+          "extracted_answer": "2^{2015}",
+          "effective_verdict": "INCORRECT",
+          "notes": "组合计数错误，低估了合法路径数量。",
+          "sources": [
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "glm53|wp18_p300_omni__0264|0",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "review_id": "BRV_0019",
+      "problem_id": "wp18_p300_omni__0252",
+      "question_group_id": "omni_math:test:00867",
+      "categories": [
+        "pilot300_needs_audit_traces"
+      ],
+      "cohort_tags": [
+        "omni_short"
+      ],
+      "reference_answer": "139",
+      "is_bad_key_or_unsolvable": true,
+      "problem_verdict_set": [
+        "BAD_KEY_OR_UNSOLVABLE"
+      ],
+      "candidates": [
+        {
+          "cand_id": "CAND_001",
+          "extracted_answer": "\\text{\\(N\\) cannot be determined from the given information; it requires the tournament submissions.}",
+          "effective_verdict": "BAD_KEY_OR_UNSOLVABLE",
+          "notes": "估计类题目，答案依赖外部竞赛提交数据，不适用于确定性数学答案评估",
+          "sources": [
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0252|1",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            }
+          ]
+        },
+        {
+          "cand_id": "CAND_002",
+          "extracted_answer": "\\text{\\(N\\) cannot be determined from the information given; it must be found from the submitted answers.}",
+          "effective_verdict": "BAD_KEY_OR_UNSOLVABLE",
+          "notes": "估计类题目，答案依赖外部竞赛提交数据，不适用于确定性数学答案评估",
+          "sources": [
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0252|3",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            }
+          ]
+        },
+        {
+          "cand_id": "CAND_003",
+          "extracted_answer": "\\text{\\(N\\) is data-dependent; the best possible submission is }E=N\\pm1,\\text{ giving }20\\text{ points.}",
+          "effective_verdict": "BAD_KEY_OR_UNSOLVABLE",
+          "notes": "估计类题目，答案依赖外部竞赛提交数据，不适用于确定性数学答案评估",
+          "sources": [
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0252|2",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "review_id": "BRV_0020",
+      "problem_id": "Homogeneous_Qwen36_35B__0199",
+      "question_group_id": "omni_math:test:01016",
+      "categories": [
+        "t9_missed_submission"
+      ],
+      "cohort_tags": [
+        "t9_math_pool"
+      ],
+      "reference_answer": "240",
+      "is_bad_key_or_unsolvable": false,
+      "problem_verdict_set": [
+        "CORRECT",
+        "INCORRECT"
+      ],
+      "candidates": [
+        {
+          "cand_id": "CAND_001",
+          "extracted_answer": "273",
+          "effective_verdict": "INCORRECT",
+          "notes": "满足条件，但不是最小值。",
+          "sources": [
+            {
+              "category": "t9_missed_submission",
+              "source_comparison": "t9_homo_k6_vs_k8"
+            }
+          ]
+        },
+        {
+          "cand_id": "CAND_002",
+          "extracted_answer": "240",
+          "effective_verdict": "CORRECT",
+          "notes": null,
+          "sources": [
+            {
+              "category": "t9_missed_submission",
+              "source_comparison": "t9_homo_k6_vs_k8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "review_id": "BRV_0021",
+      "problem_id": "wp18_p300_omni__0142",
+      "question_group_id": "omni_math:test:03862",
+      "categories": [
+        "pilot300_needs_audit_traces"
+      ],
+      "cohort_tags": [
+        "omni_short"
+      ],
+      "reference_answer": "4018021",
+      "is_bad_key_or_unsolvable": false,
+      "problem_verdict_set": [
+        "CORRECT"
+      ],
+      "candidates": [
+        {
+          "cand_id": "CAND_001",
+          "extracted_answer": "a_{2004}=4018021",
+          "effective_verdict": "CORRECT",
+          "notes": null,
+          "sources": [
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0142|1",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "review_id": "BRV_0022",
+      "problem_id": "Homogeneous_Qwen36_35B__0061",
+      "question_group_id": "omni_math:test:02427",
+      "categories": [
+        "t9_missed_submission"
+      ],
+      "cohort_tags": [
+        "t9_math_pool"
+      ],
+      "reference_answer": "199 \\pi",
+      "is_bad_key_or_unsolvable": false,
+      "problem_verdict_set": [
+        "CORRECT"
+      ],
+      "candidates": [
+        {
+          "cand_id": "CAND_001",
+          "extracted_answer": "199\\pi",
+          "effective_verdict": "CORRECT",
+          "notes": null,
+          "sources": [
+            {
+              "category": "t9_missed_submission",
+              "source_comparison": "t9_homo_k6_vs_k8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "review_id": "BRV_0023",
+      "problem_id": "wp18_p300_omni__0248",
+      "question_group_id": "omni_math:test:01772",
+      "categories": [
+        "pilot300_missed_submission"
+      ],
+      "cohort_tags": [
+        "pilot300"
+      ],
+      "reference_answer": "1201",
+      "is_bad_key_or_unsolvable": false,
+      "problem_verdict_set": [
+        "CORRECT"
+      ],
+      "candidates": [
+        {
+          "cand_id": "CAND_001",
+          "extracted_answer": "1201",
+          "effective_verdict": "CORRECT",
+          "notes": null,
+          "sources": [
+            {
+              "category": "pilot300_missed_submission",
+              "source_comparison": "pilot300_k6_vs_k8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "review_id": "BRV_0024",
+      "problem_id": "Homogeneous_Qwen36_35B__0003",
+      "question_group_id": "omni_math:test:01920",
+      "categories": [
+        "t9_missed_submission"
+      ],
+      "cohort_tags": [
+        "t9_math_pool"
+      ],
+      "reference_answer": "(12,2)",
+      "is_bad_key_or_unsolvable": false,
+      "problem_verdict_set": [
+        "CORRECT",
+        "INCORRECT"
+      ],
+      "candidates": [
+        {
+          "cand_id": "CAND_001",
+          "extracted_answer": "(10,210)",
+          "effective_verdict": "INCORRECT",
+          "notes": "最大复杂度及对应数量均错误。",
+          "sources": [
+            {
+              "category": "t9_missed_submission",
+              "source_comparison": "t9_homo_k6_vs_k8"
+            }
+          ]
+        },
+        {
+          "cand_id": "CAND_002",
+          "extracted_answer": "(12, 2)",
+          "effective_verdict": "CORRECT",
+          "notes": null,
+          "sources": [
+            {
+              "category": "t9_missed_submission",
+              "source_comparison": "t9_homo_k6_vs_k8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "review_id": "BRV_0025",
+      "problem_id": "Homogeneous_Qwen36_35B__0105",
+      "question_group_id": "omni_math:test:01506",
+      "categories": [
+        "t9_missed_submission"
+      ],
+      "cohort_tags": [
+        "t9_math_pool"
+      ],
+      "reference_answer": "14034",
+      "is_bad_key_or_unsolvable": false,
+      "problem_verdict_set": [
+        "CORRECT",
+        "INCORRECT"
+      ],
+      "candidates": [
+        {
+          "cand_id": "CAND_001",
+          "extracted_answer": "14034",
+          "effective_verdict": "CORRECT",
+          "notes": null,
+          "sources": [
+            {
+              "category": "t9_missed_submission",
+              "source_comparison": "t9_homo_k6_vs_k8"
+            }
+          ]
+        },
+        {
+          "cand_id": "CAND_002",
+          "extracted_answer": "13026",
+          "effective_verdict": "INCORRECT",
+          "notes": null,
+          "sources": [
+            {
+              "category": "t9_missed_submission",
+              "source_comparison": "t9_homo_k6_vs_k8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "review_id": "BRV_0026",
+      "problem_id": "wp18_p300_omni__0230",
+      "question_group_id": "omni_math:test:03068",
+      "categories": [
+        "pilot300_needs_audit_traces"
+      ],
+      "cohort_tags": [
+        "omni_short"
+      ],
+      "reference_answer": "15",
+      "is_bad_key_or_unsolvable": true,
+      "problem_verdict_set": [
+        "BAD_KEY_OR_UNSOLVABLE"
+      ],
+      "candidates": [
+        {
+          "cand_id": "CAND_001",
+          "extracted_answer": "\\text{There is not enough information to determine the number of cookies left.}",
+          "effective_verdict": "BAD_KEY_OR_UNSOLVABLE",
+          "notes": "缺失饼干消耗数量或相关图表，题目条件不足。",
+          "sources": [
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0230|3",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            }
+          ]
+        },
+        {
+          "cand_id": "CAND_002",
+          "extracted_answer": "\\text{Insufficient information}",
+          "effective_verdict": "BAD_KEY_OR_UNSOLVABLE",
+          "notes": "缺失饼干消耗数量或相关图表，题目条件不足。",
+          "sources": [
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0230|0",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0230|1",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0230|2",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "review_id": "BRV_0027",
+      "problem_id": "Homogeneous_Qwen36_35B__0097",
+      "question_group_id": "omni_math:test:00127",
+      "categories": [
+        "t9_missed_submission"
+      ],
+      "cohort_tags": [
+        "t9_math_pool"
+      ],
+      "reference_answer": "3n",
+      "is_bad_key_or_unsolvable": false,
+      "problem_verdict_set": [
+        "CORRECT"
+      ],
+      "candidates": [
+        {
+          "cand_id": "CAND_001",
+          "extracted_answer": "3n",
+          "effective_verdict": "CORRECT",
+          "notes": null,
+          "sources": [
+            {
+              "category": "t9_missed_submission",
+              "source_comparison": "t9_homo_k6_vs_k8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "review_id": "BRV_0028",
+      "problem_id": "Homogeneous_Qwen36_35B__0153",
+      "question_group_id": "omni_math:test:01192",
+      "categories": [
+        "t9_missed_submission"
+      ],
+      "cohort_tags": [
+        "t9_math_pool"
+      ],
+      "reference_answer": "3384",
+      "is_bad_key_or_unsolvable": false,
+      "problem_verdict_set": [
+        "CORRECT"
+      ],
+      "candidates": [
+        {
+          "cand_id": "CAND_001",
+          "extracted_answer": "3384",
+          "effective_verdict": "CORRECT",
+          "notes": null,
+          "sources": [
+            {
+              "category": "t9_missed_submission",
+              "source_comparison": "t9_homo_k6_vs_k8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "review_id": "BRV_0029",
+      "problem_id": "wp18_p300_omni__0055",
+      "question_group_id": "omni_math:test:03523",
+      "categories": [
+        "pilot300_needs_audit_traces"
+      ],
+      "cohort_tags": [
+        "omni_short"
+      ],
+      "reference_answer": "11",
+      "is_bad_key_or_unsolvable": false,
+      "problem_verdict_set": [
+        "CORRECT"
+      ],
+      "candidates": [
+        {
+          "cand_id": "CAND_001",
+          "extracted_answer": "S\\in\\{12,13,14,15,16,17,18\\}; \\text{so }S\\text{ cannot equal any value outside this set.}",
+          "effective_verdict": "CORRECT",
+          "notes": "缺失选项，但候选答案的完整值域正确，涵盖参考答案。",
+          "sources": [
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0055|2",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            }
+          ]
+        },
+        {
+          "cand_id": "CAND_002",
+          "extracted_answer": "S\\in\\{12,13,14,15,16,17,18\\},\\text{ so }S\\text{ cannot equal any value outside this set.}",
+          "effective_verdict": "CORRECT",
+          "notes": "缺失选项，但候选答案的完整值域正确，涵盖参考答案。",
+          "sources": [
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0055|3",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "review_id": "BRV_0030",
+      "problem_id": "wp18_p300_oly__0140",
+      "question_group_id": "oly:2361",
+      "categories": [
+        "pilot300_missed_submission"
+      ],
+      "cohort_tags": [
+        "pilot300"
+      ],
+      "reference_answer": "6",
+      "is_bad_key_or_unsolvable": false,
+      "problem_verdict_set": [
+        "CORRECT"
+      ],
+      "candidates": [
+        {
+          "cand_id": "CAND_001",
+          "extracted_answer": "6",
+          "effective_verdict": "CORRECT",
+          "notes": null,
+          "sources": [
+            {
+              "category": "pilot300_missed_submission",
+              "source_comparison": "pilot300_k6_vs_k8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "review_id": "BRV_0031",
+      "problem_id": "wp18_p300_omni__0001",
+      "question_group_id": "omni_math:test:00498",
+      "categories": [
+        "pilot300_needs_audit_traces"
+      ],
+      "cohort_tags": [
+        "omni_short"
+      ],
+      "reference_answer": "3^{16} / (3^{16}+1)",
+      "is_bad_key_or_unsolvable": false,
+      "problem_verdict_set": [
+        "CORRECT"
+      ],
+      "candidates": [
+        {
+          "cand_id": "CAND_001",
+          "extracted_answer": "\\frac{43,046,721}{43,046,722}",
+          "effective_verdict": "CORRECT",
+          "notes": null,
+          "sources": [
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0001|0",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0001|2",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            }
+          ]
+        },
+        {
+          "cand_id": "CAND_002",
+          "extracted_answer": "\\frac{43,046,721}{43,046,722}\n\\approx 0.9999999768",
+          "effective_verdict": "CORRECT",
+          "notes": null,
+          "sources": [
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0001|1",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "review_id": "BRV_0032",
+      "problem_id": "Homogeneous_Qwen36_35B__0106",
+      "question_group_id": "omni_math:test:02264",
+      "categories": [
+        "t9_missed_submission"
+      ],
+      "cohort_tags": [
+        "t9_math_pool"
+      ],
+      "reference_answer": "42648",
+      "is_bad_key_or_unsolvable": false,
+      "problem_verdict_set": [
+        "CORRECT"
+      ],
+      "candidates": [
+        {
+          "cand_id": "CAND_001",
+          "extracted_answer": "42648",
+          "effective_verdict": "CORRECT",
+          "notes": null,
+          "sources": [
+            {
+              "category": "t9_missed_submission",
+              "source_comparison": "t9_homo_k6_vs_k8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "review_id": "BRV_0033",
+      "problem_id": "Homogeneous_Qwen36_35B__0065",
+      "question_group_id": "omni_math:test:00006",
+      "categories": [
+        "t9_missed_submission"
+      ],
+      "cohort_tags": [
+        "t9_math_pool"
+      ],
+      "reference_answer": "2042222",
+      "is_bad_key_or_unsolvable": false,
+      "problem_verdict_set": [
+        "CORRECT",
+        "INCORRECT"
+      ],
+      "candidates": [
+        {
+          "cand_id": "CAND_001",
+          "extracted_answer": "2042222",
+          "effective_verdict": "CORRECT",
+          "notes": null,
+          "sources": [
+            {
+              "category": "t9_missed_submission",
+              "source_comparison": "t9_homo_k6_vs_k8"
+            }
+          ]
+        },
+        {
+          "cand_id": "CAND_002",
+          "extracted_answer": "2043230",
+          "effective_verdict": "INCORRECT",
+          "notes": "超出理论最大值。无需修改当前标注。",
+          "sources": [
+            {
+              "category": "t9_missed_submission",
+              "source_comparison": "t9_homo_k6_vs_k8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "review_id": "BRV_0034",
+      "problem_id": "wp18_p300_oly__0062",
+      "question_group_id": "oly:2916",
+      "categories": [
+        "pilot300_needs_audit_traces"
+      ],
+      "cohort_tags": [
+        "olympiadbench"
+      ],
+      "reference_answer": "48",
+      "is_bad_key_or_unsolvable": false,
+      "problem_verdict_set": [
+        "INCORRECT"
+      ],
+      "candidates": [
+        {
+          "cand_id": "CAND_001",
+          "extracted_answer": "72\\arccos(\\frac{2}{3}) - 36\\pi - 16\\sqrt{5}",
+          "effective_verdict": "INCORRECT",
+          "notes": "区域面积计算错误。",
+          "sources": [
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "glm53|wp18_p300_oly__0062|1",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            }
+          ]
+        },
+        {
+          "cand_id": "CAND_002",
+          "extracted_answer": "24\\pi - 72\\arccos\\frac{2}{3} - 18\\sqrt{3} + 16\\sqrt{5} + 48",
+          "effective_verdict": "INCORRECT",
+          "notes": "区域面积计算错误。",
+          "sources": [
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "glm53|wp18_p300_oly__0062|0",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "review_id": "BRV_0035",
+      "problem_id": "wp18_p300_oly__0003",
+      "question_group_id": "oly:2709",
+      "categories": [
+        "pilot300_missed_submission"
+      ],
+      "cohort_tags": [
+        "pilot300"
+      ],
+      "reference_answer": "1525",
+      "is_bad_key_or_unsolvable": false,
+      "problem_verdict_set": [
+        "CORRECT"
+      ],
+      "candidates": [
+        {
+          "cand_id": "CAND_001",
+          "extracted_answer": "1525",
+          "effective_verdict": "CORRECT",
+          "notes": null,
+          "sources": [
+            {
+              "category": "pilot300_missed_submission",
+              "source_comparison": "pilot300_k6_vs_k8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "review_id": "BRV_0036",
+      "problem_id": "wp18_p300_omni__0177",
+      "question_group_id": "omni_math:test:03489",
+      "categories": [
+        "pilot300_needs_audit_traces"
+      ],
+      "cohort_tags": [
+        "omni_short"
+      ],
+      "reference_answer": "113",
+      "is_bad_key_or_unsolvable": false,
+      "problem_verdict_set": [
+        "CORRECT"
+      ],
+      "candidates": [
+        {
+          "cand_id": "CAND_001",
+          "extracted_answer": "3+11n  (n=0,1,2,\\ldots)",
+          "effective_verdict": "CORRECT",
+          "notes": null,
+          "sources": [
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0177|1",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            }
+          ]
+        },
+        {
+          "cand_id": "CAND_002",
+          "extracted_answer": "\\{3,14,25,36,47,58,\\ldots\\}, \\text{where }a_n=3+11(n-1)",
+          "effective_verdict": "CORRECT",
+          "notes": null,
+          "sources": [
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0177|0",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "review_id": "BRV_0037",
+      "problem_id": "wp18_p300_omni__0052",
+      "question_group_id": "omni_math:test:01178",
+      "categories": [
+        "pilot300_needs_audit_traces",
+        "pilot300_needs_audit_winning_cluster"
+      ],
+      "cohort_tags": [
+        "omni_short",
+        "pilot300"
+      ],
+      "reference_answer": "\\pm \\frac{9}{4}",
+      "is_bad_key_or_unsolvable": false,
+      "problem_verdict_set": [
+        "CORRECT"
+      ],
+      "candidates": [
+        {
+          "cand_id": "CAND_001",
+          "extracted_answer": "k\\in\\{-\\frac{9}{4},\\frac{9}{4}\\}",
+          "effective_verdict": "CORRECT",
+          "notes": null,
+          "sources": [
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0052|0",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0052|1",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0052|2",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0052|3",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_winning_cluster",
+              "auto_reason": "winning_cluster_needs_audit:outside_safe_symbolic_rules",
+              "in_pact_arm": true,
+              "in_k6_arm": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "review_id": "BRV_0038",
+      "problem_id": "wp18_p300_omni__0250",
+      "question_group_id": "omni_math:test:03468",
+      "categories": [
+        "pilot300_needs_audit_traces",
+        "pilot300_missed_submission"
+      ],
+      "cohort_tags": [
+        "omni_short",
+        "pilot300"
+      ],
+      "reference_answer": "\\$90",
+      "is_bad_key_or_unsolvable": false,
+      "problem_verdict_set": [
+        "CORRECT"
+      ],
+      "candidates": [
+        {
+          "cand_id": "CAND_001",
+          "extracted_answer": "90",
+          "effective_verdict": "CORRECT",
+          "notes": null,
+          "sources": [
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "glm53|wp18_p300_omni__0250|0",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "glm53|wp18_p300_omni__0250|1",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "glm53|wp18_p300_omni__0250|2",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            },
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "glm53|wp18_p300_omni__0250|3",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            }
+          ]
+        },
+        {
+          "cand_id": "CAND_002",
+          "extracted_answer": "\\$90",
+          "effective_verdict": "CORRECT",
+          "notes": null,
+          "sources": [
+            {
+              "category": "pilot300_missed_submission",
+              "source_comparison": "pilot300_k6_vs_k8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "review_id": "BRV_0039",
+      "problem_id": "wp18_p300_omni__0040",
+      "question_group_id": "omni_math:test:01904",
+      "categories": [
+        "pilot300_needs_audit_traces"
+      ],
+      "cohort_tags": [
+        "omni_short"
+      ],
+      "reference_answer": "258",
+      "is_bad_key_or_unsolvable": true,
+      "problem_verdict_set": [
+        "BAD_KEY_OR_UNSOLVABLE"
+      ],
+      "candidates": [
+        {
+          "cand_id": "CAND_001",
+          "extracted_answer": "\\text{Cannot be determined from the given information}",
+          "effective_verdict": "BAD_KEY_OR_UNSOLVABLE",
+          "notes": "估计类题目，依赖外部人员年龄数据，无法独立求解。",
+          "sources": [
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0040|1",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            }
+          ]
+        },
+        {
+          "cand_id": "CAND_002",
+          "extracted_answer": "\\text{Not determinable from the information given}",
+          "effective_verdict": "BAD_KEY_OR_UNSOLVABLE",
+          "notes": "估计类题目，依赖外部人员年龄数据，无法独立求解。",
+          "sources": [
+            {
+              "category": "pilot300_needs_audit_traces",
+              "trace_key": "minimax31|wp18_p300_omni__0040|2",
+              "auto_reason": "outside_safe_symbolic_rules",
+              "permissive_status": "NEEDS_AUDIT"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

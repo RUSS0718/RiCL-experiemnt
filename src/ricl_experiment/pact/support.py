@@ -57,6 +57,137 @@ def _is_skipped_or_truncated(trace: Mapping[str, Any]) -> bool:
     return bool(trace.get("is_length_truncated") or trace.get("skip_prm"))
 
 
+def _is_skipped_or_truncated_causal(trace: Mapping[str, Any]) -> bool:
+    fr = str(trace.get("finish_reason") or "").strip().lower()
+    return bool(trace.get("is_length_truncated") or fr in ("length", "reasoning_capped") or trace.get("skip_prm"))
+
+
+def aggregate_prefix_clusters_causal(
+    traces: Sequence[Mapping[str, Any]],
+    canon_list: Sequence[str | None],
+    weights: Sequence[float],
+    *,
+    denom: int,
+) -> dict[str, Any]:
+    """Aggregate prefix cluster masses strictly causally without reading any truth/correctness fields.
+
+    Preserves insertion order (first-appearance order) for exact tie-breaking.
+    Truncated, ``skip_prm``, and empty/``None`` answers contribute ``0.0`` support while
+    remaining counted in ``k_total`` and ``denom``.
+    """
+    _validate_traces(traces)
+    if isinstance(denom, (bool, np.bool_)) or not isinstance(denom, numbers.Integral):
+        raise TypeError(f"denom must be an integer, got {type(denom).__name__}")
+    eff_denom = int(denom)
+    if eff_denom < 1:
+        raise ValueError(f"denom must be >= 1, got {eff_denom}")
+
+    k_total = len(traces)
+    if len(canon_list) != k_total:
+        raise ValueError(f"Expected {k_total} canonical answers, got {len(canon_list)}")
+    clean_weights = _validate_weights(weights, k_total)
+
+    masses: dict[str, float] = {}
+    valid_mask: list[bool] = []
+    m_trunc = 0
+    for tr, can, w in zip(traces, canon_list, clean_weights, strict=True):
+        fr = str(tr.get("finish_reason") or "").strip().lower()
+        is_trunc = bool(tr.get("is_length_truncated") or fr in ("length", "reasoning_capped"))
+        if is_trunc:
+            m_trunc += 1
+        is_valid = (not is_trunc) and (not tr.get("skip_prm")) and (can is not None) and (not (isinstance(can, str) and not can.strip()))
+        valid_mask.append(is_valid)
+        if is_valid and can is not None:
+            masses[can] = masses.get(can, 0.0) + w
+
+    if not masses:
+        return {
+            "masses": {},
+            "leader": None,
+            "w1": 0.0,
+            "runner_up": None,
+            "w2": 0.0,
+            "runner_up_earlier": False,
+            "support": 0.0,
+            "k_retained": 0,
+            "k_total": k_total,
+            "m_trunc": m_trunc,
+            "denom": eff_denom,
+            "valid_mask": tuple(valid_mask),
+        }
+
+    ordered = list(masses.items())
+    leader_idx = max(range(len(ordered)), key=lambda idx: ordered[idx][1])
+    leader, w1 = ordered[leader_idx]
+    other_indices = [idx for idx in range(len(ordered)) if idx != leader_idx]
+    if other_indices:
+        runner_idx = max(other_indices, key=lambda idx: ordered[idx][1])
+        runner_up, w2 = ordered[runner_idx]
+        runner_up_earlier = runner_idx < leader_idx
+    else:
+        runner_up, w2, runner_up_earlier = None, 0.0, False
+
+    return {
+        "masses": masses,
+        "leader": leader,
+        "w1": float(w1),
+        "runner_up": runner_up,
+        "w2": float(w2),
+        "runner_up_earlier": bool(runner_up_earlier),
+        "support": float(w1) / float(eff_denom),
+        "k_retained": sum(1 for v in valid_mask if v),
+        "k_total": k_total,
+        "m_trunc": m_trunc,
+        "denom": eff_denom,
+        "valid_mask": tuple(valid_mask),
+    }
+
+
+def audit_cluster_label_conflicts(
+    traces: Sequence[Mapping[str, Any]],
+    canon_list: Sequence[str | None],
+) -> dict[str, Any]:
+    """Offline diagnostic detecting clusters whose valid members disagree on ``correct`` labels.
+
+    Never merges conflicting labels via OR; returns explicit conflict records for blind audit.
+    """
+    _validate_traces(traces)
+    if len(canon_list) != len(traces):
+        raise ValueError(f"Expected {len(traces)} canonical answers, got {len(canon_list)}")
+
+    cluster_members: dict[str, list[dict[str, Any]]] = collections.defaultdict(list)
+    for idx, (tr, can) in enumerate(zip(traces, canon_list, strict=True)):
+        if _is_skipped_or_truncated_causal(tr) or can is None or (isinstance(can, str) and not can.strip()):
+            continue
+        cluster_members[can].append(
+            {
+                "slot_idx": idx,
+                "trace_key": tr.get("trace_key"),
+                "extracted_answer": tr.get("extracted_answer"),
+                "correct": bool(tr.get("correct")),
+            }
+        )
+
+    conflicted: list[dict[str, Any]] = []
+    for can, members in cluster_members.items():
+        labels = {m["correct"] for m in members}
+        if len(labels) > 1:
+            conflicted.append(
+                {
+                    "canonical_answer": can,
+                    "n_members": len(members),
+                    "n_true": sum(1 for m in members if m["correct"]),
+                    "n_false": sum(1 for m in members if not m["correct"]),
+                    "members": members,
+                }
+            )
+    return {
+        "n_clusters": len(cluster_members),
+        "n_conflicted_clusters": len(conflicted),
+        "conflicted_clusters": conflicted,
+    }
+
+
 def _cluster_all_answers_no_trunc_filter(traces: Sequence[Mapping[str, Any]]) -> list[str | None]:
     """Cluster extracted answers over the observed prefix without filtering truncated traces."""
     raw_vals: list[str | None] = []

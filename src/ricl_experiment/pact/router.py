@@ -3,9 +3,10 @@
 from __future__ import annotations
 
 import collections
-from dataclasses import dataclass
 import math
-from typing import Any, Callable
+from collections.abc import Callable
+from dataclasses import dataclass
+from typing import Any
 
 from .support import compute_tpcs_support, ensure_canonical_answers
 

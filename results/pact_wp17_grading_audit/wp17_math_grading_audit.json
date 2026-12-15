@@ -1,0 +1,1638 @@
+{
+  "meta": {
+    "utc_timestamp": "2026-12-14T12:57:14.566413+00:00",
+    "git_head": "110ca3eda8f23fea5e52c311f9ead40e226a1394",
+    "tau": 0.4,
+    "prm": "p_adapt",
+    "read_only_guarantee": "No historical or track2-frozen200 files modified."
+  },
+  "aggregates": {
+    "Pooled-Math-911": {
+      "group": "Pooled-Math-911",
+      "n_problems": 911,
+      "n_problems_with_ref": 710,
+      "n_valid_traces": 7086,
+      "n_valid_traces_with_ref": 5487,
+      "orig_false_to_sym_true": 114,
+      "orig_false_to_needs_audit": 328,
+      "orig_true_to_sym_false": 0,
+      "exact_stop_mismatch_v2_total": 0,
+      "J_orig_n": 185,
+      "J_v2_n": 177,
+      "pseudo_J_eliminated_n": 8,
+      "pseudo_J_share_pct": 4.32,
+      "gf_pos_orig_n": 2,
+      "gf_pos_v2_n": 1,
+      "pseudo_gf_eliminated_n": 1,
+      "pseudo_gf_share_pct": 50.0,
+      "resolve_c100_orig": 77.83,
+      "resolve_c100_v2": 79.36,
+      "delta_resolve_c100_pp": 1.54,
+      "exact_stop_mean_samples_orig": 6.364,
+      "exact_stop_mean_samples_v2": 6.342
+    },
+    "DevMath-711": {
+      "group": "DevMath-711",
+      "n_problems": 711,
+      "n_problems_with_ref": 510,
+      "n_valid_traces": 5523,
+      "n_valid_traces_with_ref": 3924,
+      "orig_false_to_sym_true": 113,
+      "orig_false_to_needs_audit": 298,
+      "orig_true_to_sym_false": 0,
+      "exact_stop_mismatch_v2_total": 0,
+      "J_orig_n": 167,
+      "J_v2_n": 159,
+      "pseudo_J_eliminated_n": 8,
+      "pseudo_J_share_pct": 4.79,
+      "gf_pos_orig_n": 2,
+      "gf_pos_v2_n": 1,
+      "pseudo_gf_eliminated_n": 1,
+      "pseudo_gf_share_pct": 50.0,
+      "resolve_c100_orig": 74.26,
+      "resolve_c100_v2": 76.23,
+      "delta_resolve_c100_pp": 1.97,
+      "exact_stop_mean_samples_orig": 6.425,
+      "exact_stop_mean_samples_v2": 6.399
+    },
+    "frozen200": {
+      "group": "frozen200",
+      "n_problems": 200,
+      "n_problems_with_ref": 200,
+      "n_valid_traces": 1563,
+      "n_valid_traces_with_ref": 1563,
+      "orig_false_to_sym_true": 1,
+      "orig_false_to_needs_audit": 30,
+      "orig_true_to_sym_false": 0,
+      "exact_stop_mismatch_v2_total": 0,
+      "J_orig_n": 18,
+      "J_v2_n": 18,
+      "pseudo_J_eliminated_n": 0,
+      "pseudo_J_share_pct": 0.0,
+      "gf_pos_orig_n": 0,
+      "gf_pos_v2_n": 0,
+      "pseudo_gf_eliminated_n": 0,
+      "pseudo_gf_share_pct": 0.0,
+      "resolve_c100_orig": 90.5,
+      "resolve_c100_v2": 90.5,
+      "delta_resolve_c100_pp": 0.0,
+      "exact_stop_mean_samples_orig": 6.15,
+      "exact_stop_mean_samples_v2": 6.14
+    }
+  },
+  "per_cohort": [
+    {
+      "cohort": "Hard-201",
+      "n_problems": 201,
+      "n_problems_with_ref": 0,
+      "n_valid_traces": 1599,
+      "n_valid_traces_with_ref": 0,
+      "trace_grade_audit": {
+        "orig_false_to_sym_true": 0,
+        "orig_false_to_needs_audit": 0,
+        "orig_true_to_sym_false": 0,
+        "n_pids_with_sym_false_to_true": 0,
+        "n_pids_with_k4_cluster_collapse": 7,
+        "examples_false_to_true": [],
+        "examples_needs_audit": []
+      },
+      "orig": {
+        "n": 201,
+        "exact_stop_mismatch_total": 0,
+        "n_J": 59,
+        "J_share_pct": 29.35,
+        "J_pids": [
+          "beyondaime__000",
+          "beyondaime__002",
+          "beyondaime__004",
+          "beyondaime__007",
+          "beyondaime__008",
+          "beyondaime__009",
+          "beyondaime__012",
+          "beyondaime__013",
+          "beyondaime__015",
+          "beyondaime__018",
+          "beyondaime__024",
+          "beyondaime__026",
+          "beyondaime__028",
+          "beyondaime__051",
+          "beyondaime__057",
+          "beyondaime__058",
+          "beyondaime__062",
+          "beyondaime__066",
+          "beyondaime__070",
+          "beyondaime__072",
+          "beyondaime__074",
+          "beyondaime__078",
+          "beyondaime__081",
+          "beyondaime__082",
+          "beyondaime__083",
+          "beyondaime__084",
+          "beyondaime__088",
+          "beyondaime__089",
+          "beyondaime__091",
+          "beyondaime__099",
+          "omnimath__test_00019",
+          "omnimath__test_00045",
+          "omnimath__test_00068",
+          "omnimath__test_00079",
+          "omnimath__test_00214",
+          "omnimath__test_00303",
+          "omnimath__test_01025",
+          "omnimath__test_01196",
+          "omnimath__test_01329",
+          "omnimath__test_01628",
+          "omnimath__test_03219",
+          "omnimath__test_03239",
+          "omnimath__test_03540",
+          "omnimath__test_03597",
+          "omnimath__test_03696",
+          "omnimath__test_03699",
+          "omnimath__test_03759",
+          "omnimath__test_03775",
+          "omnimath__test_03806",
+          "omnimath__test_03808",
+          "omnimath__test_03841",
+          "omnimath__test_03917",
+          "omnimath__test_03929",
+          "omnimath__test_03945",
+          "omnimath__test_03973",
+          "omnimath__test_03993",
+          "omnimath__test_04032",
+          "omnimath__test_04152",
+          "omnimath__test_04237"
+        ],
+        "n_g_minus_f_pos": 1,
+        "g_minus_f_pos_pids": [
+          "omnimath__test_03219"
+        ],
+        "n_f_minus_s_pos": 8,
+        "stop_c100": 67.16,
+        "stop_risk_pct": 4.93,
+        "resolve_c100": 71.64,
+        "resolve_risk_pct": 4.64,
+        "exact_stop_k8_mean_samples": 6.398
+      },
+      "v2_cluster_only": {
+        "n": 201,
+        "exact_stop_mismatch_total": 0,
+        "n_J": 59,
+        "J_share_pct": 29.35,
+        "J_pids": [
+          "beyondaime__000",
+          "beyondaime__002",
+          "beyondaime__004",
+          "beyondaime__007",
+          "beyondaime__008",
+          "beyondaime__009",
+          "beyondaime__012",
+          "beyondaime__013",
+          "beyondaime__015",
+          "beyondaime__018",
+          "beyondaime__024",
+          "beyondaime__026",
+          "beyondaime__028",
+          "beyondaime__051",
+          "beyondaime__057",
+          "beyondaime__058",
+          "beyondaime__062",
+          "beyondaime__066",
+          "beyondaime__070",
+          "beyondaime__072",
+          "beyondaime__074",
+          "beyondaime__078",
+          "beyondaime__081",
+          "beyondaime__082",
+          "beyondaime__083",
+          "beyondaime__084",
+          "beyondaime__088",
+          "beyondaime__089",
+          "beyondaime__091",
+          "beyondaime__099",
+          "omnimath__test_00019",
+          "omnimath__test_00045",
+          "omnimath__test_00068",
+          "omnimath__test_00079",
+          "omnimath__test_00214",
+          "omnimath__test_00303",
+          "omnimath__test_01025",
+          "omnimath__test_01196",
+          "omnimath__test_01329",
+          "omnimath__test_01628",
+          "omnimath__test_03219",
+          "omnimath__test_03239",
+          "omnimath__test_03540",
+          "omnimath__test_03597",
+          "omnimath__test_03696",
+          "omnimath__test_03699",
+          "omnimath__test_03759",
+          "omnimath__test_03775",
+          "omnimath__test_03806",
+          "omnimath__test_03808",
+          "omnimath__test_03841",
+          "omnimath__test_03917",
+          "omnimath__test_03929",
+          "omnimath__test_03945",
+          "omnimath__test_03973",
+          "omnimath__test_03993",
+          "omnimath__test_04032",
+          "omnimath__test_04152",
+          "omnimath__test_04237"
+        ],
+        "n_g_minus_f_pos": 1,
+        "g_minus_f_pos_pids": [
+          "omnimath__test_03219"
+        ],
+        "n_f_minus_s_pos": 8,
+        "stop_c100": 67.16,
+        "stop_risk_pct": 4.93,
+        "resolve_c100": 71.64,
+        "resolve_risk_pct": 4.64,
+        "exact_stop_k8_mean_samples": 6.408
+      },
+      "v2_cluster_and_sym_grade": {
+        "n": 201,
+        "exact_stop_mismatch_total": 0,
+        "n_J": 59,
+        "J_share_pct": 29.35,
+        "J_pids": [
+          "beyondaime__000",
+          "beyondaime__002",
+          "beyondaime__004",
+          "beyondaime__007",
+          "beyondaime__008",
+          "beyondaime__009",
+          "beyondaime__012",
+          "beyondaime__013",
+          "beyondaime__015",
+          "beyondaime__018",
+          "beyondaime__024",
+          "beyondaime__026",
+          "beyondaime__028",
+          "beyondaime__051",
+          "beyondaime__057",
+          "beyondaime__058",
+          "beyondaime__062",
+          "beyondaime__066",
+          "beyondaime__070",
+          "beyondaime__072",
+          "beyondaime__074",
+          "beyondaime__078",
+          "beyondaime__081",
+          "beyondaime__082",
+          "beyondaime__083",
+          "beyondaime__084",
+          "beyondaime__088",
+          "beyondaime__089",
+          "beyondaime__091",
+          "beyondaime__099",
+          "omnimath__test_00019",
+          "omnimath__test_00045",
+          "omnimath__test_00068",
+          "omnimath__test_00079",
+          "omnimath__test_00214",
+          "omnimath__test_00303",
+          "omnimath__test_01025",
+          "omnimath__test_01196",
+          "omnimath__test_01329",
+          "omnimath__test_01628",
+          "omnimath__test_03219",
+          "omnimath__test_03239",
+          "omnimath__test_03540",
+          "omnimath__test_03597",
+          "omnimath__test_03696",
+          "omnimath__test_03699",
+          "omnimath__test_03759",
+          "omnimath__test_03775",
+          "omnimath__test_03806",
+          "omnimath__test_03808",
+          "omnimath__test_03841",
+          "omnimath__test_03917",
+          "omnimath__test_03929",
+          "omnimath__test_03945",
+          "omnimath__test_03973",
+          "omnimath__test_03993",
+          "omnimath__test_04032",
+          "omnimath__test_04152",
+          "omnimath__test_04237"
+        ],
+        "n_g_minus_f_pos": 1,
+        "g_minus_f_pos_pids": [
+          "omnimath__test_03219"
+        ],
+        "n_f_minus_s_pos": 8,
+        "stop_c100": 67.16,
+        "stop_risk_pct": 4.93,
+        "resolve_c100": 71.64,
+        "resolve_risk_pct": 4.64,
+        "exact_stop_k8_mean_samples": 6.408
+      },
+      "delta_summary": {
+        "pseudo_J_eliminated_n": 0,
+        "pseudo_J_share_of_orig_J_pct": 0.0,
+        "pseudo_gf_eliminated_n": 0,
+        "delta_resolve_c100_pp": 0.0,
+        "delta_resolve_risk_pp": 0.0,
+        "delta_exact_stop_samples": 0.01
+      }
+    },
+    {
+      "cohort": "frozen200",
+      "n_problems": 200,
+      "n_problems_with_ref": 200,
+      "n_valid_traces": 1563,
+      "n_valid_traces_with_ref": 1563,
+      "trace_grade_audit": {
+        "orig_false_to_sym_true": 1,
+        "orig_false_to_needs_audit": 30,
+        "orig_true_to_sym_false": 0,
+        "n_pids_with_sym_false_to_true": 1,
+        "n_pids_with_k4_cluster_collapse": 6,
+        "examples_false_to_true": [
+          {
+            "pid": "omnimath__test_03864",
+            "extracted": "n(n-1)+1",
+            "ref": "n^2 - n + 1"
+          }
+        ],
+        "examples_needs_audit": [
+          {
+            "pid": "math500__test_algebra_975_json",
+            "extracted": "\\mathbb{R}\\setminus\\{-4\\}",
+            "ref": "-4"
+          },
+          {
+            "pid": "math500__test_prealgebra_1961_json",
+            "extracted": "\\frac{16}{27}\\text{ gallons}",
+            "ref": "\\frac{16}{27}"
+          },
+          {
+            "pid": "math500__test_prealgebra_1961_json",
+            "extracted": "\\frac{16}{27}\\text{ gallons}",
+            "ref": "\\frac{16}{27}"
+          },
+          {
+            "pid": "math500__test_prealgebra_1961_json",
+            "extracted": "\\frac{16}{27}\\text{ gallons of milk}",
+            "ref": "\\frac{16}{27}"
+          },
+          {
+            "pid": "omnimath__test_01056",
+            "extracted": "\\frac{1}{3}",
+            "ref": "N/A"
+          },
+          {
+            "pid": "omnimath__test_01056",
+            "extracted": "\\frac{1}{3}",
+            "ref": "N/A"
+          },
+          {
+            "pid": "omnimath__test_01056",
+            "extracted": "\\text{Not well-defined (Bertrand paradox); under the uniform-midpoint convention, the probability is }\\frac{1}{4}",
+            "ref": "N/A"
+          },
+          {
+            "pid": "omnimath__test_01056",
+            "extracted": "\\text{not well-defined without specifying the random-chord model}",
+            "ref": "N/A"
+          },
+          {
+            "pid": "omnimath__test_01056",
+            "extracted": "\\frac{1}{4}",
+            "ref": "N/A"
+          },
+          {
+            "pid": "omnimath__test_01056",
+            "extracted": "\\frac{1}{3}",
+            "ref": "N/A"
+          }
+        ]
+      },
+      "orig": {
+        "n": 200,
+        "exact_stop_mismatch_total": 0,
+        "n_J": 18,
+        "J_share_pct": 9.0,
+        "J_pids": [
+          "math500__test_prealgebra_1961_json",
+          "olympiadbench__olympiadbench-635",
+          "olympiadbench__olympiadbench-677",
+          "olympiadbench__olympiadbench-940",
+          "omnimath__test_00966",
+          "omnimath__test_01055",
+          "omnimath__test_01056",
+          "omnimath__test_01451",
+          "omnimath__test_01476",
+          "omnimath__test_01598",
+          "omnimath__test_01833",
+          "omnimath__test_01866",
+          "omnimath__test_02020",
+          "omnimath__test_02034",
+          "omnimath__test_02516",
+          "omnimath__test_03344",
+          "omnimath__test_03792",
+          "omnimath__test_04078"
+        ],
+        "n_g_minus_f_pos": 0,
+        "g_minus_f_pos_pids": [],
+        "n_f_minus_s_pos": 1,
+        "stop_c100": 90.0,
+        "stop_risk_pct": 1.1,
+        "resolve_c100": 90.5,
+        "resolve_risk_pct": 2.69,
+        "exact_stop_k8_mean_samples": 6.15
+      },
+      "v2_cluster_only": {
+        "n": 200,
+        "exact_stop_mismatch_total": 0,
+        "n_J": 18,
+        "J_share_pct": 9.0,
+        "J_pids": [
+          "math500__test_prealgebra_1961_json",
+          "olympiadbench__olympiadbench-635",
+          "olympiadbench__olympiadbench-677",
+          "olympiadbench__olympiadbench-940",
+          "omnimath__test_00966",
+          "omnimath__test_01055",
+          "omnimath__test_01056",
+          "omnimath__test_01451",
+          "omnimath__test_01476",
+          "omnimath__test_01598",
+          "omnimath__test_01833",
+          "omnimath__test_01866",
+          "omnimath__test_02020",
+          "omnimath__test_02034",
+          "omnimath__test_02516",
+          "omnimath__test_03344",
+          "omnimath__test_03792",
+          "omnimath__test_04078"
+        ],
+        "n_g_minus_f_pos": 0,
+        "g_minus_f_pos_pids": [],
+        "n_f_minus_s_pos": 1,
+        "stop_c100": 90.0,
+        "stop_risk_pct": 1.1,
+        "resolve_c100": 90.5,
+        "resolve_risk_pct": 2.69,
+        "exact_stop_k8_mean_samples": 6.14
+      },
+      "v2_cluster_and_sym_grade": {
+        "n": 200,
+        "exact_stop_mismatch_total": 0,
+        "n_J": 18,
+        "J_share_pct": 9.0,
+        "J_pids": [
+          "math500__test_prealgebra_1961_json",
+          "olympiadbench__olympiadbench-635",
+          "olympiadbench__olympiadbench-677",
+          "olympiadbench__olympiadbench-940",
+          "omnimath__test_00966",
+          "omnimath__test_01055",
+          "omnimath__test_01056",
+          "omnimath__test_01451",
+          "omnimath__test_01476",
+          "omnimath__test_01598",
+          "omnimath__test_01833",
+          "omnimath__test_01866",
+          "omnimath__test_02020",
+          "omnimath__test_02034",
+          "omnimath__test_02516",
+          "omnimath__test_03344",
+          "omnimath__test_03792",
+          "omnimath__test_04078"
+        ],
+        "n_g_minus_f_pos": 0,
+        "g_minus_f_pos_pids": [],
+        "n_f_minus_s_pos": 1,
+        "stop_c100": 90.0,
+        "stop_risk_pct": 1.1,
+        "resolve_c100": 90.5,
+        "resolve_risk_pct": 2.69,
+        "exact_stop_k8_mean_samples": 6.14
+      },
+      "delta_summary": {
+        "pseudo_J_eliminated_n": 0,
+        "pseudo_J_share_of_orig_J_pct": 0.0,
+        "pseudo_gf_eliminated_n": 0,
+        "delta_resolve_c100_pp": 0.0,
+        "delta_resolve_risk_pp": 0.0,
+        "delta_exact_stop_samples": -0.01
+      }
+    },
+    {
+      "cohort": "fresh2025",
+      "n_problems": 60,
+      "n_problems_with_ref": 60,
+      "n_valid_traces": 465,
+      "n_valid_traces_with_ref": 465,
+      "trace_grade_audit": {
+        "orig_false_to_sym_true": 5,
+        "orig_false_to_needs_audit": 1,
+        "orig_true_to_sym_false": 0,
+        "n_pids_with_sym_false_to_true": 1,
+        "n_pids_with_k4_cluster_collapse": 5,
+        "examples_false_to_true": [
+          {
+            "pid": "hmmt2025__17",
+            "extracted": "26!\\cdot 2^{25}",
+            "ref": "2^{25} \\cdot 26!"
+          },
+          {
+            "pid": "hmmt2025__17",
+            "extracted": "13532215908553332190020108288000000",
+            "ref": "2^{25} \\cdot 26!"
+          },
+          {
+            "pid": "hmmt2025__17",
+            "extracted": "13532215908553332190020108288000000",
+            "ref": "2^{25} \\cdot 26!"
+          },
+          {
+            "pid": "hmmt2025__17",
+            "extracted": "26!\\cdot 2^{25}",
+            "ref": "2^{25} \\cdot 26!"
+          },
+          {
+            "pid": "hmmt2025__17",
+            "extracted": "13532215908553332190020108288000000",
+            "ref": "2^{25} \\cdot 26!"
+          }
+        ],
+        "examples_needs_audit": [
+          {
+            "pid": "aime2025__2",
+            "extracted": "016",
+            "ref": "16"
+          }
+        ]
+      },
+      "orig": {
+        "n": 60,
+        "exact_stop_mismatch_total": 0,
+        "n_J": 2,
+        "J_share_pct": 3.33,
+        "J_pids": [
+          "aime2025__12",
+          "hmmt2025__17"
+        ],
+        "n_g_minus_f_pos": 0,
+        "g_minus_f_pos_pids": [],
+        "n_f_minus_s_pos": 1,
+        "stop_c100": 96.67,
+        "stop_risk_pct": 0.0,
+        "resolve_c100": 98.33,
+        "resolve_risk_pct": 0.0,
+        "exact_stop_k8_mean_samples": 6.067
+      },
+      "v2_cluster_only": {
+        "n": 60,
+        "exact_stop_mismatch_total": 0,
+        "n_J": 2,
+        "J_share_pct": 3.33,
+        "J_pids": [
+          "aime2025__12",
+          "hmmt2025__17"
+        ],
+        "n_g_minus_f_pos": 0,
+        "g_minus_f_pos_pids": [],
+        "n_f_minus_s_pos": 2,
+        "stop_c100": 96.67,
+        "stop_risk_pct": 0.0,
+        "resolve_c100": 100.0,
+        "resolve_risk_pct": 0.0,
+        "exact_stop_k8_mean_samples": 6.1
+      },
+      "v2_cluster_and_sym_grade": {
+        "n": 60,
+        "exact_stop_mismatch_total": 0,
+        "n_J": 2,
+        "J_share_pct": 3.33,
+        "J_pids": [
+          "aime2025__12",
+          "hmmt2025__17"
+        ],
+        "n_g_minus_f_pos": 0,
+        "g_minus_f_pos_pids": [],
+        "n_f_minus_s_pos": 2,
+        "stop_c100": 96.67,
+        "stop_risk_pct": 0.0,
+        "resolve_c100": 100.0,
+        "resolve_risk_pct": 0.0,
+        "exact_stop_k8_mean_samples": 6.1
+      },
+      "delta_summary": {
+        "pseudo_J_eliminated_n": 0,
+        "pseudo_J_share_of_orig_J_pct": 0.0,
+        "pseudo_gf_eliminated_n": 0,
+        "delta_resolve_c100_pp": 1.67,
+        "delta_resolve_risk_pp": 0.0,
+        "delta_exact_stop_samples": 0.033
+      }
+    },
+    {
+      "cohort": "BlindDeepMath-100",
+      "n_problems": 100,
+      "n_problems_with_ref": 100,
+      "n_valid_traces": 785,
+      "n_valid_traces_with_ref": 785,
+      "trace_grade_audit": {
+        "orig_false_to_sym_true": 13,
+        "orig_false_to_needs_audit": 120,
+        "orig_true_to_sym_false": 0,
+        "n_pids_with_sym_false_to_true": 4,
+        "n_pids_with_k4_cluster_collapse": 10,
+        "examples_false_to_true": [
+          {
+            "pid": "deepmath_65_70__011",
+            "extracted": "-x^3+x^2+x+2+\\bigl(x^3+x^2+x+1\\bigr),",
+            "ref": "2x^2 + 2x + 3"
+          },
+          {
+            "pid": "deepmath_65_70__018",
+            "extracted": "0 \\text{for all }k\\in\\mathbb Z",
+            "ref": "0"
+          },
+          {
+            "pid": "deepmath_65_70__018",
+            "extracted": "0\n  \\text{for all } k\\in\\mathbb Z",
+            "ref": "0"
+          },
+          {
+            "pid": "deepmath_65_70__027",
+            "extracted": "x+1 \\text{for all }x\\in\\mathbb Z",
+            "ref": "f(x) = x + 1"
+          },
+          {
+            "pid": "deepmath_65_70__027",
+            "extracted": "x+1 \\text{for all }x\\in\\mathbb Z",
+            "ref": "f(x) = x + 1"
+          },
+          {
+            "pid": "deepmath_65_70__027",
+            "extracted": "x+1\\text{ for all }x\\in\\mathbb Z",
+            "ref": "f(x) = x + 1"
+          },
+          {
+            "pid": "deepmath_65_70__027",
+            "extracted": "x+1 \\text{for all }x\\in\\mathbb Z",
+            "ref": "f(x) = x + 1"
+          },
+          {
+            "pid": "deepmath_65_70__027",
+            "extracted": "x+1\\text{ for all }x\\in\\mathbb Z",
+            "ref": "f(x) = x + 1"
+          },
+          {
+            "pid": "deepmath_75__009",
+            "extracted": "f(x)=-\\frac{1}{111} \\text{for all }x\\in\\mathbb R\\setminus\\{-1,1\\}",
+            "ref": "-\\dfrac{1}{111}"
+          },
+          {
+            "pid": "deepmath_75__009",
+            "extracted": "f(x)=-\\frac{1}{111} \\text{for all }x\\in\\mathbb R\\setminus\\{-1,1\\}",
+            "ref": "-\\dfrac{1}{111}"
+          },
+          {
+            "pid": "deepmath_75__009",
+            "extracted": "f(x)=-\\frac{1}{111} \\text{for all }x\\in\\mathbb R\\setminus\\{-1,1\\}",
+            "ref": "-\\dfrac{1}{111}"
+          },
+          {
+            "pid": "deepmath_75__009",
+            "extracted": "f(x)=-\\frac{1}{111}  \\text{for all }x\\in\\mathbb R\\setminus\\{-1,1\\}",
+            "ref": "-\\dfrac{1}{111}"
+          }
+        ],
+        "examples_needs_audit": [
+          {
+            "pid": "deepmath_65_70__005",
+            "extracted": "\\begin{cases}\n\\frac{\\Gamma(\\frac{k+1}{2})}{\\sqrt{k\\pi}\\Gamma(\\frac{k}{2})}\ny^{-1/2}\n(1+\\frac{y}{k})^{-\\frac{k+1}{2}}, & y>0,\\\\[2ex]\n0, & y<0.\n\\end{cases}",
+            "ref": "F(1, k)"
+          },
+          {
+            "pid": "deepmath_65_70__012",
+            "extracted": "2\\alpha-\\alpha^4",
+            "ref": "1 - x^2"
+          },
+          {
+            "pid": "deepmath_65_70__012",
+            "extracted": "\\begin{cases}\n1-x^2, & x\\notin\\{\\frac{1+\\sqrt{5}}{2},\\frac{1-\\sqrt{5}}{2}\\},\\\\[6pt]\n-\\frac{1+\\sqrt{5}}{2}+c, & x=\\frac{1+\\sqrt{5}}{2},\\\\[6pt]\n-\\frac{1-\\sqrt{5}}{2}-(\\frac{1+\\sqrt{5}}{2})^2c, & x=\\frac{1-\\sqrt{5}}{2},\n\\end{cases}\n  c\\in\\mathbb R",
+            "ref": "1 - x^2"
+          },
+          {
+            "pid": "deepmath_65_70__012",
+            "extracted": "\\begin{aligned}\n&f(x)=1-x^2 &&\\text{for all }x\\in\\mathbb R\\setminus\\{\\frac{1+\\sqrt{5}}{2},\\frac{1-\\sqrt{5}}{2}\\},\\\\[2mm]\n&f(\\frac{1+\\sqrt{5}}{2})=a, \nf(\\frac{1-\\sqrt{5}}{2})\n=-\\frac{1+\\sqrt{5}}{2}-2-(\\frac{1+\\sqrt{5}}{2})^2a,\n&& a\\in\\mathbb R.\n\\end{aligned}",
+            "ref": "1 - x^2"
+          },
+          {
+            "pid": "deepmath_65_70__012",
+            "extracted": "\\begin{gathered}\n\\alpha=\\frac{1+\\sqrt{5}}{2},  \\beta=\\frac{1-\\sqrt{5}}{2},  t\\in\\mathbb R,\\\\[4pt]\nf(x)=1-x^2  \\text{for }x\\notin\\{\\alpha,\\beta\\},\\\\[4pt]\nf(\\alpha)=-\\alpha+t,  f(\\beta)=-\\beta-\\alpha^2t.\n\\end{gathered}",
+            "ref": "1 - x^2"
+          },
+          {
+            "pid": "deepmath_65_70__012",
+            "extracted": "\\begin{cases}\n1-x^2, & x\\notin\\{\\frac{1+\\sqrt{5}}{2},\\frac{1-\\sqrt{5}}{2}\\},\\\\[8pt]\nt-\\frac{1+\\sqrt{5}}{2}, & x=\\frac{1+\\sqrt{5}}{2},\\\\[8pt]\n\\frac{\\sqrt{5}-1}{2}-\\frac{3+\\sqrt{5}}{2}t, & x=\\frac{1-\\sqrt{5}}{2},\n\\end{cases}\n  t\\in\\mathbb R",
+            "ref": "1 - x^2"
+          },
+          {
+            "pid": "deepmath_65_70__012",
+            "extracted": "\\begin{cases}\n1-x^2, & x\\notin\\{\\frac{1+\\sqrt{5}}{2},\\frac{1-\\sqrt{5}}{2}\\},\\\\[1.2ex]\n-\\frac{1+\\sqrt{5}}{2}+c, & x=\\frac{1+\\sqrt{5}}{2},\\\\[1.2ex]\n-\\frac{1-\\sqrt{5}}{2}-(\\frac{3+\\sqrt{5}}{2})c, & x=\\frac{1-\\sqrt{5}}{2},\n\\end{cases}\n  c\\in\\mathbb R",
+            "ref": "1 - x^2"
+          },
+          {
+            "pid": "deepmath_65_70__012",
+            "extracted": "\\begin{gathered}\n\\text{Let }\\alpha=\\frac{1+\\sqrt{5}}{2},  \\beta=\\frac{1-\\sqrt{5}}{2}.\\\\[2mm]\nf(x)=\n\\begin{cases}\n1-x^2, & x\\notin\\{\\alpha,\\beta\\},\\\\[1mm]\n1-\\alpha^2+c, & x=\\alpha,\\\\[1mm]\n1-\\beta^2-\\alpha^2c, & x=\\beta,\n\\end{cases}\n  c\\in\\mathbb R.\n\\end{gathered}",
+            "ref": "1 - x^2"
+          },
+          {
+            "pid": "deepmath_65_70__022",
+            "extracted": "1 \\text{for all positive integers }n",
+            "ref": "1"
+          },
+          {
+            "pid": "deepmath_65_70__022",
+            "extracted": "1 \\text{for all positive integers }n",
+            "ref": "1"
+          }
+        ]
+      },
+      "orig": {
+        "n": 100,
+        "exact_stop_mismatch_total": 0,
+        "n_J": 39,
+        "J_share_pct": 39.0,
+        "J_pids": [
+          "deepmath_65_70__005",
+          "deepmath_65_70__010",
+          "deepmath_65_70__011",
+          "deepmath_65_70__012",
+          "deepmath_65_70__017",
+          "deepmath_65_70__019",
+          "deepmath_65_70__022",
+          "deepmath_65_70__026",
+          "deepmath_65_70__030",
+          "deepmath_65_70__031",
+          "deepmath_65_70__033",
+          "deepmath_65_70__034",
+          "deepmath_65_70__037",
+          "deepmath_65_70__038",
+          "deepmath_75__005",
+          "deepmath_75__006",
+          "deepmath_75__007",
+          "deepmath_75__008",
+          "deepmath_75__009",
+          "deepmath_75__014",
+          "deepmath_75__015",
+          "deepmath_75__020",
+          "deepmath_75__025",
+          "deepmath_75__030",
+          "deepmath_75__033",
+          "deepmath_75__034",
+          "deepmath_75__037",
+          "deepmath_75__038",
+          "deepmath_80__002",
+          "deepmath_80__005",
+          "deepmath_80__006",
+          "deepmath_80__008",
+          "deepmath_80__010",
+          "deepmath_80__011",
+          "deepmath_80__014",
+          "deepmath_80__015",
+          "deepmath_80__016",
+          "deepmath_80__017",
+          "deepmath_80__019"
+        ],
+        "n_g_minus_f_pos": 0,
+        "g_minus_f_pos_pids": [],
+        "n_f_minus_s_pos": 4,
+        "stop_c100": 59.0,
+        "stop_risk_pct": 3.28,
+        "resolve_c100": 63.0,
+        "resolve_risk_pct": 3.08,
+        "exact_stop_k8_mean_samples": 6.6
+      },
+      "v2_cluster_only": {
+        "n": 100,
+        "exact_stop_mismatch_total": 0,
+        "n_J": 37,
+        "J_share_pct": 37.0,
+        "J_pids": [
+          "deepmath_65_70__005",
+          "deepmath_65_70__010",
+          "deepmath_65_70__012",
+          "deepmath_65_70__017",
+          "deepmath_65_70__019",
+          "deepmath_65_70__022",
+          "deepmath_65_70__026",
+          "deepmath_65_70__030",
+          "deepmath_65_70__031",
+          "deepmath_65_70__033",
+          "deepmath_65_70__034",
+          "deepmath_65_70__037",
+          "deepmath_65_70__038",
+          "deepmath_75__005",
+          "deepmath_75__006",
+          "deepmath_75__007",
+          "deepmath_75__008",
+          "deepmath_75__014",
+          "deepmath_75__015",
+          "deepmath_75__020",
+          "deepmath_75__025",
+          "deepmath_75__030",
+          "deepmath_75__033",
+          "deepmath_75__034",
+          "deepmath_75__037",
+          "deepmath_75__038",
+          "deepmath_80__002",
+          "deepmath_80__005",
+          "deepmath_80__006",
+          "deepmath_80__008",
+          "deepmath_80__010",
+          "deepmath_80__011",
+          "deepmath_80__014",
+          "deepmath_80__015",
+          "deepmath_80__016",
+          "deepmath_80__017",
+          "deepmath_80__019"
+        ],
+        "n_g_minus_f_pos": 0,
+        "g_minus_f_pos_pids": [],
+        "n_f_minus_s_pos": 4,
+        "stop_c100": 61.0,
+        "stop_risk_pct": 3.17,
+        "resolve_c100": 65.0,
+        "resolve_risk_pct": 2.99,
+        "exact_stop_k8_mean_samples": 6.54
+      },
+      "v2_cluster_and_sym_grade": {
+        "n": 100,
+        "exact_stop_mismatch_total": 0,
+        "n_J": 37,
+        "J_share_pct": 37.0,
+        "J_pids": [
+          "deepmath_65_70__005",
+          "deepmath_65_70__010",
+          "deepmath_65_70__012",
+          "deepmath_65_70__017",
+          "deepmath_65_70__019",
+          "deepmath_65_70__022",
+          "deepmath_65_70__026",
+          "deepmath_65_70__030",
+          "deepmath_65_70__031",
+          "deepmath_65_70__033",
+          "deepmath_65_70__034",
+          "deepmath_65_70__037",
+          "deepmath_65_70__038",
+          "deepmath_75__005",
+          "deepmath_75__006",
+          "deepmath_75__007",
+          "deepmath_75__008",
+          "deepmath_75__014",
+          "deepmath_75__015",
+          "deepmath_75__020",
+          "deepmath_75__025",
+          "deepmath_75__030",
+          "deepmath_75__033",
+          "deepmath_75__034",
+          "deepmath_75__037",
+          "deepmath_75__038",
+          "deepmath_80__002",
+          "deepmath_80__005",
+          "deepmath_80__006",
+          "deepmath_80__008",
+          "deepmath_80__010",
+          "deepmath_80__011",
+          "deepmath_80__014",
+          "deepmath_80__015",
+          "deepmath_80__016",
+          "deepmath_80__017",
+          "deepmath_80__019"
+        ],
+        "n_g_minus_f_pos": 0,
+        "g_minus_f_pos_pids": [],
+        "n_f_minus_s_pos": 4,
+        "stop_c100": 61.0,
+        "stop_risk_pct": 3.17,
+        "resolve_c100": 65.0,
+        "resolve_risk_pct": 2.99,
+        "exact_stop_k8_mean_samples": 6.54
+      },
+      "delta_summary": {
+        "pseudo_J_eliminated_n": 2,
+        "pseudo_J_share_of_orig_J_pct": 5.13,
+        "pseudo_gf_eliminated_n": 0,
+        "delta_resolve_c100_pp": 2.0,
+        "delta_resolve_risk_pp": -0.09,
+        "delta_exact_stop_samples": -0.06
+      }
+    },
+    {
+      "cohort": "Blind2026-90",
+      "n_problems": 90,
+      "n_problems_with_ref": 90,
+      "n_valid_traces": 698,
+      "n_valid_traces_with_ref": 698,
+      "trace_grade_audit": {
+        "orig_false_to_sym_true": 6,
+        "orig_false_to_needs_audit": 9,
+        "orig_true_to_sym_false": 0,
+        "n_pids_with_sym_false_to_true": 2,
+        "n_pids_with_k4_cluster_collapse": 2,
+        "examples_false_to_true": [
+          {
+            "pid": "cmimc2025__17",
+            "extracted": "\\frac{2271049}{129600}",
+            "ref": "\\frac{1507^{2}}{360^{2}}"
+          },
+          {
+            "pid": "cmimc2025__17",
+            "extracted": "\\frac{2271049}{129600}",
+            "ref": "\\frac{1507^{2}}{360^{2}}"
+          },
+          {
+            "pid": "cmimc2025__17",
+            "extracted": "\\frac{2271049}{129600}",
+            "ref": "\\frac{1507^{2}}{360^{2}}"
+          },
+          {
+            "pid": "cmimc2025__17",
+            "extracted": "(\\frac{1507}{360})^2",
+            "ref": "\\frac{1507^{2}}{360^{2}}"
+          },
+          {
+            "pid": "cmimc2025__17",
+            "extracted": "\\frac{2271049}{129600}",
+            "ref": "\\frac{1507^{2}}{360^{2}}"
+          },
+          {
+            "pid": "cmimc2025__25",
+            "extracted": "\\frac{4(1+3\\sqrt{3})}{13}",
+            "ref": "\\frac{12\\sqrt{3}+4}{13}"
+          }
+        ],
+        "examples_needs_audit": [
+          {
+            "pid": "cmimc2025__1",
+            "extracted": "\\frac{13}{32}\\text{ hours} \\approx 24.375\\text{ minutes}",
+            "ref": "\\frac{13}{32}"
+          },
+          {
+            "pid": "cmimc2025__1",
+            "extracted": "\\frac{13}{32}\\text{ hours}",
+            "ref": "\\frac{13}{32}"
+          },
+          {
+            "pid": "cmimc2025__1",
+            "extracted": "\\frac{13}{32}\\text{ hours} \\approx 0.40625\\text{ hours} \\approx 24.375\\text{ minutes}",
+            "ref": "\\frac{13}{32}"
+          },
+          {
+            "pid": "cmimc2025__17",
+            "extracted": "\\frac{2271049}{129600}\\text{ seconds} \\approx 17.523\\text{ seconds}",
+            "ref": "\\frac{1507^{2}}{360^{2}}"
+          },
+          {
+            "pid": "cmimc2025__17",
+            "extracted": "\\frac{2271049}{129600}\\text{ seconds} \\approx 17.52\\text{ seconds}",
+            "ref": "\\frac{1507^{2}}{360^{2}}"
+          },
+          {
+            "pid": "cmimc2025__17",
+            "extracted": "\\frac{2271049}{129600}\\text{ seconds} \\approx 17.523\\text{ seconds}",
+            "ref": "\\frac{1507^{2}}{360^{2}}"
+          },
+          {
+            "pid": "cmimc2025__19",
+            "extracted": "\\frac{9349}{327680}\\approx 0.0285309",
+            "ref": "\\frac{9349}{327680}"
+          },
+          {
+            "pid": "cmimc2025__25",
+            "extracted": "(4+12\\sqrt{3}):13",
+            "ref": "\\frac{12\\sqrt{3}+4}{13}"
+          },
+          {
+            "pid": "hmmt_nov_2025__19",
+            "extracted": "\\frac{91}{6}\\text{ turns}",
+            "ref": "91/6"
+          }
+        ]
+      },
+      "orig": {
+        "n": 90,
+        "exact_stop_mismatch_total": 0,
+        "n_J": 17,
+        "J_share_pct": 18.89,
+        "J_pids": [
+          "aime2026__11",
+          "aime2026__15",
+          "cmimc2025__1",
+          "cmimc2025__15",
+          "cmimc2025__17",
+          "cmimc2025__18",
+          "cmimc2025__19",
+          "cmimc2025__25",
+          "cmimc2025__29",
+          "hmmt_nov_2025__10",
+          "hmmt_nov_2025__19",
+          "hmmt_nov_2025__21",
+          "hmmt_nov_2025__22",
+          "hmmt_nov_2025__28",
+          "hmmt_nov_2025__3",
+          "hmmt_nov_2025__6",
+          "hmmt_nov_2025__7"
+        ],
+        "n_g_minus_f_pos": 0,
+        "g_minus_f_pos_pids": [],
+        "n_f_minus_s_pos": 6,
+        "stop_c100": 81.11,
+        "stop_risk_pct": 0.0,
+        "resolve_c100": 87.78,
+        "resolve_risk_pct": 0.0,
+        "exact_stop_k8_mean_samples": 6.578
+      },
+      "v2_cluster_only": {
+        "n": 90,
+        "exact_stop_mismatch_total": 0,
+        "n_J": 17,
+        "J_share_pct": 18.89,
+        "J_pids": [
+          "aime2026__11",
+          "aime2026__15",
+          "cmimc2025__1",
+          "cmimc2025__15",
+          "cmimc2025__17",
+          "cmimc2025__18",
+          "cmimc2025__19",
+          "cmimc2025__25",
+          "cmimc2025__29",
+          "hmmt_nov_2025__10",
+          "hmmt_nov_2025__19",
+          "hmmt_nov_2025__21",
+          "hmmt_nov_2025__22",
+          "hmmt_nov_2025__28",
+          "hmmt_nov_2025__3",
+          "hmmt_nov_2025__6",
+          "hmmt_nov_2025__7"
+        ],
+        "n_g_minus_f_pos": 0,
+        "g_minus_f_pos_pids": [],
+        "n_f_minus_s_pos": 6,
+        "stop_c100": 81.11,
+        "stop_risk_pct": 0.0,
+        "resolve_c100": 87.78,
+        "resolve_risk_pct": 0.0,
+        "exact_stop_k8_mean_samples": 6.578
+      },
+      "v2_cluster_and_sym_grade": {
+        "n": 90,
+        "exact_stop_mismatch_total": 0,
+        "n_J": 17,
+        "J_share_pct": 18.89,
+        "J_pids": [
+          "aime2026__11",
+          "aime2026__15",
+          "cmimc2025__1",
+          "cmimc2025__15",
+          "cmimc2025__17",
+          "cmimc2025__18",
+          "cmimc2025__19",
+          "cmimc2025__25",
+          "cmimc2025__29",
+          "hmmt_nov_2025__10",
+          "hmmt_nov_2025__19",
+          "hmmt_nov_2025__21",
+          "hmmt_nov_2025__22",
+          "hmmt_nov_2025__28",
+          "hmmt_nov_2025__3",
+          "hmmt_nov_2025__6",
+          "hmmt_nov_2025__7"
+        ],
+        "n_g_minus_f_pos": 0,
+        "g_minus_f_pos_pids": [],
+        "n_f_minus_s_pos": 6,
+        "stop_c100": 81.11,
+        "stop_risk_pct": 0.0,
+        "resolve_c100": 87.78,
+        "resolve_risk_pct": 0.0,
+        "exact_stop_k8_mean_samples": 6.578
+      },
+      "delta_summary": {
+        "pseudo_J_eliminated_n": 0,
+        "pseudo_J_share_of_orig_J_pct": 0.0,
+        "pseudo_gf_eliminated_n": 0,
+        "delta_resolve_c100_pp": 0.0,
+        "delta_resolve_risk_pp": 0.0,
+        "delta_exact_stop_samples": 0.0
+      }
+    },
+    {
+      "cohort": "P1_Blind120",
+      "n_problems": 120,
+      "n_problems_with_ref": 120,
+      "n_valid_traces": 894,
+      "n_valid_traces_with_ref": 894,
+      "trace_grade_audit": {
+        "orig_false_to_sym_true": 39,
+        "orig_false_to_needs_audit": 116,
+        "orig_true_to_sym_false": 0,
+        "n_pids_with_sym_false_to_true": 9,
+        "n_pids_with_k4_cluster_collapse": 18,
+        "examples_false_to_true": [
+          {
+            "pid": "omni_50_55__034",
+            "extracted": "2^{2/3}",
+            "ref": "\\sqrt[3]{4}"
+          },
+          {
+            "pid": "omni_50_55__034",
+            "extracted": "2^{2/3}",
+            "ref": "\\sqrt[3]{4}"
+          },
+          {
+            "pid": "omni_50_55__034",
+            "extracted": "2^{2/3}",
+            "ref": "\\sqrt[3]{4}"
+          },
+          {
+            "pid": "omni_50_55__034",
+            "extracted": "2^{2/3}",
+            "ref": "\\sqrt[3]{4}"
+          },
+          {
+            "pid": "omni_50_55__034",
+            "extracted": "2^{2/3}",
+            "ref": "\\sqrt[3]{4}"
+          },
+          {
+            "pid": "omni_50_55__034",
+            "extracted": "2^{2/3}",
+            "ref": "\\sqrt[3]{4}"
+          },
+          {
+            "pid": "omni_60_65__008",
+            "extracted": "\\{2,128,2000\\}",
+            "ref": "2, 128, 2000"
+          },
+          {
+            "pid": "omni_60_65__008",
+            "extracted": "\\{2,128,2000\\}",
+            "ref": "2, 128, 2000"
+          },
+          {
+            "pid": "omni_60_65__008",
+            "extracted": "\\{2,128,2000\\}",
+            "ref": "2, 128, 2000"
+          },
+          {
+            "pid": "omni_60_65__008",
+            "extracted": "\\{2,128,2000\\}",
+            "ref": "2, 128, 2000"
+          },
+          {
+            "pid": "omni_60_65__020",
+            "extracted": "\\{0,1\\}",
+            "ref": "0, 1"
+          },
+          {
+            "pid": "omni_60_65__020",
+            "extracted": "\\{0,1\\}",
+            "ref": "0, 1"
+          }
+        ],
+        "examples_needs_audit": [
+          {
+            "pid": "omni_50_55__006",
+            "extracted": "\\frac{AB^2}{AC^2}",
+            "ref": "\\frac{A B^{2}}{A C^{2}}"
+          },
+          {
+            "pid": "omni_50_55__006",
+            "extracted": "\\frac{AB^2}{AC^2}",
+            "ref": "\\frac{A B^{2}}{A C^{2}}"
+          },
+          {
+            "pid": "omni_50_55__006",
+            "extracted": "\\frac{AB^2}{AC^2}",
+            "ref": "\\frac{A B^{2}}{A C^{2}}"
+          },
+          {
+            "pid": "omni_50_55__006",
+            "extracted": "\\frac{AB^2}{AC^2}",
+            "ref": "\\frac{A B^{2}}{A C^{2}}"
+          },
+          {
+            "pid": "omni_50_55__006",
+            "extracted": "\\frac{AB^2}{AC^2}",
+            "ref": "\\frac{A B^{2}}{A C^{2}}"
+          },
+          {
+            "pid": "omni_50_55__006",
+            "extracted": "\\frac{AB^2}{AC^2}",
+            "ref": "\\frac{A B^{2}}{A C^{2}}"
+          },
+          {
+            "pid": "omni_50_55__006",
+            "extracted": "\\frac{AB^2}{AC^2}",
+            "ref": "\\frac{A B^{2}}{A C^{2}}"
+          },
+          {
+            "pid": "omni_50_55__006",
+            "extracted": "\\frac{AB^2}{AC^2}",
+            "ref": "\\frac{A B^{2}}{A C^{2}}"
+          },
+          {
+            "pid": "omni_50_55__029",
+            "extracted": "\\text{Cannot determine without the figure}",
+            "ref": "297"
+          },
+          {
+            "pid": "omni_50_55__032",
+            "extracted": "\\mathbb Z_{>0}\\setminus\\{2\\}",
+            "ref": "n\\ge 3 \\text{ and } n=1"
+          }
+        ]
+      },
+      "orig": {
+        "n": 120,
+        "exact_stop_mismatch_total": 0,
+        "n_J": 35,
+        "J_share_pct": 29.17,
+        "J_pids": [
+          "omni_50_55__014",
+          "omni_50_55__029",
+          "omni_50_55__032",
+          "omni_60_65__008",
+          "omni_60_65__009",
+          "omni_60_65__010",
+          "omni_60_65__011",
+          "omni_60_65__012",
+          "omni_60_65__013",
+          "omni_60_65__014",
+          "omni_60_65__015",
+          "omni_60_65__018",
+          "omni_60_65__022",
+          "omni_60_65__024",
+          "omni_60_65__029",
+          "omni_60_65__034",
+          "omni_60_65__037",
+          "omni_60_65__038",
+          "omni_60_65__039",
+          "omni_70_75__001",
+          "omni_70_75__004",
+          "omni_70_75__006",
+          "omni_70_75__007",
+          "omni_70_75__008",
+          "omni_70_75__012",
+          "omni_70_75__015",
+          "omni_70_75__017",
+          "omni_70_75__018",
+          "omni_70_75__022",
+          "omni_70_75__025",
+          "omni_70_75__027",
+          "omni_70_75__029",
+          "omni_70_75__031",
+          "omni_70_75__033",
+          "omni_70_75__034"
+        ],
+        "n_g_minus_f_pos": 1,
+        "g_minus_f_pos_pids": [
+          "omni_60_65__038"
+        ],
+        "n_f_minus_s_pos": 4,
+        "stop_c100": 55.83,
+        "stop_risk_pct": 21.18,
+        "resolve_c100": 60.0,
+        "resolve_risk_pct": 24.21,
+        "exact_stop_k8_mean_samples": 6.6
+      },
+      "v2_cluster_only": {
+        "n": 120,
+        "exact_stop_mismatch_total": 0,
+        "n_J": 29,
+        "J_share_pct": 24.17,
+        "J_pids": [
+          "omni_50_55__014",
+          "omni_50_55__029",
+          "omni_50_55__032",
+          "omni_60_65__009",
+          "omni_60_65__010",
+          "omni_60_65__011",
+          "omni_60_65__012",
+          "omni_60_65__013",
+          "omni_60_65__014",
+          "omni_60_65__015",
+          "omni_60_65__018",
+          "omni_60_65__022",
+          "omni_60_65__024",
+          "omni_60_65__034",
+          "omni_60_65__037",
+          "omni_60_65__039",
+          "omni_70_75__001",
+          "omni_70_75__006",
+          "omni_70_75__007",
+          "omni_70_75__008",
+          "omni_70_75__015",
+          "omni_70_75__017",
+          "omni_70_75__018",
+          "omni_70_75__022",
+          "omni_70_75__025",
+          "omni_70_75__029",
+          "omni_70_75__031",
+          "omni_70_75__033",
+          "omni_70_75__034"
+        ],
+        "n_g_minus_f_pos": 0,
+        "g_minus_f_pos_pids": [],
+        "n_f_minus_s_pos": 2,
+        "stop_c100": 60.0,
+        "stop_risk_pct": 20.88,
+        "resolve_c100": 61.67,
+        "resolve_risk_pct": 22.11,
+        "exact_stop_k8_mean_samples": 6.5
+      },
+      "v2_cluster_and_sym_grade": {
+        "n": 120,
+        "exact_stop_mismatch_total": 0,
+        "n_J": 29,
+        "J_share_pct": 24.17,
+        "J_pids": [
+          "omni_50_55__014",
+          "omni_50_55__029",
+          "omni_50_55__032",
+          "omni_60_65__009",
+          "omni_60_65__010",
+          "omni_60_65__011",
+          "omni_60_65__012",
+          "omni_60_65__013",
+          "omni_60_65__014",
+          "omni_60_65__015",
+          "omni_60_65__018",
+          "omni_60_65__022",
+          "omni_60_65__024",
+          "omni_60_65__034",
+          "omni_60_65__037",
+          "omni_60_65__039",
+          "omni_70_75__001",
+          "omni_70_75__006",
+          "omni_70_75__007",
+          "omni_70_75__008",
+          "omni_70_75__015",
+          "omni_70_75__017",
+          "omni_70_75__018",
+          "omni_70_75__022",
+          "omni_70_75__025",
+          "omni_70_75__029",
+          "omni_70_75__031",
+          "omni_70_75__033",
+          "omni_70_75__034"
+        ],
+        "n_g_minus_f_pos": 0,
+        "g_minus_f_pos_pids": [],
+        "n_f_minus_s_pos": 2,
+        "stop_c100": 62.5,
+        "stop_risk_pct": 17.58,
+        "resolve_c100": 64.17,
+        "resolve_risk_pct": 18.95,
+        "exact_stop_k8_mean_samples": 6.5
+      },
+      "delta_summary": {
+        "pseudo_J_eliminated_n": 6,
+        "pseudo_J_share_of_orig_J_pct": 17.14,
+        "pseudo_gf_eliminated_n": 1,
+        "delta_resolve_c100_pp": 4.17,
+        "delta_resolve_risk_pp": -5.26,
+        "delta_exact_stop_samples": -0.1
+      }
+    },
+    {
+      "cohort": "B1_New140",
+      "n_problems": 140,
+      "n_problems_with_ref": 140,
+      "n_valid_traces": 1082,
+      "n_valid_traces_with_ref": 1082,
+      "trace_grade_audit": {
+        "orig_false_to_sym_true": 50,
+        "orig_false_to_needs_audit": 52,
+        "orig_true_to_sym_false": 0,
+        "n_pids_with_sym_false_to_true": 10,
+        "n_pids_with_k4_cluster_collapse": 9,
+        "examples_false_to_true": [
+          {
+            "pid": "b260_omni_45_50__066",
+            "extracted": "\\frac{3(\\sqrt{3}+1)}{2}",
+            "ref": "\\frac{3 \\sqrt{3}+3}{2}"
+          },
+          {
+            "pid": "b260_omni_45_50__066",
+            "extracted": "\\frac{3(\\sqrt{3}+1)}{2}",
+            "ref": "\\frac{3 \\sqrt{3}+3}{2}"
+          },
+          {
+            "pid": "b260_omni_45_50__066",
+            "extracted": "\\frac{3(\\sqrt{3}+1)}{2}",
+            "ref": "\\frac{3 \\sqrt{3}+3}{2}"
+          },
+          {
+            "pid": "b260_omni_45_50__066",
+            "extracted": "\\frac{3(\\sqrt{3}+1)}{2}",
+            "ref": "\\frac{3 \\sqrt{3}+3}{2}"
+          },
+          {
+            "pid": "b260_omni_45_50__066",
+            "extracted": "\\frac{3(\\sqrt{3}+1)}{2}",
+            "ref": "\\frac{3 \\sqrt{3}+3}{2}"
+          },
+          {
+            "pid": "b260_omni_45_50__066",
+            "extracted": "\\frac{3(\\sqrt{3}+1)}{2}",
+            "ref": "\\frac{3 \\sqrt{3}+3}{2}"
+          },
+          {
+            "pid": "b260_omni_50_55__008",
+            "extracted": "\\log\\frac{2007}{2006}",
+            "ref": "\\log (2007 / 2006)"
+          },
+          {
+            "pid": "b260_omni_50_55__008",
+            "extracted": "\\log(\\frac{2007}{2006})",
+            "ref": "\\log (2007 / 2006)"
+          },
+          {
+            "pid": "b260_omni_50_55__008",
+            "extracted": "\\log(\\frac{2007}{2006})",
+            "ref": "\\log (2007 / 2006)"
+          },
+          {
+            "pid": "b260_omni_50_55__008",
+            "extracted": "\\log(\\frac{2007}{2006})",
+            "ref": "\\log (2007 / 2006)"
+          },
+          {
+            "pid": "b260_omni_50_55__008",
+            "extracted": "\\log\\frac{2007}{2006}",
+            "ref": "\\log (2007 / 2006)"
+          },
+          {
+            "pid": "b260_omni_50_55__008",
+            "extracted": "\\log(\\frac{2007}{2006})",
+            "ref": "\\log (2007 / 2006)"
+          }
+        ],
+        "examples_needs_audit": [
+          {
+            "pid": "b260_omni_45_50__001",
+            "extracted": "A\\to B_1\\to B_2\\to C_1\\to B_3\\to C_2\\to C_3\\text{, total length }21",
+            "ref": "16"
+          },
+          {
+            "pid": "b260_omni_45_50__001",
+            "extracted": "\\text{Cannot be determined without the graph/edge lengths}",
+            "ref": "16"
+          },
+          {
+            "pid": "b260_omni_45_50__001",
+            "extracted": "\\text{Shortest route: }A\\to B_1\\to B_2\\to C_1\\to B_3\\to C_2\\to C_3",
+            "ref": "16"
+          },
+          {
+            "pid": "b260_omni_45_50__001",
+            "extracted": "\\text{Insufficient information: the graph/edge lengths are needed to determine the shortest route.}",
+            "ref": "16"
+          },
+          {
+            "pid": "b260_omni_45_50__001",
+            "extracted": "A\\to B_1\\to B_2\\to C_1\\to B_3\\to C_2\\to C_3",
+            "ref": "16"
+          },
+          {
+            "pid": "b260_omni_45_50__001",
+            "extracted": "\\text{Insufficient information: the graph/edge lengths are missing.}",
+            "ref": "16"
+          },
+          {
+            "pid": "b260_omni_45_50__020",
+            "extracted": "\\frac{175,684,701,452,367,261}{2,978,870,050}",
+            "ref": "1149852"
+          },
+          {
+            "pid": "b260_omni_45_50__043",
+            "extracted": "N\\approx 630\\text{ (about }6.3\\times 10^2\\text{)}",
+            "ref": "621"
+          },
+          {
+            "pid": "b260_omni_45_50__043",
+            "extracted": "N\\approx 630 \\text{ (about }630\\text{)}",
+            "ref": "621"
+          },
+          {
+            "pid": "b260_omni_45_50__045",
+            "extracted": "\\pi(2+\\sqrt{3})",
+            "ref": "(2+\\sqrt{3}) \\pi"
+          }
+        ]
+      },
+      "orig": {
+        "n": 140,
+        "exact_stop_mismatch_total": 0,
+        "n_J": 15,
+        "J_share_pct": 10.71,
+        "J_pids": [
+          "b260_omni_45_50__001",
+          "b260_omni_45_50__005",
+          "b260_omni_45_50__043",
+          "b260_omni_45_50__068",
+          "b260_omni_50_55__001",
+          "b260_omni_50_55__030",
+          "b260_omni_50_55__032",
+          "b260_omni_50_55__033",
+          "b260_omni_50_55__037",
+          "b260_omni_60_65__005",
+          "b260_omni_60_65__006",
+          "b260_omni_60_65__009",
+          "b260_omni_60_65__012",
+          "b260_omni_60_65__015",
+          "b260_omni_60_65__019"
+        ],
+        "n_g_minus_f_pos": 0,
+        "g_minus_f_pos_pids": [],
+        "n_f_minus_s_pos": 0,
+        "stop_c100": 79.29,
+        "stop_risk_pct": 11.2,
+        "resolve_c100": 79.29,
+        "resolve_risk_pct": 11.9,
+        "exact_stop_k8_mean_samples": 6.243
+      },
+      "v2_cluster_only": {
+        "n": 140,
+        "exact_stop_mismatch_total": 0,
+        "n_J": 15,
+        "J_share_pct": 10.71,
+        "J_pids": [
+          "b260_omni_45_50__001",
+          "b260_omni_45_50__005",
+          "b260_omni_45_50__043",
+          "b260_omni_45_50__068",
+          "b260_omni_50_55__001",
+          "b260_omni_50_55__030",
+          "b260_omni_50_55__032",
+          "b260_omni_50_55__033",
+          "b260_omni_50_55__037",
+          "b260_omni_60_65__005",
+          "b260_omni_60_65__006",
+          "b260_omni_60_65__009",
+          "b260_omni_60_65__012",
+          "b260_omni_60_65__015",
+          "b260_omni_60_65__019"
+        ],
+        "n_g_minus_f_pos": 0,
+        "g_minus_f_pos_pids": [],
+        "n_f_minus_s_pos": 0,
+        "stop_c100": 79.29,
+        "stop_risk_pct": 11.2,
+        "resolve_c100": 79.29,
+        "resolve_risk_pct": 11.9,
+        "exact_stop_k8_mean_samples": 6.214
+      },
+      "v2_cluster_and_sym_grade": {
+        "n": 140,
+        "exact_stop_mismatch_total": 0,
+        "n_J": 15,
+        "J_share_pct": 10.71,
+        "J_pids": [
+          "b260_omni_45_50__001",
+          "b260_omni_45_50__005",
+          "b260_omni_45_50__043",
+          "b260_omni_45_50__068",
+          "b260_omni_50_55__001",
+          "b260_omni_50_55__030",
+          "b260_omni_50_55__032",
+          "b260_omni_50_55__033",
+          "b260_omni_50_55__037",
+          "b260_omni_60_65__005",
+          "b260_omni_60_65__006",
+          "b260_omni_60_65__009",
+          "b260_omni_60_65__012",
+          "b260_omni_60_65__015",
+          "b260_omni_60_65__019"
+        ],
+        "n_g_minus_f_pos": 0,
+        "g_minus_f_pos_pids": [],
+        "n_f_minus_s_pos": 0,
+        "stop_c100": 83.57,
+        "stop_risk_pct": 6.4,
+        "resolve_c100": 83.57,
+        "resolve_risk_pct": 7.14,
+        "exact_stop_k8_mean_samples": 6.214
+      },
+      "delta_summary": {
+        "pseudo_J_eliminated_n": 0,
+        "pseudo_J_share_of_orig_J_pct": 0.0,
+        "pseudo_gf_eliminated_n": 0,
+        "delta_resolve_c100_pp": 4.28,
+        "delta_resolve_risk_pp": -4.76,
+        "delta_exact_stop_samples": -0.029
+      }
+    }
+  ]
+}

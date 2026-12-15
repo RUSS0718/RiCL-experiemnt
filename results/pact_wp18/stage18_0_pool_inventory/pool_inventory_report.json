@@ -1,0 +1,185 @@
+{
+  "meta": {
+    "utc_timestamp": "2026-12-14T16:26:07.581249+00:00",
+    "git_head": "110ca3eda8f23fea5e52c311f9ead40e226a1394",
+    "offline_only": true,
+    "near_dup_threshold": 0.97,
+    "deterministic_pigeonhole_5gram": true
+  },
+  "blocklist": {
+    "total_unique_gids": 2652,
+    "total_unique_fps": 2652,
+    "total_indexed_norms": 2652,
+    "includes_round1_dev80_n": 80
+  },
+  "open_math_sources": {
+    "Omni-MATH_short": {
+      "raw_rows": 4428,
+      "raw_qualified": 3383,
+      "exact_or_gid_dup": 1533,
+      "near_dup_blocklist_097": 1,
+      "near_dup_cross_source_097": 3,
+      "clean_unique": 1846,
+      "by_band": {
+        "4.0-5.0": 552,
+        "5.0-5.5": 528,
+        "5.5-6.5": 37,
+        "6.5-7.5": 36,
+        "<4.0": 625,
+        ">=7.5": 68
+      }
+    },
+    "MATH-500": {
+      "raw_rows": 500,
+      "raw_qualified": 497,
+      "exact_or_gid_dup": 56,
+      "near_dup_blocklist_097": 0,
+      "near_dup_cross_source_097": 0,
+      "clean_unique": 441,
+      "by_level": {
+        "1": 43,
+        "2": 89,
+        "3": 104,
+        "4": 127,
+        "5": 78
+      }
+    },
+    "OlympiadBench_text_only_en": {
+      "raw_rows": 674,
+      "skipped_reasons": {
+        "proof_or_empty_or_invalid_ans": 8
+      },
+      "raw_qualified": 666,
+      "exact_or_gid_dup": 91,
+      "near_dup_blocklist_097": 10,
+      "near_dup_cross_source_097": 6,
+      "clean_unique": 559,
+      "by_subfield": {
+        "Algebra": 219,
+        "Combinatorics": 119,
+        "Geometry": 111,
+        "Number Theory": 110
+      }
+    },
+    "AIME2024": {
+      "raw_rows": 30,
+      "raw_qualified": 30,
+      "exact_or_gid_dup": 30,
+      "near_dup_blocklist_097": 0,
+      "near_dup_cross_source_097": 0,
+      "clean_unique": 0
+    },
+    "AIME2025": {
+      "raw_rows": 30,
+      "raw_qualified": 30,
+      "exact_or_gid_dup": 30,
+      "near_dup_blocklist_097": 0,
+      "near_dup_cross_source_097": 0,
+      "clean_unique": 0
+    },
+    "BeyondAIME": {
+      "raw_rows": 100,
+      "raw_qualified": 100,
+      "exact_or_gid_dup": 100,
+      "near_dup_blocklist_097": 0,
+      "near_dup_cross_source_097": 0,
+      "clean_unique": 0
+    },
+    "Omni-MATH_relaxed": {
+      "raw_rows": 4428,
+      "raw_qualified": 589,
+      "exact_or_gid_dup": 12,
+      "near_dup_blocklist_097": 0,
+      "near_dup_cross_source_097": 1,
+      "clean_unique": 576,
+      "long_digit_26_to_64": 417,
+      "no_digits": 159
+    }
+  },
+  "mmlu_pro_local_cache": {
+    "available": true,
+    "path": "C:\\Users\\CQX\\.cache\\huggingface\\hub\\datasets--TIGER-Lab--MMLU-Pro\\snapshots\\b189ec765aa7ed75c8acfea42df31fdae71f97be\\data\\test-00000-of-00001.parquet",
+    "raw_rows": 12032,
+    "science_stem_mcq": {
+      "raw_qualified": 4527,
+      "exact_or_gid_dup": 89,
+      "near_dup_blocklist_097": 0,
+      "near_dup_cross_source_097": 53,
+      "clean_unique": 4385,
+      "by_category": {
+        "biology": 629,
+        "chemistry": 1111,
+        "computer science": 406,
+        "engineering": 951,
+        "physics": 1288
+      }
+    },
+    "math_mcq": {
+      "raw_qualified": 1349,
+      "exact_or_gid_dup": 8,
+      "near_dup_blocklist_097": 0,
+      "near_dup_cross_source_097": 19,
+      "clean_unique": 1322
+    },
+    "non_stem_mcq": {
+      "raw_qualified": 6150,
+      "exact_or_gid_dup": 299,
+      "near_dup_blocklist_097": 0,
+      "near_dup_cross_source_097": 19,
+      "clean_unique": 5832
+    }
+  },
+  "gap_analysis": {
+    "local_clean_strict_open_math_total": 2846,
+    "local_clean_omni_relaxed_total": 576,
+    "local_clean_omni_relaxed_long_digit": 417,
+    "local_clean_omni_relaxed_no_digits": 159,
+    "local_clean_open_math_format_upper_bound": 3422,
+    "local_clean_mmlu_pro_math_mcq": 1322,
+    "local_clean_mmlu_pro_science_stem_mcq": 4385,
+    "wp19_mainline_math_target": 3000,
+    "wp19_pilot_target": 300,
+    "wp19_science_mcq_target": 500,
+    "strict_open_shortfall_vs_3000_wp19": -154,
+    "format_upper_surplus_vs_3300_pilot_plus_wp19": 122,
+    "strict_open_shortfall_vs_5049_combined_18_2b_and_wp19": -2203
+  },
+  "section_18_3_compliant_dev_k4_leader_wrong": {
+    "note": "Strictly excludes frozen200, WP-17 T9 Stage2 cohorts, and the 18 CrossModel P1 items.",
+    "by_pool": [
+      {
+        "pool": "DevMath-711 (excl. frozen200)",
+        "n_total": 711,
+        "k4_no_valid_leader": 0,
+        "k4_leader_wrong_n": 108,
+        "k4_leader_wrong_pct": 15.19,
+        "k4_leader_wrong_unique_gids": 108,
+        "k4_leader_wrong_in_J_n": 76,
+        "k4_leader_wrong_in_J_prefix_has_corr_1": 15,
+        "k4_leader_wrong_in_J_prefix_has_corr_0": 61
+      },
+      {
+        "pool": "Round1_Clean73",
+        "n_total": 73,
+        "k4_no_valid_leader": 3,
+        "k4_leader_wrong_n": 0,
+        "k4_leader_wrong_pct": 0.0,
+        "k4_leader_wrong_unique_gids": 0,
+        "k4_leader_wrong_in_J_n": 0,
+        "k4_leader_wrong_in_J_prefix_has_corr_1": 0,
+        "k4_leader_wrong_in_J_prefix_has_corr_0": 0
+      },
+      {
+        "pool": "Compliant_Dev_Combined (DevMath-711 + Round1_Clean73)",
+        "n_total": 784,
+        "k4_no_valid_leader": 3,
+        "k4_leader_wrong_n": 108,
+        "k4_leader_wrong_pct": 13.78,
+        "k4_leader_wrong_unique_gids": 108,
+        "k4_leader_wrong_in_J_n": 76,
+        "k4_leader_wrong_in_J_prefix_has_corr_1": 15,
+        "k4_leader_wrong_in_J_prefix_has_corr_0": 61
+      }
+    ]
+  }
+}

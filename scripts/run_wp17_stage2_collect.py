@@ -67,6 +67,110 @@ def build_prompt_for_task(task_type: str, problem_text: str) -> str:
     return build_math_cot_prompt(problem_text)
 
 
+def is_truncated_trace(tr: dict[str, Any]) -> bool:
+    """Return True if a trace ended due to server length limit or SSE reasoning cap."""
+    fr = str(tr.get("finish_reason") or "").strip().lower()
+    return bool(tr.get("is_length_truncated") or fr in ("length", "reasoning_capped"))
+
+
+def resolve_max_reasoning_chars(max_tokens: int, override: int | None = None) -> int | None:
+    """Resolve client-side SSE reasoning character ceiling (<=0 disables)."""
+    if override is not None and override >= 0:
+        return int(override) if override > 0 else None
+    return max(24_000, int(max_tokens) * 4)
+
+
+def evaluate_pilot_preflight(
+    cohort_name: str,
+    task_type: str,
+    pilot_problems: list[CareProblem],
+    pilot_traces: list[dict[str, Any]],
+    *,
+    max_tokens: int,
+    max_trunc_rate: float = 0.25,
+    max_avg_token_ratio: float = 1.10,
+    min_ok_rate: float = 0.80,
+    judge_scores: dict[str, float] | None = None,
+    min_judge_separation: float = 0.03,
+) -> dict[str, Any]:
+    """Validate prompt intactness, truncation, token compliance, and judge spread on a small pilot."""
+    reasons: list[str] = []
+    q_intact = 1.0
+    if task_type == "open_qa" and pilot_problems:
+        n_intact = sum(
+            1
+            for p in pilot_problems
+            if build_qa_verifier_excerpt(p.problem).startswith("Question:")
+        )
+        q_intact = n_intact / len(pilot_problems)
+        if q_intact < 1.0:
+            reasons.append(f"qa_question_clipped:{n_intact}/{len(pilot_problems)}")
+
+    n_tr = len(pilot_traces)
+    if n_tr == 0:
+        return {
+            "cohort": cohort_name,
+            "passed": False,
+            "reasons": [*reasons, "empty_pilot_traces"],
+            "n_problems": len(pilot_problems),
+            "n_traces": 0,
+            "question_intact_rate": q_intact,
+        }
+
+    ok_trs = [tr for tr in pilot_traces if tr.get("ok")]
+    ok_rate = len(ok_trs) / n_tr
+    if ok_rate < min_ok_rate:
+        reasons.append(f"low_ok_rate:{ok_rate:.3f}<{min_ok_rate:.2f}")
+
+    n_trunc = sum(1 for tr in pilot_traces if is_truncated_trace(tr))
+    trunc_rate = n_trunc / n_tr
+    if trunc_rate > max_trunc_rate:
+        reasons.append(f"high_trunc_rate:{trunc_rate:.3f}>{max_trunc_rate:.2f}")
+
+    tok_vals = [int(tr.get("total_tokens") or 0) for tr in ok_trs if int(tr.get("total_tokens") or 0) > 0]
+    mean_tok = (sum(tok_vals) / len(tok_vals)) if tok_vals else 0.0
+    over_budget_rate = (
+        sum(1 for t in tok_vals if t > int(max_tokens * 1.15)) / len(tok_vals)
+        if tok_vals and max_tokens > 0
+        else 0.0
+    )
+    if max_tokens > 0 and mean_tok > max_tokens * max_avg_token_ratio:
+        reasons.append(f"mean_tokens_over_budget:{mean_tok:.0f}>{max_tokens * max_avg_token_ratio:.0f}")
+    if over_budget_rate > max_trunc_rate:
+        reasons.append(f"provider_max_tokens_ignored:{over_budget_rate:.3f}>{max_trunc_rate:.2f}")
+
+    judge_sep: float | None = None
+    if judge_scores:
+        pos_s = [
+            float(judge_scores[str(tr["trace_key"])])
+            for tr in ok_trs
+            if tr.get("correct") and str(tr.get("trace_key")) in judge_scores
+        ]
+        neg_s = [
+            float(judge_scores[str(tr["trace_key"])])
+            for tr in ok_trs
+            if (not tr.get("correct")) and str(tr.get("trace_key")) in judge_scores
+        ]
+        if len(pos_s) >= 3 and len(neg_s) >= 3:
+            judge_sep = (sum(pos_s) / len(pos_s)) - (sum(neg_s) / len(neg_s))
+            if judge_sep < min_judge_separation:
+                reasons.append(f"flat_judge_separation:{judge_sep:.4f}<{min_judge_separation:.2f}")
+
+    return {
+        "cohort": cohort_name,
+        "passed": len(reasons) == 0,
+        "reasons": reasons,
+        "n_problems": len(pilot_problems),
+        "n_traces": n_tr,
+        "ok_rate": round(ok_rate, 4),
+        "trunc_rate": round(trunc_rate, 4),
+        "over_budget_rate": round(over_budget_rate, 4),
+        "mean_total_tokens": round(mean_tok, 1),
+        "question_intact_rate": round(q_intact, 4),
+        "judge_separation": None if judge_sep is None else round(judge_sep, 4),
+    }
+
+
 def parse_general_verifier_score(reply_text: str) -> float:
     """Parse general-domain verifier confidence score in [0.0, 1.0] from judge response."""
     if not reply_text:
@@ -96,6 +200,7 @@ def _generate_task_trace(
     *,
     max_tokens: int = 24576,
     max_drop_retries: int = 2,
+    max_reasoning_chars: int | None = None,
 ) -> dict[str, Any]:
     """Generate one trace with task-appropriate prompt & deterministic grading."""
     prompt = build_prompt_for_task(task_type, prob.problem)
@@ -110,6 +215,9 @@ def _generate_task_trace(
             tinfo["drop_retries"] += 1
         exhausted = False
         try:
+            track_kwargs: dict[str, Any] = {}
+            if max_reasoning_chars is not None and max_reasoning_chars > 0:
+                track_kwargs["max_reasoning_chars"] = max_reasoning_chars
             text, r_text, rec, meta = client.complete_messages_tracked(
                 [{"role": "user", "content": prompt}],
                 role=f"s2_{task_type}_s{sample_idx}",
@@ -117,6 +225,7 @@ def _generate_task_trace(
                 reasoning_effort="high",
                 temperature=0.7,
                 top_p=0.95,
+                **track_kwargs,
             )
         except Exception as exc:  # noqa: BLE001
             exhausted = type(exc).__name__ == "AllKeysExhaustedError"
@@ -250,7 +359,7 @@ def score_qwen_prm_for_cohort(ds_name: str, probs: list[CareProblem], prm_client
     pending: list[dict[str, Any]] = []
     for tr in traces:
         tk = str(tr["trace_key"])
-        is_trunc = bool(tr.get("is_length_truncated") or tr.get("finish_reason") == "length")
+        is_trunc = is_truncated_trace(tr)
         ans = tr.get("extracted_answer")
         txt = str(tr.get("response_text") or "")
         should_skip = bool(is_trunc or not ans or not txt.strip())
@@ -320,7 +429,7 @@ def score_general_qa_verifier(
         prev = sc_map.get(tk)
         if prev is not None and (prev.get("skipped") or prev.get("ok", True)):
             continue
-        is_trunc = bool(tr.get("is_length_truncated") or not tr.get("extracted_answer"))
+        is_trunc = bool(is_truncated_trace(tr) or not tr.get("extracted_answer"))
         if is_trunc:
             sc_map[tk] = {"trace_key": tk, "ep1_prob": 0.0, "skipped": True, "ok": True}
         else:
@@ -423,6 +532,7 @@ def _run_trace_with_fallback(
     *,
     max_tokens: int,
     max_drop_retries: int = 1,
+    max_reasoning_chars: int | None = None,
 ) -> dict[str, Any]:
     """Generate one trace with AigcPro throttle, Sophnet primary/fallback, and post-SO split routing."""
     fb_base = "ds_soph" if side == "deepseek" else ("glm53" if side == "glm53" else client_key)
@@ -438,10 +548,12 @@ def _run_trace_with_fallback(
                 return _generate_task_trace(
                     prob, task_type, model_names[ck], side, sample_idx, clients[ck],
                     max_tokens=max_tokens, max_drop_retries=(0 if soph_available else retries),
+                    max_reasoning_chars=max_reasoning_chars,
                 )
         return _generate_task_trace(
             prob, task_type, model_names[ck], side, sample_idx, clients[ck],
             max_tokens=max_tokens, max_drop_retries=retries,
+            max_reasoning_chars=max_reasoning_chars,
         )
 
     tr: dict[str, Any] | None = None
@@ -470,6 +582,56 @@ def _run_trace_with_fallback(
     return tr
 
 
+def _execute_jobs_incremental(
+    label: str,
+    jobs: list[tuple[CareProblem, str, str, int]],
+    *,
+    task_type: str,
+    tr_path: Path,
+    tr_map: dict[str, dict[str, Any]],
+    clients: dict[str, _TelemetrySSEClient],
+    model_names: dict[str, str],
+    workers: int,
+    max_tokens: int,
+    max_reasoning_chars: int | None,
+) -> list[dict[str, Any]]:
+    """Run trace jobs concurrently and flush ``tr_map`` to ``tr_path`` incrementally."""
+    if not jobs:
+        return []
+    lock = threading.Lock()
+    t0 = time.perf_counter()
+    done_rows: list[dict[str, Any]] = []
+    completed = 0
+    with ThreadPoolExecutor(max_workers=workers) as ex:
+        futs = [
+            ex.submit(
+                _run_trace_with_fallback,
+                p,
+                task_type,
+                sd,
+                ck,
+                si,
+                clients,
+                model_names,
+                max_tokens=max_tokens,
+                max_drop_retries=1,
+                max_reasoning_chars=max_reasoning_chars,
+            )
+            for p, sd, ck, si in jobs
+        ]
+        for fut in as_completed(futs):
+            tr = fut.result()
+            done_rows.append(tr)
+            with lock:
+                tr_map[str(tr["trace_key"])] = tr
+                completed += 1
+                if completed % 24 == 0 or completed == len(jobs):
+                    write_jsonl(tr_path, list(tr_map.values()))
+                    print(f"  [{label}] {completed}/{len(jobs)} ({time.perf_counter()-t0:.1f}s)", flush=True)
+    write_jsonl(tr_path, list(tr_map.values()))
+    return done_rows
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="WP-17 Stage 2 / T9 live collection and scoring.")
     parser.add_argument("--cohort", default="all", help="Cohort name, 'k32', or 'all'")
@@ -481,6 +643,9 @@ def main() -> None:
     parser.add_argument("--use-reserve-so", action="store_true", help="Include reserve SO_11 key in active pool immediately")
     parser.add_argument("--aigcpro-concurrency", type=int, default=3, help="Max concurrent API_KEY_GUO slots")
     parser.add_argument("--socket-timeout", type=float, default=240.0, help="Per-read SSE socket timeout in seconds")
+    parser.add_argument("--max-reasoning-chars", type=int, default=-1, help="SSE client-side reasoning char cap (<0 auto, 0 disables)")
+    parser.add_argument("--pilot-n", type=int, default=20, help="Fresh-cohort preflight problem count (0 disables)")
+    parser.add_argument("--skip-pilot-gate", action="store_true", help="Bypass fresh-cohort pilot preflight gate")
     parser.add_argument("--tr-glm-pct", type=int, default=0, help="Pct of Sophnet glm53 jobs split to TokenRhythm JIYUAN in parallel")
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
@@ -595,40 +760,48 @@ def main() -> None:
         all_jobs = _make_jobs_for_cohort(probs, cfg["mode"], start_s_idx=0, end_s_idx=cfg["k_max"])
         if tr_probe["active"] and args.tr_glm_pct > 0:
             all_jobs = _apply_parallel_tr_glm_split(all_jobs, tr_glm_pct=args.tr_glm_pct)
+        max_tok = 12288 if cfg["task_type"] == "open_qa" else (16384 if cfg["task_type"] == "science_mcq" else 28672)
+        r_cap = resolve_max_reasoning_chars(max_tok, args.max_reasoning_chars)
+
+        if not done_tks and args.pilot_n > 0 and not args.skip_pilot_gate:
+            pilot_probs = probs[: min(int(args.pilot_n), len(probs))]
+            pilot_pids = {p.problem_id for p in pilot_probs}
+            pilot_jobs = [j for j in all_jobs if j[0].problem_id in pilot_pids and j[3] == 0]
+            pilot_traces = _execute_jobs_incremental(
+                f"{ds_name}:pilot",
+                pilot_jobs,
+                task_type=cfg["task_type"],
+                tr_path=tr_path,
+                tr_map=tr_map,
+                clients=clients,
+                model_names=model_names,
+                workers=args.workers,
+                max_tokens=max_tok,
+                max_reasoning_chars=r_cap,
+            )
+            gate = evaluate_pilot_preflight(
+                ds_name, cfg["task_type"], pilot_probs, pilot_traces, max_tokens=max_tok,
+            )
+            print(f"[wp17-s2-pilot:{ds_name}] {json.dumps(gate)}", flush=True)
+            if not gate["passed"]:
+                raise RuntimeError(f"Pilot preflight gate failed for {ds_name}: {gate['reasons']}")
+            done_tks.update(str(r["trace_key"]) for r in pilot_traces if r.get("ok") and not r.get("is_parse_or_exec_empty"))
+
         pending_jobs = [j for j in all_jobs if f"{j[1]}|{j[0].problem_id}|{j[3]}" not in done_tks]
         rng.shuffle(pending_jobs)
         print(f"[wp17-s2-collect:{ds_name}] Pending={len(pending_jobs)}/{len(all_jobs)} (done={len(done_tks)})", flush=True)
-
-        lock = threading.Lock()
-        t0 = time.perf_counter()
-        if pending_jobs:
-            completed = 0
-            max_tok = 12288 if cfg["task_type"] == "open_qa" else (16384 if cfg["task_type"] == "science_mcq" else 28672)
-            with ThreadPoolExecutor(max_workers=args.workers) as ex:
-                futs = [
-                    ex.submit(
-                        _run_trace_with_fallback,
-                        p,
-                        cfg["task_type"],
-                        sd,
-                        ck,
-                        si,
-                        clients,
-                        model_names,
-                        max_tokens=max_tok,
-                        max_drop_retries=1,
-                    )
-                    for p, sd, ck, si in pending_jobs
-                ]
-                for fut in as_completed(futs):
-                    tr = fut.result()
-                    with lock:
-                        tr_map[str(tr["trace_key"])] = tr
-                        completed += 1
-                        if completed % 24 == 0 or completed == len(pending_jobs):
-                            write_jsonl(tr_path, list(tr_map.values()))
-                            print(f"  [{ds_name}] {completed}/{len(pending_jobs)} ({time.perf_counter()-t0:.1f}s)", flush=True)
-            write_jsonl(tr_path, list(tr_map.values()))
+        _execute_jobs_incremental(
+            ds_name,
+            pending_jobs,
+            task_type=cfg["task_type"],
+            tr_path=tr_path,
+            tr_map=tr_map,
+            clients=clients,
+            model_names=model_names,
+            workers=args.workers,
+            max_tokens=max_tok,
+            max_reasoning_chars=r_cap,
+        )
 
         if ds_name == "Open_MultiHop_QA_Hotpot":
             score_general_qa_verifier(
@@ -657,35 +830,18 @@ def main() -> None:
         pending = [j for j in k32_jobs if f"{j[1]}|{j[0].problem_id}|{j[3]}" not in done_tks]
         rng.shuffle(pending)
         print(f"[wp17-s2-collect:K32_Extension] Pending={len(pending)}/{len(k32_jobs)}", flush=True)
-        lock = threading.Lock()
-        t0 = time.perf_counter()
-        if pending:
-            completed = 0
-            with ThreadPoolExecutor(max_workers=args.workers) as ex:
-                futs = [
-                    ex.submit(
-                        _run_trace_with_fallback,
-                        p,
-                        "math",
-                        sd,
-                        ck,
-                        si,
-                        clients,
-                        model_names,
-                        max_tokens=28672,
-                        max_drop_retries=1,
-                    )
-                    for p, sd, ck, si in pending
-                ]
-                for fut in as_completed(futs):
-                    tr = fut.result()
-                    with lock:
-                        tr_map[str(tr["trace_key"])] = tr
-                        completed += 1
-                        if completed % 24 == 0 or completed == len(pending):
-                            write_jsonl(tr_path, list(tr_map.values()))
-                            print(f"  [K32] {completed}/{len(pending)} ({time.perf_counter()-t0:.1f}s)", flush=True)
-            write_jsonl(tr_path, list(tr_map.values()))
+        _execute_jobs_incremental(
+            "K32",
+            pending,
+            task_type="math",
+            tr_path=tr_path,
+            tr_map=tr_map,
+            clients=clients,
+            model_names=model_names,
+            workers=args.workers,
+            max_tokens=28672,
+            max_reasoning_chars=resolve_max_reasoning_chars(28672, args.max_reasoning_chars),
+        )
         if prm_client is not None:
             score_qwen_prm_for_cohort("K32_Extension", m_probs, prm_client)
 

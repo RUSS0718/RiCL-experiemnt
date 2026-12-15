@@ -1,0 +1,56 @@
+name: PACT Offline CI & Guardrails
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  offline-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Guard read-only results/track2-frozen200 baseline
+        if: github.event_name == 'pull_request'
+        run: |
+          CHANGED=$(git diff --name-only "${{ github.event.pull_request.base.sha }}...HEAD" -- results/track2-frozen200/)
+          if [ -n "$CHANGED" ]; then
+            echo "ERROR: Forbidden modification in results/track2-frozen200/:"
+            echo "$CHANGED"
+            exit 1
+          fi
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Install Python 3.12 and dependencies
+        run: uv sync --locked --dev
+
+      - name: Run ruff on PACT core, WP-17, and guardrail modules
+        run: |
+          uv run python -m ruff check \
+            src/ricl_experiment/pact/__init__.py \
+            src/ricl_experiment/pact/certification.py \
+            src/ricl_experiment/pact/support.py \
+            src/ricl_experiment/care_study/client_pool.py \
+            scripts/wp17_common.py \
+            scripts/run_wp17_*.py \
+            scripts/build_wp17_*.py \
+            scripts/colab_l4_prm_service.py \
+            scripts/run_pact_b3_v3_randomized_live.py \
+            tests/test_pact_certification.py \
+            tests/test_wp17_*.py \
+            tests/test_repo_guardrails.py
+
+      - name: Run offline unit tests
+        run: uv run python -B -m pytest -q
+
+      - name: Run PRM service CPU self-test
+        run: uv run python -B scripts/colab_l4_prm_service.py --self-test

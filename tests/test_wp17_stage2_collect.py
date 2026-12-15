@@ -2,20 +2,28 @@
 
 from __future__ import annotations
 
+import json
 import sys
+import urllib.request
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from threading import Thread
+from unittest.mock import patch
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
+import ricl_experiment.care_study.client_pool as _client_pool_mod
 from ricl_experiment.care_study.datasets import CareProblem
 from ricl_experiment.motivation_v4.client import AllKeysExhaustedError, CallRecord
+from scripts.run_pact_p1_online_router import _build_trace_dict, _is_valid_trace_record
 from scripts.run_wp17_stage2_collect import (
     _apply_parallel_tr_glm_split,
     _make_jobs_for_cohort,
     _run_trace_with_fallback,
     build_qa_verifier_excerpt,
+    evaluate_pilot_preflight,
     parse_general_verifier_score,
 )
 
@@ -157,3 +165,107 @@ def test_post_so_split_routing_ds_to_guo_and_glm_to_jiyuan() -> None:
     }
     tr_fb = _run_trace_with_fallback(p, "math", "glm53", "glm_tr", 0, clients_tr_fb, models, max_tokens=1024)
     assert tr_fb["ok"] and tr_fb["key_env"] == "SO_1"
+
+
+def test_sse_reasoning_cap_stops_runaway_stream_early() -> None:
+    chunks_sent = 0
+
+    class _SSEHandler(BaseHTTPRequestHandler):
+        def do_POST(self) -> None:
+            nonlocal chunks_sent
+            self.send_response(200)
+            self.send_header("Content-Type", "text/event-stream")
+            self.end_headers()
+            try:
+                for _ in range(30):
+                    evt = {"id": "r1", "model": "Qwen3.6-35B-A3B", "choices": [{"delta": {"reasoning_content": "X" * 50}}]}
+                    self.wfile.write(f"data: {json.dumps(evt)}\n\n".encode())
+                    self.wfile.flush()
+                    chunks_sent += 1
+                self.wfile.write(b"data: [DONE]\n\n")
+                self.wfile.flush()
+            except OSError:
+                pass
+
+        def log_message(self, format: str, *args: object) -> None:
+            return
+
+    server = ThreadingHTTPServer(("127.0.0.1", 0), _SSEHandler)
+    t = Thread(target=server.serve_forever, daemon=True)
+    t.start()
+    try:
+        base_url = f"127.0.0.1:{server.server_address[1]}"
+
+        class _PlainOpener:
+            def open(self, req, timeout=10.0):
+                plain_req = urllib.request.Request(
+                    req.full_url.replace("https://", "http://"),
+                    data=req.data,
+                    headers=dict(req.header_items()),
+                    method="POST",
+                )
+                return urllib.request.urlopen(plain_req, timeout=timeout)
+
+        with patch.object(_client_pool_mod, "_opener_for_url", return_value=_PlainOpener()):
+            reply, r_txt = _client_pool_mod._post_tokenrhythm_messages_sse(
+                host=base_url,
+                model_name="Qwen3.6-35B-A3B",
+                api_key="sk-local-test",
+                messages=[{"role": "user", "content": "hi"}],
+                max_output_tokens=2048,
+                reasoning_effort="high",
+                temperature=0.7,
+                top_p=0.95,
+                timeout=10.0,
+                max_reasoning_chars=120,
+            )
+    finally:
+        server.shutdown()
+        server.server_close()
+
+    assert reply.finish_reason == "reasoning_capped"
+    assert len(r_txt) >= 120 and len(r_txt) < 1500
+    assert chunks_sent < 30
+
+    rec = CallRecord("s2", "Qwen3.6-35B-A3B", "SO_1", True, 10, 0, 0, 0, reply.finish_reason, 0.1)
+    tr = _build_trace_dict(CareProblem("p0", "g0", "omni", "hard", "s2", "1+1?", "2"), "Qwen3.6-35B-A3B", 0, reply.text, r_txt, rec)
+    assert tr["is_length_truncated"] is True
+    assert tr["is_parse_or_exec_empty"] is False
+    assert _is_valid_trace_record(tr) is True
+
+
+def test_pilot_preflight_catches_bloat_truncation_clipping_and_flat_judge() -> None:
+    probs = [
+        CareProblem(f"p{i}", f"g{i}", "omni", "hard", "s2", f"Passages:\n{'A'*100}\n\nQuestion: Q{i}?", "1")
+        for i in range(6)
+    ]
+    good_trs = [
+        {"trace_key": f"s|p{i}|0", "ok": True, "is_length_truncated": False, "finish_reason": "stop", "total_tokens": 1800, "correct": i % 2 == 0}
+        for i in range(6)
+    ]
+    ok_gate = evaluate_pilot_preflight(
+        "Demo", "open_qa", probs, good_trs, max_tokens=4000,
+        judge_scores={f"s|p{i}|0": (0.90 if i % 2 == 0 else 0.30) for i in range(6)},
+    )
+    assert ok_gate["passed"] is True and ok_gate["reasons"] == []
+
+    # High truncation + provider max_tokens non-compliance + flat judge spread
+    bad_trs = [
+        {"trace_key": f"s|p{i}|0", "ok": True, "is_length_truncated": (i < 2), "finish_reason": ("reasoning_capped" if i == 0 else "stop"), "total_tokens": 6000, "correct": i % 2 == 0}
+        for i in range(6)
+    ]
+    bad_gate = evaluate_pilot_preflight(
+        "Demo", "open_qa", probs, bad_trs, max_tokens=4000,
+        judge_scores={f"s|p{i}|0": 0.85 for i in range(6)},
+    )
+    assert bad_gate["passed"] is False
+    assert any("high_trunc_rate" in r for r in bad_gate["reasons"])
+    assert any("mean_tokens_over_budget" in r for r in bad_gate["reasons"])
+    assert any("provider_max_tokens_ignored" in r for r in bad_gate["reasons"])
+    assert any("flat_judge_separation" in r for r in bad_gate["reasons"])
+
+    # Clipped Question on open_qa fails immediately
+    clipped = [CareProblem("px", "gx", "hotpot", "hard", "s2", "Passages only without marker " * 300, "ans")]
+    clip_gate = evaluate_pilot_preflight("Hotpot", "open_qa", clipped, good_trs[:1], max_tokens=4000)
+    assert clip_gate["passed"] is False
+    assert any("qa_question_clipped" in r for r in clip_gate["reasons"])

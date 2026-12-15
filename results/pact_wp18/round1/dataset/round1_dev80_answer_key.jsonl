@@ -1,0 +1,80 @@
+{"problem_id": "wp18_r1_omni__0001", "question_group_id": "omni_math:test:01884", "reference_answer": "8"}
+{"problem_id": "wp18_r1_omni__0002", "question_group_id": "omni_math:test:02408", "reference_answer": "\\frac{1}{3} \\ln ^{3}(2)"}
+{"problem_id": "wp18_r1_omni__0003", "question_group_id": "omni_math:test:00761", "reference_answer": "421"}
+{"problem_id": "wp18_r1_omni__0004", "question_group_id": "omni_math:test:02464", "reference_answer": "\\frac{55}{2}"}
+{"problem_id": "wp18_r1_omni__0005", "question_group_id": "omni_math:test:00392", "reference_answer": "2"}
+{"problem_id": "wp18_r1_omni__0006", "question_group_id": "omni_math:test:00364", "reference_answer": "\\sqrt{3}"}
+{"problem_id": "wp18_r1_omni__0007", "question_group_id": "omni_math:test:01223", "reference_answer": "\\frac{256}{7}"}
+{"problem_id": "wp18_r1_omni__0008", "question_group_id": "omni_math:test:00879", "reference_answer": "2^{2014}"}
+{"problem_id": "wp18_r1_omni__0009", "question_group_id": "omni_math:test:02493", "reference_answer": "3357"}
+{"problem_id": "wp18_r1_omni__0010", "question_group_id": "omni_math:test:02357", "reference_answer": "\\sqrt[5]{8}"}
+{"problem_id": "wp18_r1_omni__0011", "question_group_id": "omni_math:test:00769", "reference_answer": "0, 3, 5, 6"}
+{"problem_id": "wp18_r1_omni__0012", "question_group_id": "omni_math:test:01812", "reference_answer": "\\frac{60}{11}"}
+{"problem_id": "wp18_r1_omni__0013", "question_group_id": "omni_math:test:02906", "reference_answer": "4"}
+{"problem_id": "wp18_r1_omni__0014", "question_group_id": "omni_math:test:01531", "reference_answer": "-4"}
+{"problem_id": "wp18_r1_omni__0015", "question_group_id": "omni_math:test:01580", "reference_answer": "3^{2007}"}
+{"problem_id": "wp18_r1_omni__0016", "question_group_id": "omni_math:test:03821", "reference_answer": "f(x) = x^2 + 1"}
+{"problem_id": "wp18_r1_omni__0017", "question_group_id": "omni_math:test:00508", "reference_answer": "40"}
+{"problem_id": "wp18_r1_omni__0018", "question_group_id": "omni_math:test:03547", "reference_answer": "\\log \\frac{4}{3}"}
+{"problem_id": "wp18_r1_omni__0019", "question_group_id": "omni_math:test:00463", "reference_answer": "\\[\n383\n\\]"}
+{"problem_id": "wp18_r1_omni__0020", "question_group_id": "omni_math:test:01174", "reference_answer": "6098"}
+{"problem_id": "wp18_r1_omni__0021", "question_group_id": "omni_math:test:00124", "reference_answer": "2 \\text{ and } 3750"}
+{"problem_id": "wp18_r1_omni__0022", "question_group_id": "omni_math:test:01800", "reference_answer": "50"}
+{"problem_id": "wp18_r1_omni__0023", "question_group_id": "omni_math:test:02270", "reference_answer": "\\sqrt{30}"}
+{"problem_id": "wp18_r1_omni__0024", "question_group_id": "omni_math:test:00341", "reference_answer": "64"}
+{"problem_id": "wp18_r1_omni__0025", "question_group_id": "omni_math:test:01351", "reference_answer": "2+2\\sqrt{2}+2\\sqrt{3}"}
+{"problem_id": "wp18_r1_omni__0026", "question_group_id": "omni_math:test:02028", "reference_answer": "44"}
+{"problem_id": "wp18_r1_omni__0027", "question_group_id": "omni_math:test:01241", "reference_answer": "20"}
+{"problem_id": "wp18_r1_omni__0028", "question_group_id": "omni_math:test:03618", "reference_answer": "2(x + 4)(x - 4)(x - 8)"}
+{"problem_id": "wp18_r1_omni__0029", "question_group_id": "omni_math:test:01361", "reference_answer": "1025"}
+{"problem_id": "wp18_r1_omni__0030", "question_group_id": "omni_math:test:03599", "reference_answer": "f(x) = 0"}
+{"problem_id": "wp18_r1_omni__0031", "question_group_id": "omni_math:test:04125", "reference_answer": "(n-2)2^n + 1"}
+{"problem_id": "wp18_r1_omni__0032", "question_group_id": "omni_math:test:01651", "reference_answer": "100800"}
+{"problem_id": "wp18_r1_omni__0033", "question_group_id": "omni_math:test:00211", "reference_answer": "\\[\nk = 4\n\\]"}
+{"problem_id": "wp18_r1_omni__0034", "question_group_id": "omni_math:test:02446", "reference_answer": "2012^{2012}"}
+{"problem_id": "wp18_r1_omni__0035", "question_group_id": "omni_math:test:03730", "reference_answer": "-1"}
+{"problem_id": "wp18_r1_omni__0036", "question_group_id": "omni_math:test:02289", "reference_answer": "1164"}
+{"problem_id": "wp18_r1_omni__0037", "question_group_id": "omni_math:test:01915", "reference_answer": "\\frac{5}{4}"}
+{"problem_id": "wp18_r1_omni__0038", "question_group_id": "omni_math:test:02422", "reference_answer": "6240"}
+{"problem_id": "wp18_r1_omni__0039", "question_group_id": "omni_math:test:01325", "reference_answer": "12"}
+{"problem_id": "wp18_r1_omni__0040", "question_group_id": "omni_math:test:02369", "reference_answer": "\\sqrt{10}"}
+{"problem_id": "wp18_r1_omni__0041", "question_group_id": "omni_math:test:01771", "reference_answer": "16 \\sqrt{17}+8 \\sqrt{5}"}
+{"problem_id": "wp18_r1_omni__0042", "question_group_id": "omni_math:test:02650", "reference_answer": "1"}
+{"problem_id": "wp18_r1_omni__0043", "question_group_id": "omni_math:test:03206", "reference_answer": "10"}
+{"problem_id": "wp18_r1_omni__0044", "question_group_id": "omni_math:test:03112", "reference_answer": "720"}
+{"problem_id": "wp18_r1_omni__0045", "question_group_id": "omni_math:test:01100", "reference_answer": "\\lfloor n / 2\\rfloor+1"}
+{"problem_id": "wp18_r1_omni__0046", "question_group_id": "omni_math:test:02204", "reference_answer": "\\frac{1}{3}"}
+{"problem_id": "wp18_r1_omni__0047", "question_group_id": "omni_math:test:02038", "reference_answer": "70"}
+{"problem_id": "wp18_r1_omni__0048", "question_group_id": "omni_math:test:00581", "reference_answer": "30"}
+{"problem_id": "wp18_r1_omni__0049", "question_group_id": "omni_math:test:01249", "reference_answer": "8"}
+{"problem_id": "wp18_r1_omni__0050", "question_group_id": "omni_math:test:01944", "reference_answer": "25"}
+{"problem_id": "wp18_r1_omni__0051", "question_group_id": "omni_math:test:00100", "reference_answer": "(2, 4, 6)"}
+{"problem_id": "wp18_r1_omni__0052", "question_group_id": "omni_math:test:03075", "reference_answer": "\\frac{55}{441}"}
+{"problem_id": "wp18_r1_omni__0053", "question_group_id": "omni_math:test:02274", "reference_answer": "72"}
+{"problem_id": "wp18_r1_omni__0054", "question_group_id": "omni_math:test:00573", "reference_answer": "\\frac{5}{6}"}
+{"problem_id": "wp18_r1_omni__0055", "question_group_id": "omni_math:test:00337", "reference_answer": "\\[ x = 4 \\]"}
+{"problem_id": "wp18_r1_omni__0056", "question_group_id": "omni_math:test:00244", "reference_answer": "\\[\\boxed{N=197}\\]"}
+{"problem_id": "wp18_r1_omni__0057", "question_group_id": "omni_math:test:00909", "reference_answer": "56"}
+{"problem_id": "wp18_r1_omni__0058", "question_group_id": "omni_math:test:02488", "reference_answer": "\\frac{5}{27}"}
+{"problem_id": "wp18_r1_omni__0059", "question_group_id": "omni_math:test:00450", "reference_answer": "6"}
+{"problem_id": "wp18_r1_omni__0060", "question_group_id": "omni_math:test:01366", "reference_answer": "(-1+\\sqrt{5})/2"}
+{"problem_id": "wp18_r1_omni__0061", "question_group_id": "omni_math:test:01870", "reference_answer": "\\sqrt{3}"}
+{"problem_id": "wp18_r1_omni__0062", "question_group_id": "omni_math:test:03120", "reference_answer": "4"}
+{"problem_id": "wp18_r1_omni__0063", "question_group_id": "omni_math:test:04073", "reference_answer": "a = 2, b = -14"}
+{"problem_id": "wp18_r1_omni__0064", "question_group_id": "omni_math:test:01614", "reference_answer": "39"}
+{"problem_id": "wp18_r1_omni__0065", "question_group_id": "omni_math:test:03833", "reference_answer": "2n-1"}
+{"problem_id": "wp18_r1_omni__0066", "question_group_id": "omni_math:test:01912", "reference_answer": "4"}
+{"problem_id": "wp18_r1_omni__0067", "question_group_id": "omni_math:test:00915", "reference_answer": "968"}
+{"problem_id": "wp18_r1_omni__0068", "question_group_id": "omni_math:test:02294", "reference_answer": "16"}
+{"problem_id": "wp18_r1_omni__0069", "question_group_id": "omni_math:test:02675", "reference_answer": "16"}
+{"problem_id": "wp18_r1_omni__0070", "question_group_id": "omni_math:test:01000", "reference_answer": "5"}
+{"problem_id": "wp18_r1_omni__0071", "question_group_id": "omni_math:test:01818", "reference_answer": "15"}
+{"problem_id": "wp18_r1_omni__0072", "question_group_id": "omni_math:test:01514", "reference_answer": "36"}
+{"problem_id": "wp18_r1_omni__0073", "question_group_id": "omni_math:test:03176", "reference_answer": "(y-2x)(y-2x-1)"}
+{"problem_id": "wp18_r1_omni__0074", "question_group_id": "omni_math:test:02483", "reference_answer": "19285"}
+{"problem_id": "wp18_r1_omni__0075", "question_group_id": "omni_math:test:03500", "reference_answer": "4"}
+{"problem_id": "wp18_r1_omni__0076", "question_group_id": "omni_math:test:00603", "reference_answer": "202"}
+{"problem_id": "wp18_r1_omni__0077", "question_group_id": "omni_math:test:02691", "reference_answer": "232"}
+{"problem_id": "wp18_r1_omni__0078", "question_group_id": "omni_math:test:04235", "reference_answer": "$4(n-k)$"}
+{"problem_id": "wp18_r1_omni__0079", "question_group_id": "omni_math:test:02642", "reference_answer": "117"}
+{"problem_id": "wp18_r1_omni__0080", "question_group_id": "omni_math:test:02066", "reference_answer": "\\frac{25+3 \\sqrt{69}}{2}"}

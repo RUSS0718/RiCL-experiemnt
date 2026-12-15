@@ -13,11 +13,43 @@ from typing import Any
 import numpy as np
 
 from ricl_experiment.pact import compute_tpcs_support, ensure_canonical_answers
+from ricl_experiment.pact.math_equivalence import online_prefix_cluster_answers
+from ricl_experiment.pact.support import _aggregate_weighted_clusters
 from scripts.run_pact_p0_frontier import LTT_DELTA, MAX_GRID_POINTS
 from scripts.run_pact_stage0_redteam import _clopper_pearson_upper_cached
 from scripts.run_pact_upgrade_suite import _asc_dirichlet_pmax
 
 PRUNE_EPS = 1e-11
+
+
+def _is_trace_truncated(t: dict[str, Any]) -> bool:
+    fr = str(t.get("finish_reason") or "").strip().lower()
+    return bool(t.get("is_length_truncated") or fr in ("length", "reasoning_capped"))
+
+
+def _cluster_prefix(traces: list[dict[str, Any]], *, cluster_mode: str = "legacy") -> list[str | None]:
+    if cluster_mode == "legacy":
+        return ensure_canonical_answers(traces)
+    if cluster_mode == "v2_online":
+        raws: list[str | None] = []
+        for t in traces:
+            ext = t.get("extracted_answer")
+            raws.append(None if (_is_trace_truncated(t) or ext is None or not str(ext).strip()) else str(ext))
+        return online_prefix_cluster_answers(raws)
+    raise ValueError(f"Unknown cluster_mode: {cluster_mode!r}")
+
+
+def _tpcs_from_canons(
+    traces: list[dict[str, Any]],
+    canons: list[str | None],
+    weights: list[float],
+) -> tuple[dict[str, Any], float]:
+    eff_canons = [
+        None if (_is_trace_truncated(t) or t.get("skip_prm") or can is None) else can
+        for t, can in zip(traces, canons, strict=True)
+    ]
+    res = _aggregate_weighted_clusters(traces, eff_canons, weights, denom=len(traces))
+    return res, float(res["support"])
 
 
 def _clip01(v: Any) -> float:
@@ -95,21 +127,10 @@ def evaluate_5arm_paths(
     m: float = 1.0,
     het_tier1_agree: bool = True,
     assert_exact: bool = True,
+    cluster_mode: str = "legacy",
+    trace_cost_fn: Callable[[dict[str, Any]], float] | None = None,
 ) -> dict[str, Any]:
-    """Evaluate Full, Reject-Only, Exact-Stop, Vote-Lock-Only, Adaptive-Answer-Only, and Full-PACT on identical paths.
-
-    Args:
-        paths: List of N full sample paths (each length >= max(checkpoints), ordered in exact arrival order).
-        score_fn: Deterministic per-trace verifier score in [0, 1].
-        checkpoints: Strictly increasing checkpoint sizes ending in H, e.g. (1,2,4), (2,4,8), (2,4,6,8).
-        taus: 1D array of T positive shrunk-score thresholds (tau <= H/(H+m), or >1 for abstain).
-        m: Shrinkage pseudo-count.
-        het_tier1_agree: Enforce heterogeneous Tier-1 K1==2 agreement gate for adaptive early answer at checkpoints[0].
-        assert_exact: Assert zero accepted/canonical_answer/correct mismatch between Exact-Stop and Full Terminal.
-
-    Returns:
-        Dict of `(T, N)` boolean/float arrays for all arms plus pruning & exactness audit counts.
-    """
+    """Evaluate Full, Reject-Only, Exact-Stop, Vote-Lock-Only, Adaptive-Answer-Only, and Full-PACT on identical paths."""
     n_prob = len(paths)
     n_thr = len(taus)
     horizon = int(checkpoints[-1])
@@ -122,6 +143,7 @@ def evaluate_5arm_paths(
     prefix_w1 = np.zeros((len(checkpoints), n_prob), dtype=np.float64)
     prefix_sumv = np.zeros((len(checkpoints), n_prob), dtype=np.float64)
     prefix_tok = np.zeros((len(checkpoints), n_prob), dtype=np.float64)
+    prefix_cost = np.zeros((len(checkpoints), n_prob), dtype=np.float64) if trace_cost_fn is not None else None
     prefix_can_adapt = np.zeros((len(checkpoints), n_prob), dtype=bool)
     prefix_ans: list[list[str | None]] = [[None] * n_prob for _ in checkpoints]
     # Exact-stop per-(tau, path) needs masses, best, remaining -> compute efficiently over unique threshold indices
@@ -131,21 +153,33 @@ def evaluate_5arm_paths(
         if len(tr_list) < horizon:
             raise ValueError(f"Path {p_i} shorter than horizon {horizon}")
         seq = tr_list[:horizon]
-        ws = [0.0 if t.get("skip_prm") else _clip01(score_fn(t)) for t in seq]
+        if cluster_mode == "v2_online":
+            ws = [0.0 if (t.get("skip_prm") or _is_trace_truncated(t)) else _clip01(score_fn(t)) for t in seq]
+        else:
+            ws = [0.0 if t.get("skip_prm") else _clip01(score_fn(t)) for t in seq]
         prev_can: list[str | None] = []
         cum_toks = np.cumsum([int(t.get("total_tokens", 0)) for t in seq], dtype=np.float64)
+        cum_costs = (
+            np.cumsum([float(trace_cost_fn(t)) for t in seq], dtype=np.float64)
+            if trace_cost_fn is not None
+            else None
+        )
         for t_idx, k in enumerate(checkpoints):
             sub_tr = seq[:k]
             sub_ws = ws[:k]
-            canons = ensure_canonical_answers(sub_tr)
+            canons = _cluster_prefix(sub_tr, cluster_mode=cluster_mode)
             if t_idx > 0 and canons[: len(prev_can)] != prev_can and assert_exact:
                 raise AssertionError(f"Lemma 1 violated at path={p_i}, k={k}")
             prev_can = canons
-            res, tpcs = compute_tpcs_support(sub_tr, sub_ws, variant="full_tpcs")
+            if cluster_mode == "v2_online":
+                res, tpcs = _tpcs_from_canons(sub_tr, canons, sub_ws)
+            else:
+                res, tpcs = compute_tpcs_support(sub_tr, sub_ws, variant="full_tpcs")
             masses: dict[str, float] = {}
             sum_v = 0.0
             for tr, can, w in zip(sub_tr, canons, sub_ws, strict=True):
-                if (not tr.get("is_length_truncated")) and (can is not None) and (not tr.get("skip_prm")):
+                tr_trunc = _is_trace_truncated(tr) if cluster_mode == "v2_online" else bool(tr.get("is_length_truncated"))
+                if (not tr_trunc) and (can is not None) and (not tr.get("skip_prm")):
                     masses[can] = masses.get(can, 0.0) + w
                     sum_v += w
             has_ans = res["majority_answer"] is not None
@@ -155,12 +189,16 @@ def evaluate_5arm_paths(
             prefix_w1[t_idx, p_i] = float(res["winner_weight_sum"])
             prefix_sumv[t_idx, p_i] = float(sum_v)
             prefix_tok[t_idx, p_i] = float(cum_toks[k - 1])
+            if prefix_cost is not None and cum_costs is not None:
+                prefix_cost[t_idx, p_i] = float(cum_costs[k - 1])
             prefix_ans[t_idx][p_i] = res["majority_answer"]
             path_masses[p_i].append(masses)
 
             if t_idx == 0 and k == 2 and het_tier1_agree:
-                ok0 = (not sub_tr[0].get("is_length_truncated")) and (canons[0] is not None) and (not sub_tr[0].get("skip_prm"))
-                ok1 = (not sub_tr[1].get("is_length_truncated")) and (canons[1] is not None) and (not sub_tr[1].get("skip_prm"))
+                t0_trunc = _is_trace_truncated(sub_tr[0]) if cluster_mode == "v2_online" else bool(sub_tr[0].get("is_length_truncated"))
+                t1_trunc = _is_trace_truncated(sub_tr[1]) if cluster_mode == "v2_online" else bool(sub_tr[1].get("is_length_truncated"))
+                ok0 = (not t0_trunc) and (canons[0] is not None) and (not sub_tr[0].get("skip_prm"))
+                ok1 = (not t1_trunc) and (canons[1] is not None) and (not sub_tr[1].get("skip_prm"))
                 prefix_can_adapt[t_idx, p_i] = bool(ok0 and ok1 and canons[0] == canons[1] and has_ans)
             else:
                 prefix_can_adapt[t_idx, p_i] = has_ans
@@ -168,6 +206,7 @@ def evaluate_5arm_paths(
     # Vectorized evaluation of Full, Reject-Only, Answer-Only, Full-PACT across (T, N)
     taus_arr = np.asarray(taus, dtype=np.float64)
     full_tok = np.broadcast_to(prefix_tok[-1][None, :], shape).copy()
+    full_cost = np.broadcast_to(prefix_cost[-1][None, :], shape).copy() if prefix_cost is not None else None
     shrunk = np.stack([prefix_w1[i] / (float(k) + float(m)) for i, k in enumerate(checkpoints)], axis=0)
     ubs = np.stack([(prefix_w1[i] + float(horizon - k)) / (float(horizon) + float(m)) for i, k in enumerate(checkpoints)], axis=0)
 
@@ -177,21 +216,26 @@ def evaluate_5arm_paths(
 
     # Reject-Only (pruned terminal)
     rej_tok = full_tok.copy()
+    rej_cost = full_cost.copy() if full_cost is not None else None
     rej_decided = np.zeros(shape, dtype=bool)
     for t_idx in range(term_idx):
         stop_rej = (~rej_decided) & (ubs[t_idx][None, :] < taus_arr[:, None] - PRUNE_EPS)
         rej_tok = np.where(stop_rej, prefix_tok[t_idx][None, :], rej_tok)
+        if rej_cost is not None and prefix_cost is not None:
+            rej_cost = np.where(stop_rej, prefix_cost[t_idx][None, :], rej_cost)
         rej_decided |= stop_rej
 
     # Answer-Only & Full-PACT
     ans_acc = np.zeros(shape, dtype=bool)
     ans_corr = np.zeros(shape, dtype=bool)
     ans_tok = full_tok.copy()
+    ans_cost = full_cost.copy() if full_cost is not None else None
     ans_decided = np.zeros(shape, dtype=bool)
 
     pact_acc = np.zeros(shape, dtype=bool)
     pact_corr = np.zeros(shape, dtype=bool)
     pact_tok = full_tok.copy()
+    pact_cost = full_cost.copy() if full_cost is not None else None
     pact_decided = np.zeros(shape, dtype=bool)
     pact_exit_k = np.full(shape, horizon, dtype=np.int32)
     pact_early_rej = np.zeros(shape, dtype=bool)
@@ -205,6 +249,8 @@ def evaluate_5arm_paths(
         ans_acc |= take_a
         ans_corr |= take_a & t_corr
         ans_tok = np.where(take_a, prefix_tok[t_idx][None, :], ans_tok)
+        if ans_cost is not None and prefix_cost is not None:
+            ans_cost = np.where(take_a, prefix_cost[t_idx][None, :], ans_cost)
         ans_decided |= take_a
 
         # Full-PACT (answer OR algebraic prune)
@@ -212,18 +258,23 @@ def evaluate_5arm_paths(
         pact_acc |= take_p
         pact_corr |= take_p & t_corr
         pact_tok = np.where(take_p, prefix_tok[t_idx][None, :], pact_tok)
+        if pact_cost is not None and prefix_cost is not None:
+            pact_cost = np.where(take_p, prefix_cost[t_idx][None, :], pact_cost)
         pact_exit_k = np.where(take_p, k, pact_exit_k)
         pact_decided |= take_p
 
         if t_idx < term_idx:
             prune_p = (~pact_decided) & (ubs[t_idx][None, :] < taus_arr[:, None] - PRUNE_EPS)
             pact_tok = np.where(prune_p, prefix_tok[t_idx][None, :], pact_tok)
+            if pact_cost is not None and prefix_cost is not None:
+                pact_cost = np.where(prune_p, prefix_cost[t_idx][None, :], pact_cost)
             pact_exit_k = np.where(prune_p, k, pact_exit_k)
             pact_early_rej |= prune_p
             pact_decided |= prune_p
 
     # Exact-Stop & Vote-Lock-Only path-by-path verification
     exact_tok = full_tok.copy()
+    exact_cost = full_cost.copy() if full_cost is not None else None
     exact_acc = np.zeros(shape, dtype=bool)
     exact_corr = np.zeros(shape, dtype=bool)
     exact_exit_k = np.full(shape, horizon, dtype=np.int32)
@@ -231,12 +282,15 @@ def evaluate_5arm_paths(
 
     # Vote-Lock-Only is threshold-independent: compute once per path
     vote_tok_1d = prefix_tok[-1].copy()
+    vote_cost_1d = prefix_cost[-1].copy() if prefix_cost is not None else None
     vote_ans_1d: list[str | None] = [prefix_ans[-1][i] for i in range(n_prob)]
     for p_i in range(n_prob):
         for t_idx, k in enumerate(checkpoints[:-1]):
             locked, _ = prefix_decisions_safe(path_masses[p_i][t_idx], horizon - k, 1.0)
             if locked:
                 vote_tok_1d[p_i] = prefix_tok[t_idx, p_i]
+                if vote_cost_1d is not None and prefix_cost is not None:
+                    vote_cost_1d[p_i] = prefix_cost[t_idx, p_i]
                 v_ans = _winner_from_masses(path_masses[p_i][t_idx])
                 if assert_exact and v_ans != vote_ans_1d[p_i]:
                     raise AssertionError(f"Vote-lock mismatch at path={p_i}, k={k}: {v_ans} vs {vote_ans_1d[p_i]}")
@@ -281,7 +335,8 @@ def evaluate_5arm_paths(
             if not ex_decided:
                 ex_a = term_a
                 ex_ans = term_ans
-            ex_c = bool(prefix_corr[np.searchsorted(checkpoints, ex_k), p_i]) if ex_a else False
+            ex_idx = checkpoints.index(ex_k)
+            ex_c = bool(prefix_corr[ex_idx, p_i]) if ex_a else False
             if ex_a != term_a:
                 acc_mismatch += 1
             if ex_ans != term_ans:
@@ -290,7 +345,9 @@ def evaluate_5arm_paths(
                 corr_mismatch += 1
             exact_acc[t_r, p_i] = ex_a
             exact_corr[t_r, p_i] = ex_c
-            exact_tok[t_r, p_i] = prefix_tok[checkpoints.index(ex_k), p_i]
+            exact_tok[t_r, p_i] = prefix_tok[ex_idx, p_i]
+            if exact_cost is not None and prefix_cost is not None:
+                exact_cost[t_r, p_i] = prefix_cost[ex_idx, p_i]
             exact_exit_k[t_r, p_i] = ex_k
             exact_action[t_r, p_i] = act_code
 
@@ -305,7 +362,7 @@ def evaluate_5arm_paths(
     recovered = np.maximum(0.0, vote_tok - exact_tok)
     delayed = np.maximum(0.0, exact_tok - vote_tok)
 
-    return {
+    out_dict: dict[str, Any] = {
         "n_prob": n_prob,
         "n_thr": n_thr,
         "horizon": horizon,
@@ -339,6 +396,22 @@ def evaluate_5arm_paths(
             "pact_pruned_vs_unpruned_mismatch": pact_unpruned_mismatch,
         },
     }
+    if prefix_cost is not None and vote_cost_1d is not None:
+        vote_cost = np.broadcast_to(vote_cost_1d[None, :], shape).copy()
+        out_dict.update(
+            {
+                "full_cost": full_cost,
+                "rej_cost": rej_cost,
+                "exact_cost": exact_cost,
+                "vote_cost": vote_cost,
+                "recovered_cost": np.maximum(0.0, vote_cost - exact_cost),
+                "delayed_cost": np.maximum(0.0, exact_cost - vote_cost),
+                "ans_cost": ans_cost,
+                "pact_cost": pact_cost,
+                "prefix_cost_by_tier": prefix_cost,
+            }
+        )
+    return out_dict
 
 
 def calibrate_and_eval_arm(
@@ -435,6 +508,8 @@ def eval_modern_baselines_paths(
     esc_window: int = 2,
     asc_p_stop: float = 0.95,
     reas_thresh: float = 0.72,
+    cluster_mode: str = "legacy",
+    trace_cost_fn: Callable[[dict[str, Any]], float] | None = None,
 ) -> dict[str, dict[str, np.ndarray]]:
     """Compute native stopping trajectories and shrunk TPCS confidences for ESC, ASC, ReASC-style, and Dual-Threshold.
 
@@ -451,6 +526,7 @@ def eval_modern_baselines_paths(
             "conf": np.zeros(n_prob, dtype=np.float64),
             "tok": np.zeros(n_prob, dtype=np.float64),
             "k_end": np.full(n_prob, horizon, dtype=np.int32),
+            **({"cost": np.zeros(n_prob, dtype=np.float64)} if trace_cost_fn is not None else {}),
         }
         for nm in methods
     }
@@ -464,67 +540,105 @@ def eval_modern_baselines_paths(
     dual_acc = np.zeros((n_dual, n_prob), dtype=bool)
     dual_corr = np.zeros((n_dual, n_prob), dtype=bool)
     dual_tok = np.zeros((n_dual, n_prob), dtype=np.float64)
+    dual_cost = np.zeros((n_dual, n_prob), dtype=np.float64) if trace_cost_fn is not None else None
 
     for p_i, tr_list in enumerate(paths):
         seq = tr_list[:horizon]
-        ws = [0.0 if t.get("skip_prm") else _clip01(score_fn(t)) for t in seq]
+        if cluster_mode == "v2_online":
+            ws = [0.0 if (t.get("skip_prm") or _is_trace_truncated(t)) else _clip01(score_fn(t)) for t in seq]
+        else:
+            ws = [0.0 if t.get("skip_prm") else _clip01(score_fn(t)) for t in seq]
         cum_toks = np.cumsum([int(t.get("total_tokens", 0)) for t in seq], dtype=np.float64)
+        cum_costs = (
+            np.cumsum([float(trace_cost_fn(t)) for t in seq], dtype=np.float64)
+            if trace_cost_fn is not None
+            else None
+        )
 
         # Prefix cache along checkpoints
-        cp_info: list[tuple[int, bool, bool, float, float]] = []
+        cp_info: list[tuple[int, bool, bool, float, float, float]] = []
+        cp_canons: dict[int, list[str | None]] = {}
         for k in checkpoints:
             sub = seq[:k]
             sub_w = ws[:k]
-            res, tpcs = compute_tpcs_support(sub, sub_w, variant="full_tpcs")
+            cans = _cluster_prefix(sub, cluster_mode=cluster_mode)
+            cp_canons[k] = cans
+            if cluster_mode == "v2_online":
+                res, tpcs = _tpcs_from_canons(sub, cans, sub_w)
+            else:
+                res, tpcs = compute_tpcs_support(sub, sub_w, variant="full_tpcs")
             has = res["majority_answer"] is not None
             corr = bool(has and res["majority_correct"])
             s_shrunk = float(tpcs) * (float(k) / (float(k) + float(m)))
-            cp_info.append((k, has, corr, s_shrunk, float(cum_toks[k - 1])))
+            c_val = float(cum_costs[k - 1]) if cum_costs is not None else float(cum_toks[k - 1])
+            cp_info.append((k, has, corr, s_shrunk, float(cum_toks[k - 1]), c_val))
 
         # 1) ESC (Li et al. 2024): consecutive esc_window agreement -> stop with TPCS at stop K
         esc_k = horizon
         for k in range(esc_window, horizon + 1, max(1, esc_window)):
             win = seq[k - esc_window : k]
-            wc = ensure_canonical_answers(win)
-            valid_c = [c for t, c in zip(win, wc, strict=True) if (not t.get("is_length_truncated")) and (c is not None)]
+            wc = _cluster_prefix(win, cluster_mode=cluster_mode)
+            valid_c = [
+                c
+                for t, c in zip(win, wc, strict=True)
+                if (not (_is_trace_truncated(t) if cluster_mode == "v2_online" else bool(t.get("is_length_truncated"))))
+                and (c is not None)
+            ]
             if len(valid_c) == esc_window and len(set(valid_c)) == 1:
                 esc_k = k
                 break
-        res_e, tpcs_e = compute_tpcs_support(seq[:esc_k], ws[:esc_k], variant="full_tpcs")
+        if cluster_mode == "v2_online":
+            esc_cans = cp_canons.get(esc_k) or _cluster_prefix(seq[:esc_k], cluster_mode=cluster_mode)
+            res_e, tpcs_e = _tpcs_from_canons(seq[:esc_k], esc_cans, ws[:esc_k])
+        else:
+            res_e, tpcs_e = compute_tpcs_support(seq[:esc_k], ws[:esc_k], variant="full_tpcs")
         out["esc"]["has"][p_i] = res_e["majority_answer"] is not None
         out["esc"]["corr"][p_i] = bool(res_e["majority_answer"] is not None and res_e["majority_correct"])
         out["esc"]["conf"][p_i] = float(tpcs_e) * (float(esc_k) / (float(esc_k) + float(m)))
         out["esc"]["tok"][p_i] = float(cum_toks[esc_k - 1])
         out["esc"]["k_end"][p_i] = esc_k
+        if cum_costs is not None:
+            out["esc"]["cost"][p_i] = float(cum_costs[esc_k - 1])
 
         # 2) ASC (Aggarwal et al. 2023): Dirichlet stopping probability >= asc_p_stop at checkpoints
         asc_k = horizon
         for k in checkpoints:
             sub = seq[:k]
-            cans = ensure_canonical_answers(sub)
-            valid_c = [str(c) for t, c in zip(sub, cans, strict=True) if (not t.get("is_length_truncated")) and (c is not None)]
+            cans = cp_canons[k]
+            valid_c = [
+                str(c)
+                for t, c in zip(sub, cans, strict=True)
+                if (not (_is_trace_truncated(t) if cluster_mode == "v2_online" else bool(t.get("is_length_truncated"))))
+                and (c is not None)
+            ]
             if valid_c:
                 cnts = collections.Counter(valid_c)
                 if _asc_dirichlet_pmax(tuple(sorted(cnts.values(), reverse=True))) >= asc_p_stop:
                     asc_k = k
                     break
-        res_a, tpcs_a = compute_tpcs_support(seq[:asc_k], ws[:asc_k], variant="full_tpcs")
+        if cluster_mode == "v2_online":
+            res_a, tpcs_a = _tpcs_from_canons(seq[:asc_k], cp_canons[asc_k], ws[:asc_k])
+        else:
+            res_a, tpcs_a = compute_tpcs_support(seq[:asc_k], ws[:asc_k], variant="full_tpcs")
         out["asc"]["has"][p_i] = res_a["majority_answer"] is not None
         out["asc"]["corr"][p_i] = bool(res_a["majority_answer"] is not None and res_a["majority_correct"])
         out["asc"]["conf"][p_i] = float(tpcs_a) * (float(asc_k) / (float(asc_k) + float(m)))
         out["asc"]["tok"][p_i] = float(cum_toks[asc_k - 1])
         out["asc"]["k_end"][p_i] = asc_k
+        if cum_costs is not None:
+            out["asc"]["cost"][p_i] = float(cum_costs[asc_k - 1])
 
         # 3) ReASC-style (Kim et al., Findings ACL 2026): verifier-weighted confidence concentration stopping
         reas_k = horizon
-        for k, has, corr, s_shr, tok in cp_info:
+        for k, has, corr, s_shr, tok, _ in cp_info:
             sub = seq[:k]
             sub_w = ws[:k]
-            cans = ensure_canonical_answers(sub)
+            cans = cp_canons[k]
             w_by_c: dict[str, float] = {}
             w_tot = 0.0
             for t, c, w in zip(sub, cans, sub_w, strict=True):
-                if (not t.get("is_length_truncated")) and (c is not None) and (not t.get("skip_prm")):
+                tr_trunc = _is_trace_truncated(t) if cluster_mode == "v2_online" else bool(t.get("is_length_truncated"))
+                if (not tr_trunc) and (c is not None) and (not t.get("skip_prm")):
                     w_by_c[c] = w_by_c.get(c, 0.0) + w
                     w_tot += w
             # Lead verifier mass normalized by total valid+pseudo-count (weighted Dirichlet proxy)
@@ -534,41 +648,53 @@ def eval_modern_baselines_paths(
             if has and min(conc, mean_win) >= reas_thresh and s_shr >= 0.40:
                 reas_k = k
                 break
-        res_r, tpcs_r = compute_tpcs_support(seq[:reas_k], ws[:reas_k], variant="full_tpcs")
+        if cluster_mode == "v2_online":
+            res_r, tpcs_r = _tpcs_from_canons(seq[:reas_k], cp_canons[reas_k], ws[:reas_k])
+        else:
+            res_r, tpcs_r = compute_tpcs_support(seq[:reas_k], ws[:reas_k], variant="full_tpcs")
         out["reas"]["has"][p_i] = res_r["majority_answer"] is not None
         out["reas"]["corr"][p_i] = bool(res_r["majority_answer"] is not None and res_r["majority_correct"])
         out["reas"]["conf"][p_i] = float(tpcs_r) * (float(reas_k) / (float(reas_k) + float(m)))
         out["reas"]["tok"][p_i] = float(cum_toks[reas_k - 1])
         out["reas"]["k_end"][p_i] = reas_k
+        if cum_costs is not None:
+            out["reas"]["cost"][p_i] = float(cum_costs[reas_k - 1])
 
         # 4) Dual-Threshold heuristic stopping (early accept >= tau_hi, early exit <= tau_lo)
         for d_idx, (t_hi, t_lo) in enumerate(dual_pairs):
             decided = False
-            for t_idx, (k, has, corr, s_shr, tok) in enumerate(cp_info):
+            for t_idx, (k, has, corr, s_shr, tok, c_val) in enumerate(cp_info):
                 is_last = t_idx == len(cp_info) - 1
                 if has and s_shr >= t_hi:
                     dual_acc[d_idx, p_i] = True
                     dual_corr[d_idx, p_i] = corr
                     dual_tok[d_idx, p_i] = tok
+                    if dual_cost is not None:
+                        dual_cost[d_idx, p_i] = c_val
                     decided = True
                     break
                 if (not is_last) and (s_shr < t_lo):
                     dual_acc[d_idx, p_i] = False
                     dual_corr[d_idx, p_i] = False
                     dual_tok[d_idx, p_i] = tok
+                    if dual_cost is not None:
+                        dual_cost[d_idx, p_i] = c_val
                     decided = True
                     break
             if not decided:
-                _, has, corr, s_shr, tok = cp_info[-1]
+                _, has, corr, s_shr, tok, c_val = cp_info[-1]
                 dual_acc[d_idx, p_i] = False
                 dual_corr[d_idx, p_i] = False
                 dual_tok[d_idx, p_i] = tok
+                if dual_cost is not None:
+                    dual_cost[d_idx, p_i] = c_val
 
     out["dual_thr"] = {
         "acc": dual_acc,
         "corr": dual_corr,
         "tok": dual_tok,
         "pairs": np.asarray(dual_pairs, dtype=np.float64),
+        **({"cost": dual_cost} if dual_cost is not None else {}),
     }
     return out
 

@@ -1,0 +1,27 @@
+{
+  "stage": "complete",
+  "utc_updated": "2026-12-14T11:23:35.593726+00:00",
+  "completed": 640,
+  "total": 640,
+  "pct": 100.0,
+  "elapsed_s": 4222.2,
+  "eta_s": 0.0,
+  "glm53": {
+    "count": 320,
+    "ok_billed": 320,
+    "trunc": 39,
+    "zero_usage": 0,
+    "raw_correct": 223,
+    "mean_out_tok": 5513.9,
+    "mean_lat_s": 113.2
+  },
+  "minimax31": {
+    "count": 320,
+    "ok_billed": 320,
+    "trunc": 19,
+    "zero_usage": 0,
+    "raw_correct": 250,
+    "mean_out_tok": 5603.5,
+    "mean_lat_s": 47.5
+  }
+}

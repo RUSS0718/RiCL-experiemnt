@@ -1,0 +1,27 @@
+{
+  "utc_timestamp": "2026-12-14T10:12:00.185181+00:00",
+  "blocklist_unique_gids": 2572,
+  "blocklist_unique_fps": 2572,
+  "blocklist_texts_screened_for_097": 2572,
+  "near_dup_097_dropped_cross_partition": 1,
+  "near_dup_097_dropped_intra_pool": 1,
+  "clean_disjoint_available_by_band": {
+    "<4.5": 1022,
+    "4.5-5.5": 745,
+    "5.5-6.5": 45,
+    ">=6.5": 116
+  },
+  "clean_disjoint_available_total": 1928,
+  "round1_selected_by_band": {
+    "4.5-5.5": 36,
+    ">=6.5": 12,
+    "<4.5": 24,
+    "5.5-6.5": 8
+  },
+  "round1_cross_gid_overlap": 0,
+  "round1_cross_exact_fp_overlap": 0,
+  "round1_cross_near_dup_097_overlap": 0,
+  "round1_vs_round2_reserve_overlap": 0,
+  "round1_problems_sha256": "f959a788c94f9004b8b2ef3e653eef6b82eb01e17e80962ebcb9a0001f44e514",
+  "round1_answer_key_sha256": "a273884ec95290372a5aa1fabc24a5449bbe5ea07d017b86254bbe0f7c88c95a"
+}

@@ -172,7 +172,7 @@ def _is_valid_trace_record(rec: dict[str, Any]) -> bool:
 def _build_trace_dict(prob: CareProblem, model: str, s_idx: int, text: str, r_text: str, rec: CallRecord) -> dict[str, Any]:
     ans_raw = extract_final_answer(text if rec.ok and text else None)
     ans = normalize_care_answer(ans_raw) if (ans_raw is not None and rec.ok) else None
-    is_trunc = bool(rec.ok and rec.finish_reason == "length")
+    is_trunc = bool(rec.ok and str(rec.finish_reason) in ("length", "reasoning_capped"))
     is_err = (not rec.ok) or ((not is_trunc) and (ans is None))
     correct = bool(ans and is_answer_correct(prob.problem_id, ans, prob.reference_answer))
     comp_tokens = max(0, int(rec.output_tokens) - int(rec.reasoning_tokens))

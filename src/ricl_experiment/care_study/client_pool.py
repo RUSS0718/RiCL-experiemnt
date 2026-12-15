@@ -30,7 +30,12 @@ from ricl_experiment.runtime.providers.chat_completions import (
     _nonempty_string,
     _opener_for_url,
 )
-from ricl_experiment.runtime.providers.track1 import AIGCPRO_HOST, AIGCPRO_MODELS, TOKENRHYTHM_HOST, TOKENRHYTHM_MODELS
+from ricl_experiment.runtime.providers.track1 import (
+    AIGCPRO_HOST,
+    AIGCPRO_MODELS,
+    TOKENRHYTHM_HOST,
+    TOKENRHYTHM_MODELS,
+)
 
 BACKUP_KEY_POOL: tuple[str, ...] = ("JIYUAN_8", "JIYUAN_9")
 ALL_JIYUAN_KEYS: tuple[str, ...] = (
@@ -103,8 +108,9 @@ def _post_tokenrhythm_messages_sse(
     timeout: float,
     socket_timeout_cap: float = 240.0,
     max_bytes: int = 33_554_432,
+    max_reasoning_chars: int | None = None,
 ) -> tuple[ChatCompletionReply, str]:
-    """Stream TokenRhythm chat completions for multi-turn messages capturing text and reasoning_content."""
+    """Stream TokenRhythm chat completions with optional client-side reasoning cap."""
     payload: dict[str, Any] = {
         "model": model_name,
         "messages": messages,
@@ -141,6 +147,7 @@ def _post_tokenrhythm_messages_sse(
     usage: dict[str, Any] = {}
     saw_choice = False
     saw_done = False
+    reasoning_chars = 0
 
     try:
         opener = _opener_for_url(request.full_url)
@@ -177,6 +184,15 @@ def _post_tokenrhythm_messages_sse(
                         r_piece = delta.get("reasoning_content")
                         if isinstance(r_piece, str) and r_piece:
                             reasoning_parts.append(r_piece)
+                            reasoning_chars += len(r_piece)
+                            if (
+                                max_reasoning_chars is not None
+                                and max_reasoning_chars > 0
+                                and not content_parts
+                                and reasoning_chars >= max_reasoning_chars
+                            ):
+                                finish_reason = "reasoning_capped"
+                                break
     except (ProviderHTTPError, ProviderProtocolError, ProviderTimeoutError, ProviderOutcomeUnknownError):
         raise
     except urllib.error.HTTPError as error:
@@ -223,6 +239,7 @@ class CareSSEClient:
         timeout: float | None = None,
         socket_timeout_cap: float | None = None,
         max_retries_per_call: int = 1,
+        max_reasoning_chars: int | None = None,
     ) -> None:
         if model not in CARE_MODELS and model not in TOKENRHYTHM_MODELS and model not in AIGCPRO_MODELS:
             raise ProviderConfigurationError(f"Unsupported CareSSEClient model: {model}")
@@ -233,6 +250,9 @@ class CareSSEClient:
         self.timeout = float(timeout if timeout is not None else cfg.get("timeout", 1800.0))
         self.socket_timeout_cap = float(socket_timeout_cap if socket_timeout_cap is not None else cfg.get("socket_timeout", 120.0))
         self.max_retries_per_call = max_retries_per_call
+        self.max_reasoning_chars: int | None = (
+            int(max_reasoning_chars) if max_reasoning_chars is not None and int(max_reasoning_chars) > 0 else None
+        )
         keys = key_names or tuple(cfg.get("key_order", BACKUP_KEY_POOL))
         self._lock = threading.Lock()
         self._key_pool: list[tuple[str, str]] = []
@@ -278,12 +298,15 @@ class CareSSEClient:
         reasoning_effort: str = "high",
         temperature: float = 0.7,
         top_p: float = 0.95,
+        max_reasoning_chars: int | None = None,
     ) -> tuple[str, str, CallRecord]:
         """Execute chat completion with rotation across JIYUAN_BU1..3 and return (text, reasoning, CallRecord)."""
         last_err = ""
         rate_limit_hits = 0
         attempts = 0
         max_attempts = max(8, self.max_retries_per_call + len(self._key_pool) + 6)
+        cap = max_reasoning_chars if max_reasoning_chars is not None else self.max_reasoning_chars
+        sse_kwargs: dict[str, Any] = {"max_reasoning_chars": int(cap)} if cap is not None and int(cap) > 0 else {}
         while attempts < max_attempts:
             attempts += 1
             key_env, api_key = self._acquire_key()
@@ -300,6 +323,7 @@ class CareSSEClient:
                     top_p=top_p,
                     timeout=self.timeout,
                     socket_timeout_cap=self.socket_timeout_cap,
+                    **sse_kwargs,
                 )
                 dt = round(time.monotonic() - t0, 3)
                 p_tok = reply.input_tokens if isinstance(reply.input_tokens, int) else 0

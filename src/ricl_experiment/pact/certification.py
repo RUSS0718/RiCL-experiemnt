@@ -6,9 +6,13 @@ import hashlib
 import math
 import numbers
 from collections.abc import Mapping, Sequence
+from functools import lru_cache
 from typing import Any
 
 import numpy as np
+from scipy.stats import beta as beta_dist
+
+LTT_DELTA: float = 0.10
 
 HULL_CROSS_TOL = 1e-12
 HULL_COST_TOL = 1e-9
@@ -222,3 +226,118 @@ def group_disjoint_split(
         target.append(dict(rec))
 
     return cal_records, eval_records
+
+
+@lru_cache(maxsize=65536)
+def clopper_pearson_upper(errors: int, n_trials: int, alpha_key: float) -> float:
+    """Exact one-sided Clopper-Pearson upper confidence bound for ``errors / n_trials``."""
+    if n_trials <= 0 or errors >= n_trials:
+        return 1.0
+    if errors < 0:
+        raise ValueError(f"errors must be >= 0, got {errors}")
+    return float(beta_dist.ppf(1.0 - float(alpha_key), errors + 1, n_trials - errors))
+
+
+def calibrate_ltt_arm_p0(
+    acc_cal: np.ndarray,
+    corr_cal: np.ndarray,
+    tok_cal: np.ndarray,
+    acc_eval: np.ndarray,
+    corr_eval: np.ndarray,
+    tok_eval: np.ndarray,
+    alphas: Sequence[float],
+    *,
+    n_hypotheses: int,
+    delta: float = LTT_DELTA,
+    budget_cap: float | None = None,
+    free_uncertified: bool = True,
+    risk_mode: str = "selective",
+) -> dict[float, dict[str, Any]]:
+    """Run LTT Bonferroni certification on ``(T, N_cal)`` and evaluate strictly on ``(T, N_eval)``.
+
+    ``risk_mode="selective"`` bounds conditional selective risk ``P(Wrong | Accept)`` via
+    ``errors / n_accepted``. ``risk_mode="marginal"`` bounds marginal miscoverage error
+    ``P(Accept & Wrong)`` via ``errors / n_cal_total`` and must NEVER be mixed with
+    conditional selective-risk tables.
+    """
+    if risk_mode not in ("selective", "marginal"):
+        raise ValueError(f"Unsupported risk_mode={risk_mode!r}; expected 'selective' or 'marginal'")
+
+    acc_c = np.asarray(acc_cal, dtype=bool)
+    corr_c = np.asarray(corr_cal, dtype=bool)
+    tok_c = np.asarray(tok_cal, dtype=np.float64)
+    acc_e = np.asarray(acc_eval, dtype=bool)
+    corr_e = np.asarray(corr_eval, dtype=bool)
+    tok_e = np.asarray(tok_eval, dtype=np.float64)
+
+    apt = round(max(1e-9, float(delta) / max(1, int(n_hypotheses))), 12)
+    na_cal = np.sum(acc_c, axis=1)
+    ne_cal = np.sum(acc_c & (~corr_c), axis=1)
+    n_cal_total = int(acc_c.shape[1])
+    cal_cost = np.mean(tok_c, axis=1)
+
+    if risk_mode == "selective":
+        ucb_cal = np.asarray(
+            [clopper_pearson_upper(int(ne), int(na), apt) if na > 0 else 1.0 for ne, na in zip(ne_cal, na_cal, strict=True)],
+            dtype=np.float64,
+        )
+    else:
+        ucb_cal = np.asarray(
+            [clopper_pearson_upper(int(ne), n_cal_total, apt) if na > 0 else 1.0 for ne, na in zip(ne_cal, na_cal, strict=True)],
+            dtype=np.float64,
+        )
+
+    n_eval = int(acc_e.shape[1])
+    out: dict[float, dict[str, Any]] = {}
+    for alpha in alphas:
+        mask = (na_cal > 0) & (ucb_cal <= float(alpha))
+        if budget_cap is not None:
+            mask &= cal_cost <= float(budget_cap)
+        valid = np.flatnonzero(mask)
+        if len(valid) == 0:
+            ev_acc = np.zeros(n_eval, dtype=bool)
+            ev_corr = np.zeros(n_eval, dtype=bool)
+            ev_tok = np.zeros(n_eval, dtype=np.float64) if free_uncertified else tok_e[-1].copy()
+            out[float(alpha)] = {
+                "certified": False,
+                "chosen_idx": -1,
+                "cal_ucb": None,
+                "cal_n_acc": 0,
+                "risk_mode": risk_mode,
+                "ev_acc": ev_acc,
+                "ev_corr": ev_corr,
+                "ev_tok": ev_tok,
+                "n_acc": 0,
+                "n_err": 0,
+                "coverage": 0.0,
+                "correct_per_100": 0.0,
+                "conditional_risk": None,
+                "marginal_error_rate": 0.0,
+                "mean_tok": float(np.mean(ev_tok)),
+            }
+        else:
+            best = max(valid.tolist(), key=lambda i: (int(na_cal[i]), -float(cal_cost[i]), -i))
+            ev_acc = acc_e[best]
+            ev_corr = corr_e[best]
+            ev_tok = tok_e[best]
+            n_acc = int(np.sum(ev_acc))
+            n_err = int(np.sum(ev_acc & (~ev_corr)))
+            n_corr = n_acc - n_err
+            out[float(alpha)] = {
+                "certified": True,
+                "chosen_idx": int(best),
+                "cal_ucb": float(ucb_cal[best]),
+                "cal_n_acc": int(na_cal[best]),
+                "risk_mode": risk_mode,
+                "ev_acc": ev_acc,
+                "ev_corr": ev_corr,
+                "ev_tok": ev_tok,
+                "n_acc": n_acc,
+                "n_err": n_err,
+                "coverage": float(n_acc / max(1, n_eval)),
+                "correct_per_100": float(100.0 * n_corr / max(1, n_eval)),
+                "conditional_risk": float(n_err / n_acc) if n_acc > 0 else None,
+                "marginal_error_rate": float(n_err / max(1, n_eval)),
+                "mean_tok": float(np.mean(ev_tok)),
+            }
+    return out

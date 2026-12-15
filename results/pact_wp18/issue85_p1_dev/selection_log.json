@@ -1,0 +1,218 @@
+{
+  "git_head": "20e93c51355bfeecf48f65a5686bae4c41adc6d7",
+  "generated_utc": "2026-12-15T06:18:50.426584+00:00",
+  "h2_replacement_gate": {
+    "h2_loso_pass_m80": false,
+    "h2_loso_pass_m320": false,
+    "beats_trunc_and_shuffles_20splits": false,
+    "h2_replaces_s": false,
+    "locked_A_arm": "Stable"
+  },
+  "locked_A_arm": "Stable",
+  "lossless_runtime_certificate_for_S": {
+    "arm_id": "S_Odd8",
+    "m80_integrity": {
+      "arm_threshold_pairs": 28440,
+      "certified_exits": 4156,
+      "odd_accept_exits": 781,
+      "odd_reject_exits": 3375,
+      "saved_calls": 4156,
+      "output_mismatches": 0
+    },
+    "m80_s_odd8_mean_tok": 59746.1,
+    "m80_s_odd8_over_P_token_ratio": 0.99651,
+    "m320_s_odd8_mean_tok": 61246.1,
+    "m320_s_odd8_over_P_token_ratio": 1.00372
+  },
+  "b_selection_m80": {
+    "selected_B": "B2_DifficultyOnly",
+    "selected_B_full_c100": 81.6994,
+    "selected_B_mean_tok": 51664.9,
+    "selected_non_learned_B": "K2_then_Exact8",
+    "selected_non_learned_full_c100": 81.3343,
+    "top_6_ranking": [
+      {
+        "arm": "B2_DifficultyOnly",
+        "full_service_c100": 81.6994,
+        "mean_tok": 51664.9,
+        "n_feasible": 20
+      },
+      {
+        "arm": "K2_then_Exact8",
+        "full_service_c100": 81.3343,
+        "mean_tok": 65022.5,
+        "n_feasible": 20
+      },
+      {
+        "arm": "B2_DirectNetUtility",
+        "full_service_c100": 81.0815,
+        "mean_tok": 49698.2,
+        "n_feasible": 20
+      },
+      {
+        "arm": "B2_PredContinueCorrect",
+        "full_service_c100": 80.8567,
+        "mean_tok": 49336.4,
+        "n_feasible": 20
+      },
+      {
+        "arm": "K6",
+        "full_service_c100": 80.5056,
+        "mean_tok": 75581.4,
+        "n_feasible": 20
+      },
+      {
+        "arm": "K2_then_Exact6",
+        "full_service_c100": 80.2809,
+        "mean_tok": 55595.7,
+        "n_feasible": 20
+      }
+    ],
+    "A_vs_B": {
+      "n_splits": 20,
+      "jointly_feasible": 20,
+      "full_service_delta_c100_pp": -0.2528,
+      "full_service_ref_wins": 6,
+      "joint_delta_c100_pp": -0.2528,
+      "joint_ref_wins": 6,
+      "joint_tok_ratio_ref_over_other": 1.21325,
+      "mean_discordant_q": 0.025
+    },
+    "A_vs_non_learned_B": {
+      "n_splits": 20,
+      "jointly_feasible": 20,
+      "full_service_delta_c100_pp": 0.1124,
+      "full_service_ref_wins": 7,
+      "joint_delta_c100_pp": 0.1124,
+      "joint_ref_wins": 7,
+      "joint_tok_ratio_ref_over_other": 0.95297,
+      "mean_discordant_q": 0.0096
+    },
+    "A_vs_K2_then_Exact8": {
+      "n_splits": 20,
+      "jointly_feasible": 20,
+      "full_service_delta_c100_pp": 0.1124,
+      "full_service_ref_wins": 7,
+      "joint_delta_c100_pp": 0.1124,
+      "joint_ref_wins": 7,
+      "joint_tok_ratio_ref_over_other": 0.95297,
+      "mean_discordant_q": 0.0096
+    },
+    "A_vs_ReASC_LTT": {
+      "n_splits": 20,
+      "jointly_feasible": 19,
+      "full_service_delta_c100_pp": 4.1994,
+      "full_service_ref_wins": 10,
+      "joint_delta_c100_pp": 0.1035,
+      "joint_ref_wins": 9,
+      "joint_tok_ratio_ref_over_other": 0.80006,
+      "mean_discordant_q": 0.0049
+    },
+    "A_vs_K6": {
+      "n_splits": 20,
+      "jointly_feasible": 20,
+      "full_service_delta_c100_pp": 0.941,
+      "full_service_ref_wins": 15,
+      "joint_delta_c100_pp": 0.941,
+      "joint_ref_wins": 15,
+      "joint_tok_ratio_ref_over_other": 0.81966,
+      "mean_discordant_q": 0.0136
+    }
+  },
+  "b_selection_m320": {
+    "selected_B": "B2_DifficultyOnly",
+    "selected_B_full_c100": 80.1685,
+    "selected_B_mean_tok": 52308.2,
+    "selected_non_learned_B": "K2_then_Exact8",
+    "selected_non_learned_full_c100": 79.8596,
+    "top_6_ranking": [
+      {
+        "arm": "B2_DifficultyOnly",
+        "full_service_c100": 80.1685,
+        "mean_tok": 52308.2,
+        "n_feasible": 20
+      },
+      {
+        "arm": "K2_then_Exact8",
+        "full_service_c100": 79.8596,
+        "mean_tok": 66079.2,
+        "n_feasible": 20
+      },
+      {
+        "arm": "B2_PredContinueCorrect",
+        "full_service_c100": 79.7612,
+        "mean_tok": 51177.9,
+        "n_feasible": 20
+      },
+      {
+        "arm": "B2_DirectNetUtility",
+        "full_service_c100": 79.6348,
+        "mean_tok": 52969.5,
+        "n_feasible": 20
+      },
+      {
+        "arm": "K6",
+        "full_service_c100": 79.382,
+        "mean_tok": 75473.0,
+        "n_feasible": 20
+      },
+      {
+        "arm": "Odd8",
+        "full_service_c100": 79.2556,
+        "mean_tok": 57452.0,
+        "n_feasible": 20
+      }
+    ],
+    "A_vs_B": {
+      "n_splits": 20,
+      "jointly_feasible": 20,
+      "full_service_delta_c100_pp": 0.0702,
+      "full_service_ref_wins": 8,
+      "joint_delta_c100_pp": 0.0702,
+      "joint_ref_wins": 8,
+      "joint_tok_ratio_ref_over_other": 1.23012,
+      "mean_discordant_q": 0.0237
+    },
+    "A_vs_non_learned_B": {
+      "n_splits": 20,
+      "jointly_feasible": 20,
+      "full_service_delta_c100_pp": 0.3792,
+      "full_service_ref_wins": 8,
+      "joint_delta_c100_pp": 0.3792,
+      "joint_ref_wins": 8,
+      "joint_tok_ratio_ref_over_other": 0.96741,
+      "mean_discordant_q": 0.0097
+    },
+    "A_vs_K2_then_Exact8": {
+      "n_splits": 20,
+      "jointly_feasible": 20,
+      "full_service_delta_c100_pp": 0.3792,
+      "full_service_ref_wins": 8,
+      "joint_delta_c100_pp": 0.3792,
+      "joint_ref_wins": 8,
+      "joint_tok_ratio_ref_over_other": 0.96741,
+      "mean_discordant_q": 0.0097
+    },
+    "A_vs_ReASC_LTT": {
+      "n_splits": 20,
+      "jointly_feasible": 19,
+      "full_service_delta_c100_pp": 4.1994,
+      "full_service_ref_wins": 11,
+      "joint_delta_c100_pp": 0.1478,
+      "joint_ref_wins": 10,
+      "joint_tok_ratio_ref_over_other": 0.82666,
+      "mean_discordant_q": 0.0056
+    },
+    "A_vs_K6": {
+      "n_splits": 20,
+      "jointly_feasible": 20,
+      "full_service_delta_c100_pp": 0.8567,
+      "full_service_ref_wins": 16,
+      "joint_delta_c100_pp": 0.8567,
+      "joint_ref_wins": 16,
+      "joint_tok_ratio_ref_over_other": 0.84758,
+      "mean_discordant_q": 0.0156
+    }
+  },
+  "layer4_power_precheck_note": "Under M=80, A (Stable) vs B (B2_DifficultyOnly) gap is -0.2528 pp (q=0.025); even vs non-learned B (K2_then_Exact8) gap is +0.1124 pp. Must gate on Layer 4 10,000-rep joint power (>=90% feasible & >=80% joint power) before any live collection."
+}

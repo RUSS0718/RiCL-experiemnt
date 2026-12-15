@@ -37,6 +37,7 @@ jobs:
         run: |
           uv run python -m ruff check \
             src/ricl_experiment/pact/__init__.py \
+            src/ricl_experiment/pact/baselines_p1.py \
             src/ricl_experiment/pact/billing.py \
             src/ricl_experiment/pact/certification.py \
             src/ricl_experiment/pact/integrity.py \
@@ -51,8 +52,11 @@ jobs:
             scripts/run_pact_b3_v3_randomized_live.py \
             scripts/run_wp18_issue85_p0_audit.py \
             scripts/apply_wp18_issue85_p03_adjudication.py \
+            scripts/run_wp18_issue85_p1_dev.py \
+            scripts/run_wp18_issue85_mechanisms.py \
             tests/test_pact_certification.py \
             tests/test_pact_issue85_p0.py \
+            tests/test_pact_issue85_stability.py \
             tests/test_wp17_*.py \
             tests/test_repo_guardrails.py
 

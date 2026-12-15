@@ -37,6 +37,7 @@ jobs:
         run: |
           uv run python -m ruff check \
             src/ricl_experiment/pact/__init__.py \
+            src/ricl_experiment/pact/adaptive_parallel_laws.py \
             src/ricl_experiment/pact/baselines_p1.py \
             src/ricl_experiment/pact/billing.py \
             src/ricl_experiment/pact/certification.py \

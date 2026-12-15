@@ -14,3 +14,4 @@ Formal specification: [docs/METHOD_ALIGNMENT_PACT.md](docs/METHOD_ALIGNMENT_PACT
 
 - Run Python via `.\.venv\Scripts\python.exe -B` (not the Windows Store stub); in PowerShell 5.1, put multi-line snippets in a scratch `.py` file rather than inline `python -c`.
 - Before live API/GPU runs, probe active keys (`probe_active_sophnet_keys()` / `probe_active_tokenrhythm_keys()`), run `--pilot-n` preflight, and pin remote PRM servers to `transformers==4.51.3` with `--self-test`.
+- Persist local experiment logs/summaries as compact structured text (JSON/JSONL/TSV or terse KV/tables), keeping prose only for chat replies or explicitly requested human docs.

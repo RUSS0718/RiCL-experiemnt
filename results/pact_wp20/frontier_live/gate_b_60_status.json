@@ -1,0 +1,29 @@
+{
+  "split": "gate_b_60",
+  "updated_utc": "2026-12-17T04:57:48.382795+00:00",
+  "completed_pairs": 240,
+  "target_pairs": 240,
+  "probe": {
+    "mode": "live",
+    "deepseek_host": "eo.aigcpro.org",
+    "glm53_host": "tokenrhythm.studio",
+    "deepseek_probe": {
+      "active": [
+        "API_KEY_GUO"
+      ],
+      "details": [
+        "API_KEY_GUO:http_200"
+      ]
+    },
+    "glm53_probe": {
+      "active": [
+        "JIYUAN_1"
+      ],
+      "details": [
+        "JIYUAN_1:http_200",
+        "JIYUAN_2:URLError",
+        "JIYUAN_3:http_402"
+      ]
+    }
+  }
+}

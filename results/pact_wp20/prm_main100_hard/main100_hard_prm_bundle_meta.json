@@ -1,0 +1,7 @@
+{
+  "n_problems": 100,
+  "n_full_batch_8x4_traces": 2536,
+  "n_to_score": 2350,
+  "n_skipped": 186,
+  "gz_bytes": 675012
+}

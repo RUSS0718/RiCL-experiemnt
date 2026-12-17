@@ -125,6 +125,12 @@ from .feasibility_model import (
     predict_fixed_cap_three_way_eval,
     predict_lossless_feasibility_shift,
 )
+from .fixed_resource import (
+    audit_naive_counting_vs_bstar,
+    compute_naive_binary_counting_batch,
+    compute_pass1_horizon_regime_map,
+    evaluate_fixed_resource_productivity,
+)
 from .integrity import (
     VALID_ASSEMBLY_MODES,
     AssembledBundle,
@@ -282,6 +288,7 @@ __all__ = [
     "assert_vectorized_ltt_parity",
     "audit_case_logprobs_availability",
     "audit_cluster_label_conflicts",
+    "audit_naive_counting_vs_bstar",
     "build_bootstrap_weights",
     "build_fixed40_grid",
     "build_fixed_schedule_edge_matrices",
@@ -309,8 +316,10 @@ __all__ = [
     "compute_min_feasible_budget_point",
     "compute_missing_retry_bounds",
     "compute_monotone_upper_concave_hull",
+    "compute_naive_binary_counting_batch",
     "compute_optimal_aurc",
     "compute_overshoot_price_to_match",
+    "compute_pass1_horizon_regime_map",
     "compute_pooled_min_feasible_budget",
     "compute_prefix_margin_profile",
     "compute_protocol_safe_static_schedule",
@@ -328,6 +337,7 @@ __all__ = [
     "evaluate_f2r_native_p0",
     "evaluate_f2r_p0",
     "evaluate_faithful_cisc",
+    "evaluate_fixed_resource_productivity",
     "evaluate_hetero_mc_replay",
     "evaluate_llm_jury",
     "evaluate_lossless_certificate_schedule_p0",

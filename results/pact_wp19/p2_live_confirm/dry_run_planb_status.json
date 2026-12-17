@@ -1,0 +1,16 @@
+{
+  "split": "dry_run_planb",
+  "updated_utc": "2026-12-15T16:55:20.946813+00:00",
+  "completed_pairs": 18,
+  "target_pairs": 18,
+  "probe": {
+    "mode": "dry_run_mock",
+    "aigcpro_active": [
+      "mock_aigc"
+    ],
+    "jiyuan_active": [
+      "mock_jiyuan"
+    ],
+    "glm_fallback_ready": true
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "split": "dry_run_mock",
+  "updated_utc": "2026-12-16T15:28:36.094540+00:00",
+  "completed_pairs": 32,
+  "target_pairs": 32,
+  "probe": {
+    "mode": "dry_run_mock",
+    "host": "eo.aigcpro.org",
+    "aigcpro_active": [
+      "mock_aigc"
+    ],
+    "models": [
+      "deepseek-v4.1-flash",
+      "glm-5.3-flash"
+    ]
+  }
+}

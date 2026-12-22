@@ -36,12 +36,12 @@
 
 $$d^*(h_k) := \min_{z \in \mathcal Z_{H-k}} \big[T_D(h_k \oplus z) - k\big], \qquad b^*(h_k) := \min\!\big(B,\; d^*(h_k)\big).$$
 
-**Sharp Bound on Overshoot-Free Parallelism** 最非平凡的核心是**极值后缀覆盖（Extremal-Suffix Coverage）**：为何指数级未来后缀树能坍缩为按检查点 $t \in D \cap (k, H]$ 执行两次 $O(1)$ 极值探测（总复杂度 $O(|D|)$），以及它在何处失效：
+**Sharp Bound on Overshoot-Free Parallelism** 最非平凡的核心是**极值后缀覆盖（Extremal-Suffix Coverage）**：**SharpPar 将精确零过冲并行调度统一归约为极值停机查询（shared reduction）**，使指数级未来后缀树坍缩为按检查点 $t \in D \cap (k, H]$ 执行 $O(1)$ 极值探测（总复杂度 $O(|D|)$，累积支持度选择性规则族共用同一对闭式探针），并刻画它在何处失效：
 1. **极值拒绝探测 $R_{\text{rej}}$：** 虚拟追加 $t - k$ 条零权无效轨迹 $(\text{None}, 0.0)$，探测最早早拒深度；
 2. **极值接受探测 $R_{\text{acc}}$：** 虚拟追加 $t - k$ 条领先簇满分轨迹 $(c^*, 1.0)$，探测最早早答/锁赢家深度；
 3. **三条失效/零空间边界：** 次席触发规则（单簇单调 $\not\Rightarrow$ 极值覆盖）、非因果全局 `min-max` 归一化（破坏前缀单调性）与块对齐规则（如原版 `ESC-Block` 自适应增益为 `0.0`，而 `ESC-Sliding` 为 `6.20` 轮）。
 
-在选择性累积支持度策略族内，赢家锁定（$D_t$）与选择性达标（$J_t$）解耦，使单步读出最小状态从一维票差 $(k, W_1 - W_2)$ 跃迁为不可约二维统计量 $(k, W_1, W_2)$（跨步递推中固定 Top-$L$ 截断会遭第 $L+1$ 潜伏簇反超伏击）。由此形成三层因果信息格与消融阶梯：
+在选择性累积支持度策略族内，赢家锁定（$D_t$）与选择性达标（$J_t$）解耦，使单步读出最小状态从一维票差 $(k, W_1 - W_2)$ 跃迁为不可约二维统计量 $(k, W_1, W_2)$。但*单步精确并行所需的充分信息，可能不足以支撑跨步精确状态维护*：任意正整数 $L \ge 1$ 的带标签伏击构造同时击穿固定 Top-$L$ 截断与匿名排序簇权重直方图，证明在线递推必须维护带标签候选权重映射 $\{c \mapsto S_c\}$（平局对到达次序敏感时附首次出现次序）。由此形成三层因果信息格与消融阶梯：
 
 $$\underbrace{\text{Static-Safe}}_{\text{Depth}} \;\leq\; \underbrace{\text{Leader-Safe}}_{\text{Depth + Leader}} \;\leq\; \underbrace{\mathbf{SharpPar}}_{\text{Sharp Bound}}.$$
 
@@ -143,9 +143,9 @@ $env:OPENBLAS_NUM_THREADS = "1"; $env:OMP_NUM_THREADS = "1"
 
 ```text
 SharpPar/
-├── src/sharppar/parallel/        # SharpPar 核心算法、外部停止器编译器与信息格理论
+├── src/sharppar/parallel/        # SharpPar 核心算法、外部停止规则归约与信息格理论
 │   ├── sharp_parallel.py         # 闭式 b*(h_k)、紧致见证与 DP 轮次最优校验
-│   ├── external_parallel.py      # VoteLock、ESC-Block/Sliding、F2R、ReASC 安全并行编译器
+│   ├── external_parallel.py      # VoteLock、ESC-Block/Sliding、F2R、ReASC 极值停机归约
 │   ├── formal_theory_wp21.py     # ASC（含 Beta(1,1)）、CISC、RASC、DeepConf 与解析相变
 │   ├── information_lattice.py    # Static-Safe (L0)、Leader-Safe (L1)、SharpPar (L2)
 │   └── wp21_theory_unification.py# 单步读出最小性与 Myhill-Nerode 右同余审计

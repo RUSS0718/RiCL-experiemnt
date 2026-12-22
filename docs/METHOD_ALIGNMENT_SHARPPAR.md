@@ -23,16 +23,17 @@
 
 记逐条母策略执行器（`Serial-Exact`）在完整路径 $h_k \oplus z$ 上的首次停机深度为 $T_D(h_k \oplus z) \in D$。在任意活跃前缀 $h_k$（$T_D(h_k) > k$）处，定义 **`Safe Lookahead Radius`** $d^*(h_k) := \min_{z \in \mathcal Z_{H-k}} [T_D(h_k \oplus z) - k] \ge 1$ 与 **`Maximum Safe Batch Size`** $b^*(h_k) := \min(B, d^*(h_k))$。
 
-### 定理 1　极值后缀覆盖（Extremal-Suffix Coverage）与 $O(|D|)$ 紧致界
+### 定理 1　极值后缀覆盖（Extremal-Suffix Coverage）与 $O(|D|)$ 共享归约
 虽然 $b^*(h_k) = \min(B, d^*(h_k))$ 直接来自零过冲定义，**决定算法可计算性的核心非平凡条件是极值后缀覆盖**：对任意活跃前缀 $h_k$ 与检查点 $t \in D \cap (k, H]$，若存在可闭式构造的有限极值后缀族 $\mathcal E(h_k, t) \subseteq \mathcal Z_{t-k}$，使
 $$\big(\exists z \in \mathcal Z_{t-k},\; \text{Halt}_D(h_k \oplus z, t)\big) \iff \big(\exists z^* \in \mathcal E(h_k, t),\; \text{Halt}_D(h_k \oplus z^*, t)\big),$$
 则指数级后缀空间 $\mathcal Z_{H-k}$ 坍缩为 $O(|D \cap (k, H]|) \le O(|D|)$ 扫描：
 $$t_{\min}(h_k) = \min\!\big\{t \in D \cap (k, H] : \exists z^* \in \mathcal E(h_k, t),\; \text{Halt}_D(h_k \oplus z^*, t)\big\}$$
 （若空则取 $H$），恒有 $d^*(h_k) = t_{\min}(h_k) - k$，同时保证**严格零过冲、零决策失配**与**紧致见证**（凡 $b^*(h_k) < \min(B, H-k)$ 处多发 `1` 条，在 $h_k \oplus z^*$ 上必浪费至少 `1` 次调用）。
 
-- **可覆盖策略构造**：
-  - **累积支持度选择性策略族**（`Exact-Select`、`Seq-Select`、`Dyadic-Select`）：双极值族 $\mathcal E(h_k, t) = \{z_{\text{rej}}(h_k, t), z_{\text{acc}}(h_k, t)\}$——$R_{\text{rej}}$ 追加 $s=t-k$ 条 $(\text{None}, 0.0)$ 覆盖单调不增早拒谓词；$R_{\text{acc}}$ 向领先簇 $c^*$（无簇时向新簇并匹配首层异构槽位）追加 $s$ 条 $(c^*, 1.0)$ 同时最大化 $W_1'$ 并最小化对手权重 $W_2'$。
-  - **外部策略**：`VoteLock` 与原生 `ASC Beta(1,1)` 由单侧 $z_{\text{acc}}$ 覆盖；`ESC-Sliding`/`ESC-Block` 由沿尾部一致答案追加 $s$ 条有效轨覆盖；`ReASC-Monotone` 由单侧极大集中覆盖。
+- **两层共享归约架构（`ExtremalClosureRule`）**：
+  - **跨规则通用层**：*SharpPar provides a shared reduction from exact parallel scheduling to extremal stopping queries.* 通过向 `ExtremalClosureRule` 提供停止谓词 `evaluate_state` 与极值接受/拒绝后缀探针（并验证极值覆盖条件），**免除为每条停止规则单独求解指数级后缀搜索与最优 DP 调度问题**。
+  - **族内零新推导层**：对于整个累积支持度选择性规则族（`Exact-Select`、`Seq-Select`、`Dyadic-Select`、`VoteLock`、原生 `ASC Beta(1,1)`、`ReASC-Monotone`、`Causal-CISC`），**直接共用同一对闭式极值探针**（无需逐规则重复推导）——$R_{\text{rej}}$ 追加 $s=t-k$ 条 $(\text{None}, 0.0)$ 覆盖单调不增早拒谓词；$R_{\text{acc}}$ 向领先簇 $c^*$（无簇时向新簇并匹配首层异构槽位）追加 $s$ 条 $(c^*, 1.0)$ 同时最大化 $W_1'$ 并最小化对手权重 $W_2'$。
+  - **其余外部策略**：`ESC-Sliding`/`ESC-Block` 由沿尾部一致答案追加 $s$ 条有效轨覆盖。
 - **三条非平凡失效/退化边界**：
   1. **次席触发反例（单簇单调 $\not\Rightarrow$ 极值覆盖）**：规则“$W_2 \ge 1$ 即停机，否则运行至 $H=3$”在单簇追加下保持单调，但 $(A,A)$ 与 $(\varnothing,\varnothing)$ 均不停机，而 $(A,B)$ 在 $t=2$ 停机——双极值探测误报 $3$ 而真实 $b^*=2$。
   2. **非因果全局重标定失效**：全局事后 `min-max` 归一化会在新样本介入时拉伸内部得分，破坏端点单调性与前缀不变性（如 `CISC` 非单调反例见证，需回退保守包络界）。
@@ -65,7 +66,7 @@ $$\underbrace{\text{Static-Safe}}_{\text{Depth},\; \mathcal L_0(k)} \;\leq\; \un
 
 ### 定理 3　族内单步读出最小性、跨步递归伏击与逐状态解析相变
 1. **单步读出充分性与坐标不可约性**：严格无平局 `VoteLock` 仅需 1D 领先裕度 $(k, W_1 - W_2)$；引入选择性门槛 $\tau$ 后，1D 领先裕度与 1D 领先者 $(k, W_1)$ 均严格失效（$H=4, D=\{2,3,4\}, \tau=0.35, k=2$ 反例）。二维统计量 $(k, W_1, W_2)$（平局敏感附次席先现位，首层异构门控在 $k=1$ 附首条标志）构成该族内单步读出 $b^*(h_k)$ 的充要且坐标不可约表示；顺序敏感外部规则（如 `ESC-Sliding` 依赖 $\ell_{\text{tail}}$）保留各自前缀状态。
-2. **多步递归更新的潜伏簇伏击（Myhill–Nerode 右同余分离）**：任意固定截断阶 $L \in \{1, 2, 3, 4\}$ 在后续扩展中均会遭受第 $L+1$ 潜伏簇反超伏击而破坏右同余；完整排序簇权重直方图构成无损跨步更新的右同余表示。
+2. **任意正整数 $L$ 的带标签伏击与单步—递归信息分离（Myhill–Nerode 右同余）**：对**任意固定正整数 $L \ge 1$**，在单位权重、稠密检查点 $D=\{1,\dots,H\}$、$H=L+8$、$B \ge 3$ 的 `VoteLock` 下，前缀 $h=(A_1,\dots,A_L,X)$ 与 $h'=(A_1,\dots,A_L,Y)$ 在 $k=L+1$ 处均存活且共享完全相同的 Top-$L$ 带标签状态、相同的单步读出 $(L+1, 1, 1, \text{False})$ 与相同的**匿名排序簇权重直方图** $(1,\dots,1)$；但追加带标签后缀 $(X,X)$（中间步 $k=L+2$ 两者仍存活，至 $k=L+3, r=5$）后，两者在首次出现优先、`strict_no_tie` 与 `default_eps` 三种语义下均精确分裂为 $b^* = (2, 3)$（已在 `verify_arbitrary_l_labeled_ambush_separation` 上验证 $L \in \{1,2,3,4,5,8,13,25,50\}$；若换用领先者有利平局，取 $H=L+7$ 亦分裂为 $(1,2)$）。由此确立：*The information sufficient for exact one-step parallelism can be insufficient for exact recursive state maintenance.* **真正构成在线带标签流无损跨步右同余的状态是带标签候选权重映射 $\{c \mapsto S_c\}$**（平局对到达次序敏感时附带首次出现次序），而非匿名排序簇权重直方图。
 3. **`Leader-Safe` 与 `SharpPar` 逐状态解析相变判据**：严格分离 $\mathcal L_2(h_k) > \mathcal L_1(k, W_1)$ 当且仅当
    $$\min\!\big(B,\; t_{\text{rej}}(k, W_1) - k,\; t_{\text{acc}}(h_k) - k\big) \;>\; \min\!\big(B,\; t_{\text{rej}}(k, W_1) - k,\; t_{\text{acc}}^{\text{wc}}(k, W_1) - k\big).$$
    该判别式按前缀状态逐点生效：在 `AIME-Frontier-80` 实测 `Seq-Select(0.45)` 上因早拒/高门槛截断主导而观测到 `0/204` 分歧；在强次席竞争区（如原生 `ASC Beta(1,1)`、`ReASC_LTT`、`VoteLock`、`Exact-Select(0.35)`）上读取 $W_2$ 分别带来 **`1.633`、`3.313`、`0.833/0.413`、`0.325` 轮**的显著压缩。

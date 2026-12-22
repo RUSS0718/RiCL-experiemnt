@@ -1,7 +1,7 @@
 {
   "schema_version": "wp21_stage4_8_theory_unification_v2",
-  "generated_utc": "2026-12-18T15:18:14.045032+00:00",
-  "elapsed_s": 257.75,
+  "generated_utc": "2026-12-22T15:10:47.137459+00:00",
+  "elapsed_s": 376.89,
   "p0a_unified_l1b_analytical": {
     "n_cells": 341,
     "exhaustive_states_checked": 238489,
@@ -1632,6 +1632,295 @@
         }
       ]
     },
+    "layer2_arbitrary_l_labeled_ambush": {
+      "ls": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        8,
+        13,
+        25,
+        50
+      ],
+      "max_batch_size": 8,
+      "n_ls_verified": 9,
+      "all_verified": true,
+      "all_modes_exact_2_3_split": true,
+      "rows": [
+        {
+          "L": 1,
+          "horizon": 9,
+          "max_batch_size": 8,
+          "k_prefix": 2,
+          "k_after_suffix": 4,
+          "remaining_after_suffix": 5,
+          "shared_one_step_readout": [
+            2,
+            1.0,
+            1.0,
+            false
+          ],
+          "shared_top_l_match": true,
+          "shared_anon_sorted_histogram_match": true,
+          "labeled_map_distinct": true,
+          "bstar_exact_tie_aware": [
+            2,
+            3
+          ],
+          "bstar_strict_no_tie": [
+            2,
+            3
+          ],
+          "bstar_default_eps": [
+            2,
+            3
+          ],
+          "verified": true
+        },
+        {
+          "L": 2,
+          "horizon": 10,
+          "max_batch_size": 8,
+          "k_prefix": 3,
+          "k_after_suffix": 5,
+          "remaining_after_suffix": 5,
+          "shared_one_step_readout": [
+            3,
+            1.0,
+            1.0,
+            false
+          ],
+          "shared_top_l_match": true,
+          "shared_anon_sorted_histogram_match": true,
+          "labeled_map_distinct": true,
+          "bstar_exact_tie_aware": [
+            2,
+            3
+          ],
+          "bstar_strict_no_tie": [
+            2,
+            3
+          ],
+          "bstar_default_eps": [
+            2,
+            3
+          ],
+          "verified": true
+        },
+        {
+          "L": 3,
+          "horizon": 11,
+          "max_batch_size": 8,
+          "k_prefix": 4,
+          "k_after_suffix": 6,
+          "remaining_after_suffix": 5,
+          "shared_one_step_readout": [
+            4,
+            1.0,
+            1.0,
+            false
+          ],
+          "shared_top_l_match": true,
+          "shared_anon_sorted_histogram_match": true,
+          "labeled_map_distinct": true,
+          "bstar_exact_tie_aware": [
+            2,
+            3
+          ],
+          "bstar_strict_no_tie": [
+            2,
+            3
+          ],
+          "bstar_default_eps": [
+            2,
+            3
+          ],
+          "verified": true
+        },
+        {
+          "L": 4,
+          "horizon": 12,
+          "max_batch_size": 8,
+          "k_prefix": 5,
+          "k_after_suffix": 7,
+          "remaining_after_suffix": 5,
+          "shared_one_step_readout": [
+            5,
+            1.0,
+            1.0,
+            false
+          ],
+          "shared_top_l_match": true,
+          "shared_anon_sorted_histogram_match": true,
+          "labeled_map_distinct": true,
+          "bstar_exact_tie_aware": [
+            2,
+            3
+          ],
+          "bstar_strict_no_tie": [
+            2,
+            3
+          ],
+          "bstar_default_eps": [
+            2,
+            3
+          ],
+          "verified": true
+        },
+        {
+          "L": 5,
+          "horizon": 13,
+          "max_batch_size": 8,
+          "k_prefix": 6,
+          "k_after_suffix": 8,
+          "remaining_after_suffix": 5,
+          "shared_one_step_readout": [
+            6,
+            1.0,
+            1.0,
+            false
+          ],
+          "shared_top_l_match": true,
+          "shared_anon_sorted_histogram_match": true,
+          "labeled_map_distinct": true,
+          "bstar_exact_tie_aware": [
+            2,
+            3
+          ],
+          "bstar_strict_no_tie": [
+            2,
+            3
+          ],
+          "bstar_default_eps": [
+            2,
+            3
+          ],
+          "verified": true
+        },
+        {
+          "L": 8,
+          "horizon": 16,
+          "max_batch_size": 8,
+          "k_prefix": 9,
+          "k_after_suffix": 11,
+          "remaining_after_suffix": 5,
+          "shared_one_step_readout": [
+            9,
+            1.0,
+            1.0,
+            false
+          ],
+          "shared_top_l_match": true,
+          "shared_anon_sorted_histogram_match": true,
+          "labeled_map_distinct": true,
+          "bstar_exact_tie_aware": [
+            2,
+            3
+          ],
+          "bstar_strict_no_tie": [
+            2,
+            3
+          ],
+          "bstar_default_eps": [
+            2,
+            3
+          ],
+          "verified": true
+        },
+        {
+          "L": 13,
+          "horizon": 21,
+          "max_batch_size": 8,
+          "k_prefix": 14,
+          "k_after_suffix": 16,
+          "remaining_after_suffix": 5,
+          "shared_one_step_readout": [
+            14,
+            1.0,
+            1.0,
+            false
+          ],
+          "shared_top_l_match": true,
+          "shared_anon_sorted_histogram_match": true,
+          "labeled_map_distinct": true,
+          "bstar_exact_tie_aware": [
+            2,
+            3
+          ],
+          "bstar_strict_no_tie": [
+            2,
+            3
+          ],
+          "bstar_default_eps": [
+            2,
+            3
+          ],
+          "verified": true
+        },
+        {
+          "L": 25,
+          "horizon": 33,
+          "max_batch_size": 8,
+          "k_prefix": 26,
+          "k_after_suffix": 28,
+          "remaining_after_suffix": 5,
+          "shared_one_step_readout": [
+            26,
+            1.0,
+            1.0,
+            false
+          ],
+          "shared_top_l_match": true,
+          "shared_anon_sorted_histogram_match": true,
+          "labeled_map_distinct": true,
+          "bstar_exact_tie_aware": [
+            2,
+            3
+          ],
+          "bstar_strict_no_tie": [
+            2,
+            3
+          ],
+          "bstar_default_eps": [
+            2,
+            3
+          ],
+          "verified": true
+        },
+        {
+          "L": 50,
+          "horizon": 58,
+          "max_batch_size": 8,
+          "k_prefix": 51,
+          "k_after_suffix": 53,
+          "remaining_after_suffix": 5,
+          "shared_one_step_readout": [
+            51,
+            1.0,
+            1.0,
+            false
+          ],
+          "shared_top_l_match": true,
+          "shared_anon_sorted_histogram_match": true,
+          "labeled_map_distinct": true,
+          "bstar_exact_tie_aware": [
+            2,
+            3
+          ],
+          "bstar_strict_no_tie": [
+            2,
+            3
+          ],
+          "bstar_default_eps": [
+            2,
+            3
+          ],
+          "verified": true
+        }
+      ]
+    },
     "layer2_positive_right_congruence_and_cardinalities": {
       "n_cells": 8,
       "q_recursive_exact_rc_collisions": 0,
@@ -3225,26 +3514,26 @@
     },
     {
       "dimension": "6_recursive_update_sufficient_state",
-      "Li_Li_2026_VoteLock": "Requires full active-cluster histogram + arrival order (Top-L fails ambush)",
+      "Li_Li_2026_VoteLock": "Requires full labeled candidate-weight map + arrival order (Top-L and anonymous sorted histograms fail labeled ambush)",
       "BayesStop_L3_Proxy": "BayesStop_L3_Proxy (ICML-2026-inspired finite-horizon proxy): truncated Top-L (L=3) state is NOT right-congruent online under rank>=4 comebacks",
-      "ASC_ICLR_2024": "Requires full active-cluster count histogram (for online tracking of rank>=3 comebacks)",
-      "ESC_ReASC_CISC": "Full cluster histogram (+ tail window for ESC, per-sample scores for CISC)",
-      "Our_Framework_PACT_bstar": "Exact Myhill-Nerode right-congruence via full active-cluster histogram + order + k<=2 flag",
+      "ASC_ICLR_2024": "Requires full labeled candidate-weight map (for online tracking of rank>=3 comebacks)",
+      "ESC_ReASC_CISC": "Full labeled candidate-weight map (+ tail window for ESC, per-sample scores for CISC)",
+      "Our_Framework_PACT_bstar": "Exact Myhill-Nerode right-congruence via full labeled candidate-weight map + arrival order + k<=2 flag",
       "Li_Li_2026_VoteLock_provenance_tier": "faithful_original",
       "BayesStop_L3_Proxy_provenance_tier": "custom_proxy_baseline",
       "ASC_ICLR_2024_provenance_tier": "faithful_original",
       "ESC_ReASC_CISC_provenance_tier": "faithful_original (ESC_block, CISC_raw_softmax) | protocol_adapted (ESC_sliding_adapted, ReASC_*_adapted, CISC_conservative_bstar_adapted)",
       "Our_Framework_PACT_bstar_provenance_tier": "primary_framework",
-      "verified_evidence_field": "p0b_ambush & p0b_congruence & p1c_bayes.pooled_140_binary_summary",
-      "verified_metric": "Q_rec 0 RC coll vs Top-3 33 RC coll; L=1..4 ambush all overshoot>0; real 140-prob >=4 clusters=21/140"
+      "verified_evidence_field": "p0b_ambush & p0b_arbitrary_l_ambush & p0b_congruence & p1c_bayes.pooled_140_binary_summary",
+      "verified_metric": "Q_rec 0 RC coll vs Top-3 33 RC coll; L=1..4 ambush all overshoot>0; arbitrary-L (9 vals up to L=50) labeled ambush=(2,3); real 140-prob >=4 clusters=21/140"
     },
     {
       "dimension": "7_parallel_zero_overshoot_optimality",
-      "Li_Li_2026_VoteLock": "Serial stopping rule (no general extremal-suffix parallel compiler)",
-      "BayesStop_L3_Proxy": "BayesStop_L3_Proxy (ICML-2026-inspired finite-horizon proxy): serial stopping proxy (naive Fixed-B=8 incurs high overshoot waste; compiled cleanly by b*)",
-      "ASC_ICLR_2024": "Serial stopping rule (our compiler adds exact b*_ASC with 0 overshoot)",
-      "ESC_ReASC_CISC": "Serial / fixed-window batching (our compiler adds b*_ESC, b*_ReASC, b*_CISC)",
-      "Our_Framework_PACT_bstar": "O(|D|) universal Extremal-Suffix Closure compiler achieving pathwise min sync rounds",
+      "Li_Li_2026_VoteLock": "Serial stopping rule (no shared extremal-stopping reduction for general rules)",
+      "BayesStop_L3_Proxy": "BayesStop_L3_Proxy (ICML-2026-inspired finite-horizon proxy): serial stopping proxy (naive Fixed-B=8 incurs high overshoot waste; reduced cleanly by b*)",
+      "ASC_ICLR_2024": "Serial stopping rule (shared extremal-stopping reduction yields exact b*_ASC with 0 overshoot)",
+      "ESC_ReASC_CISC": "Serial / fixed-window batching (shared extremal-stopping reduction yields b*_ESC, b*_ReASC, b*_CISC)",
+      "Our_Framework_PACT_bstar": "O(|D|) shared reduction from exact parallel scheduling to extremal stopping queries (achieving pathwise min sync rounds)",
       "Li_Li_2026_VoteLock_provenance_tier": "faithful_original",
       "BayesStop_L3_Proxy_provenance_tier": "custom_proxy_baseline",
       "ASC_ICLR_2024_provenance_tier": "faithful_original",

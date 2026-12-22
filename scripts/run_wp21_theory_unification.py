@@ -52,6 +52,7 @@ from sharppar.parallel.wp21_theory_unification import (
     run_p0b_readout_sufficiency_and_minimality_audit,
     run_p1c_bayes_l3_vs_bstar,
     run_p1c_votelock_cross_failure_and_inclusion,
+    verify_arbitrary_l_labeled_ambush_separation,
     verify_recursive_right_congruence_and_cardinalities,
 )
 
@@ -193,11 +194,15 @@ def main() -> int:
     # P0-B: Three-layer distinction (Readout sufficiency, Recursive congruence, Minimality)
     p0b_readout = run_p0b_readout_sufficiency_and_minimality_audit(dag_cache=dag_cache)
     p0b_ambush = build_top_l_recursive_ambush_counterexamples(ls=(1, 2, 3, 4))
+    p0b_arb_ambush = verify_arbitrary_l_labeled_ambush_separation(
+        ls=(1, 2, 3, 4, 5, 8, 13, 25, 50), max_batch_size=8
+    )
     p0b_congruence = verify_recursive_right_congruence_and_cardinalities(dag_cache=dag_cache)
     print(
         f"[P0-B] cells={p0b_readout['n_cells']} i2p1_coll={p0b_readout['i2plus_1_all_k_collisions']} "
         f"vl_1d_strict={p0b_readout['votelock_strict_no_tie_1d_gap_collisions']} "
-        f"ambush_L={p0b_ambush['n_ls_verified']} q_rec_rc={p0b_congruence['q_recursive_exact_rc_collisions']} "
+        f"ambush_L={p0b_ambush['n_ls_verified']} arb_ambush_L={p0b_arb_ambush['n_ls_verified']} "
+        f"q_rec_rc={p0b_congruence['q_recursive_exact_rc_collisions']} "
         f"top3_rc={p0b_congruence['top3_with_ids_rc_collisions']} ({time.perf_counter() - t0:.1f}s)",
         flush=True,
     )
@@ -209,6 +214,7 @@ def main() -> int:
         p0a_summary=p0a,
         p0b_readout=p0b_readout,
         p0b_ambush=p0b_ambush,
+        p0b_arbitrary_l_ambush=p0b_arb_ambush,
         p0b_congruence=p0b_congruence,
         p1c_votelock=p1c_vl,
         p1c_bayes=p1c_bayes,
@@ -261,6 +267,7 @@ def main() -> int:
         "p0b_three_layer_distinction": {
             "layer1_and_layer3_readout_minimality": {k: v for k, v in p0b_readout.items() if k != "rows"},
             "layer2_negative_ambush_counterexamples": p0b_ambush,
+            "layer2_arbitrary_l_labeled_ambush": p0b_arb_ambush,
             "layer2_positive_right_congruence_and_cardinalities": p0b_congruence,
         },
         "p1c_votelock_differentiation": {

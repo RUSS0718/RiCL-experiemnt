@@ -6,9 +6,9 @@ Implements three unified verification and empirical comparison suites (0 API / 0
           against exhaustive H in {4, 6, 8} DAGs and Reserve_80 / K32_Combined_60 empirical pools.
   - P0-B: Strict three-layer formal separation:
           (1) One-step / readout decision sufficiency (I_2, I_2^+, I_2^{+,1}, I_gap^+),
-          (2) Recursive-update / Myhill-Nerode right-congruence (negative ambush theorem for
-              Top-L with L in {1, 2, 3, 4} vs positive exact histogram congruence + state-space
-              cardinality ladder),
+          (2) Recursive-update / Myhill-Nerode right-congruence (arbitrary-L labeled ambush
+              theorem breaking both Top-L truncation and anonymous sorted histograms vs positive
+              exact labeled candidate-weight map congruence + state-space cardinality ladder),
           (3) Coordinate necessity vs quotient minimality vs VoteLock 1D gap collapse.
   - P1-C: Constructive empirical and formal differentiation against:
           (1) Li & Li (2026) VoteLock (cross-application overshoot catastrophe + b* binding-reason
@@ -1520,6 +1520,175 @@ def build_top_l_recursive_ambush_counterexamples(
     }
 
 
+def verify_arbitrary_l_labeled_ambush_separation(
+    ls: Sequence[int] = (1, 2, 3, 4, 5, 8, 13, 25, 50),
+    *,
+    max_batch_size: int = 8,
+) -> dict[str, Any]:
+    """Verify arbitrary-L labeled ambush proof: h=(A_1..A_L, X) vs h'=(A_1..A_L, Y).
+
+    At k = L + 1 (H = L + 8, unit weights, dense checkpoints D = 1..H, B >= 3), both
+    prefixes share identical Top-L labeled state, identical one-step readout
+    (L + 1, 1.0, 1.0, False), and identical anonymous sorted cluster-weight histogram
+    (1.0,) * (L + 1). Yet appending the labeled suffix (X, X) splits VoteLock b* into
+    (2, 3) across exact_tie_aware, strict_no_tie, and default_eps, proving that exact
+    recursive online maintenance requires the labeled candidate-weight map (plus arrival
+    order when tie-breaking is order-sensitive).
+    """
+    b_cap = _require_strict_int(max_batch_size, "max_batch_size", min_value=3)
+    rows: list[dict[str, Any]] = []
+    ls_clean: list[int] = []
+
+    for l_val in ls:
+        l_int = _require_strict_int(l_val, "L", min_value=1)
+        ls_clean.append(l_int)
+        h_vl = l_int + 8
+        d_vl = tuple(range(1, h_vl + 1))
+        base = [f"A{i + 1}" for i in range(l_int)]
+        h_pref = [*base, "X"]
+        hp_pref = [*base, "Y"]
+        ws0 = [1.0] * (l_int + 1)
+        tr_h0 = [_make_trace(c, side="A") for c in h_pref]
+        tr_hp0 = [_make_trace(c, side="A") for c in hp_pref]
+
+        st_h = build_prefix_state(tr_h0, ws0, horizon=h_vl, k=l_int + 1, cluster_mode="legacy")
+        st_hp = build_prefix_state(tr_hp0, ws0, horizon=h_vl, k=l_int + 1, cluster_mode="legacy")
+
+        for mode in ("exact_tie_aware", "strict_no_tie", "default_eps"):
+            dec_h = evaluate_votelock_mode_decision(st_h, checkable_depths=d_vl, mode=mode)
+            dec_hp = evaluate_votelock_mode_decision(st_hp, checkable_depths=d_vl, mode=mode)
+            if dec_h["action"] != "continue" or dec_hp["action"] != "continue":
+                raise AssertionError(f"Prefix not alive at L={l_int}, mode={mode}: {dec_h}, {dec_hp}")
+
+        tk_h = TopLOnlineTracker(l_int)
+        tk_hp = TopLOnlineTracker(l_int)
+        for c in h_pref:
+            tk_h.update(c, 1.0, valid=True)
+        for c in hp_pref:
+            tk_hp.update(c, 1.0, valid=True)
+        if tk_h.state_signature() != tk_hp.state_signature():
+            raise AssertionError(f"Top-L tracker signature mismatch at L={l_int}")
+
+        readout_h = (st_h.k, float(st_h.w1), float(st_h.w2), bool(st_h.runner_up_earlier))
+        readout_hp = (st_hp.k, float(st_hp.w1), float(st_hp.w2), bool(st_hp.runner_up_earlier))
+        expected_readout = (l_int + 1, 1.0, 1.0, False)
+        if readout_h != expected_readout or readout_hp != expected_readout:
+            raise AssertionError(f"Unexpected 1-step readout at L={l_int}: {readout_h}, {readout_hp}")
+
+        hist_h = tuple(sorted((round(float(w), 9) for _, w in st_h.masses), reverse=True))
+        hist_hp = tuple(sorted((round(float(w), 9) for _, w in st_hp.masses), reverse=True))
+        expected_hist = (1.0,) * (l_int + 1)
+        if hist_h != expected_hist or hist_hp != expected_hist:
+            raise AssertionError(f"Anonymous sorted histogram mismatch at L={l_int}: {hist_h}, {hist_hp}")
+        if st_h.masses == st_hp.masses:
+            raise AssertionError(f"Labeled candidate-weight maps unexpectedly matched at L={l_int}")
+
+        # Intermediate step k1 = L + 2 (append one "X")
+        tr_h1 = [*tr_h0, _make_trace("X", side="A")]
+        tr_hp1 = [*tr_hp0, _make_trace("X", side="A")]
+        ws1 = [*ws0, 1.0]
+        st_h1 = build_prefix_state(tr_h1, ws1, horizon=h_vl, k=l_int + 2, cluster_mode="legacy")
+        st_hp1 = build_prefix_state(tr_hp1, ws1, horizon=h_vl, k=l_int + 2, cluster_mode="legacy")
+        for mode in ("exact_tie_aware", "strict_no_tie", "default_eps"):
+            if (
+                evaluate_votelock_mode_decision(st_h1, checkable_depths=d_vl, mode=mode)["action"] != "continue"
+                or evaluate_votelock_mode_decision(st_hp1, checkable_depths=d_vl, mode=mode)["action"] != "continue"
+            ):
+                raise AssertionError(f"Intermediate state not alive at L={l_int}, k={l_int + 2}, mode={mode}")
+
+        # Post-suffix step k2 = L + 3 (append two "X", remaining = 5)
+        tr_h2 = [*tr_h1, _make_trace("X", side="A")]
+        tr_hp2 = [*tr_hp1, _make_trace("X", side="A")]
+        ws2 = [*ws1, 1.0]
+        st_h2 = build_prefix_state(tr_h2, ws2, horizon=h_vl, k=l_int + 3, cluster_mode="legacy")
+        st_hp2 = build_prefix_state(tr_hp2, ws2, horizon=h_vl, k=l_int + 3, cluster_mode="legacy")
+        for mode in ("exact_tie_aware", "strict_no_tie", "default_eps"):
+            if (
+                evaluate_votelock_mode_decision(st_h2, checkable_depths=d_vl, mode=mode)["action"] != "continue"
+                or evaluate_votelock_mode_decision(st_hp2, checkable_depths=d_vl, mode=mode)["action"] != "continue"
+            ):
+                raise AssertionError(f"Post-suffix state not alive at L={l_int}, k={l_int + 3}, mode={mode}")
+
+        if (float(st_h2.w1), float(st_h2.w2), int(st_h2.remaining), bool(st_h2.runner_up_earlier)) != (
+            3.0,
+            1.0,
+            5,
+            True,
+        ):
+            raise AssertionError(f"Unexpected post-suffix state h2 at L={l_int}: {st_h2}")
+        if (float(st_hp2.w1), float(st_hp2.w2), int(st_hp2.remaining), bool(st_hp2.runner_up_earlier)) != (
+            2.0,
+            1.0,
+            5,
+            True,
+        ):
+            raise AssertionError(f"Unexpected post-suffix state hp2 at L={l_int}: {st_hp2}")
+
+        b_ex_h = int(
+            compute_votelock_max_safe_batch(
+                st_h2, h_vl, checkable_depths=d_vl, max_batch_size=b_cap, exact_tie_aware=True, include_witness=False
+            )["b_star"]
+        )
+        b_ex_hp = int(
+            compute_votelock_max_safe_batch(
+                st_hp2, h_vl, checkable_depths=d_vl, max_batch_size=b_cap, exact_tie_aware=True, include_witness=False
+            )["b_star"]
+        )
+        b_st_h = int(
+            compute_votelock_strict_no_tie_max_safe_batch(
+                st_h2, h_vl, checkable_depths=d_vl, max_batch_size=b_cap, include_witness=False
+            )["b_star"]
+        )
+        b_st_hp = int(
+            compute_votelock_strict_no_tie_max_safe_batch(
+                st_hp2, h_vl, checkable_depths=d_vl, max_batch_size=b_cap, include_witness=False
+            )["b_star"]
+        )
+        b_de_h = int(
+            compute_votelock_max_safe_batch(
+                st_h2, h_vl, checkable_depths=d_vl, max_batch_size=b_cap, exact_tie_aware=False, include_witness=False
+            )["b_star"]
+        )
+        b_de_hp = int(
+            compute_votelock_max_safe_batch(
+                st_hp2, h_vl, checkable_depths=d_vl, max_batch_size=b_cap, exact_tie_aware=False, include_witness=False
+            )["b_star"]
+        )
+        if (b_ex_h, b_ex_hp) != (2, 3) or (b_st_h, b_st_hp) != (2, 3) or (b_de_h, b_de_hp) != (2, 3):
+            raise AssertionError(
+                f"Expected (2, 3) split across all VoteLock modes at L={l_int}, got "
+                f"exact={(b_ex_h, b_ex_hp)}, strict={(b_st_h, b_st_hp)}, default={(b_de_h, b_de_hp)}"
+            )
+
+        rows.append(
+            {
+                "L": l_int,
+                "horizon": h_vl,
+                "max_batch_size": b_cap,
+                "k_prefix": l_int + 1,
+                "k_after_suffix": l_int + 3,
+                "remaining_after_suffix": 5,
+                "shared_one_step_readout": [l_int + 1, 1.0, 1.0, False],
+                "shared_top_l_match": True,
+                "shared_anon_sorted_histogram_match": True,
+                "labeled_map_distinct": True,
+                "bstar_exact_tie_aware": [b_ex_h, b_ex_hp],
+                "bstar_strict_no_tie": [b_st_h, b_st_hp],
+                "bstar_default_eps": [b_de_h, b_de_hp],
+                "verified": True,
+            }
+        )
+
+    return {
+        "ls": ls_clean,
+        "max_batch_size": b_cap,
+        "n_ls_verified": len(rows),
+        "all_verified": all(r["verified"] for r in rows),
+        "all_modes_exact_2_3_split": True,
+        "rows": rows,
+    }
+
+
 def _apply_labeled_step(
     masses: tuple[tuple[str, float], ...],
     sym_c: str | None,
@@ -2972,6 +3141,7 @@ def build_p1c_positioning_matrix(
     p0b_congruence: Mapping[str, Any],
     p1c_votelock: Mapping[str, Any],
     p1c_bayes: Mapping[str, Any],
+    p0b_arbitrary_l_ambush: Mapping[str, Any] | None = None,
 ) -> list[dict[str, Any]]:
     """Build 8-dimension formal comparison matrix bound to verified Stage 4.8 empirical/oracle fields.
 
@@ -3079,31 +3249,45 @@ def build_p1c_positioning_matrix(
         },
         {
             "dimension": "6_recursive_update_sufficient_state",
-            "Li_Li_2026_VoteLock": "Requires full active-cluster histogram + arrival order (Top-L fails ambush)",
+            "Li_Li_2026_VoteLock": "Requires full labeled candidate-weight map + arrival order (Top-L and anonymous sorted histograms fail labeled ambush)",
             "BayesStop_L3_Proxy": (
                 "BayesStop_L3_Proxy (ICML-2026-inspired finite-horizon proxy): "
                 "truncated Top-L (L=3) state is NOT right-congruent online under rank>=4 comebacks"
             ),
-            "ASC_ICLR_2024": "Requires full active-cluster count histogram (for online tracking of rank>=3 comebacks)",
-            "ESC_ReASC_CISC": "Full cluster histogram (+ tail window for ESC, per-sample scores for CISC)",
-            "Our_Framework_PACT_bstar": "Exact Myhill-Nerode right-congruence via full active-cluster histogram + order + k<=2 flag",
+            "ASC_ICLR_2024": "Requires full labeled candidate-weight map (for online tracking of rank>=3 comebacks)",
+            "ESC_ReASC_CISC": "Full labeled candidate-weight map (+ tail window for ESC, per-sample scores for CISC)",
+            "Our_Framework_PACT_bstar": "Exact Myhill-Nerode right-congruence via full labeled candidate-weight map + arrival order + k<=2 flag",
             **tier_cols,
-            "verified_evidence_field": "p0b_ambush & p0b_congruence & p1c_bayes.pooled_140_binary_summary",
+            "verified_evidence_field": (
+                "p0b_ambush & p0b_arbitrary_l_ambush & p0b_congruence & p1c_bayes.pooled_140_binary_summary"
+                if p0b_arbitrary_l_ambush is not None
+                else "p0b_ambush & p0b_congruence & p1c_bayes.pooled_140_binary_summary"
+            ),
             "verified_metric": (
                 f"Q_rec 0 RC coll vs Top-3 {p0b_congruence['top3_with_ids_rc_collisions']} RC coll; "
-                f"L=1..4 ambush all overshoot>0; real 140-prob >=4 clusters={p1c_bayes['pooled_140_binary_summary']['ge_4_clusters_probs']}/140"
+                f"L=1..4 ambush all overshoot>0; "
+                + (
+                    f"arbitrary-L ({p0b_arbitrary_l_ambush['n_ls_verified']} vals up to "
+                    f"L={max(p0b_arbitrary_l_ambush['ls'])}) labeled ambush=(2,3); "
+                    if p0b_arbitrary_l_ambush is not None and p0b_arbitrary_l_ambush.get("ls")
+                    else ""
+                )
+                + f"real 140-prob >=4 clusters={p1c_bayes['pooled_140_binary_summary']['ge_4_clusters_probs']}/140"
             ),
         },
         {
             "dimension": "7_parallel_zero_overshoot_optimality",
-            "Li_Li_2026_VoteLock": "Serial stopping rule (no general extremal-suffix parallel compiler)",
+            "Li_Li_2026_VoteLock": "Serial stopping rule (no shared extremal-stopping reduction for general rules)",
             "BayesStop_L3_Proxy": (
                 "BayesStop_L3_Proxy (ICML-2026-inspired finite-horizon proxy): "
-                "serial stopping proxy (naive Fixed-B=8 incurs high overshoot waste; compiled cleanly by b*)"
+                "serial stopping proxy (naive Fixed-B=8 incurs high overshoot waste; reduced cleanly by b*)"
             ),
-            "ASC_ICLR_2024": "Serial stopping rule (our compiler adds exact b*_ASC with 0 overshoot)",
-            "ESC_ReASC_CISC": "Serial / fixed-window batching (our compiler adds b*_ESC, b*_ReASC, b*_CISC)",
-            "Our_Framework_PACT_bstar": "O(|D|) universal Extremal-Suffix Closure compiler achieving pathwise min sync rounds",
+            "ASC_ICLR_2024": "Serial stopping rule (shared extremal-stopping reduction yields exact b*_ASC with 0 overshoot)",
+            "ESC_ReASC_CISC": "Serial / fixed-window batching (shared extremal-stopping reduction yields b*_ESC, b*_ReASC, b*_CISC)",
+            "Our_Framework_PACT_bstar": (
+                "O(|D|) shared reduction from exact parallel scheduling to extremal stopping queries "
+                "(achieving pathwise min sync rounds)"
+            ),
             **tier_cols,
             "verified_evidence_field": "p1c_votelock.inclusion_rows & p1c_bayes.orthogonality_rows",
             "verified_metric": (
@@ -3148,6 +3332,7 @@ __all__ = [
     "run_p1c_votelock_cross_failure_and_inclusion",
     "simulate_bayes_stop_path",
     "solve_bayes_stop_dp_table",
+    "verify_arbitrary_l_labeled_ambush_separation",
     "verify_bayes_stop_h_le_6_oracle",
     "verify_recursive_right_congruence_and_cardinalities",
 ]

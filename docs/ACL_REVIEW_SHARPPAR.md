@@ -16,7 +16,7 @@
 
 ## 对 `SharpPar` 主线写作的四条硬纪律（路径一 · ACL 8 页正文）
 
-1. **极值覆盖为理论核心 + 保留 `SharpPar` 主角**：以 *How much parallelism does early stopping actually allow?* 破题，把 **Theorem 1 的重心放在“极值后缀覆盖为何坍缩指数级后缀 + 三条非平凡失效边界（次席触发 / 全局 `min-max` / `ESC-Block` 零自适应空间）”**（有界权重必要性仅用 2 行 Remark），并自然引入 `SharpPar`。
-2. **零口径错配与显式忠实度分档**：严禁把简易二元计数启发式 `Naive-Count` 的 `181/204 = 88.7%` 批大小差异误报为固定批 `Naive-Batch` 的停止失配（真实过冲为 `78/80 = 97.5%` / `57/60 = 95.0%`）；外部规则主表显式标注 **`Native Original`**（含原生 `ASC Beta(1,1)`、`ESC-Block` vs `ESC-Sliding`）与 **`Causal / Monotone Adaptation`**（`ReASC-Monotone`、`Causal-CISC`）。
+1. **极值覆盖与共享归约为理论核心 + 保留 `SharpPar` 主角**：以 *How much parallelism does early stopping actually allow?* 破题，把 **Theorem 1** 明确表述为 *shared reduction from exact parallel scheduling to extremal stopping queries*（族内共用同一对闭式极值探针，重点论证极值后缀覆盖与三条非平凡失效边界；有界权重必要性仅用 2 行 Remark），并自然引入 `SharpPar`。
+2. **单步—递归信息分离 + 零口径错配 + 显式忠实度分档**：以任意正整数 $L \ge 1$ 的带标签伏击构造（$h=(A_1,\dots,A_L,X)$ vs $h'=(A_1,\dots,A_L,Y)$）明确区分单步读出充分性与递归状态维护（严格指出匿名排序直方图失效、须维护带标签候选权重映射 $\{c \mapsto S_c\}$）；严禁把 `Naive-Count` 的 `181/204 = 88.7%` 批大小差异误报为固定批 `Naive-Batch` 的停止失配（真实过冲为 `78/80 = 97.5%` / `57/60 = 95.0%`）；外部规则主表显式标注 **`Native Original`** 与 **`Causal / Monotone Adaptation`**。
 3. **费用、延迟与白盒估算全口径透明**：旗舰表同列展示实机在线墙钟、含重试总 token 与实际 USD，正面交代 `Seq-Select(0.45)` 上 `Leader-Safe = SharpPar`（`0/204` 单边截断相态）并与 `ReASC_LTT`/`ASC Beta(1,1)`/`VoteLock`/`Exact-Select` 构成完整相变对照；白盒 `DeepConf` 统一 `H=32` 口径分配置报数，并显式标明为**单流吞吐模型估算墙钟时间**。
 4. **善用第 9 页 `Limitations` 承载边界**：集中直陈不可撤回同步批模型与流式 abort/`Async-SlotPool` 互补、`HotpotQA-200` 通用裁判不可分与 `Corollary 1a`、严格因果权重前提与 `[1,10,10,1]` 轮次/墙钟区分。

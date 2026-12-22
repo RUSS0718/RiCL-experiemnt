@@ -5,6 +5,8 @@ from __future__ import annotations
 import json
 import math
 
+import pytest
+
 from sharppar.parallel.external_parallel import compute_esc_max_safe_batch
 from sharppar.parallel.formal_theory_wp21 import (
     predict_l1b_vs_bstar_separation_analytical,
@@ -36,6 +38,7 @@ from sharppar.parallel.wp21_theory_unification import (
     run_p1c_bayes_l3_vs_bstar,
     run_p1c_votelock_cross_failure_and_inclusion,
     simulate_bayes_stop_path,
+    verify_arbitrary_l_labeled_ambush_separation,
     verify_bayes_stop_h_le_6_oracle,
     verify_recursive_right_congruence_and_cardinalities,
 )
@@ -196,6 +199,24 @@ def test_p0b_three_layers_ambush_votelock_1d_collapse_and_cardinalities() -> Non
         assert p0b["pact_threshold_1d_gap_plus_ru_collisions_by_policy"][pol_name] > 0
     for abk in ("drop_k", "drop_w1", "I_1_drop_w2", "I_gap_plus_ru"):
         assert p0b["pact_coordinate_ablation_total_collisions"][abk] > 0
+
+
+def test_p0b_arbitrary_l_labeled_ambush_and_anon_histogram_failure() -> None:
+    ls_test = (1, 2, 3, 4, 5, 8, 13, 25, 50)
+    for b_cap in (8, 3):
+        res = verify_arbitrary_l_labeled_ambush_separation(ls=ls_test, max_batch_size=b_cap)
+        assert res["n_ls_verified"] == 9
+        assert res["all_verified"] is True
+        assert res["all_modes_exact_2_3_split"] is True
+        for row in res["rows"]:
+            assert row["shared_top_l_match"] is True
+            assert row["shared_anon_sorted_histogram_match"] is True
+            assert row["labeled_map_distinct"] is True
+            assert row["bstar_exact_tie_aware"] == [2, 3]
+            assert row["bstar_strict_no_tie"] == [2, 3]
+            assert row["bstar_default_eps"] == [2, 3]
+    with pytest.raises(ValueError):
+        verify_arbitrary_l_labeled_ambush_separation(ls=(1, 2), max_batch_size=2)
 
 
 def test_p1c_votelock_cross_failure_bayes_l3_oracle_and_positioning() -> None:

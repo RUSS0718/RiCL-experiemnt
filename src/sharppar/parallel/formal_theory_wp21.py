@@ -88,13 +88,13 @@ def _clean_valid_pairs(
 
 
 # ---------------------------------------------------------------------------
-# Pillar 1A: Generic Extremal-Suffix Closure Compiler & Pathwise Dominance
+# Pillar 1A: Shared Reduction from Exact Parallel Scheduling to Extremal Stopping Queries
 # ---------------------------------------------------------------------------
 
 
 @dataclass(frozen=True)
 class ExtremalClosureRule:
-    """Axiomatic interface for any adaptive rule satisfying Extremal-Suffix Closure."""
+    """Axiomatic interface for reducing exact parallel scheduling to extremal stopping queries."""
 
     name: str
     evaluate_state: Callable[[Any, int, tuple[int, ...]], dict[str, Any]]
@@ -111,7 +111,7 @@ def compile_extremal_suffix_safe_batch(
     checkable_depths: Sequence[int] | None = None,
     max_batch_size: int = 8,
 ) -> dict[str, Any]:
-    """O(|D|) universal zero-overshoot compiler under Extremal-Suffix Closure."""
+    """O(|D|) shared reduction from exact parallel scheduling to extremal stopping queries."""
     h = _require_strict_int(horizon, "horizon", min_value=1)
     k_int = _require_strict_int(k, "k", min_value=0)
     b_cap = _require_strict_int(max_batch_size, "max_batch_size", min_value=1)

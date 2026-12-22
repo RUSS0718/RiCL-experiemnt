@@ -360,6 +360,7 @@ from .wp21_theory_unification import (
     run_p1c_votelock_cross_failure_and_inclusion,
     simulate_bayes_stop_path,
     solve_bayes_stop_dp_table,
+    verify_arbitrary_l_labeled_ambush_separation,
     verify_bayes_stop_h_le_6_oracle,
     verify_recursive_right_congruence_and_cardinalities,
 )
@@ -655,6 +656,7 @@ __all__ = [
     "validate_external_method_taxonomy",
     "vectorized_select_ltt_arm",
     "verify_analytical_phase_transition_on_states",
+    "verify_arbitrary_l_labeled_ambush_separation",
     "verify_asc_dirichlet_h_le_6_oracle",
     "verify_bayes_stop_h_le_6_oracle",
     "verify_dp_min_sync_rounds",

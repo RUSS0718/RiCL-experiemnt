@@ -36,12 +36,12 @@ At any active prefix $h_k$, the **Safe Lookahead Radius** $d^*(h_k)$ and **Maxim
 
 $$d^*(h_k) := \min_{z \in \mathcal Z_{H-k}} \big[T_D(h_k \oplus z) - k\big], \qquad b^*(h_k) := \min\!\big(B,\; d^*(h_k)\big).$$
 
-The non-trivial core of the **Sharp Bound on Overshoot-Free Parallelism** is **Extremal-Suffix Coverage**: why an exponential continuation tree collapses to scanning checkpoints $t \in D \cap (k, H]$ with two $O(1)$ extremal probes ($O(|D|)$ total)—and where this breaks:
+The non-trivial core of the **Sharp Bound on Overshoot-Free Parallelism** is **Extremal-Suffix Coverage**: **SharpPar provides a shared reduction from exact parallel scheduling to extremal stopping queries**, collapsing an exponential continuation tree to scanning checkpoints $t \in D \cap (k, H]$ with $O(1)$ extremal probes ($O(|D|)$ total, sharing the same two closed-form probes across the cumulative-support selective family)—and identifying where this breaks:
 1. **Extremal-reject probe $R_{\text{rej}}$:** append $t - k$ zero-weight invalid traces $(\text{None}, 0.0)$ to test earliest early-abstention.
 2. **Extremal-accept probe $R_{\text{acc}}$:** append $t - k$ unit-weight leader traces $(c^*, 1.0)$ to test earliest accept/winner lock.
 3. **Failure / zero-headroom boundaries:** runner-up-triggered rules (single-cluster monotonicity does not imply extremal coverage), non-causal global `min-max` rescaling (breaks prefix monotonicity), and block-aligned rules (`ESC-Block` yields `0.0` adaptive round savings vs `6.20` on `ESC-Sliding`).
 
-Within the cumulative-support selective family, winner lock ($D_t$) and selective determination ($J_t$) decouple in time—lifting minimal one-step readout from 1D vote margin $(k, W_1 - W_2)$ to the irreducible 2D state $(k, W_1, W_2)$ (multi-step recursive updates break under any fixed Top-$L$ truncation via latent-cluster ambush):
+Within the cumulative-support selective family, winner lock ($D_t$) and selective determination ($J_t$) decouple in time—lifting minimal one-step readout from 1D vote margin $(k, W_1 - W_2)$ to the irreducible 2D state $(k, W_1, W_2)$. Yet *the information sufficient for exact one-step parallelism can be insufficient for exact recursive state maintenance*: an arbitrary-$L$ labeled ambush construction breaks both fixed Top-$L$ truncation and anonymous sorted histograms, proving online recursive tracking requires the labeled candidate-weight map $\{c \mapsto S_c\}$ (with arrival order when tie-breaking is order-sensitive):
 
 $$\underbrace{\text{Static-Safe}}_{\text{Depth}} \;\leq\; \underbrace{\text{Leader-Safe}}_{\text{Depth + Leader}} \;\leq\; \underbrace{\mathbf{SharpPar}}_{\text{Sharp Bound}}.$$
 
@@ -143,9 +143,9 @@ $env:OPENBLAS_NUM_THREADS = "1"; $env:OMP_NUM_THREADS = "1"
 
 ```text
 SharpPar/
-├── src/sharppar/parallel/        # Core SharpPar algorithms, external compilers & lattice theory
+├── src/sharppar/parallel/        # Core SharpPar algorithms, external-rule reductions & lattice theory
 │   ├── sharp_parallel.py         # Closed-form b*(h_k), tightness witnesses & DP round optimality
-│   ├── external_parallel.py      # VoteLock, ESC-Block/Sliding, F2R, ReASC safe-parallel compilers
+│   ├── external_parallel.py      # VoteLock, ESC-Block/Sliding, F2R, ReASC extremal-stopping reductions
 │   ├── formal_theory_wp21.py     # ASC (incl. Beta(1,1)), CISC, RASC, DeepConf & phase transitions
 │   ├── information_lattice.py    # Static-Safe (L0), Leader-Safe (L1), SharpPar (L2) hierarchy
 │   └── wp21_theory_unification.py# Readout minimality & Myhill-Nerode right-congruence audits

@@ -40,20 +40,6 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from ricl_experiment.pact import (
-    audit_case_logprobs_availability,
-    calibrate_conformal_thinking_split,
-    compute_monotone_upper_concave_hull,
-    evaluate_conformal_thinking_p0,
-    evaluate_f2r_native_p0,
-    evaluate_next_sample_batch_alloc_p0,
-    evaluate_next_sample_stream_p0,
-    evaluate_odd_layer_certificate_for_s_p0,
-    evaluate_odd_layer_certificate_p0,
-    evaluate_random_k_independent_weights,
-    evaluate_reas_native_k1_p0,
-    precompute_prefix_grid_states,
-)
 from scripts.run_pact_wp16_suite import _git_head
 from scripts.run_wp18_18_1_mainline_offline import (
     _assemble_k_tensors,
@@ -70,6 +56,20 @@ from scripts.run_wp18_issue85_p1_dev import (
     load_devmath711_strict,
 )
 from scripts.wp17_common import load_all_diagnostic_cohorts
+from sharppar.parallel import (
+    audit_case_logprobs_availability,
+    calibrate_conformal_thinking_split,
+    compute_monotone_upper_concave_hull,
+    evaluate_conformal_thinking_p0,
+    evaluate_f2r_native_p0,
+    evaluate_next_sample_batch_alloc_p0,
+    evaluate_next_sample_stream_p0,
+    evaluate_odd_layer_certificate_for_s_p0,
+    evaluate_odd_layer_certificate_p0,
+    evaluate_random_k_independent_weights,
+    evaluate_reas_native_k1_p0,
+    precompute_prefix_grid_states,
+)
 
 ALPHA = 0.15
 CAP_FRAC = 0.65

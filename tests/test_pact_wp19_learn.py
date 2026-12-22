@@ -4,12 +4,12 @@ from __future__ import annotations
 
 import numpy as np
 
-from ricl_experiment.pact.baselines_p1 import evaluate_policy_grid_p0
-from ricl_experiment.pact.cost_aware import (
+from sharppar.parallel.baselines_p1 import evaluate_policy_grid_p0
+from sharppar.parallel.cost_aware import (
     evaluate_odd_layer_certificate_for_s_p0,
     extract_k4_feature_matrix,
 )
-from ricl_experiment.pact.wp19_learn import (
+from sharppar.parallel.wp19_learn import (
     QUESTION_TEXT_FEATURE_NAMES,
     build_strict_four_way_gid_split,
     build_strict_oof_k4_learn_arm,

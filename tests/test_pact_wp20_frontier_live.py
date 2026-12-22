@@ -5,8 +5,11 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from ricl_experiment.care_study.datasets import CareProblem
-from ricl_experiment.pact.safe_parallel import simulate_serial_certified_path
+import pyarrow as pa
+import pyarrow.parquet as pq
+import pytest
+
+import scripts.run_wp20_frontier_live as frontier_mod
 from scripts.run_wp20_frontier_live import (
     ARMS,
     build_balanced_latin_schedule_4x4,
@@ -15,6 +18,8 @@ from scripts.run_wp20_frontier_live import (
     evaluate_gate_a_criteria,
     run_frontier_schedule_stage,
 )
+from sharppar.care_study.datasets import CareProblem
+from sharppar.parallel.sharp_parallel import simulate_serial_certified_path
 
 
 def _write_test_flagship(path: Path) -> Path:
@@ -33,7 +38,51 @@ def _write_test_flagship(path: Path) -> Path:
     return path
 
 
-def test_frontier_dataset_build_zero_overlap_and_stratification(tmp_path: Path) -> None:
+def test_frontier_dataset_build_zero_overlap_and_stratification(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    if not (
+        frontier_mod.BEYOND_AIME_PARQUET.is_file()
+        and frontier_mod.AIME24_PARQUET.is_file()
+        and frontier_mod.AIME25_PARQUET.is_file()
+    ):
+        src_dir = tmp_path / "sources"
+        src_dir.mkdir(parents=True, exist_ok=True)
+        by_src: dict[str, list[dict[str, str]]] = {
+            "beyondaime": [],
+            "aime2024": [],
+            "aime2025": [],
+        }
+        for split in ("gate_a_20", "gate_b_60", "reserve_80"):
+            p_path = frontier_mod.DATASET_DIR / f"{split}_problems.jsonl"
+            k_path = frontier_mod.DATASET_DIR / f"{split}_answer_key.jsonl"
+            kmap = {
+                str(json.loads(ln)["problem_id"]): str(json.loads(ln)["reference_answer"])
+                for ln in k_path.read_text(encoding="utf-8").splitlines()
+                if ln.strip()
+            }
+            for ln in p_path.read_text(encoding="utf-8").splitlines():
+                if not ln.strip():
+                    continue
+                row = json.loads(ln)
+                src = str(row["source"])
+                raw_id = str(row["question_group_id"]).split(":", 1)[-1]
+                by_src[src].append(
+                    {
+                        "id": raw_id,
+                        "problem": str(row["problem"]),
+                        "answer": kmap[str(row["problem_id"])],
+                    }
+                )
+        for src_name, attr_name in (
+            ("beyondaime", "BEYOND_AIME_PARQUET"),
+            ("aime2024", "AIME24_PARQUET"),
+            ("aime2025", "AIME25_PARQUET"),
+        ):
+            out_pq = src_dir / f"{src_name}.parquet"
+            pq.write_table(pa.Table.from_pylist(by_src[src_name]), out_pq)
+            monkeypatch.setattr(frontier_mod, attr_name, out_pq)
+
     flagship = _write_test_flagship(tmp_path / "flagship.json")
     ds_dir = tmp_path / "dataset"
     lock = build_frontier_dataset(dataset_dir=ds_dir, flagship_path=flagship, overwrite=True, seed=20260420)

@@ -36,18 +36,6 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from ricl_experiment.pact import (
-    LTT_DELTA,
-    assemble_trace_paths,
-    build_fixed40_grid,
-    calibrate_ltt_arm_p0,
-    compute_missing_retry_bounds,
-    evaluate_f2r_p0,
-    evaluate_policy_grid_p0,
-    load_raw_score_rows,
-)
-from ricl_experiment.pact.certification import build_provenance_manifest
-from ricl_experiment.pact.stopping_theory import evaluate_lossless_odd_certificate_general_p0
 from scripts.run_pact_wp16_suite import _git_head
 from scripts.run_wp17_stage2_eval import STAGE2_DATA_DIR, STAGE2_TRACES_DIR
 from scripts.run_wp18_18_0_grading_audit import (
@@ -64,6 +52,18 @@ from scripts.run_wp18_issue85_p0_audit import (
 from scripts.run_wp18_issue85_p1_dev import DEVMATH_COHORTS, load_devmath711_strict
 from scripts.run_wp18_pilot300_eval import TRACES_PATH as PILOT_TRACES_PATH
 from scripts.wp17_common import load_all_diagnostic_cohorts, load_jsonl
+from sharppar.parallel import (
+    LTT_DELTA,
+    assemble_trace_paths,
+    build_fixed40_grid,
+    calibrate_ltt_arm_p0,
+    compute_missing_retry_bounds,
+    evaluate_f2r_p0,
+    evaluate_policy_grid_p0,
+    load_raw_score_rows,
+)
+from sharppar.parallel.certification import build_provenance_manifest
+from sharppar.parallel.stopping_theory import evaluate_lossless_odd_certificate_general_p0
 
 OUT_DIR = REPO_ROOT / "results" / "pact_wp19" / "e8_historical_check"
 E3_NPZ_PATH = REPO_ROOT / "results" / "pact_wp19" / "e3_learn_nofeatures" / "e3_oof_frozen_arms.npz"
@@ -544,8 +544,8 @@ def main() -> None:
         "provenance": build_provenance_manifest(
             code_paths=[
                 __file__,
-                REPO_ROOT / "src" / "ricl_experiment" / "pact" / "stopping_theory.py",
-                REPO_ROOT / "src" / "ricl_experiment" / "pact" / "certification.py",
+                REPO_ROOT / "src" / "sharppar" / "parallel" / "stopping_theory.py",
+                REPO_ROOT / "src" / "sharppar" / "parallel" / "certification.py",
             ],
             input_paths={
                 "e3_oof": E3_NPZ_PATH,

@@ -36,14 +36,6 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from ricl_experiment.pact import (
-    DecisionConfig,
-    PolicySpec,
-    build_prefix_state,
-    grade_canonical_submission,
-    replay_path_offline,
-)
-from ricl_experiment.pact.math_equivalence import online_prefix_cluster_answers
 from scripts.run_wp17_stage2_collect import is_truncated_trace
 from scripts.run_wp18_18_0_grading_audit import _build_graded_seq, _grade_seq_traces
 from scripts.run_wp18_18_1_mainline_offline import LTT_DELTA, _make_group_split_positions
@@ -62,6 +54,14 @@ from scripts.wp18_core import (
     summarize_sfpg_records,
     wilson_ci,
 )
+from sharppar.parallel import (
+    DecisionConfig,
+    PolicySpec,
+    build_prefix_state,
+    grade_canonical_submission,
+    replay_path_offline,
+)
+from sharppar.parallel.math_equivalence import online_prefix_cluster_answers
 
 
 def _eval_arm_at_idx(arm: dict[str, Any], idx: int, eval_pos: np.ndarray) -> dict[str, Any]:

@@ -51,27 +51,6 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from ricl_experiment.pact import (
-    DecisionConfig,
-    IntegrityError,
-    PolicySpec,
-    assemble_trace_paths,
-    audit_cluster_label_conflicts,
-    build_fixed40_grid,
-    build_prefix_state,
-    compute_arm_partitioned_retry_sensitivity,
-    compute_missing_retry_bounds,
-    decide,
-    load_raw_score_jsonl,
-    load_raw_score_rows,
-    replay_path_offline,
-    simulate_stream_online,
-    summarize_selective_risk,
-)
-from ricl_experiment.pact.math_equivalence import (
-    offline_grade_math_answer,
-    online_prefix_cluster_answers,
-)
 from scripts.build_wp18_round1_dataset import FROZEN_COST_RATES_USD
 from scripts.run_pact_wp16_suite import MATH_SOURCE_COHORTS, _git_head, _load_problem_texts_and_fps
 from scripts.run_wp17_stage2_collect import is_truncated_trace
@@ -108,6 +87,27 @@ from scripts.wp16_evaluators import calibrate_and_eval_arm, evaluate_5arm_paths
 from scripts.wp16_experiments import _build_pooled_math, _extract_paths_and_gids
 from scripts.wp17_common import load_all_diagnostic_cohorts, load_jsonl, sha256_file
 from scripts.wp18_core import WP18_OUT_ROOT, fixed40_taus
+from sharppar.parallel import (
+    DecisionConfig,
+    IntegrityError,
+    PolicySpec,
+    assemble_trace_paths,
+    audit_cluster_label_conflicts,
+    build_fixed40_grid,
+    build_prefix_state,
+    compute_arm_partitioned_retry_sensitivity,
+    compute_missing_retry_bounds,
+    decide,
+    load_raw_score_jsonl,
+    load_raw_score_rows,
+    replay_path_offline,
+    simulate_stream_online,
+    summarize_selective_risk,
+)
+from sharppar.parallel.math_equivalence import (
+    offline_grade_math_answer,
+    online_prefix_cluster_answers,
+)
 
 OUT_DIR = WP18_OUT_ROOT / "issue85_p0_audit"
 BASE_COMMIT_REF = "5f3a249645f06c094236d18a537ecb1f5cacaac0"
@@ -1297,7 +1297,7 @@ def _audit_p03_blind_pack_and_bounds(
     manifest = {
         "adjudication_status": "PENDING_HUMAN_SIGNOFF",
         "anti_peeking_note": "Single-arm frozen bounds only; NO post-adjudication paired delta is computed until human sign-off.",
-        "math_equivalence_sha256": sha256_file(REPO_ROOT / "src" / "ricl_experiment" / "pact" / "math_equivalence.py"),
+        "math_equivalence_sha256": sha256_file(REPO_ROOT / "src" / "sharppar" / "parallel" / "math_equivalence.py"),
         "blind_pack_summary": {
             "n_unique_problems": len(blind_items),
             "n_unique_candidate_pairs": len(worksheet_rows),
@@ -2485,12 +2485,12 @@ def _write_implementation_audit_md(
         "",
         "| 入口位置 | 原语义差异 / 历史行为 | 统一处置 |",
         "| :--- | :--- | :--- |",
-        "| `src/ricl_experiment/pact/router.py` | 使用单条 `min(score)` 与票数阈值；存在 Ruff `I001`/`UP035` | 保留兼容接口，已修复 Ruff `I001`/`UP035` |",
+        "| `src/sharppar/parallel/router.py` | 使用单条 `min(score)` 与票数阈值；存在 Ruff `I001`/`UP035` | 保留兼容接口，已修复 Ruff `I001`/`UP035` |",
         "| `scripts/wp16_evaluators.py` | 累计支持度 `w1/(k+m)` 向量化重放 | 保留兼容历史表；新协议统一转由 `policy_engine.decide` |",
         "| `scripts/run_pact_b3_v3_randomized_live.py` | `2->4->8` 在线硬件评测专有调度分支 | 列入历史版本，后续在线对照接入 `simulate_stream_online` |",
         "| `scripts/run_wp17_stage2_eval.py` | `_load_score_map` 缺分静默填 `0.5`、短路径跳过、截断多余轨迹 | 保留历史兼容；新审计链完全改用 `load_raw_score_jsonl/rows` + `assemble_trace_paths` |",
-        "| `src/ricl_experiment/pact/support.py` | `_aggregate_weighted_clusters` 对同簇成员 `correct` 做 OR 合并 | 保留兼容函数；新增无真值 `aggregate_prefix_clusters_causal` 与 `audit_cluster_label_conflicts` |",
-        "| **`src/ricl_experiment/pact/policy_engine.py`（新）** | 纯函数 `decide(prefix, policy, config)` 统一离线/在线；显式拆分 K2 3 项条件 (`k2_both_valid & k2_same_answer & k2_distinct_families`) | 冻结容差 `PRUNE_EPS=1e-11`, `STABLE_GAP_EPS=1e-11`（不伪造合成家族标签） |",
+        "| `src/sharppar/parallel/support.py` | `_aggregate_weighted_clusters` 对同簇成员 `correct` 做 OR 合并 | 保留兼容函数；新增无真值 `aggregate_prefix_clusters_causal` 与 `audit_cluster_label_conflicts` |",
+        "| **`src/sharppar/parallel/policy_engine.py`（新）** | 纯函数 `decide(prefix, policy, config)` 统一离线/在线；显式拆分 K2 3 项条件 (`k2_both_valid & k2_same_answer & k2_distinct_families`) | 冻结容差 `PRUNE_EPS=1e-11`, `STABLE_GAP_EPS=1e-11`（不伪造合成家族标签） |",
         "",
         "## 2. 本机历史原型只读哈希校验",
         "",

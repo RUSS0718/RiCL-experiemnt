@@ -31,21 +31,21 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from ricl_experiment.pact import (
-    LTT_DELTA,
-    calibrate_ltt_arm_p0,
-    evaluate_f2r_p0,
-)
-from ricl_experiment.pact.certification import build_provenance_manifest
-from ricl_experiment.pact.phase_diagram import (
-    compute_min_feasible_budget_point,
-    compute_pooled_min_feasible_budget,
-)
-from ricl_experiment.pact.stopping_theory import evaluate_lossless_odd_certificate_general_p0
 from scripts.run_pact_wp16_suite import _git_head
 from scripts.run_wp18_18_1_mainline_offline import _make_group_split_positions
 from scripts.run_wp18_issue85_p0_audit import _write_json
 from scripts.run_wp18_issue85_p1_dev import build_p0_arm_suite, load_devmath711_strict
+from sharppar.parallel import (
+    LTT_DELTA,
+    calibrate_ltt_arm_p0,
+    evaluate_f2r_p0,
+)
+from sharppar.parallel.certification import build_provenance_manifest
+from sharppar.parallel.phase_diagram import (
+    compute_min_feasible_budget_point,
+    compute_pooled_min_feasible_budget,
+)
+from sharppar.parallel.stopping_theory import evaluate_lossless_odd_certificate_general_p0
 
 OUT_DIR = REPO_ROOT / "results" / "pact_wp19" / "e5_phase_diagram"
 E3_NPZ_PATH = REPO_ROOT / "results" / "pact_wp19" / "e3_learn_nofeatures" / "e3_oof_frozen_arms.npz"
@@ -401,8 +401,8 @@ def main() -> None:
         "provenance": build_provenance_manifest(
             code_paths=[
                 __file__,
-                REPO_ROOT / "src" / "ricl_experiment" / "pact" / "phase_diagram.py",
-                REPO_ROOT / "src" / "ricl_experiment" / "pact" / "certification.py",
+                REPO_ROOT / "src" / "sharppar" / "parallel" / "phase_diagram.py",
+                REPO_ROOT / "src" / "sharppar" / "parallel" / "certification.py",
             ],
             input_paths={"e3_oof": E3_NPZ_PATH},
             config={"alphas": list(ALPHAS), "gammas": list(GAMMAS), "ncal_list": list(NCAL_LIST)},

@@ -4,11 +4,11 @@ from __future__ import annotations
 
 import numpy as np
 
-from ricl_experiment.pact.phase_diagram import (
+from sharppar.parallel.phase_diagram import (
     compute_min_feasible_budget_point,
     compute_pooled_min_feasible_budget,
 )
-from ricl_experiment.pact.power_gate import (
+from sharppar.parallel.power_gate import (
     precompute_max_allowed_errors,
     run_wp19_joint_power_gate_pair,
 )

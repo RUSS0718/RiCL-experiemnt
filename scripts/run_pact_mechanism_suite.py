@@ -39,7 +39,6 @@ if str(REPO_ROOT) not in sys.path:
 
 import numpy as np
 
-from ricl_experiment.pact.evaluation import _summarize_bootstrap_diff
 from scripts.eval_pact_b1_blind260 import _load_new140_dataset, _merge_blind260
 from scripts.eval_pact_p1_blind120 import _load_p1_dataset
 from scripts.run_pact_ab_refinement_suite import _build_homo_cache, _split_eval_setup
@@ -61,6 +60,7 @@ from scripts.run_pact_tierA_stress_suite import (
     _build_verifier_cache,
     _shrink,
 )
+from sharppar.parallel.evaluation import _summarize_bootstrap_diff
 
 OUT_DIR = REPO_ROOT / "results" / "pact_mechanism_suite"
 B3V2_DIR = REPO_ROOT / "results" / "pact_b3_v2_batch_throughput"

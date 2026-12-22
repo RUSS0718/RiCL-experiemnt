@@ -24,10 +24,10 @@ from typing import Any
 
 import numpy as np
 
-from ricl_experiment.care_study.care_metrics import _trace_weights_for_method
-from ricl_experiment.evaluation.trustworthy import TrustworthyItem
-from ricl_experiment.motivation_v5.ms1_censored import compute_auroc
-from ricl_experiment.wodag_v2 import (
+from sharppar.care_study.care_metrics import _trace_weights_for_method
+from sharppar.evaluation.trustworthy import TrustworthyItem
+from sharppar.motivation_v5.ms1_censored import compute_auroc
+from sharppar.wodag_v2 import (
     STEP_FEATURE_NAMES,
     HybridVerifier,
     HybridVerifierConfig,

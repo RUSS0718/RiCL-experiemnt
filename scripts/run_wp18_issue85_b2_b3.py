@@ -27,7 +27,18 @@ import sys
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from ricl_experiment.pact import (
+from scripts.run_pact_wp16_suite import _git_head
+from scripts.run_wp17_stage2_collect import is_truncated_trace
+from scripts.run_wp18_18_1_mainline_offline import _make_group_split_positions
+from scripts.run_wp18_issue85_p0_audit import _write_json
+from scripts.run_wp18_issue85_p1_dev import (
+    DEVMATH_COHORTS,
+    OUT_DIR,
+    build_p0_arm_suite,
+    load_devmath711_strict,
+)
+from scripts.wp17_common import load_all_diagnostic_cohorts
+from sharppar.parallel import (
     LTT_DELTA,
     DecisionConfig,
     PolicySpec,
@@ -47,18 +58,7 @@ from ricl_experiment.pact import (
     run_sc_crossfit_split,
     score_sc_net_utility,
 )
-from ricl_experiment.pact.math_equivalence import online_prefix_cluster_answers
-from scripts.run_pact_wp16_suite import _git_head
-from scripts.run_wp17_stage2_collect import is_truncated_trace
-from scripts.run_wp18_18_1_mainline_offline import _make_group_split_positions
-from scripts.run_wp18_issue85_p0_audit import _write_json
-from scripts.run_wp18_issue85_p1_dev import (
-    DEVMATH_COHORTS,
-    OUT_DIR,
-    build_p0_arm_suite,
-    load_devmath711_strict,
-)
-from scripts.wp17_common import load_all_diagnostic_cohorts
+from sharppar.parallel.math_equivalence import online_prefix_cluster_answers
 
 ALPHA = 0.15
 CAP_FRAC = 0.65

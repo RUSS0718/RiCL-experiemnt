@@ -28,8 +28,6 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from ricl_experiment.datasets.hard310 import is_near_duplicate
-from ricl_experiment.datasets.manifest import normalize_problem, problem_fingerprint
 from scripts.run_pact_wp16_suite import SOURCE_COHORTS, _git_head, _load_problem_texts_and_fps
 from scripts.wp17_common import (
     OMNI_SNAPSHOT_PATH,
@@ -41,6 +39,8 @@ from scripts.wp17_common import (
     write_jsonl,
 )
 from scripts.wp18_core import WP18_OUT_ROOT
+from sharppar.datasets.hard310 import is_near_duplicate
+from sharppar.datasets.manifest import normalize_problem, problem_fingerprint
 
 ROUND1_DIR = WP18_OUT_ROOT / "round1"
 DATASET_DIR = ROUND1_DIR / "dataset"

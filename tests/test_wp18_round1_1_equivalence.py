@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from ricl_experiment.pact.math_equivalence import (
+from sharppar.parallel.math_equivalence import (
     are_online_answers_equivalent,
     compare_math_answers,
     offline_grade_math_answer,

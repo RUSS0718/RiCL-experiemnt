@@ -42,31 +42,6 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from ricl_experiment.pact import (
-    DecisionConfig,
-    PolicySpec,
-    assemble_trace_paths,
-    build_fixed40_grid,
-    build_fixed_schedule_edge_matrices,
-    compute_overshoot_price_to_match,
-    compute_prefix_margin_profile,
-    compute_protocol_safe_static_schedule,
-    decompose_adaptive_vs_static_advantage,
-    load_raw_score_rows,
-    run_empirical_kernel_high_horizon_scaling,
-    select_best_fixed_under_cap,
-    solve_exact_fixed_schedule_pareto_dp,
-)
-from ricl_experiment.pact.adaptive_parallel_laws import (
-    _normalize_batch_wait,
-    _resample_pool_to_horizon,
-)
-from ricl_experiment.pact.certification import build_provenance_manifest
-from ricl_experiment.pact.safe_parallel import (
-    precompute_full_depth_states,
-    simulate_fixed_batch_schedule_path,
-    simulate_safe_parallel_path,
-)
 from scripts.run_pact_wp16_suite import _git_head
 from scripts.run_wp17_stage2_eval import STAGE2_DATA_DIR, STAGE2_TRACES_DIR
 from scripts.run_wp18_18_0_grading_audit import _build_graded_seq, _grade_seq_traces
@@ -85,6 +60,31 @@ from scripts.run_wp19_p4_generalization import (
     _normalize_mcq_letter,
 )
 from scripts.wp17_common import load_all_diagnostic_cohorts, load_jsonl
+from sharppar.parallel import (
+    DecisionConfig,
+    PolicySpec,
+    assemble_trace_paths,
+    build_fixed40_grid,
+    build_fixed_schedule_edge_matrices,
+    compute_overshoot_price_to_match,
+    compute_prefix_margin_profile,
+    compute_protocol_safe_static_schedule,
+    decompose_adaptive_vs_static_advantage,
+    load_raw_score_rows,
+    run_empirical_kernel_high_horizon_scaling,
+    select_best_fixed_under_cap,
+    solve_exact_fixed_schedule_pareto_dp,
+)
+from sharppar.parallel.adaptive_parallel_laws import (
+    _normalize_batch_wait,
+    _resample_pool_to_horizon,
+)
+from sharppar.parallel.certification import build_provenance_manifest
+from sharppar.parallel.sharp_parallel import (
+    precompute_full_depth_states,
+    simulate_fixed_batch_schedule_path,
+    simulate_safe_parallel_path,
+)
 
 OUT_DIR = REPO_ROOT / "results" / "pact_wp19" / "p1_advantage_laws"
 P4_JSON_PATH = REPO_ROOT / "results" / "pact_wp19" / "p4_generalization" / "p4_generalization.json"
@@ -2071,8 +2071,8 @@ def main() -> None:
         "provenance": build_provenance_manifest(
             code_paths=[
                 __file__,
-                REPO_ROOT / "src" / "ricl_experiment" / "pact" / "adaptive_parallel_laws.py",
-                REPO_ROOT / "src" / "ricl_experiment" / "pact" / "safe_parallel.py",
+                REPO_ROOT / "src" / "sharppar" / "parallel" / "adaptive_parallel_laws.py",
+                REPO_ROOT / "src" / "sharppar" / "parallel" / "sharp_parallel.py",
             ],
             input_paths={
                 "p4_generalization": P4_JSON_PATH,

@@ -105,8 +105,8 @@ def main() -> None:
         "issue_refs": ["#85", "#87"],
         "snapshots": snapshots,
         "reused_p0_audits": {
-            "strict_score_loader": "ricl_experiment.pact.integrity.load_raw_score_rows",
-            "strict_trace_assembler": "ricl_experiment.pact.integrity.assemble_trace_paths",
+            "strict_score_loader": "sharppar.parallel.integrity.load_raw_score_rows",
+            "strict_trace_assembler": "sharppar.parallel.integrity.assemble_trace_paths",
             "automated_unit_tests_reused": 215,
             "skip_redundant_raw_devmath_reaudit": True,
             "p0_3_adjudication_status": "SIGNED_OFF_SINGLE_REVIEWER",

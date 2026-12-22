@@ -2,14 +2,14 @@
 
 from __future__ import annotations
 
-from ricl_experiment.pact.fixed_resource import (
+from scripts.run_wp20_offline_suite import _grade_path_outcome
+from sharppar.parallel.fixed_resource import (
     audit_naive_counting_vs_bstar,
     compute_naive_binary_counting_batch,
     compute_pass1_horizon_regime_map,
     evaluate_fixed_resource_productivity,
 )
-from ricl_experiment.pact.policy_engine import DecisionConfig, PolicySpec
-from scripts.run_wp20_offline_suite import _grade_path_outcome
+from sharppar.parallel.policy_engine import DecisionConfig, PolicySpec
 
 
 def test_fixed_resource_productivity_all_five_metrics() -> None:

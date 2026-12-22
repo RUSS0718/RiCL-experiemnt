@@ -1,0 +1,241 @@
+problem_id	source	arm	k_serial	calls_dispatched	extra_calls	n_rounds	problem_wall_s	batch_wait_sum_s	accepted	correct	tokens_all_in	usd_all_in	usd_uniform_all_in	zero_overshoot_violations	serial_decision_mismatches	full_batch_halt_round	full_batch_calls_dispatched	full_batch_wait_sum_s	full_batch_tokens_all_in	full_batch_usd_all_in
+wp20_res_aime24__0004	aime2024	full_32_complete_anchor	2	32	0	4	772.3581	772.3465	True	True	167058	0.2701161	0.5231424	0	0	1	8	127.3368	53492	0.07034942
+wp20_res_aime24__0004	aime2024	p2_safe_b8	2	2	0	1	24.1053	24.1034	True	True	6617	0.01564152	0.0204592	0	0					
+wp20_res_aime24__0004	aime2024	protocol_safe_static_b8	2	2	0	1	34.6157	34.5782	True	True	7427	0.01592334	0.0230512	0	0					
+wp20_res_aime24__0010	aime2024	full_32_complete_anchor	2	32	0	4	40.6591	40.6491	True	True	22243	0.03740592	0.0584288	0	0	1	8	11.6363	5349	0.0086294
+wp20_res_aime24__0010	aime2024	p2_safe_b8	2	2	0	1	6.0997	6.0787	True	True	1280	0.0021201	0.0032992	0	0					
+wp20_res_aime24__0010	aime2024	protocol_safe_static_b8	2	2	0	1	11.3299	11.3283	True	True	1562	0.00217182	0.0042016	0	0					
+wp20_res_aime24__0011	aime2024	full_32_complete_anchor	2	32	0	4	88.4719	88.4012	True	False	29733	0.0495213	0.08712	0	0	1	8	17.8951	6955	0.01172632
+wp20_res_aime24__0011	aime2024	p2_safe_b8	2	2	0	1	10.9039	10.9016	True	False	1880	0.00355316	0.0055144	0	0					
+wp20_res_aime24__0011	aime2024	protocol_safe_static_b8	2	2	0	1	11.5183	11.4787	True	False	1902	0.00320378	0.0055848	0	0					
+wp20_res_aime24__0012	aime2024	full_32_complete_anchor	2	32	0	4	1823.4392	1823.2488	True	False	316591	0.20794232	1.0000352	0	0	1	8	487.4101	67747	0.0475677
+wp20_res_aime24__0012	aime2024	p2_safe_b8	2	2	0	1	72.6967	72.695	True	False	6064	0.00646218	0.0185888	0	0					
+wp20_res_aime24__0012	aime2024	protocol_safe_static_b8	6	6	0	5	843.2155	843.2097	True	False	64402	0.03968712	0.2036384	0	0					
+wp20_res_aime24__0014	aime2024	full_32_complete_anchor	2	32	0	4	623.7517	623.6573	True	True	142212	0.22476542	0.4412928	0	0	1	8	62.864	38292	0.0600849
+wp20_res_aime24__0014	aime2024	p2_safe_b8	2	2	0	1	40.1875	40.1855	True	True	6669	0.01336856	0.0204792	0	0					
+wp20_res_aime24__0014	aime2024	protocol_safe_static_b8	2	2	0	1	51.3247	51.3234	True	True	6987	0.01224	0.0214968	0	0					
+wp20_res_aime24__0016	aime2024	full_32_complete_anchor	4	32	0	4	1808.7157	1808.671	True	True	475179	0.6091986	1.5102048	0	0	1	8	449.1203	120827	0.14062304
+wp20_res_aime24__0016	aime2024	p2_safe_b8	6	6	0	3	1352.7919	1352.7852	True	True	110639	0.12084948	0.3521008	0	0					
+wp20_res_aime24__0016	aime2024	protocol_safe_static_b8	2	2	0	1	396.4279	396.4267	True	True	34385	0.03900744	0.109384	0	0					
+wp20_res_aime24__0017	aime2024	full_32_complete_anchor	2	32	0	4	524.2525	524.1951	True	True	139533	0.24003612	0.4356768	0	0	1	8	62.7027	25861	0.05668186
+wp20_res_aime24__0017	aime2024	p2_safe_b8	2	2	0	1	37.7229	37.7215	True	True	6209	0.01292026	0.019192	0	0					
+wp20_res_aime24__0017	aime2024	protocol_safe_static_b8	2	2	0	1	89.7348	89.7336	True	True	9585	0.0147802	0.0299952	0	0					
+wp20_res_aime24__0022	aime2024	full_32_complete_anchor	2	32	0	4	356.2328	356.2235	True	True	117527	0.17009566	0.3673696	0	0	1	8	81.1006	33425	0.04769986
+wp20_res_aime24__0022	aime2024	p2_safe_b8	2	2	0	1	63.1938	63.1827	True	True	6650	0.0090177	0.0207352	0	0					
+wp20_res_aime24__0022	aime2024	protocol_safe_static_b8	2	2	0	1	103.1378	103.1365	True	True	10541	0.01200022	0.0331864	0	0					
+wp20_res_aime24__0029	aime2024	full_32_complete_anchor	2	32	0	4	2019.4314	2019.1363	True	False	381433	0.4245326	1.2127904	0	0	1	8	433.8927	92153	0.0894059
+wp20_res_aime24__0029	aime2024	p2_safe_b8	2	2	0	1	241.9565	241.9545	True	False	23532	0.02787004	0.0748152	0	0					
+wp20_res_aime24__0029	aime2024	protocol_safe_static_b8	12	12	0	9	2469.6727	2469.6618	True	False	199655	0.19111306	0.6359728	0	0					
+wp20_res_aime24__0036	aime2024	full_32_complete_anchor	2	32	0	4	539.9566	539.8338	True	True	137336	0.2223957	0.432256	0	0	1	8	168.7799	34832	0.05802166
+wp20_res_aime24__0036	aime2024	p2_safe_b8	2	2	0	1	23.0597	23.0576	True	True	5775	0.01338406	0.0180288	0	0					
+wp20_res_aime24__0036	aime2024	protocol_safe_static_b8	2	2	0	1	15.1115	15.11	True	True	4997	0.01224276	0.0155392	0	0					
+wp20_res_aime24__0044	aime2024	full_32_complete_anchor	2	32	0	4	446.2546	446.2143	True	True	158102	0.27507874	0.4954816	0	0	1	8	51.3782	30131	0.06339716
+wp20_res_aime24__0044	aime2024	p2_safe_b8	2	2	0	1	50.5655	50.5637	True	True	7722	0.01332044	0.0240576	0	0					
+wp20_res_aime24__0044	aime2024	protocol_safe_static_b8	2	2	0	1	22.699	22.6983	True	True	6929	0.0181693	0.02152	0	0					
+wp20_res_aime24__0058	aime2024	full_32_complete_anchor	2	32	0	4	549.5504	549.5385	True	True	121470	0.18363278	0.3795264	0	0	1	8	118.31	31272	0.04266366
+wp20_res_aime24__0058	aime2024	p2_safe_b8	2	2	0	1	16.9819	16.9807	True	True	4125	0.00859986	0.0126264	0	0					
+wp20_res_aime24__0058	aime2024	protocol_safe_static_b8	2	2	0	1	26.5529	26.5513	True	True	4783	0.0097408	0.014732	0	0					
+wp20_res_aime24__0065	aime2024	full_32_complete_anchor	2	32	0	4	52.4461	52.365	True	False	35510	0.05596652	0.0993856	0	0	1	8	12.1611	8899	0.01418136
+wp20_res_aime24__0065	aime2024	p2_safe_b8	2	2	0	1	11.6558	11.6542	True	False	2210	0.00354818	0.0061816	0	0					
+wp20_res_aime24__0065	aime2024	protocol_safe_static_b8	6	6	0	5	45.6387	45.6315	True	False	6743	0.01025554	0.0189064	0	0					
+wp20_res_aime24__0066	aime2024	full_32_complete_anchor	2	32	0	4	1729.8518	1729.7909	True	True	237260	0.34449148	0.7496704	0	0	1	8	826.9538	81420	0.09650646
+wp20_res_aime24__0066	aime2024	p2_safe_b8	2	2	0	1	27.0962	27.0945	True	True	7930	0.01939114	0.0247784	0	0					
+wp20_res_aime24__0066	aime2024	protocol_safe_static_b8	2	2	0	1	48.2729	48.2718	True	True	7999	0.01546974	0.0249992	0	0					
+wp20_res_aime24__0068	aime2024	full_32_complete_anchor	11	32	0	4	2194.2094	2194.0723	True	True	681698	0.89573258	2.165536	0	0	2	16	978.9468	346133	0.46862122
+wp20_res_aime24__0068	aime2024	p2_safe_b8	4	4	0	2	825.2493	825.2447	True	True	78025	0.11197778	0.2476928	0	0					
+wp20_res_aime24__0068	aime2024	protocol_safe_static_b8	17	17	0	12	4612.2538	4612.2394	True	True	355743	0.49116496	1.1299128	0	0					
+wp20_res_aime24__0070	aime2024	full_32_complete_anchor	2	32	0	4	458.7034	457.4496	True	False	127928	0.19592884	0.3920128	0	0	1	8	52.6875	23086	0.04373774
+wp20_res_aime24__0070	aime2024	p2_safe_b8	2	2	0	1	143.1636	143.1616	True	False	11087	0.01561682	0.0343936	0	0					
+wp20_res_aime24__0070	aime2024	protocol_safe_static_b8	4	4	0	3	134.5303	134.5273	True	False	15134	0.02280024	0.0462592	0	0					
+wp20_res_aime24__0072	aime2024	full_32_complete_anchor	2	32	0	4	1321.4399	1321.369	True	False	121955	0.09499062	0.3790816	0	0	1	8	335.3613	39838	0.0287363
+wp20_res_aime24__0072	aime2024	p2_safe_b8	2	2	0	1	342.2909	342.2888	True	False	22701	0.0125223	0.0719448	0	0					
+wp20_res_aime24__0072	aime2024	protocol_safe_static_b8	2	2	0	1	26.57	26.5693	True	False	1832	0.00346542	0.005164	0	0					
+wp20_res_aime24__0076	aime2024	full_32_complete_anchor	2	32	0	4	43.5363	43.3734	True	True	29273	0.04901514	0.08008	0	0	1	8	10.2503	7301	0.01227434
+wp20_res_aime24__0076	aime2024	p2_safe_b8	2	2	0	1	18.4216	18.42	True	True	1741	0.00296092	0.0047216	0	0					
+wp20_res_aime24__0076	aime2024	protocol_safe_static_b8	2	2	0	1	20.9908	20.9893	True	True	1858	0.00323246	0.005096	0	0					
+wp20_res_aime25__0002	aime2025	full_32_complete_anchor	2	32	0	4	1136.812	1136.7993	True	True	289997	0.41313684	0.8697736	0	0	1	8	171.2542	78326	0.12117798
+wp20_res_aime25__0002	aime2025	p2_safe_b8	2	2	0	1	35.0148	35.0137	True	True	19099	0.0315993	0.0571016	0	0					
+wp20_res_aime25__0002	aime2025	protocol_safe_static_b8	2	2	0	1	180.0601	180.0589	True	True	20768	0.02720176	0.0624424	0	0					
+wp20_res_aime25__0005	aime2025	full_32_complete_anchor	2	32	0	4	170.0706	169.9752	True	True	66285	0.1235016	0.202704	0	0	1	8	52.1778	16259	0.03154698
+wp20_res_aime25__0005	aime2025	p2_safe_b8	2	2	0	1	34.9937	34.9912	True	True	5048	0.008871	0.0155656	0	0					
+wp20_res_aime25__0005	aime2025	protocol_safe_static_b8	2	2	0	1	37.0475	37.0459	True	True	4251	0.00745206	0.0130152	0	0					
+wp20_res_aime25__0020	aime2025	full_32_complete_anchor	2	32	0	4	1662.4543	1662.4104	True	True	470177	0.48260706	1.4895136	0	0	1	8	428.2798	119161	0.12398292
+wp20_res_aime25__0020	aime2025	p2_safe_b8	2	2	0	1	38.8805	38.8786	True	True	11290	0.0266346	0.0351872	0	0					
+wp20_res_aime25__0020	aime2025	protocol_safe_static_b8	2	2	0	1	335.1622	335.1608	True	True	28263	0.03351584	0.0895008	0	0					
+wp20_res_aime25__0024	aime2025	full_32_complete_anchor	2	32	0	4	1014.2452	1014.1501	True	True	271831	0.40896868	0.8588	0	0	1	8	190.7123	50800	0.0981238
+wp20_res_aime25__0024	aime2025	p2_safe_b8	2	2	0	1	133.5473	133.5367	True	True	12785	0.02451522	0.0402208	0	0					
+wp20_res_aime25__0024	aime2025	protocol_safe_static_b8	2	2	0	1	145.5916	145.5902	True	True	15147	0.01760928	0.0477792	0	0					
+wp20_res_aime25__0025	aime2025	full_32_complete_anchor	2	32	0	4	696.5941	696.3962	True	True	94770	0.12265912	0.2946168	0	0	1	8	386.5366	41940	0.04221806
+wp20_res_aime25__0025	aime2025	p2_safe_b8	2	2	0	1	16.7623	16.7605	True	True	3393	0.00676292	0.0103344	0	0					
+wp20_res_aime25__0025	aime2025	protocol_safe_static_b8	2	2	0	1	33.4434	33.4374	True	True	3239	0.00659538	0.0098416	0	0					
+wp20_res_aime25__0030	aime2025	full_32_complete_anchor	4	32	0	4	1848.6031	1848.4738	True	True	640315	0.89607692	2.0404832	0	0	1	8	401.7332	168476	0.23826784
+wp20_res_aime25__0030	aime2025	p2_safe_b8	2	2	0	1	369.0976	369.0958	True	True	41362	0.05485384	0.1318256	0	0					
+wp20_res_aime25__0030	aime2025	protocol_safe_static_b8	2	2	0	1	106.6494	106.6478	True	True	19325	0.04112528	0.0613072	0	0					
+wp20_res_aime25__0031	aime2025	full_32_complete_anchor	2	32	0	4	1796.1812	1796.1136	True	True	469775	0.61248994	1.4916832	0	0	1	8	373.6978	121006	0.15681622
+wp20_res_aime25__0031	aime2025	p2_safe_b8	2	2	0	1	154.1272	154.1254	True	True	21545	0.03437486	0.0682192	0	0					
+wp20_res_aime25__0031	aime2025	protocol_safe_static_b8	6	6	0	5	865.375	865.3704	True	True	85073	0.09808098	0.2700592	0	0					
+wp20_res_aime25__0032	aime2025	full_32_complete_anchor	2	32	0	4	2046.4249	2046.3239	True	True	341471	0.2699209	1.0721248	0	0	1	8	330.3978	51804	0.05445514
+wp20_res_aime25__0032	aime2025	p2_safe_b8	10	10	0	4	2034.2102	2034.1992	True	True	140445	0.10102424	0.442992	0	0					
+wp20_res_aime25__0032	aime2025	protocol_safe_static_b8	2	2	0	1	112.4685	112.4671	True	True	11034	0.01325414	0.0340224	0	0					
+wp20_res_aime25__0039	aime2025	full_32_complete_anchor	4	32	0	4	1105.8343	1105.7593	True	True	270725	0.33694758	0.822736	0	0	1	8	430.0555	87111	0.0796914
+wp20_res_aime25__0039	aime2025	p2_safe_b8	4	4	0	2	719.8084	719.804	True	True	61533	0.05982702	0.1914576	0	0					
+wp20_res_aime25__0039	aime2025	protocol_safe_static_b8	2	2	0	1	230.0059	230.0046	True	True	21660	0.02355898	0.066588	0	0					
+wp20_res_aime25__0052	aime2025	full_32_complete_anchor	2	32	0	4	59.501	59.4396	True	True	33788	0.06971084	0.0988672	0	0	1	8	9.0818	8533	0.01779882
+wp20_res_aime25__0052	aime2025	p2_safe_b8	2	2	0	1	8.9896	8.9875	True	True	1938	0.00387008	0.0056232	0	0					
+wp20_res_aime25__0052	aime2025	protocol_safe_static_b8	2	2	0	1	7.8656	7.8648	True	True	2683	0.00624852	0.0080072	0	0					
+wp20_res_aime25__0053	aime2025	full_32_complete_anchor	2	32	0	4	74.1725	74.1631	True	True	38149	0.0630409	0.1121312	0	0	1	8	27.3995	10315	0.01667068
+wp20_res_aime25__0053	aime2025	p2_safe_b8	4	4	0	2	28.7999	28.7962	True	True	4414	0.0068513	0.0128816	0	0					
+wp20_res_aime25__0053	aime2025	protocol_safe_static_b8	2	2	0	1	19.8576	19.8562	True	True	2501	0.00345322	0.0073816	0	0					
+wp20_res_aime25__0054	aime2025	full_32_complete_anchor	2	32	0	4	1157.8159	1157.805	True	True	355167	0.53385034	1.1263968	0	0	1	8	254.3774	89784	0.12934654
+wp20_res_aime25__0054	aime2025	p2_safe_b8	2	2	0	1	219.2401	219.2381	True	True	25763	0.03324536	0.081808	0	0					
+wp20_res_aime25__0054	aime2025	protocol_safe_static_b8	2	2	0	1	259.6062	259.6048	True	True	27472	0.03315138	0.0872768	0	0					
+wp20_res_aime25__0059	aime2025	full_32_complete_anchor	2	32	0	4	83.1973	83.0602	True	True	80101	0.13497878	0.209168	0	0	1	8	20.1178	18484	0.0315642
+wp20_res_aime25__0059	aime2025	p2_safe_b8	2	2	0	1	26.6638	26.6621	True	True	5662	0.00957232	0.0151712	0	0					
+wp20_res_aime25__0059	aime2025	protocol_safe_static_b8	2	2	0	1	13.4737	13.3038	True	True	5304	0.01097598	0.0140256	0	0					
+wp20_res_aime25__0060	aime2025	full_32_complete_anchor	2	32	0	4	155.9763	155.9665	True	True	52304	0.08779596	0.1550848	0	0	1	8	111.513	18527	0.02454004
+wp20_res_aime25__0060	aime2025	p2_safe_b8	2	2	0	1	13.5975	13.5959	True	True	2774	0.00512054	0.0081088	0	0					
+wp20_res_aime25__0060	aime2025	protocol_safe_static_b8	2	2	0	1	18.3937	18.3925	True	True	2785	0.00449688	0.008144	0	0					
+wp20_res_aime25__0061	aime2025	full_32_complete_anchor	2	32	0	4	61.968	61.8311	True	True	39051	0.07420738	0.115248	0	0	1	8	16.3481	10005	0.01913036
+wp20_res_aime25__0061	aime2025	p2_safe_b8	2	2	0	1	11.3555	11.3541	True	True	1911	0.0032955	0.005508	0	0					
+wp20_res_aime25__0061	aime2025	protocol_safe_static_b8	4	4	0	3	34.4776	34.4748	True	True	5349	0.01038486	0.0159024	0	0					
+wp20_res_aime25__0069	aime2025	full_32_complete_anchor	15	32	0	4	2354.3982	2354.2784	True	True	656974	0.84805892	2.0931776	0	0	2	16	806.347	321345	0.41688484
+wp20_res_aime25__0069	aime2025	p2_safe_b8	17	17	0	8	3067.8682	3067.8414	True	True	339692	0.44387088	1.08214	0	0					
+wp20_res_aime25__0069	aime2025	protocol_safe_static_b8	17	17	0	12	3322.3347	3322.3184	True	True	335081	0.42911568	1.0673848	0	0					
+wp20_res_aime25__0074	aime2025	full_32_complete_anchor	2	32	0	4	1235.1471	1235.0047	True	True	180322	0.19537218	0.562592	0	0	1	8	398.401	45939	0.04577518
+wp20_res_aime25__0074	aime2025	p2_safe_b8	2	2	0	1	14.333	14.3309	True	True	4771	0.0089882	0.0143648	0	0					
+wp20_res_aime25__0074	aime2025	protocol_safe_static_b8	4	4	0	3	401.3754	401.3712	True	True	37434	0.03039438	0.117984	0	0					
+wp20_res_aime25__0079	aime2025	full_32_complete_anchor	6	32	0	4	144.422	144.2264	True	True	73414	0.15953402	0.2255168	0	0	1	8	65.7106	20681	0.04087148
+wp20_res_aime25__0079	aime2025	p2_safe_b8	11	11	0	5	527.9055	527.894	True	True	49389	0.06400154	0.1548	0	0					
+wp20_res_aime25__0079	aime2025	protocol_safe_static_b8	12	12	0	9	143.5629	143.5428	True	True	24145	0.0538029	0.073736	0	0					
+wp20_res_baime__0001	beyondaime	full_32_complete_anchor	11	32	0	4	939.2931	939.0917	True	True	190581	0.27647826	0.5990568	0	0	2	16	724.3912	100622	0.12133008
+wp20_res_baime__0001	beyondaime	p2_safe_b8	2	2	0	1	57.4042	57.4015	True	True	11299	0.02043026	0.0354128	0	0					
+wp20_res_baime__0001	beyondaime	protocol_safe_static_b8	2	2	0	1	121.1693	121.1676	True	True	15343	0.02626816	0.0483536	0	0					
+wp20_res_baime__0003	beyondaime	full_32_complete_anchor	2	32	0	4	70.1357	69.9861	True	True	37760	0.06636978	0.1116928	0	0	1	8	14.7592	9020	0.01557996
+wp20_res_baime__0003	beyondaime	p2_safe_b8	2	2	0	1	10.8541	10.8032	True	True	1884	0.00331244	0.0054576	0	0					
+wp20_res_baime__0003	beyondaime	protocol_safe_static_b8	2	2	0	1	11.9762	11.9746	True	True	2250	0.0040444	0.0066288	0	0					
+wp20_res_baime__0006	beyondaime	full_32_complete_anchor	2	32	0	4	816.2017	816.168	True	True	185127	0.304132	0.5849088	0	0	1	8	87.6004	44079	0.09325434
+wp20_res_baime__0006	beyondaime	p2_safe_b8	2	2	0	1	38.6981	38.696	True	True	10334	0.0249118	0.0325288	0	0					
+wp20_res_baime__0006	beyondaime	protocol_safe_static_b8	2	2	0	1	64.308	64.3065	True	True	10726	0.02080636	0.0337832	0	0					
+wp20_res_baime__0007	beyondaime	full_32_complete_anchor	2	32	0	4	906.0846	905.9825	True	True	156691	0.22475362	0.492656	0	0	1	8	127.0542	35575	0.05636898
+wp20_res_baime__0007	beyondaime	p2_safe_b8	2	2	0	1	123.813	123.7995	True	True	11879	0.01503052	0.0374656	0	0					
+wp20_res_baime__0007	beyondaime	protocol_safe_static_b8	2	2	0	1	52.8373	52.8354	True	True	6310	0.00987818	0.0196448	0	0					
+wp20_res_baime__0008	beyondaime	full_32_complete_anchor	4	32	0	4	2389.5913	2389.5196	True	True	478962	0.40095898	1.5229632	0	0	1	8	504.5418	127172	0.0977697
+wp20_res_baime__0008	beyondaime	p2_safe_b8	2	2	0	1	350.4695	350.4676	True	True	27825	0.02423328	0.0884328	0	0					
+wp20_res_baime__0008	beyondaime	protocol_safe_static_b8	2	2	0	1	359.9304	359.927	True	True	26090	0.02108598	0.0828808	0	0					
+wp20_res_baime__0009	beyondaime	full_32_complete_anchor	18	32	0	4	2571.5399	2571.4316	False	False	805420	1.29481728	2.5710944	0	0	3	24	1394.8407	604065	0.97111296
+wp20_res_baime__0009	beyondaime	p2_safe_b8	18	18	0	4	2311.7619	2311.7376	False	False	431469	0.65946132	1.3773672	0	0					
+wp20_res_baime__0009	beyondaime	protocol_safe_static_b8	18	18	0	13	4931.3122	4931.2984	False	False	431469	0.65946132	1.3773672	0	0					
+wp20_res_baime__0013	beyondaime	full_32_complete_anchor	19	32	0	4	1828.3441	1828.1552	False	False	768477	1.1733872	2.4501648	0	0	3	24	1382.5798	541664	0.7694584
+wp20_res_baime__0013	beyondaime	p2_safe_b8	18	18	0	4	1931.9392	1931.9039	False	False	403335	0.5678598	1.2860472	0	0					
+wp20_res_baime__0013	beyondaime	protocol_safe_static_b8	20	20	0	15	7310.7437	7310.7261	False	False	480214	0.733054	1.53104	0	0					
+wp20_res_baime__0015	beyondaime	full_32_complete_anchor	11	32	0	4	1665.8338	1665.7183	True	True	547016	0.60905848	1.7391616	0	0	2	16	835.3726	279184	0.31134726
+wp20_res_baime__0015	beyondaime	p2_safe_b8	12	12	0	5	1695.5144	1695.483	True	True	191325	0.20539994	0.6080064	0	0					
+wp20_res_baime__0015	beyondaime	protocol_safe_static_b8	4	4	0	3	937.0679	937.0651	True	True	48711	0.05914756	0.154464	0	0					
+wp20_res_baime__0018	beyondaime	full_32_complete_anchor	2	32	0	4	1281.2695	1281.1289	True	True	376796	0.59375764	1.1933824	0	0	1	8	253.6948	92247	0.14555264
+wp20_res_baime__0018	beyondaime	p2_safe_b8	4	4	0	2	506.5856	506.582	True	True	52399	0.07086256	0.1661312	0	0					
+wp20_res_baime__0018	beyondaime	protocol_safe_static_b8	2	2	0	1	216.9098	216.9082	True	True	22294	0.03057034	0.070568	0	0					
+wp20_res_baime__0019	beyondaime	full_32_complete_anchor	2	32	0	4	2589.0448	2588.9572	True	False	597844	0.7815087	1.9037312	0	0	1	8	428.4445	161091	0.20106728
+wp20_res_baime__0019	beyondaime	p2_safe_b8	6	6	0	3	1257.6619	1257.6557	True	False	123197	0.16093392	0.3924736	0	0					
+wp20_res_baime__0019	beyondaime	protocol_safe_static_b8	4	4	0	3	624.6663	624.6635	True	False	67946	0.10653838	0.216256	0	0					
+wp20_res_baime__0021	beyondaime	full_32_complete_anchor	19	32	0	4	2536.0948	2536.0444	False	False	869591	1.62828174	2.7650656	0	0	3	24	2118.9579	681608	1.23042688
+wp20_res_baime__0021	beyondaime	p2_safe_b8	18	18	0	4	2466.5936	2466.2651	False	False	520227	0.93602484	1.654812	0	0					
+wp20_res_baime__0021	beyondaime	protocol_safe_static_b8	20	20	0	15	5775.8465	5775.8266	False	False	532933	0.99661432	1.694924	0	0					
+wp20_res_baime__0023	beyondaime	full_32_complete_anchor	2	32	0	4	123.9079	123.8935	True	True	58435	0.09701732	0.166256	0	0	1	8	18.8848	13747	0.02412522
+wp20_res_baime__0023	beyondaime	p2_safe_b8	2	2	0	1	28.5307	28.5291	True	True	4263	0.00649648	0.0123456	0	0					
+wp20_res_baime__0023	beyondaime	protocol_safe_static_b8	4	4	0	3	44.1098	44.1071	True	True	6442	0.0114894	0.0180224	0	0					
+wp20_res_baime__0026	beyondaime	full_32_complete_anchor	2	32	0	4	64.1054	63.9595	True	True	38098	0.0800014	0.1135424	0	0	1	8	12.4176	8080	0.01664702
+wp20_res_baime__0026	beyondaime	p2_safe_b8	2	2	0	1	8.8076	8.806	True	True	1888	0.0042474	0.0055184	0	0					
+wp20_res_baime__0026	beyondaime	protocol_safe_static_b8	2	2	0	1	8.7725	8.7716	True	True	2234	0.00500988	0.0066256	0	0					
+wp20_res_baime__0027	beyondaime	full_32_complete_anchor	22	32	0	4	2066.6064	2066.5921	False	False	867792	1.5110836	2.7681408	0	0	3	24	1551.9815	644154	1.11676136
+wp20_res_baime__0027	beyondaime	p2_safe_b8	23	23	0	5	4240.6917	4240.6219	False	False	616878	1.09008616	1.9676688	0	0					
+wp20_res_baime__0027	beyondaime	protocol_safe_static_b8	24	24	0	19	6696.0478	6696.0249	False	False	653100	1.12596192	2.0833248	0	0					
+wp20_res_baime__0028	beyondaime	full_32_complete_anchor	11	32	0	4	2113.1084	2112.9154	True	True	709669	1.1465198	2.2557728	0	0	2	16	1010.7009	355421	0.58331546
+wp20_res_baime__0028	beyondaime	p2_safe_b8	6	6	0	3	1218.8154	1218.8091	True	True	116198	0.13558608	0.3689896	0	0					
+wp20_res_baime__0028	beyondaime	protocol_safe_static_b8	23	23	0	18	5424.8317	5424.8063	True	True	526250	0.90300396	1.673128	0	0					
+wp20_res_baime__0033	beyondaime	full_32_complete_anchor	2	32	0	4	1845.051	1845.0037	True	True	491080	0.82935522	1.5505664	0	0	1	8	392.5496	108186	0.20744142
+wp20_res_baime__0033	beyondaime	p2_safe_b8	2	2	0	1	187.7415	187.7399	True	True	29056	0.0535168	0.0916736	0	0					
+wp20_res_baime__0033	beyondaime	protocol_safe_static_b8	4	4	0	3	289.329	289.3146	True	True	41008	0.0786413	0.1286144	0	0					
+wp20_res_baime__0034	beyondaime	full_32_complete_anchor	17	32	0	4	1012.4555	1012.3672	True	True	253404	0.3917011	0.7983744	0	0	3	24	645.8024	172929	0.2900511
+wp20_res_baime__0034	beyondaime	p2_safe_b8	2	2	0	1	38.7756	38.7742	True	False	11599	0.03158436	0.0363344	0	0					
+wp20_res_baime__0034	beyondaime	protocol_safe_static_b8	31	31	0	26	813.9758	813.9324	True	True	135529	0.33754002	0.4215536	0	0					
+wp20_res_baime__0035	beyondaime	full_32_complete_anchor	17	32	0	4	2668.0975	2668.0828	True	True	713905	0.99656128	2.2734368	0	0	3	24	2194.5239	537440	0.75385696
+wp20_res_baime__0035	beyondaime	p2_safe_b8	15	15	0	6	3236.7479	3236.7296	True	True	336796	0.52386386	1.0725584	0	0					
+wp20_res_baime__0035	beyondaime	protocol_safe_static_b8	11	11	0	8	2050.0087	2050.0004	True	True	211171	0.34864996	0.6719408	0	0					
+wp20_res_baime__0037	beyondaime	full_32_complete_anchor	2	32	0	4	1082.6746	1082.6532	True	True	288508	0.3833512	0.9083144	0	0	1	8	285.9385	70147	0.08692214
+wp20_res_baime__0037	beyondaime	p2_safe_b8	2	2	0	1	279.8517	279.8501	True	True	26247	0.02390432	0.0830856	0	0					
+wp20_res_baime__0037	beyondaime	protocol_safe_static_b8	2	2	0	1	77.9332	77.9315	True	True	11242	0.01818324	0.0350696	0	0					
+wp20_res_baime__0038	beyondaime	full_32_complete_anchor	2	32	0	4	771.1824	771.1756	True	True	184259	0.1993035	0.5762272	0	0	1	8	100.7797	33691	0.03929408
+wp20_res_baime__0038	beyondaime	p2_safe_b8	2	2	0	1	47.965	47.9636	True	True	5843	0.00814302	0.01786	0	0					
+wp20_res_baime__0038	beyondaime	protocol_safe_static_b8	2	2	0	1	129.416	129.4146	True	True	11668	0.0110371	0.0365	0	0					
+wp20_res_baime__0040	beyondaime	full_32_complete_anchor	2	32	0	4	539.2875	539.2494	True	True	159545	0.26744556	0.501712	0	0	1	8	155.9058	35478	0.05137194
+wp20_res_baime__0040	beyondaime	p2_safe_b8	2	2	0	1	75.0281	75.0266	True	True	8041	0.01143792	0.0251792	0	0					
+wp20_res_baime__0040	beyondaime	protocol_safe_static_b8	2	2	0	1	41.0663	41.065	True	True	5908	0.0103697	0.0183536	0	0					
+wp20_res_baime__0041	beyondaime	full_32_complete_anchor	23	32	0	4	2411.6812	2411.6095	False	False	792463	1.25783036	2.5248608	0	0	3	24	1903.0689	600444	0.95555568
+wp20_res_baime__0041	beyondaime	p2_safe_b8	27	27	0	7	3617.4095	3617.3875	False	False	632409	0.97699012	2.0143896	0	0					
+wp20_res_baime__0041	beyondaime	protocol_safe_static_b8	27	27	0	22	6947.6481	6947.5432	False	False	626711	0.97016842	1.996156	0	0					
+wp20_res_baime__0042	beyondaime	full_32_complete_anchor	17	32	0	4	1738.6997	1738.6259	True	True	622384	0.73395198	1.980032	0	0	3	24	1295.3781	464629	0.55127038
+wp20_res_baime__0042	beyondaime	p2_safe_b8	17	17	0	8	2962.8195	2962.7964	True	True	319121	0.3765488	1.0150192	0	0					
+wp20_res_baime__0042	beyondaime	protocol_safe_static_b8	17	17	0	12	3271.4568	3271.385	True	True	320115	0.3797296	1.0182	0	0					
+wp20_res_baime__0043	beyondaime	full_32_complete_anchor	2	32	0	4	2505.0428	2504.9882	True	True	553107	0.7042855	1.7581512	0	0	1	8	338.2591	144992	0.1804165
+wp20_res_baime__0043	beyondaime	p2_safe_b8	2	2	0	1	384.0245	384.023	True	True	35460	0.03342868	0.1127112	0	0					
+wp20_res_baime__0043	beyondaime	protocol_safe_static_b8	2	2	0	1	321.4965	321.4928	True	True	33792	0.04206336	0.1073736	0	0					
+wp20_res_baime__0045	beyondaime	full_32_complete_anchor	4	32	0	4	304.8181	304.639	True	True	158912	0.32489188	0.4963072	0	0	1	8	57.9549	36829	0.07844998
+wp20_res_baime__0045	beyondaime	p2_safe_b8	4	4	0	2	53.7728	53.7667	True	True	16744	0.0403832	0.0520544	0	0					
+wp20_res_baime__0045	beyondaime	protocol_safe_static_b8	6	6	0	5	211.8824	211.8765	True	True	30323	0.0591533	0.094744	0	0					
+wp20_res_baime__0046	beyondaime	full_32_complete_anchor	17	32	0	4	2991.7206	2991.5072	True	True	731456	1.10637594	2.3311744	0	0	3	24	2378.8857	548948	0.8438697
+wp20_res_baime__0046	beyondaime	p2_safe_b8	17	17	0	8	3872.5335	3872.4444	True	True	378692	0.56846128	1.2067576	0	0					
+wp20_res_baime__0046	beyondaime	protocol_safe_static_b8	17	17	0	12	3797.2003	3797.1854	True	True	367872	0.60025704	1.1721336	0	0					
+wp20_res_baime__0047	beyondaime	full_32_complete_anchor	27	32	0	4	2203.1076	2203.0685	False	False	863181	1.47661696	2.7531552	0	0	4	32	2203.0685	863181	1.47661696
+wp20_res_baime__0047	beyondaime	p2_safe_b8	17	17	0	8	3553.5444	3553.5246	True	True	438722	0.76083168	1.3991008	0	0					
+wp20_res_baime__0047	beyondaime	protocol_safe_static_b8	28	28	0	23	7736.1235	7736.096	False	False	743822	1.25536344	2.3723344	0	0					
+wp20_res_baime__0048	beyondaime	full_32_complete_anchor	2	32	0	4	311.9469	311.9206	True	True	73104	0.10477366	0.2253312	0	0	1	8	50.9043	15510	0.02639598
+wp20_res_baime__0048	beyondaime	p2_safe_b8	2	2	0	1	21.3631	21.3613	True	True	3250	0.00536036	0.0098624	0	0					
+wp20_res_baime__0048	beyondaime	protocol_safe_static_b8	2	2	0	1	38.5224	38.5209	True	True	4619	0.00609936	0.0142432	0	0					
+wp20_res_baime__0049	beyondaime	full_32_complete_anchor	2	32	0	4	62.934	62.9111	True	True	31326	0.06127108	0.0939072	0	0	1	8	17.1223	8110	0.01625206
+wp20_res_baime__0049	beyondaime	p2_safe_b8	2	2	0	1	9.7149	9.7134	True	True	1761	0.00320118	0.0052392	0	0					
+wp20_res_baime__0049	beyondaime	protocol_safe_static_b8	2	2	0	1	8.7585	8.7568	True	True	1752	0.00323632	0.0052104	0	0					
+wp20_res_baime__0050	beyondaime	full_32_complete_anchor	2	32	0	4	108.6677	108.5011	True	True	71597	0.15350608	0.2207008	0	0	1	8	20.3996	19373	0.04464376
+wp20_res_baime__0050	beyondaime	p2_safe_b8	4	4	0	2	75.4666	75.4623	True	True	10142	0.01467498	0.0314032	0	0					
+wp20_res_baime__0050	beyondaime	protocol_safe_static_b8	2	2	0	1	19.2345	19.2324	True	True	4115	0.00867764	0.0126424	0	0					
+wp20_res_baime__0051	beyondaime	full_32_complete_anchor	2	32	0	4	2046.0071	2045.9258	True	True	471197	0.65617716	1.4963872	0	0	1	8	742.5755	123776	0.15594118
+wp20_res_baime__0051	beyondaime	p2_safe_b8	2	2	0	1	354.0561	354.0544	True	True	33020	0.0413327	0.1049488	0	0					
+wp20_res_baime__0051	beyondaime	protocol_safe_static_b8	4	4	0	3	579.4816	579.4785	True	True	54144	0.07626518	0.1718304	0	0					
+wp20_res_baime__0055	beyondaime	full_32_complete_anchor	2	32	0	4	1265.6368	1265.4827	True	True	197703	0.21128826	0.615984	0	0	1	8	58.4162	24228	0.04220982
+wp20_res_baime__0055	beyondaime	p2_safe_b8	2	2	0	1	25.4893	25.4877	True	True	5053	0.00997996	0.015128	0	0					
+wp20_res_baime__0055	beyondaime	protocol_safe_static_b8	2	2	0	1	24.9382	24.937	True	True	5198	0.00952656	0.015592	0	0					
+wp20_res_baime__0056	beyondaime	full_32_complete_anchor	27	32	0	4	2125.9092	2125.8887	False	False	844225	1.41629248	2.6928416	0	0	4	32	2125.8887	844225	1.41629248
+wp20_res_baime__0056	beyondaime	p2_safe_b8	29	29	0	11	3850.4634	3850.4168	False	False	780801	1.37371552	2.490696	0	0					
+wp20_res_baime__0056	beyondaime	protocol_safe_static_b8	17	17	0	12	3088.5673	3088.5529	True	True	439183	0.76249824	1.4007728	0	0					
+wp20_res_baime__0057	beyondaime	full_32_complete_anchor	24	32	0	4	1885.9804	1885.8861	False	False	880627	1.52610432	2.8034912	0	0	3	24	1419.4439	657554	1.13524624
+wp20_res_baime__0057	beyondaime	p2_safe_b8	22	22	0	5	2339.7325	2339.6161	False	False	606906	1.05391652	1.93212	0	0					
+wp20_res_baime__0057	beyondaime	protocol_safe_static_b8	20	20	0	15	5190.2794	5190.0018	False	False	572564	1.024766	1.8231328	0	0					
+wp20_res_baime__0062	beyondaime	full_32_complete_anchor	11	32	0	4	2608.2163	2608.1912	True	True	824683	1.43328882	2.6284136	0	0	2	16	1780.3531	383603	0.66570706
+wp20_res_baime__0062	beyondaime	p2_safe_b8	30	30	0	9	6232.8222	6232.7838	False	False	770416	1.258067	2.4551072	0	0					
+wp20_res_baime__0062	beyondaime	protocol_safe_static_b8	29	29	0	24	6820.1046	6820.0728	False	False	791466	1.40522248	2.52246	0	0					
+wp20_res_baime__0063	beyondaime	full_32_complete_anchor	2	32	0	4	731.9811	731.9365	True	True	145425	0.20503296	0.4524576	0	0	1	8	74.091	26145	0.040383
+wp20_res_baime__0063	beyondaime	p2_safe_b8	4	4	0	2	54.7447	54.7415	True	True	10295	0.01883452	0.0313312	0	0					
+wp20_res_baime__0063	beyondaime	protocol_safe_static_b8	2	2	0	1	64.2273	64.2262	True	True	8180	0.011985	0.0253696	0	0					
+wp20_res_baime__0064	beyondaime	full_32_complete_anchor	2	32	0	4	163.0689	163.0394	True	True	61341	0.10213538	0.188496	0	0	1	8	24.7174	13354	0.02353412
+wp20_res_baime__0064	beyondaime	p2_safe_b8	2	2	0	1	28.1287	28.1269	True	True	3512	0.0066792	0.0107512	0	0					
+wp20_res_baime__0064	beyondaime	protocol_safe_static_b8	2	2	0	1	21.5692	21.5679	True	True	3509	0.0063638	0.0107416	0	0					
+wp20_res_baime__0067	beyondaime	full_32_complete_anchor	6	32	0	4	2191.1774	2191.161	True	False	707659	0.98685564	2.249648	0	0	1	8	672.4417	176084	0.25498508
+wp20_res_baime__0067	beyondaime	p2_safe_b8	17	17	0	8	3184.7208	3184.6999	True	False	371379	0.54181984	1.1805024	0	0					
+wp20_res_baime__0067	beyondaime	protocol_safe_static_b8	30	30	0	25	8736.2286	8736.1916	True	False	660522	0.93253692	2.0986416	0	0					
+wp20_res_baime__0071	beyondaime	full_32_complete_anchor	2	32	0	4	1648.6156	1648.5385	True	True	372286	0.53233342	1.17968	0	0	1	8	383.8227	99229	0.13441086
+wp20_res_baime__0071	beyondaime	p2_safe_b8	11	11	0	5	1527.42	1527.4058	True	True	163672	0.21243028	0.5197352	0	0					
+wp20_res_baime__0071	beyondaime	protocol_safe_static_b8	4	4	0	3	395.0221	395.018	True	True	33392	0.06417278	0.1054	0	0					
+wp20_res_baime__0073	beyondaime	full_32_complete_anchor	4	32	0	4	392.9528	392.8267	True	True	101490	0.15734516	0.3160512	0	0	1	8	145.4754	27011	0.03989102
+wp20_res_baime__0073	beyondaime	p2_safe_b8	2	2	0	1	29.0047	29.0029	True	True	5065	0.00909154	0.0156632	0	0					
+wp20_res_baime__0073	beyondaime	protocol_safe_static_b8	2	2	0	1	20.9578	20.9566	True	True	9676	0.01045826	0.0304184	0	0					
+wp20_res_baime__0075	beyondaime	full_32_complete_anchor	4	32	0	4	2220.3675	2220.2753	True	True	358229	0.37864956	1.1390752	0	0	1	8	454.9118	74666	0.09257876
+wp20_res_baime__0075	beyondaime	p2_safe_b8	4	4	0	2	1158.5724	1158.5678	True	True	42492	0.0520507	0.1350672	0	0					
+wp20_res_baime__0075	beyondaime	protocol_safe_static_b8	2	2	0	1	89.1375	89.1361	True	True	33710	0.02856502	0.1074184	0	0					
+wp20_res_baime__0077	beyondaime	full_32_complete_anchor	32	32	0	4	2280.5292	2280.3315	False	False	681702	0.971627	2.1681456	0	0	4	32	2280.3315	681702	0.971627
+wp20_res_baime__0077	beyondaime	p2_safe_b8	17	17	0	8	3923.6777	3923.6598	True	True	404910	0.64950448	1.2881544	0	0					
+wp20_res_baime__0077	beyondaime	protocol_safe_static_b8	31	31	0	26	8636.5623	8636.5218	True	True	678188	0.99751568	2.1568816	0	0					
+wp20_res_baime__0078	beyondaime	full_32_complete_anchor	28	32	0	4	1656.6566	1656.5074	False	False	873959	1.50968192	2.786416	0	0	4	32	1656.5074	873959	1.50968192
+wp20_res_baime__0078	beyondaime	p2_safe_b8	28	28	0	8	3574.0456	3573.9494	False	False	751011	1.27712168	2.394264	0	0					
+wp20_res_baime__0078	beyondaime	protocol_safe_static_b8	26	26	0	21	6694.4887	6694.4591	False	False	699485	1.19267516	2.2300216	0	0					
+wp20_res_baime__0080	beyondaime	full_32_complete_anchor	2	32	0	4	1556.7299	1556.5179	True	True	471514	0.64755616	1.4991296	0	0	1	8	297.6573	99217	0.15483934
+wp20_res_baime__0080	beyondaime	p2_safe_b8	2	2	0	1	316.1307	316.1289	True	True	30935	0.04230362	0.0983848	0	0					
+wp20_res_baime__0080	beyondaime	protocol_safe_static_b8	2	2	0	1	194.4604	194.4592	True	True	23215	0.0373821	0.0736808	0	0					

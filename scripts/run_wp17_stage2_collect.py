@@ -29,9 +29,6 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from ricl_experiment.baselines.cisc import build_math_cot_prompt
-from ricl_experiment.care_study.datasets import CareProblem
-from ricl_experiment.motivation_v4.client import CallRecord
 from scripts.build_wp17_stage2_datasets import grade_task_answer
 from scripts.colab_l4_prm_service import clean_steps
 from scripts.run_pact_b3_batch_throughput import _SafeHttpPrmClient
@@ -46,6 +43,9 @@ from scripts.wp17_common import (
     probe_active_tokenrhythm_keys,
     write_jsonl,
 )
+from sharppar.baselines.cisc import build_math_cot_prompt
+from sharppar.care_study.datasets import CareProblem
+from sharppar.motivation_v4.client import CallRecord
 
 LOCK_PATH = WP17_OUT_ROOT / "wp17_t5_protocol_lock.json"
 STAGE2_DATA_DIR = WP17_OUT_ROOT / "stage2_datasets"

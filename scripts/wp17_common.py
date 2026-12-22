@@ -51,7 +51,7 @@ def _probe_openai_keys(url: str, model: str, keys: tuple[str, ...]) -> dict[str,
     import urllib.request
     from concurrent.futures import ThreadPoolExecutor
 
-    from ricl_experiment.motivation_v4.client import read_env_with_hkcu_fallback
+    from sharppar.motivation_v4.client import read_env_with_hkcu_fallback
 
     def _check(env: str) -> tuple[str, str]:
         val = read_env_with_hkcu_fallback(env)
@@ -99,8 +99,8 @@ def configure_wp17_providers(
     tr_keys_override: tuple[str, ...] | None = None,
 ) -> dict[str, list[str]]:
     """Configure WP-17 API providers (Sophnet + AigcPro + TokenRhythm JIYUAN fallback, or krag.cn BU)."""
-    from ricl_experiment.care_study.client_pool import CARE_MODELS
     from scripts.run_pact_p1_online_router import _refresh_hkcu_keys
+    from sharppar.care_study.client_pool import CARE_MODELS
 
     refreshed_so = _refresh_hkcu_keys(list(so_keys_override if so_keys_override is not None else SO_KEY_ENVS))
     refreshed_aigc = _refresh_hkcu_keys(list(AIGCPRO_KEY_ENVS))
@@ -168,8 +168,8 @@ def build_prm_bundle(
     max_k: int = 4,
 ) -> dict[str, Any]:
     """Replaces missing ``prepare_prm_bundle.py`` using ``colab_l4_prm_service.clean_steps``."""
-    from ricl_experiment.wodag_v2.evaluation import pre_canonicalize_records
     from scripts.colab_l4_prm_service import clean_steps
+    from sharppar.wodag_v2.evaluation import pre_canonicalize_records
 
     assert_not_frozen200_write(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -263,7 +263,7 @@ def count_remaining_omni_math_candidates(used_fps: set[str], used_gids: set[str]
     if not OMNI_SNAPSHOT_PATH.is_file():
         return {"available": False, "path": str(OMNI_SNAPSHOT_PATH)}
 
-    from ricl_experiment.datasets.manifest import normalize_problem, problem_fingerprint
+    from sharppar.datasets.manifest import normalize_problem, problem_fingerprint
 
     snap = json.loads(OMNI_SNAPSHOT_PATH.read_text(encoding="utf-8"))
     recs = snap.get("records", [])

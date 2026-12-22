@@ -1,0 +1,649 @@
+dataset	policy	horizon	B	cost_axis	obj_axis	eps_cap_pct	hindsight_extra_pct	hindsight_obj	hindsight_sched	dev_oof_extra_pct	dev_oof_obj	ext_dev_extra_pct	ext_dev_obj	adaptive_bstar_obj	adaptive_beats_hindsight_eps	adaptive_beats_dev_oof_eps
+reserve_80_Binary	S_sparse_t0.45	32	8	calls	rounds	0.0	0.0	2.8	2+2+2+5+4+2+1+1+3+1+1+3+1+4	4.4316	2.6625	4.0462	2.65	2.4875	True	True
+reserve_80_Binary	S_sparse_t0.45	32	8	calls	rounds	1.0	0.7707	2.4375	2+2+2+5+6+2+4+1+3+1+4	4.4316	2.35	6.7437	2.3	2.4875	False	False
+reserve_80_Binary	S_sparse_t0.45	32	8	calls	rounds	2.0	1.5414	2.35	2+2+2+5+6+2+5+4+4	7.8998	2.3125	7.7071	2.225	2.4875	False	False
+reserve_80_Binary	S_sparse_t0.45	32	8	calls	rounds	5.0	4.6243	2.0625	2+2+7+8+4+1+3+1+4	11.9461	2.0875	10.9827	1.9375	2.4875	False	False
+reserve_80_Binary	S_sparse_t0.45	32	8	calls	rounds	10.0	8.2852	1.9125	2+4+5+8+8+5	12.1387	1.95	22.3507	1.85	2.4875	False	False
+reserve_80_Binary	S_sparse_t0.45	32	8	calls	rounds	25.0	24.6628	1.6375	4+7+8+5+3+1+4	29.4798	1.7125	30.2505	1.6	2.4875	False	False
+reserve_80_Binary	S_sparse_t0.45	32	8	calls	wait_s	0.0	0.0	942.9173	2+2+2+5+4+2+1+1+3+1+1+3+1+4	4.4316	902.5707	4.0462	897.862	796.8747	True	True
+reserve_80_Binary	S_sparse_t0.45	32	8	calls	wait_s	1.0	0.9634	824.1641	2+2+2+5+6+1+1+5+3+1+4	6.1657	828.3963	6.7437	789.8514	796.8747	True	True
+reserve_80_Binary	S_sparse_t0.45	32	8	calls	wait_s	2.0	1.9268	770.9399	2+2+2+5+7+1+5+3+1+4	6.5511	775.6718	7.7071	763.8033	796.8747	False	False
+reserve_80_Binary	S_sparse_t0.45	32	8	calls	wait_s	5.0	4.2389	655.4328	2+2+7+7+1+5+4+4	9.4412	671.068	15.0289	657.1396	796.8747	False	False
+reserve_80_Binary	S_sparse_t0.45	32	8	calls	wait_s	10.0	7.5145	621.5682	2+2+7+8+8+5	10.79	628.9819	22.3507	608.4528	796.8747	False	False
+reserve_80_Binary	S_sparse_t0.45	32	8	calls	wait_s	25.0	24.6628	548.3456	3+8+8+5+4+4	26.7823	551.6028	30.2505	576.975	796.8747	False	False
+reserve_80_Binary	S_sparse_t0.45	32	8	tokens	rounds	0.0	0.0	2.6875	2+2+2+5+4+2+2+3+1+1+3+1+4	4.5044	2.5625	6.2773	2.6	2.4875	True	True
+reserve_80_Binary	S_sparse_t0.45	32	8	tokens	rounds	1.0	0.7393	2.4375	2+2+2+5+6+2+4+1+3+1+4	4.8046	2.3625	7.4877	2.15	2.4875	False	False
+reserve_80_Binary	S_sparse_t0.45	32	8	tokens	rounds	2.0	1.9497	2.1875	2+2+7+6+2+4+1+3+1+4	5.4626	2.275	12.3706	1.9875	2.4875	False	False
+reserve_80_Binary	S_sparse_t0.45	32	8	tokens	rounds	5.0	4.5264	2.0	2+2+7+8+5+3+1+4	11.9921	2.075	18.5736	1.8875	2.4875	False	False
+reserve_80_Binary	S_sparse_t0.45	32	8	tokens	rounds	10.0	9.5883	1.7375	4+7+6+2+5+4+4	13.9564	1.7625	18.4218	1.5625	2.4875	False	False
+reserve_80_Binary	S_sparse_t0.45	32	8	tokens	rounds	25.0	21.7513	1.55	6+5+8+8+5	24.7892	1.575	43.809	1.475	2.4875	False	False
+reserve_80_Binary	S_sparse_t0.45	32	8	tokens	wait_s	0.0	0.0	927.167	2+2+2+5+4+2+2+3+1+1+3+1+4	4.5044	888.3534	6.2773	880.4733	796.8747	True	True
+reserve_80_Binary	S_sparse_t0.45	32	8	tokens	wait_s	1.0	0.9632	833.2834	2+2+3+4+6+2+4+1+3+1+4	5.4054	817.9912	8.84	705.2093	796.8747	True	True
+reserve_80_Binary	S_sparse_t0.45	32	8	tokens	wait_s	2.0	1.9497	729.3819	2+2+7+6+2+4+1+3+1+4	5.2219	750.9852	12.3706	662.3593	796.8747	False	False
+reserve_80_Binary	S_sparse_t0.45	32	8	tokens	wait_s	5.0	4.5264	649.7888	2+2+7+8+5+3+1+4	9.8532	672.4349	13.2083	583.1271	796.8747	False	False
+reserve_80_Binary	S_sparse_t0.45	32	8	tokens	wait_s	10.0	9.9467	582.9474	2+8+1+8+5+3+1+4	14.7392	615.0427	19.1259	576.975	796.8747	False	False
+reserve_80_Binary	S_sparse_t0.45	32	8	tokens	wait_s	25.0	16.2967	530.2313	3+8+8+8+5	16.2967	536.8322	43.809	542.3291	796.8747	False	False
+reserve_80_Binary	S_sparse_t0.45	32	8	usd	rounds	0.0	0.0	2.6875	2+2+2+5+4+2+2+3+1+1+3+1+4	4.709	2.5625	5.4756	2.6	2.4875	True	True
+reserve_80_Binary	S_sparse_t0.45	32	8	usd	rounds	1.0	0.9249	2.4125	2+2+2+5+7+1+3+2+4+4	5.3336	2.3625	9.4286	2.0	2.4875	False	False
+reserve_80_Binary	S_sparse_t0.45	32	8	usd	rounds	2.0	1.8252	2.15	2+4+5+6+2+3+2+4+4	6.4509	2.15	8.5602	1.9375	2.4875	False	False
+reserve_80_Binary	S_sparse_t0.45	32	8	usd	rounds	5.0	4.1274	1.95	2+4+5+8+5+4+4	7.8157	2.0	14.1664	1.8875	2.4875	False	False
+reserve_80_Binary	S_sparse_t0.45	32	8	usd	rounds	10.0	9.5024	1.6125	4+7+8+5+4+4	13.9194	1.675	13.8721	1.5625	2.4875	False	False
+reserve_80_Binary	S_sparse_t0.45	32	8	usd	rounds	25.0	22.3145	1.525	6+8+8+6+4	24.1026	1.55	35.7515	1.475	2.4875	False	False
+reserve_80_Binary	S_sparse_t0.45	32	8	usd	wait_s	0.0	0.0	927.167	2+2+2+5+4+2+2+3+1+1+3+1+4	4.709	888.3534	5.4756	880.4733	796.8747	True	True
+reserve_80_Binary	S_sparse_t0.45	32	8	usd	wait_s	1.0	0.9249	793.9626	2+2+2+5+7+1+3+2+4+4	5.2057	779.871	9.4286	669.8788	796.8747	False	False
+reserve_80_Binary	S_sparse_t0.45	32	8	usd	wait_s	2.0	1.9961	704.5642	2+2+7+7+1+3+1+1+3+1+4	6.3486	704.7888	8.5602	640.1692	796.8747	False	False
+reserve_80_Binary	S_sparse_t0.45	32	8	usd	wait_s	5.0	4.1905	639.6825	2+2+7+8+5+4+4	8.1922	645.0034	17.5614	609.4738	796.8747	False	False
+reserve_80_Binary	S_sparse_t0.45	32	8	usd	wait_s	10.0	9.6014	566.2028	2+8+1+8+7+1+1+4	11.5702	577.5765	15.2012	576.975	796.8747	False	False
+reserve_80_Binary	S_sparse_t0.45	32	8	usd	wait_s	25.0	17.5079	530.2313	3+8+8+8+5	17.5079	536.8322	35.7515	542.3291	796.8747	False	False
+reserve_80_Binary	S_sparse_t0.35	32	8	calls	rounds	0.0	0.0	2.5375	2+2+1+1+5+1+8+1+1+3+3+1+2+1	3.7037	2.4875	2.0833	2.5375	2.3375	True	True
+reserve_80_Binary	S_sparse_t0.35	32	8	calls	rounds	1.0	0.9259	2.3	2+2+1+1+6+8+2+3+4+2+1	3.9352	2.3625	2.5463	2.3625	2.3375	False	True
+reserve_80_Binary	S_sparse_t0.35	32	8	calls	rounds	2.0	1.8519	2.1625	2+3+1+5+2+8+1+3+3+1+2+1	6.25	2.2125	4.1667	2.0875	2.3375	False	False
+reserve_80_Binary	S_sparse_t0.35	32	8	calls	rounds	5.0	4.8611	1.875	2+3+1+8+8+7+2+1	6.9444	1.9	10.4167	1.8375	2.3375	False	False
+reserve_80_Binary	S_sparse_t0.35	32	8	calls	rounds	10.0	8.5648	1.6875	2+4+8+8+7+3	9.0278	1.7125	9.4907	1.7125	2.3375	False	False
+reserve_80_Binary	S_sparse_t0.35	32	8	calls	rounds	25.0	21.7593	1.6625	2+6+8+8+8	24.537	1.675	31.4815	1.65	2.3375	False	False
+reserve_80_Binary	S_sparse_t0.35	32	8	calls	wait_s	0.0	0.0	695.9922	2+2+1+1+5+1+8+1+1+3+3+1+2+1	2.3148	690.8681	2.0833	706.8718	684.0069	True	True
+reserve_80_Binary	S_sparse_t0.35	32	8	calls	wait_s	1.0	0.9259	645.3266	2+2+1+1+6+3+7+3+3+1+3	3.2407	650.0604	3.2407	668.319	684.0069	False	False
+reserve_80_Binary	S_sparse_t0.35	32	8	calls	wait_s	2.0	1.6204	624.0604	2+2+1+1+6+3+7+6+1+3	6.25	635.2483	6.713	605.2537	684.0069	False	False
+reserve_80_Binary	S_sparse_t0.35	32	8	calls	wait_s	5.0	4.6296	553.1968	2+3+1+8+8+6+1+3	7.1759	575.0317	10.4167	542.9844	684.0069	False	False
+reserve_80_Binary	S_sparse_t0.35	32	8	calls	wait_s	10.0	9.0278	500.1103	2+4+8+8+8+1+1	11.5741	525.6066	14.5833	550.1975	684.0069	False	False
+reserve_80_Binary	S_sparse_t0.35	32	8	calls	wait_s	25.0	15.2778	498.0407	2+5+8+8+8+1	32.1759	543.3801	25.6944	496.0706	684.0069	False	False
+reserve_80_Binary	S_sparse_t0.35	32	8	tokens	rounds	0.0	0.0	2.5375	2+2+1+1+5+1+8+1+1+3+3+1+2+1	3.6275	2.4875	5.035	2.3375	2.3375	True	True
+reserve_80_Binary	S_sparse_t0.35	32	8	tokens	rounds	1.0	0.9931	2.125	2+3+1+5+2+8+1+3+4+2+1	4.1949	2.1	6.0483	1.9625	2.3375	False	False
+reserve_80_Binary	S_sparse_t0.35	32	8	tokens	rounds	2.0	1.7308	2.025	2+3+1+5+3+8+3+4+3	5.6035	2.0125	9.7872	1.9375	2.3375	False	False
+reserve_80_Binary	S_sparse_t0.35	32	8	tokens	rounds	5.0	4.8001	1.875	2+3+1+8+8+7+2+1	11.4526	1.9	13.9351	1.75	2.3375	False	False
+reserve_80_Binary	S_sparse_t0.35	32	8	tokens	rounds	10.0	9.2495	1.6875	2+4+8+8+7+3	9.7525	1.7625	19.5876	1.6625	2.3375	False	False
+reserve_80_Binary	S_sparse_t0.35	32	8	tokens	rounds	25.0	24.8089	1.3375	6+8+8+7+2+1	29.946	1.4	26.263	1.325	2.3375	False	False
+reserve_80_Binary	S_sparse_t0.35	32	8	tokens	wait_s	0.0	0.0	695.9922	2+2+1+1+5+1+8+1+1+3+3+1+2+1	3.0239	690.8681	5.035	654.7151	684.0069	True	True
+reserve_80_Binary	S_sparse_t0.35	32	8	tokens	wait_s	1.0	0.7992	646.5308	2+2+1+1+5+3+8+3+3+1+3	4.1522	643.4556	6.0483	587.4066	684.0069	False	False
+reserve_80_Binary	S_sparse_t0.35	32	8	tokens	wait_s	2.0	1.7308	613.906	2+3+1+5+3+8+3+4+3	6.6559	614.0215	7.0244	576.833	684.0069	False	False
+reserve_80_Binary	S_sparse_t0.35	32	8	tokens	wait_s	5.0	4.8628	540.749	2+3+6+3+8+6+1+3	11.8168	575.6943	10.2672	521.1491	684.0069	False	False
+reserve_80_Binary	S_sparse_t0.35	32	8	tokens	wait_s	10.0	9.9768	500.1103	2+4+8+8+8+1+1	20.2418	550.7272	16.4539	479.2665	684.0069	False	False
+reserve_80_Binary	S_sparse_t0.35	32	8	tokens	wait_s	25.0	22.8978	433.9842	5+8+8+8+3	30.3102	459.3536	20.8596	450.0303	684.0069	False	False
+reserve_80_Binary	S_sparse_t0.35	32	8	usd	rounds	0.0	0.0	2.5375	2+2+1+1+5+1+8+1+1+3+3+1+2+1	2.7509	2.4875	6.0437	2.3375	2.3375	True	True
+reserve_80_Binary	S_sparse_t0.35	32	8	usd	rounds	1.0	0.9114	2.1625	2+2+2+6+8+2+3+3+1+2+1	3.8961	2.1875	6.8615	2.025	2.3375	False	False
+reserve_80_Binary	S_sparse_t0.35	32	8	usd	rounds	2.0	1.8894	2.025	2+3+1+6+8+2+3+3+4	4.9865	2.0375	8.3278	1.75	2.3375	False	False
+reserve_80_Binary	S_sparse_t0.35	32	8	usd	rounds	5.0	4.9319	1.7125	2+4+8+8+6+3+1	5.8159	1.775	6.3411	1.6875	2.3375	False	False
+reserve_80_Binary	S_sparse_t0.35	32	8	usd	rounds	10.0	9.9234	1.6125	4+2+8+8+6+4	10.6237	1.675	11.1488	1.6	2.3375	False	False
+reserve_80_Binary	S_sparse_t0.35	32	8	usd	rounds	25.0	18.9279	1.325	6+8+8+7+3	18.6784	1.35	19.2036	1.325	2.3375	False	False
+reserve_80_Binary	S_sparse_t0.35	32	8	usd	wait_s	0.0	0.0	695.9922	2+2+1+1+5+1+8+1+1+3+3+1+2+1	2.1716	690.8681	6.0437	654.7151	684.0069	True	True
+reserve_80_Binary	S_sparse_t0.35	32	8	usd	wait_s	1.0	0.9969	628.1814	2+2+1+1+6+3+7+6+1+2+1	3.6341	637.5115	6.4939	625.9389	684.0069	False	False
+reserve_80_Binary	S_sparse_t0.35	32	8	usd	wait_s	2.0	1.9337	600.7154	2+2+1+1+8+8+4+2+1+3	7.1146	621.2524	7.9602	530.8663	684.0069	False	False
+reserve_80_Binary	S_sparse_t0.35	32	8	usd	wait_s	5.0	4.6653	507.2301	2+4+8+8+6+1+3	10.6281	552.6155	6.3411	502.3565	684.0069	False	False
+reserve_80_Binary	S_sparse_t0.35	32	8	usd	wait_s	10.0	9.9284	498.5302	4+1+6+3+8+6+1+3	15.6587	543.9108	14.9529	478.9303	684.0069	False	False
+reserve_80_Binary	S_sparse_t0.35	32	8	usd	wait_s	25.0	19.1117	432.4524	6+8+8+8+1+1	26.1167	460.8061	21.2805	450.0303	684.0069	False	False
+reserve_80_Binary	Exact_Stop_t0.35	32	8	calls	rounds	0.0	0.0	5.2	8+8+1+1+1+1+1+1+1+1+1+2+1+1+2+1	0.5818	5.1	9.0498	3.375	3.2875	True	True
+reserve_80_Binary	Exact_Stop_t0.35	32	8	calls	rounds	1.0	0.9696	4.05	8+8+2+1+2+1+1+2+4+3	1.6807	4.0375	14.9321	3.0	3.2875	True	True
+reserve_80_Binary	Exact_Stop_t0.35	32	8	calls	rounds	2.0	1.7453	3.7125	8+8+2+1+3+3+4+3	2.521	3.7	15.1261	2.925	3.2875	True	True
+reserve_80_Binary	Exact_Stop_t0.35	32	8	calls	rounds	5.0	4.7188	3.15	8+8+3+5+5+3	5.4945	3.1625	15.3846	2.8625	3.2875	False	False
+reserve_80_Binary	Exact_Stop_t0.35	32	8	calls	rounds	10.0	9.8255	2.975	8+8+5+7+4	11.1829	3.0	15.9664	2.85	3.2875	False	False
+reserve_80_Binary	Exact_Stop_t0.35	32	8	calls	rounds	25.0	16.3542	2.8125	8+8+8+8	16.3542	2.8125	16.3542	2.8125	3.2875	False	False
+reserve_80_Binary	Exact_Stop_t0.35	32	8	calls	wait_s	0.0	0.0	1253.3031	8+8+1+1+1+1+1+1+1+1+1+2+1+1+2+1	0.5818	1244.9899	9.0498	1053.398	941.7166	True	True
+reserve_80_Binary	Exact_Stop_t0.35	32	8	calls	wait_s	1.0	0.9696	1098.0822	8+8+1+1+1+3+1+2+5+2	2.0039	1106.165	14.7382	939.99	941.7166	True	True
+reserve_80_Binary	Exact_Stop_t0.35	32	8	calls	wait_s	2.0	1.8746	1056.2905	8+8+1+1+1+4+5+1+3	3.2321	1060.4991	14.8028	949.4203	941.7166	True	True
+reserve_80_Binary	Exact_Stop_t0.35	32	8	calls	wait_s	5.0	4.5249	978.5781	8+8+1+2+6+7	5.7531	997.1366	15.0614	933.2853	941.7166	True	True
+reserve_80_Binary	Exact_Stop_t0.35	32	8	calls	wait_s	10.0	9.9548	929.6858	8+8+1+6+8+1	9.9548	941.7063	15.1907	928.2776	941.7166	False	False
+reserve_80_Binary	Exact_Stop_t0.35	32	8	calls	wait_s	25.0	13.8332	895.9335	8+8+1+8+7	13.8332	895.9335	15.4493	913.5491	941.7166	False	False
+reserve_80_Binary	Exact_Stop_t0.35	32	8	tokens	rounds	0.0	0.0	5.2	8+8+1+1+1+1+1+1+1+1+1+2+1+1+2+1	1.0678	5.1	10.4345	3.0375	3.2875	True	True
+reserve_80_Binary	Exact_Stop_t0.35	32	8	tokens	rounds	1.0	0.896	4.225	8+8+1+2+2+2+2+2+1+1+2+1	2.694	4.1875	14.0167	2.95	3.2875	True	True
+reserve_80_Binary	Exact_Stop_t0.35	32	8	tokens	rounds	2.0	1.9718	3.6625	8+8+3+2+1+1+2+4+2+1	3.4286	3.675	14.4717	2.925	3.2875	True	True
+reserve_80_Binary	Exact_Stop_t0.35	32	8	tokens	rounds	5.0	4.8951	3.175	8+8+3+4+5+4	6.1028	3.2125	14.8312	2.8625	3.2875	False	False
+reserve_80_Binary	Exact_Stop_t0.35	32	8	tokens	rounds	10.0	9.8251	2.9875	8+8+6+3+6+1	11.9928	3.0125	16.6726	2.8125	3.2875	False	False
+reserve_80_Binary	Exact_Stop_t0.35	32	8	tokens	rounds	25.0	16.6726	2.8125	8+8+8+8	16.6726	2.8125	16.6726	2.8125	3.2875	False	False
+reserve_80_Binary	Exact_Stop_t0.35	32	8	tokens	wait_s	0.0	0.0	1253.3031	8+8+1+1+1+1+1+1+1+1+1+2+1+1+2+1	1.0678	1244.9899	10.4345	997.6799	941.7166	True	True
+reserve_80_Binary	Exact_Stop_t0.35	32	8	tokens	wait_s	1.0	0.799	1141.1736	8+8+1+2+2+1+1+2+3+1+3	3.0553	1161.7862	14.0167	934.279	941.7166	True	True
+reserve_80_Binary	Exact_Stop_t0.35	32	8	tokens	wait_s	2.0	1.8558	1069.3008	8+8+1+2+3+1+2+4+3	3.4739	1081.8626	15.2223	913.5491	941.7166	True	True
+reserve_80_Binary	Exact_Stop_t0.35	32	8	tokens	wait_s	5.0	4.9276	994.5504	8+8+1+4+3+1+5+1+1	7.9086	1027.1598	15.2223	913.5491	941.7166	True	True
+reserve_80_Binary	Exact_Stop_t0.35	32	8	tokens	wait_s	10.0	9.9074	929.2553	8+8+1+7+1+4+3	11.3473	947.6966	15.2223	913.5491	941.7166	False	True
+reserve_80_Binary	Exact_Stop_t0.35	32	8	tokens	wait_s	25.0	12.8157	895.9335	8+8+1+8+7	12.8157	895.9335	15.2223	913.5491	941.7166	False	False
+reserve_80_Binary	Exact_Stop_t0.35	32	8	usd	rounds	0.0	0.0	5.2	8+8+1+1+1+1+1+1+1+1+1+2+1+1+2+1	1.1111	5.1	9.9272	3.0375	3.2875	True	True
+reserve_80_Binary	Exact_Stop_t0.35	32	8	usd	rounds	1.0	0.8771	3.8375	8+8+2+1+3+2+1+3+4	2.8625	3.825	10.7733	2.95	3.2875	True	True
+reserve_80_Binary	Exact_Stop_t0.35	32	8	usd	rounds	2.0	1.9644	3.5	8+8+3+3+2+1+3+1+2+1	4.235	3.575	10.9579	2.875	3.2875	True	True
+reserve_80_Binary	Exact_Stop_t0.35	32	8	usd	rounds	5.0	4.8237	3.1625	8+8+3+5+4+4	6.5551	3.2	12.7243	2.85	3.2875	False	False
+reserve_80_Binary	Exact_Stop_t0.35	32	8	usd	rounds	10.0	8.9295	2.9125	8+8+6+7+3	9.9573	2.95	12.9386	2.8125	3.2875	False	False
+reserve_80_Binary	Exact_Stop_t0.35	32	8	usd	rounds	25.0	12.9386	2.8125	8+8+8+8	12.9386	2.8125	12.9386	2.8125	3.2875	False	False
+reserve_80_Binary	Exact_Stop_t0.35	32	8	usd	wait_s	0.0	0.0	1253.3031	8+8+1+1+1+1+1+1+1+1+1+2+1+1+2+1	1.1111	1244.9899	9.9272	997.6799	941.7166	True	True
+reserve_80_Binary	Exact_Stop_t0.35	32	8	usd	wait_s	1.0	0.9967	1086.5706	8+8+1+2+3+1+1+1+3+1+3	3.0203	1116.5753	10.8571	933.2853	941.7166	True	True
+reserve_80_Binary	Exact_Stop_t0.35	32	8	usd	wait_s	2.0	1.9779	1046.3495	8+8+1+2+3+1+5+1+3	4.804	1083.0582	11.5647	913.5491	941.7166	True	True
+reserve_80_Binary	Exact_Stop_t0.35	32	8	usd	wait_s	5.0	4.3308	961.002	8+8+1+5+1+5+1+3	6.2391	965.7341	11.5647	913.5491	941.7166	True	True
+reserve_80_Binary	Exact_Stop_t0.35	32	8	usd	wait_s	10.0	9.9451	906.9482	8+8+1+7+8	9.6417	910.2738	11.5647	913.5491	941.7166	False	False
+reserve_80_Binary	Exact_Stop_t0.35	32	8	usd	wait_s	25.0	12.1013	895.9335	8+8+1+8+7	12.1013	895.9335	11.5647	913.5491	941.7166	False	False
+reserve_80_Binary	Exact_Stop_t0.45	32	8	calls	rounds	0.0	0.0	5.15	8+8+1+1+1+2+1+1+1+1+2+1+1+3	0.3185	5.075	2.9299	4.2875	3.3375	True	True
+reserve_80_Binary	Exact_Stop_t0.45	32	8	calls	rounds	1.0	0.9554	4.075	8+8+2+1+2+3+1+2+2+3	1.465	4.05	12.3567	3.4	3.3375	True	True
+reserve_80_Binary	Exact_Stop_t0.45	32	8	calls	rounds	2.0	1.9108	3.775	8+8+2+1+4+4+1+1+3	4.2038	3.775	14.1401	3.1	3.3375	True	True
+reserve_80_Binary	Exact_Stop_t0.45	32	8	calls	rounds	5.0	4.6497	3.1625	8+8+3+6+4+3	5.6051	3.1875	16.4331	3.025	3.3375	False	False
+reserve_80_Binary	Exact_Stop_t0.45	32	8	calls	rounds	10.0	9.2357	2.95	8+8+5+8+3	9.172	2.9625	14.9045	2.9375	3.3375	False	False
+reserve_80_Binary	Exact_Stop_t0.45	32	8	calls	rounds	25.0	17.1975	2.875	8+8+8+8	17.1975	2.8875	17.1975	2.875	3.3375	False	False
+reserve_80_Binary	Exact_Stop_t0.45	32	8	calls	wait_s	0.0	0.0	1270.37	8+8+1+1+1+2+1+1+1+1+2+1+1+3	0.3185	1268.3626	2.9299	1290.4368	959.2363	True	True
+reserve_80_Binary	Exact_Stop_t0.45	32	8	calls	wait_s	1.0	0.9554	1119.9253	8+8+1+1+1+3+1+4+1+1+3	2.1019	1132.293	12.3567	1088.8811	959.2363	True	True
+reserve_80_Binary	Exact_Stop_t0.45	32	8	calls	wait_s	2.0	1.9745	1063.044	8+8+1+1+1+5+1+4+3	3.4395	1092.5672	15.6051	1020.6975	959.2363	True	True
+reserve_80_Binary	Exact_Stop_t0.45	32	8	calls	wait_s	5.0	4.586	982.5144	8+8+1+3+1+7+1+3	7.2611	1015.2275	16.4331	1010.6972	959.2363	True	True
+reserve_80_Binary	Exact_Stop_t0.45	32	8	calls	wait_s	10.0	9.2357	947.4592	8+8+5+8+3	10.5732	959.4248	14.9045	955.6238	959.2363	False	True
+reserve_80_Binary	Exact_Stop_t0.45	32	8	calls	wait_s	25.0	14.3949	929.2331	8+8+1+8+7	14.9682	946.0615	17.1975	944.3795	959.2363	False	False
+reserve_80_Binary	Exact_Stop_t0.45	32	8	tokens	rounds	0.0	0.0	5.15	8+8+1+1+1+2+1+1+1+1+2+1+1+3	0.4013	5.075	6.6804	3.75	3.3375	True	True
+reserve_80_Binary	Exact_Stop_t0.45	32	8	tokens	rounds	1.0	0.8139	4.275	8+8+1+2+2+2+2+2+2+3	2.7345	4.225	10.7039	3.2125	3.3375	True	True
+reserve_80_Binary	Exact_Stop_t0.45	32	8	tokens	rounds	2.0	1.916	3.6875	8+8+3+2+2+2+2+2+3	3.5094	3.7	14.127	2.9375	3.3375	True	True
+reserve_80_Binary	Exact_Stop_t0.45	32	8	tokens	rounds	5.0	4.9008	3.2125	8+8+3+4+6+3	6.2977	3.25	18.9386	2.875	3.3375	False	False
+reserve_80_Binary	Exact_Stop_t0.45	32	8	tokens	rounds	10.0	8.915	3.0125	8+8+5+7+1+3	10.5996	3.0125	18.9386	2.875	3.3375	False	False
+reserve_80_Binary	Exact_Stop_t0.45	32	8	tokens	rounds	25.0	18.9386	2.875	8+8+8+8	18.9386	2.8875	18.9386	2.875	3.3375	False	False
+reserve_80_Binary	Exact_Stop_t0.45	32	8	tokens	wait_s	0.0	0.0	1270.37	8+8+1+1+1+2+1+1+1+1+2+1+1+3	0.4013	1268.3626	6.6804	1139.2905	959.2363	True	True
+reserve_80_Binary	Exact_Stop_t0.45	32	8	tokens	wait_s	1.0	0.839	1133.7427	8+8+1+1+1+3+1+3+1+1+1+3	2.1491	1144.1102	10.7039	1030.3349	959.2363	True	True
+reserve_80_Binary	Exact_Stop_t0.45	32	8	tokens	wait_s	2.0	1.9095	1064.7918	8+8+1+2+4+4+2+3	3.6463	1095.1505	13.8961	977.6438	959.2363	True	True
+reserve_80_Binary	Exact_Stop_t0.45	32	8	tokens	wait_s	5.0	4.79	983.7012	8+8+1+2+8+2+3	8.4292	1017.9801	18.9386	944.3795	959.2363	True	True
+reserve_80_Binary	Exact_Stop_t0.45	32	8	tokens	wait_s	10.0	9.9743	943.639	8+8+1+7+5+3	11.4828	955.5151	18.9386	944.3795	959.2363	False	False
+reserve_80_Binary	Exact_Stop_t0.45	32	8	tokens	wait_s	25.0	15.2047	929.2331	8+8+1+8+7	16.2876	946.0615	18.9386	944.3795	959.2363	False	False
+reserve_80_Binary	Exact_Stop_t0.45	32	8	usd	rounds	0.0	0.0	5.15	8+8+1+1+1+2+1+1+1+1+2+1+1+3	0.5565	5.075	5.34	3.75	3.3375	True	True
+reserve_80_Binary	Exact_Stop_t0.45	32	8	usd	rounds	1.0	0.9302	3.8875	8+8+2+1+3+2+4+1+3	1.9779	3.95	6.6335	3.2125	3.3375	True	True
+reserve_80_Binary	Exact_Stop_t0.45	32	8	usd	rounds	2.0	1.9667	3.5625	8+8+3+3+2+3+1+1+3	3.6051	3.625	10.3094	2.9375	3.3375	True	True
+reserve_80_Binary	Exact_Stop_t0.45	32	8	usd	rounds	5.0	4.5784	3.1875	8+8+3+5+5+3	6.9387	3.25	15.083	2.875	3.3375	False	False
+reserve_80_Binary	Exact_Stop_t0.45	32	8	usd	rounds	10.0	9.6558	2.9375	8+8+6+7+3	11.9045	2.9875	15.083	2.875	3.3375	False	False
+reserve_80_Binary	Exact_Stop_t0.45	32	8	usd	rounds	25.0	15.083	2.875	8+8+8+8	15.083	2.8875	15.083	2.875	3.3375	False	False
+reserve_80_Binary	Exact_Stop_t0.45	32	8	usd	wait_s	0.0	0.0	1270.37	8+8+1+1+1+2+1+1+1+1+2+1+1+3	0.5565	1268.3626	5.34	1139.2905	959.2363	True	True
+reserve_80_Binary	Exact_Stop_t0.45	32	8	usd	wait_s	1.0	0.7166	1122.1501	8+8+2+1+3+1+3+1+1+1+3	2.1552	1139.3086	9.0656	978.8066	959.2363	True	True
+reserve_80_Binary	Exact_Stop_t0.45	32	8	usd	wait_s	2.0	1.8707	1040.0675	8+8+1+2+5+1+3+1+3	3.3134	1062.5967	11.8947	977.6438	959.2363	True	True
+reserve_80_Binary	Exact_Stop_t0.45	32	8	usd	wait_s	5.0	4.5897	976.9476	8+8+1+5+1+5+1+3	7.2971	1007.7835	15.083	944.3795	959.2363	True	True
+reserve_80_Binary	Exact_Stop_t0.45	32	8	usd	wait_s	10.0	9.9292	938.9406	8+8+1+8+3+1+3	10.475	953.5798	15.083	944.3795	959.2363	False	False
+reserve_80_Binary	Exact_Stop_t0.45	32	8	usd	wait_s	25.0	14.4165	929.2331	8+8+1+8+7	15.0448	946.0615	15.083	944.3795	959.2363	False	False
+reserve_80_Binary	Exact_Stop_t0.55	32	8	calls	rounds	0.0	0.0	9.8375	8+6+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+2	0.4005	9.0625	1.659	7.2875	3.7875	True	True
+reserve_80_Binary	Exact_Stop_t0.55	32	8	calls	rounds	1.0	0.9725	5.15	8+8+3+1+2+1+2+1+2+2+2	1.3158	5.225	3.6613	4.65	3.7875	True	True
+reserve_80_Binary	Exact_Stop_t0.55	32	8	calls	rounds	2.0	1.9451	4.65	8+8+3+2+2+2+3+1+1+2	2.8032	4.6875	6.1785	3.975	3.7875	True	True
+reserve_80_Binary	Exact_Stop_t0.55	32	8	calls	rounds	5.0	4.7483	3.7875	8+8+4+3+6+1+2	5.1487	3.8	10.1831	3.375	3.7875	False	True
+reserve_80_Binary	Exact_Stop_t0.55	32	8	calls	rounds	10.0	9.7826	3.35	8+8+7+3+4+2	10.5835	3.4375	10.1831	3.375	3.7875	False	False
+reserve_80_Binary	Exact_Stop_t0.55	32	8	calls	rounds	25.0	16.2471	3.175	8+8+8+8	15.7895	3.1875	13.73	3.2625	3.7875	False	False
+reserve_80_Binary	Exact_Stop_t0.55	32	8	calls	wait_s	0.0	0.0	1672.1673	8+6+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+2	0.4005	1634.0925	1.659	1606.7613	1059.7342	True	True
+reserve_80_Binary	Exact_Stop_t0.55	32	8	calls	wait_s	1.0	0.7437	1318.7091	8+8+3+1+1+1+1+2+3+1+1+2	1.0297	1326.0895	3.6613	1314.6633	1059.7342	True	True
+reserve_80_Binary	Exact_Stop_t0.55	32	8	calls	wait_s	2.0	1.9451	1196.1945	8+8+4+1+1+1+1+1+3+1+1+2	2.0023	1212.921	4.6911	1236.4541	1059.7342	True	True
+reserve_80_Binary	Exact_Stop_t0.55	32	8	calls	wait_s	5.0	4.8627	1098.756	8+8+4+1+2+7+2	5.7208	1132.53	10.1831	1036.9791	1059.7342	True	True
+reserve_80_Binary	Exact_Stop_t0.55	32	8	calls	wait_s	10.0	8.5812	991.3147	8+8+6+1+7+2	8.5812	991.3147	10.1831	1036.9791	1059.7342	False	False
+reserve_80_Binary	Exact_Stop_t0.55	32	8	calls	wait_s	25.0	14.6453	960.0942	8+8+8+1+7	13.9016	974.5881	13.73	1001.6627	1059.7342	False	False
+reserve_80_Binary	Exact_Stop_t0.55	32	8	tokens	rounds	0.0	0.0	9.8375	8+6+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+2	0.762	9.0625	3.7236	6.3125	3.7875	True	True
+reserve_80_Binary	Exact_Stop_t0.55	32	8	tokens	rounds	1.0	0.921	5.6625	8+7+4+1+1+1+1+2+2+1+1+1+2	1.7524	5.5875	6.152	5.0125	3.7875	True	True
+reserve_80_Binary	Exact_Stop_t0.55	32	8	tokens	rounds	2.0	1.9577	4.6375	8+7+4+2+2+3+2+1+1+2	2.9226	4.6875	6.7354	4.45	3.7875	True	True
+reserve_80_Binary	Exact_Stop_t0.55	32	8	tokens	rounds	5.0	4.7804	3.7375	8+8+5+2+5+2+2	6.3801	3.8375	8.9502	3.7125	3.7875	False	True
+reserve_80_Binary	Exact_Stop_t0.55	32	8	tokens	rounds	10.0	9.3281	3.2	8+8+7+7+2	9.9276	3.2625	9.8794	3.4125	3.7875	False	False
+reserve_80_Binary	Exact_Stop_t0.55	32	8	tokens	rounds	25.0	13.7688	3.175	8+8+8+8	13.231	3.1875	10.6059	3.2625	3.7875	False	False
+reserve_80_Binary	Exact_Stop_t0.55	32	8	tokens	wait_s	0.0	0.0	1672.1673	8+6+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+2	0.762	1634.0925	3.7236	1500.4103	1059.7342	True	True
+reserve_80_Binary	Exact_Stop_t0.55	32	8	tokens	wait_s	1.0	0.9625	1370.6371	8+8+3+1+1+1+1+1+1+1+2+1+1+2	1.8543	1393.0963	6.152	1225.5457	1059.7342	True	True
+reserve_80_Binary	Exact_Stop_t0.55	32	8	tokens	wait_s	2.0	1.7996	1223.8407	8+8+1+3+1+1+1+2+3+1+1+2	2.9867	1235.4178	10.1097	1175.3962	1059.7342	True	True
+reserve_80_Binary	Exact_Stop_t0.55	32	8	tokens	wait_s	5.0	4.7147	1062.9903	8+8+6+1+2+3+1+1+2	5.5027	1075.5037	10.3063	1136.5468	1059.7342	True	True
+reserve_80_Binary	Exact_Stop_t0.55	32	8	tokens	wait_s	10.0	9.3281	969.4198	8+8+7+7+2	10.2244	996.0416	9.8794	1042.623	1059.7342	False	False
+reserve_80_Binary	Exact_Stop_t0.55	32	8	tokens	wait_s	25.0	12.2657	960.0942	8+8+8+1+7	12.206	974.5881	10.6059	1001.6627	1059.7342	False	False
+reserve_80_Binary	Exact_Stop_t0.55	32	8	usd	rounds	0.0	0.0	9.8375	8+6+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+2	1.0554	9.0625	2.5073	6.3125	3.7875	True	True
+reserve_80_Binary	Exact_Stop_t0.55	32	8	usd	rounds	1.0	0.9412	5.45	8+8+2+2+2+1+1+2+2+2+2	1.7971	5.275	3.6201	4.675	3.7875	True	True
+reserve_80_Binary	Exact_Stop_t0.55	32	8	usd	rounds	2.0	1.982	4.275	8+8+4+2+2+3+1+2+2	2.6338	4.275	6.5801	4.3375	3.7875	True	True
+reserve_80_Binary	Exact_Stop_t0.55	32	8	usd	rounds	5.0	4.4252	3.6125	8+8+6+2+4+2+2	5.8623	3.6625	7.2658	3.7125	3.7875	False	False
+reserve_80_Binary	Exact_Stop_t0.55	32	8	usd	rounds	10.0	9.4798	3.1875	8+8+8+6+2	9.9666	3.25	8.4896	3.4125	3.7875	False	False
+reserve_80_Binary	Exact_Stop_t0.55	32	8	usd	rounds	25.0	11.7395	3.175	8+8+8+8	11.151	3.1875	8.9861	3.2625	3.7875	False	False
+reserve_80_Binary	Exact_Stop_t0.55	32	8	usd	wait_s	0.0	0.0	1672.1673	8+6+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+2	1.0554	1634.0925	2.5073	1500.4103	1059.7342	True	True
+reserve_80_Binary	Exact_Stop_t0.55	32	8	usd	wait_s	1.0	0.9128	1275.7687	8+8+1+3+1+1+1+1+1+1+2+1+1+2	2.3117	1326.9623	4.6938	1225.5457	1059.7342	True	True
+reserve_80_Binary	Exact_Stop_t0.55	32	8	usd	wait_s	2.0	1.7482	1180.6848	8+8+4+2+1+2+3+1+1+2	2.8309	1185.2286	8.6179	1175.3962	1059.7342	True	True
+reserve_80_Binary	Exact_Stop_t0.55	32	8	usd	wait_s	5.0	4.6419	1020.3713	8+8+6+1+5+1+1+2	4.6738	1041.5291	9.047	1136.5468	1059.7342	False	False
+reserve_80_Binary	Exact_Stop_t0.55	32	8	usd	wait_s	10.0	8.8295	963.5303	8+8+8+1+5+2	10.2965	993.9289	8.4896	1042.623	1059.7342	False	False
+reserve_80_Binary	Exact_Stop_t0.55	32	8	usd	wait_s	25.0	10.7557	960.0942	8+8+8+1+7	10.7346	974.5881	8.9861	1001.6627	1059.7342	False	False
+reserve_80_Binary	Exact_VoteLock	32	8	calls	rounds	0.0	0.0	5.025	8+8+1+1+1+1+1+1+1+1+1+2+2+1+2	0.848	4.875	9.0672	3.4	3.1875	True	True
+reserve_80_Binary	Exact_VoteLock	32	8	calls	rounds	1.0	0.9132	3.8375	8+8+2+1+2+2+2+4+1+2	1.4351	3.825	15.2642	2.9875	3.1875	True	True
+reserve_80_Binary	Exact_VoteLock	32	8	calls	rounds	2.0	1.9569	3.65	8+8+2+1+4+2+4+1+2	3.392	3.625	15.3294	2.875	3.1875	True	True
+reserve_80_Binary	Exact_VoteLock	32	8	calls	rounds	5.0	4.8271	3.125	8+8+3+4+7+2	6.2622	3.1625	16.1122	2.825	3.1875	False	False
+reserve_80_Binary	Exact_VoteLock	32	8	calls	rounds	10.0	8.9367	2.9375	8+8+5+6+5	9.6543	2.975	16.895	2.8	3.1875	False	False
+reserve_80_Binary	Exact_VoteLock	32	8	calls	rounds	25.0	16.895	2.8	8+8+8+8	16.895	2.825	16.895	2.8	3.1875	False	False
+reserve_80_Binary	Exact_VoteLock	32	8	calls	wait_s	0.0	0.0	1204.4782	8+8+1+1+1+1+1+1+1+1+1+2+2+1+2	0.848	1175.8775	9.0672	1028.0568	913.569	True	True
+reserve_80_Binary	Exact_VoteLock	32	8	calls	wait_s	1.0	0.9132	1078.2737	8+8+1+1+1+3+1+2+5+2	1.6308	1094.7194	15.199	948.5635	913.569	True	True
+reserve_80_Binary	Exact_VoteLock	32	8	calls	wait_s	2.0	1.9569	1047.6492	8+8+1+2+3+1+2+6+1	3.8487	1081.6246	15.3947	937.4945	913.569	True	True
+reserve_80_Binary	Exact_VoteLock	32	8	calls	wait_s	5.0	4.9576	968.1834	8+8+1+4+3+1+6+1	6.2622	993.4652	16.1122	923.4673	913.569	True	True
+reserve_80_Binary	Exact_VoteLock	32	8	calls	wait_s	10.0	9.9152	920.6661	8+8+1+6+7+2	10.1761	948.9892	16.895	915.6981	913.569	True	True
+reserve_80_Binary	Exact_VoteLock	32	8	calls	wait_s	25.0	13.9596	893.4018	8+8+1+8+7	13.9596	901.6752	16.895	915.6981	913.569	False	False
+reserve_80_Binary	Exact_VoteLock	32	8	tokens	rounds	0.0	0.0	5.025	8+8+1+1+1+1+1+1+1+1+1+2+2+1+2	1.6667	4.875	12.5715	3.0125	3.1875	True	True
+reserve_80_Binary	Exact_VoteLock	32	8	tokens	rounds	1.0	0.9943	3.8875	8+8+2+1+2+2+2+2+2+1+2	2.9839	3.925	14.2681	2.8375	3.1875	True	True
+reserve_80_Binary	Exact_VoteLock	32	8	tokens	rounds	2.0	1.9586	3.4125	8+8+3+2+2+2+4+1+2	3.1241	3.425	17.8252	2.8	3.1875	True	True
+reserve_80_Binary	Exact_VoteLock	32	8	tokens	rounds	5.0	4.8658	3.1625	8+8+3+4+2+7	6.0459	3.1875	17.8252	2.8	3.1875	False	False
+reserve_80_Binary	Exact_VoteLock	32	8	tokens	rounds	10.0	9.859	2.9375	8+8+5+6+5	11.5651	2.975	17.8252	2.8	3.1875	False	False
+reserve_80_Binary	Exact_VoteLock	32	8	tokens	rounds	25.0	17.8252	2.8	8+8+8+8	17.8252	2.825	17.8252	2.8	3.1875	False	False
+reserve_80_Binary	Exact_VoteLock	32	8	tokens	wait_s	0.0	0.0	1204.4782	8+8+1+1+1+1+1+1+1+1+1+2+2+1+2	1.6667	1175.8775	12.5715	946.902	913.569	True	True
+reserve_80_Binary	Exact_VoteLock	32	8	tokens	wait_s	1.0	0.9962	1094.2238	8+8+1+2+2+2+1+1+5+2	2.9314	1088.7393	14.2681	924.718	913.569	True	True
+reserve_80_Binary	Exact_VoteLock	32	8	tokens	wait_s	2.0	1.7936	1060.3548	8+8+1+2+2+3+1+5+2	4.7141	1080.5954	17.8252	915.6981	913.569	True	True
+reserve_80_Binary	Exact_VoteLock	32	8	tokens	wait_s	5.0	4.6981	968.1834	8+8+1+4+3+1+6+1	6.9766	980.2233	17.8252	915.6981	913.569	True	True
+reserve_80_Binary	Exact_VoteLock	32	8	tokens	wait_s	10.0	9.9534	920.6661	8+8+1+6+7+2	11.0215	952.784	17.8252	915.6981	913.569	True	True
+reserve_80_Binary	Exact_VoteLock	32	8	tokens	wait_s	25.0	13.2888	893.4018	8+8+1+8+7	13.2888	901.6752	17.8252	915.6981	913.569	False	False
+reserve_80_Binary	Exact_VoteLock	32	8	usd	rounds	0.0	0.0	5.025	8+8+1+1+1+1+1+1+1+1+1+2+2+1+2	1.7958	4.875	9.9558	3.0125	3.1875	True	True
+reserve_80_Binary	Exact_VoteLock	32	8	usd	rounds	1.0	0.9961	3.8125	8+8+2+2+2+2+1+2+3+2	3.2086	3.825	13.4423	2.8375	3.1875	True	True
+reserve_80_Binary	Exact_VoteLock	32	8	usd	rounds	2.0	1.9741	3.4125	8+8+3+2+3+1+2+3+2	4.6038	3.475	13.4508	2.8	3.1875	True	True
+reserve_80_Binary	Exact_VoteLock	32	8	usd	rounds	5.0	4.9213	3.125	8+8+5+3+1+2+3+2	7.4467	3.15	13.4508	2.8	3.1875	False	False
+reserve_80_Binary	Exact_VoteLock	32	8	usd	rounds	10.0	9.7272	2.9	8+8+7+2+5+2	12.4389	2.95	13.4508	2.8	3.1875	False	False
+reserve_80_Binary	Exact_VoteLock	32	8	usd	rounds	25.0	13.4508	2.8	8+8+8+8	13.4508	2.825	13.4508	2.8	3.1875	False	False
+reserve_80_Binary	Exact_VoteLock	32	8	usd	wait_s	0.0	0.0	1204.4782	8+8+1+1+1+1+1+1+1+1+1+2+2+1+2	1.7958	1175.8775	9.9558	946.902	913.569	True	True
+reserve_80_Binary	Exact_VoteLock	32	8	usd	wait_s	1.0	0.9112	1085.2345	8+8+2+1+3+1+2+2+3+2	2.9739	1098.3958	13.4423	924.718	913.569	True	True
+reserve_80_Binary	Exact_VoteLock	32	8	usd	wait_s	2.0	1.8811	996.017	8+8+1+3+1+3+1+5+2	3.6753	1020.1127	13.4508	915.6981	913.569	True	True
+reserve_80_Binary	Exact_VoteLock	32	8	usd	wait_s	5.0	4.9526	956.6082	8+8+1+4+4+5+2	7.9975	979.4747	13.4508	915.6981	913.569	True	True
+reserve_80_Binary	Exact_VoteLock	32	8	usd	wait_s	10.0	8.343	905.8264	8+8+1+7+1+7	10.1044	923.3722	13.4508	915.6981	913.569	False	True
+reserve_80_Binary	Exact_VoteLock	32	8	usd	wait_s	25.0	12.5098	893.4018	8+8+1+8+7	12.5098	901.6752	13.4508	915.6981	913.569	False	False
+reserve_80_Stage0_PRM	S_sparse_t0.45	32	8	calls	rounds	0.0	0.0	6.8125	2+1+1+1+1+5+1+5+1+1+1+1+1+1+1+1+1+1+1+2+1+1	1.5081	6.35	1.9722	5.1875	3.9125	True	True
+reserve_80_Stage0_PRM	S_sparse_t0.45	32	8	calls	rounds	1.0	0.9281	4.5625	2+2+2+5+1+5+2+3+1+2+2+1+2+1+1	3.0162	4.6375	2.6682	4.1875	3.9125	True	True
+reserve_80_Stage0_PRM	S_sparse_t0.45	32	8	calls	rounds	2.0	1.9722	3.925	2+2+2+6+7+3+1+2+2+1+2+1+1	4.0603	4.075	3.9443	3.725	3.9125	True	True
+reserve_80_Stage0_PRM	S_sparse_t0.45	32	8	calls	rounds	5.0	4.9884	3.4125	2+2+2+6+8+5+3+4	5.9165	3.4375	7.8886	3.325	3.9125	False	False
+reserve_80_Stage0_PRM	S_sparse_t0.45	32	8	calls	rounds	10.0	9.8608	2.6125	4+2+6+8+5+5+2	11.3689	2.675	9.8608	2.925	3.9125	False	False
+reserve_80_Stage0_PRM	S_sparse_t0.45	32	8	calls	rounds	25.0	24.826	1.95	6+8+8+8+2	24.3619	1.975	20.6497	2.125	3.9125	False	False
+reserve_80_Stage0_PRM	S_sparse_t0.45	32	8	calls	wait_s	0.0	0.0	1635.9501	2+1+1+1+1+5+1+5+1+1+1+1+1+1+1+1+1+1+1+2+1+1	1.5081	1617.0325	1.9722	1376.1597	1141.7297	True	True
+reserve_80_Stage0_PRM	S_sparse_t0.45	32	8	calls	wait_s	1.0	0.9281	1350.759	2+2+2+5+1+6+1+3+1+2+1+1+1+2+1+1	3.1323	1376.9938	2.9002	1236.6021	1141.7297	True	True
+reserve_80_Stage0_PRM	S_sparse_t0.45	32	8	calls	wait_s	2.0	1.9722	1200.1211	2+2+2+6+6+1+3+1+2+3+2+1+1	4.0603	1222.8362	3.0162	1176.0343	1141.7297	True	True
+reserve_80_Stage0_PRM	S_sparse_t0.45	32	8	calls	wait_s	5.0	4.6404	1075.969	2+2+2+6+8+4+1+5+1+1	8.1206	1093.5815	7.4246	1035.9193	1141.7297	False	False
+reserve_80_Stage0_PRM	S_sparse_t0.45	32	8	calls	wait_s	10.0	9.5128	947.8776	2+2+8+8+4+1+5+1+1	14.1531	968.9697	10.7889	1030.2092	1141.7297	False	False
+reserve_80_Stage0_PRM	S_sparse_t0.45	32	8	calls	wait_s	25.0	24.71	758.8414	6+8+8+8+1+1	25.406	775.7411	22.5058	808.7923	1141.7297	False	False
+reserve_80_Stage0_PRM	S_sparse_t0.45	32	8	tokens	rounds	0.0	0.0	6.5375	2+1+1+1+1+5+1+5+2+1+1+1+1+1+1+1+1+1+2+1+1	1.6475	6.125	2.0213	5.1875	3.9125	True	True
+reserve_80_Stage0_PRM	S_sparse_t0.45	32	8	tokens	rounds	1.0	0.8875	4.3	2+2+2+5+1+7+2+2+2+2+1+2+1+1	3.7489	4.35	4.4402	3.8	3.9125	True	True
+reserve_80_Stage0_PRM	S_sparse_t0.45	32	8	tokens	rounds	2.0	1.8733	3.8375	2+2+2+6+7+4+2+1+1+1+2+1+1	4.7433	3.85	5.5407	3.375	3.9125	False	False
+reserve_80_Stage0_PRM	S_sparse_t0.45	32	8	tokens	rounds	5.0	4.9365	2.85	4+2+6+7+4+2+3+3+1	8.2603	2.825	8.4438	2.45	3.9125	False	False
+reserve_80_Stage0_PRM	S_sparse_t0.45	32	8	tokens	rounds	10.0	9.3596	2.25	4+8+8+5+3+3+1	14.3716	2.2625	12.7979	2.1625	3.9125	False	False
+reserve_80_Stage0_PRM	S_sparse_t0.45	32	8	tokens	rounds	25.0	24.0439	1.9	8+8+8+7+1	23.4329	1.925	25.9745	1.8875	3.9125	False	False
+reserve_80_Stage0_PRM	S_sparse_t0.45	32	8	tokens	wait_s	0.0	0.0	1611.4488	2+1+1+1+1+5+1+5+2+1+1+1+1+1+1+1+1+1+2+1+1	1.6475	1596.6522	2.0213	1376.1597	1141.7297	True	True
+reserve_80_Stage0_PRM	S_sparse_t0.45	32	8	tokens	wait_s	1.0	0.9708	1303.3194	2+2+2+6+7+2+1+1+1+1+1+1+1+2+1+1	4.642	1354.3953	4.9142	1148.4112	1141.7297	True	True
+reserve_80_Stage0_PRM	S_sparse_t0.45	32	8	tokens	wait_s	2.0	1.9197	1190.2282	2+2+2+6+7+3+1+2+1+1+3+1+1	6.3868	1207.0947	5.5407	1090.6361	1141.7297	True	True
+reserve_80_Stage0_PRM	S_sparse_t0.45	32	8	tokens	wait_s	5.0	4.9235	1020.6663	2+4+6+7+5+1+2+1+2+1+1	9.2717	1045.7121	8.4438	928.0545	1141.7297	False	False
+reserve_80_Stage0_PRM	S_sparse_t0.45	32	8	tokens	wait_s	10.0	9.5674	836.0175	4+8+8+4+1+5+1+1	15.1847	861.2331	12.7979	818.1715	1141.7297	False	False
+reserve_80_Stage0_PRM	S_sparse_t0.45	32	8	tokens	wait_s	25.0	22.9485	723.3319	8+8+8+1+7	22.8897	729.9633	25.9745	733.8824	1141.7297	False	False
+reserve_80_Stage0_PRM	S_sparse_t0.45	32	8	usd	rounds	0.0	0.0	6.5375	2+1+1+1+1+5+1+5+2+1+1+1+1+1+1+1+1+1+2+1+1	1.5398	6.125	0.6777	5.1875	3.9125	True	True
+reserve_80_Stage0_PRM	S_sparse_t0.45	32	8	usd	rounds	1.0	0.9836	3.8	2+2+2+6+8+2+2+2+2+2+1+1	2.8027	3.875	2.6073	3.375	3.9125	False	False
+reserve_80_Stage0_PRM	S_sparse_t0.45	32	8	usd	rounds	2.0	1.9894	3.6	2+2+2+6+8+3+3+2+2+2	4.9126	3.6125	4.5394	3.15	3.9125	False	False
+reserve_80_Stage0_PRM	S_sparse_t0.45	32	8	usd	rounds	5.0	4.9601	2.5625	4+8+8+3+2+1+2+2+1+1	6.6922	2.5375	7.5277	2.3375	3.9125	False	False
+reserve_80_Stage0_PRM	S_sparse_t0.45	32	8	usd	rounds	10.0	9.9904	2.1	6+6+8+6+4+2	13.8927	2.2	9.6206	2.125	3.9125	False	False
+reserve_80_Stage0_PRM	S_sparse_t0.45	32	8	usd	rounds	25.0	22.7457	1.8875	8+8+8+8	22.7295	1.9	22.7457	1.8875	3.9125	False	False
+reserve_80_Stage0_PRM	S_sparse_t0.45	32	8	usd	wait_s	0.0	0.0	1611.4488	2+1+1+1+1+5+1+5+2+1+1+1+1+1+1+1+1+1+2+1+1	1.5398	1596.6522	0.6777	1376.1597	1141.7297	True	True
+reserve_80_Stage0_PRM	S_sparse_t0.45	32	8	usd	wait_s	1.0	0.9321	1169.6675	2+2+2+6+8+2+1+3+1+1+2+1+1	2.5731	1186.4525	2.6073	1090.6361	1141.7297	True	True
+reserve_80_Stage0_PRM	S_sparse_t0.45	32	8	usd	wait_s	2.0	1.9728	1101.59	2+2+1+7+8+2+1+2+1+1+1+2+1+1	4.5434	1114.8554	4.5394	1018.0627	1141.7297	False	False
+reserve_80_Stage0_PRM	S_sparse_t0.45	32	8	usd	wait_s	5.0	4.9915	894.4437	4+8+8+1+3+1+1+1+3+1+1	7.8018	933.8575	7.5277	885.2251	1141.7297	False	False
+reserve_80_Stage0_PRM	S_sparse_t0.45	32	8	usd	wait_s	10.0	9.8796	804.7144	6+8+8+4+1+3+1+1	12.9635	852.441	9.5592	819.4858	1141.7297	False	False
+reserve_80_Stage0_PRM	S_sparse_t0.45	32	8	usd	wait_s	25.0	20.2191	723.3319	8+8+8+1+7	20.2029	729.9633	22.7457	733.8824	1141.7297	False	False
+reserve_80_Stage0_PRM	S_sparse_t0.35	32	8	calls	rounds	0.0	0.0	4.075	2+2+1+1+4+1+1+3+6+1+1+2+1+3+1+1+1	2.6439	3.8875	1.3997	4.4375	3.2875	True	True
+reserve_80_Stage0_PRM	S_sparse_t0.35	32	8	calls	rounds	1.0	0.9331	3.1	2+2+2+5+4+7+1+2+1+3+1+1+1	2.9549	3.1125	2.4883	3.0875	3.2875	False	False
+reserve_80_Stage0_PRM	S_sparse_t0.35	32	8	calls	rounds	2.0	1.8663	2.85	2+2+2+5+4+8+3+3+1+1+1	4.1991	2.8875	3.888	2.9	3.2875	False	False
+reserve_80_Stage0_PRM	S_sparse_t0.35	32	8	calls	rounds	5.0	4.8212	2.65	2+2+2+6+6+8+4+1+1	8.3981	2.6375	11.042	2.4625	3.2875	False	False
+reserve_80_Stage0_PRM	S_sparse_t0.35	32	8	calls	rounds	10.0	9.9533	2.225	2+4+8+8+4+5+1	11.8196	2.2625	11.6641	2.2125	3.2875	False	False
+reserve_80_Stage0_PRM	S_sparse_t0.35	32	8	calls	rounds	25.0	23.7947	1.8125	4+8+6+8+6	23.9502	1.8375	26.9051	1.8125	3.2875	False	False
+reserve_80_Stage0_PRM	S_sparse_t0.35	32	8	calls	wait_s	0.0	0.0	1151.1077	2+2+1+1+4+1+1+3+6+1+1+2+1+3+1+1+1	2.6439	1126.8199	1.3997	1142.0513	1004.9344	True	True
+reserve_80_Stage0_PRM	S_sparse_t0.35	32	8	calls	wait_s	1.0	0.9331	956.4077	2+2+2+5+4+7+1+2+1+3+1+1+1	2.7994	976.628	2.4883	977.8618	1004.9344	False	False
+reserve_80_Stage0_PRM	S_sparse_t0.35	32	8	calls	wait_s	2.0	1.7107	911.788	2+2+2+5+4+7+1+3+4+1+1	4.9767	930.6376	6.9984	863.5713	1004.9344	False	False
+reserve_80_Stage0_PRM	S_sparse_t0.35	32	8	calls	wait_s	5.0	4.8212	829.2573	2+2+2+8+1+8+3+5+1	8.3981	859.2754	11.042	786.0617	1004.9344	False	False
+reserve_80_Stage0_PRM	S_sparse_t0.35	32	8	calls	wait_s	10.0	9.7978	720.0726	2+4+8+1+8+5+1+2+1	13.2193	751.7651	16.4852	732.6624	1004.9344	False	False
+reserve_80_Stage0_PRM	S_sparse_t0.35	32	8	calls	wait_s	25.0	23.7947	636.5556	4+8+6+8+6	23.3281	636.3685	26.9051	648.2008	1004.9344	False	False
+reserve_80_Stage0_PRM	S_sparse_t0.35	32	8	tokens	rounds	0.0	0.0	4.075	2+2+1+1+4+1+1+3+6+1+1+2+1+3+1+1+1	2.5392	3.8875	4.3955	3.9875	3.2875	True	True
+reserve_80_Stage0_PRM	S_sparse_t0.35	32	8	tokens	rounds	1.0	0.8093	3.1	2+2+2+5+4+7+1+2+1+3+1+1+1	2.5392	3.025	12.3014	2.5875	3.2875	False	False
+reserve_80_Stage0_PRM	S_sparse_t0.35	32	8	tokens	rounds	2.0	1.9989	2.875	2+2+2+5+4+7+3+1+5+1	5.0958	2.9125	10.5097	2.4625	3.2875	False	False
+reserve_80_Stage0_PRM	S_sparse_t0.35	32	8	tokens	rounds	5.0	4.8257	2.425	2+4+5+4+7+4+5+1	10.2378	2.475	19.9001	2.125	3.2875	False	False
+reserve_80_Stage0_PRM	S_sparse_t0.35	32	8	tokens	rounds	10.0	9.4889	1.975	4+7+4+8+3+5+1	13.7902	2.0375	20.87	1.8	3.2875	False	False
+reserve_80_Stage0_PRM	S_sparse_t0.35	32	8	tokens	rounds	25.0	24.9694	1.6125	7+8+8+8+1	23.4908	1.6625	34.0134	1.6	3.2875	False	False
+reserve_80_Stage0_PRM	S_sparse_t0.35	32	8	tokens	wait_s	0.0	0.0	1151.1077	2+2+1+1+4+1+1+3+6+1+1+2+1+3+1+1+1	2.5392	1126.8199	4.3955	1090.8559	1004.9344	True	True
+reserve_80_Stage0_PRM	S_sparse_t0.35	32	8	tokens	wait_s	1.0	0.8093	956.4077	2+2+2+5+4+7+1+2+1+3+1+1+1	1.7746	957.5705	12.3014	832.2436	1004.9344	False	False
+reserve_80_Stage0_PRM	S_sparse_t0.35	32	8	tokens	wait_s	2.0	1.9219	924.2401	2+2+2+5+5+6+1+3+3+1+1+1	5.122	912.8636	8.3321	771.0257	1004.9344	False	False
+reserve_80_Stage0_PRM	S_sparse_t0.35	32	8	tokens	wait_s	5.0	4.9523	784.6166	2+4+5+5+8+1+1+4+1+1	10.1451	824.1687	19.4363	680.2314	1004.9344	False	False
+reserve_80_Stage0_PRM	S_sparse_t0.35	32	8	tokens	wait_s	10.0	9.9626	681.8652	4+7+5+8+1+4+1+1+1	14.3819	719.0546	20.87	641.4484	1004.9344	False	False
+reserve_80_Stage0_PRM	S_sparse_t0.35	32	8	tokens	wait_s	25.0	24.9694	584.492	7+8+8+8+1	24.4322	593.3857	34.0134	600.6308	1004.9344	False	False
+reserve_80_Stage0_PRM	S_sparse_t0.35	32	8	usd	rounds	0.0	0.0	4.075	2+2+1+1+4+1+1+3+6+1+1+2+1+3+1+1+1	2.9592	3.8875	3.4724	3.9875	3.2875	True	True
+reserve_80_Stage0_PRM	S_sparse_t0.35	32	8	usd	rounds	1.0	0.99	2.975	2+2+2+6+3+7+1+3+3+1+2	3.5782	3.0125	10.9664	2.575	3.2875	False	False
+reserve_80_Stage0_PRM	S_sparse_t0.35	32	8	usd	rounds	2.0	1.5631	2.7875	2+2+2+6+3+7+4+4+2	5.1235	2.775	11.9859	2.3625	3.2875	False	False
+reserve_80_Stage0_PRM	S_sparse_t0.35	32	8	usd	rounds	5.0	4.9382	2.325	4+2+6+3+7+4+3+1+2	9.7512	2.375	16.1431	2.075	3.2875	False	False
+reserve_80_Stage0_PRM	S_sparse_t0.35	32	8	usd	rounds	10.0	9.9215	1.95	4+8+3+8+3+6	12.2177	1.9875	20.4963	1.8	3.2875	False	False
+reserve_80_Stage0_PRM	S_sparse_t0.35	32	8	usd	rounds	25.0	24.8806	1.6375	7+8+8+7+2	22.6258	1.675	29.9337	1.6	3.2875	False	False
+reserve_80_Stage0_PRM	S_sparse_t0.35	32	8	usd	wait_s	0.0	0.0	1151.1077	2+2+1+1+4+1+1+3+6+1+1+2+1+3+1+1+1	2.9592	1126.8199	3.4724	1090.8559	1004.9344	True	True
+reserve_80_Stage0_PRM	S_sparse_t0.35	32	8	usd	wait_s	1.0	0.9199	922.3389	2+2+2+6+3+7+1+3+3+1+1+1	2.1615	954.8586	6.8928	794.7624	1004.9344	False	False
+reserve_80_Stage0_PRM	S_sparse_t0.35	32	8	usd	wait_s	2.0	1.4929	900.9876	2+2+2+6+3+7+4+4+1+1	5.7921	892.0447	11.9157	741.5541	1004.9344	False	False
+reserve_80_Stage0_PRM	S_sparse_t0.35	32	8	usd	wait_s	5.0	4.7837	781.2796	2+4+6+4+8+1+3+1+1+1+1	9.586	801.9787	16.6889	679.3897	1004.9344	False	False
+reserve_80_Stage0_PRM	S_sparse_t0.35	32	8	usd	wait_s	10.0	9.9974	678.224	4+8+4+8+1+4+1+1+1	12.832	700.4042	20.4963	641.4484	1004.9344	False	False
+reserve_80_Stage0_PRM	S_sparse_t0.35	32	8	usd	wait_s	25.0	24.8104	586.5517	7+8+8+7+1+1	26.6197	604.7467	29.9337	600.6308	1004.9344	False	False
+reserve_80_Stage0_PRM	Exact_Stop_t0.35	32	8	calls	rounds	0.0	0.0	7.8125	8+8+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1	0.2292	7.6625	9.0544	4.7875	4.2875	True	True
+reserve_80_Stage0_PRM	Exact_Stop_t0.35	32	8	calls	rounds	1.0	0.9742	6.2125	8+8+2+1+1+1+1+3+1+1+2+1+1+1	1.3754	6.3125	16.0458	3.7125	4.2875	True	True
+reserve_80_Stage0_PRM	Exact_Stop_t0.35	32	8	calls	rounds	2.0	1.8911	5.225	8+8+2+2+2+3+1+1+2+1+1+1	2.2923	5.175	16.1032	3.5875	4.2875	True	True
+reserve_80_Stage0_PRM	Exact_Stop_t0.35	32	8	calls	rounds	5.0	4.9857	4.1625	8+8+3+3+5+2+2+1	5.1003	4.2	17.937	3.375	4.2875	False	False
+reserve_80_Stage0_PRM	Exact_Stop_t0.35	32	8	calls	rounds	10.0	9.914	3.5625	8+8+5+6+4+1	9.7994	3.5875	18.7393	3.35	4.2875	False	False
+reserve_80_Stage0_PRM	Exact_Stop_t0.35	32	8	calls	rounds	25.0	21.0315	3.3	8+8+8+8	21.0315	3.3	21.0315	3.3	4.2875	False	False
+reserve_80_Stage0_PRM	Exact_Stop_t0.35	32	8	calls	wait_s	0.0	0.0	1612.7478	8+8+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1	0.2292	1611.4163	9.0544	1261.6569	1143.5313	True	True
+reserve_80_Stage0_PRM	Exact_Stop_t0.35	32	8	calls	wait_s	1.0	0.9742	1467.5568	8+8+1+1+1+1+1+3+1+1+1+3+1+1	1.9484	1500.7811	16.0458	1128.8148	1143.5313	True	True
+reserve_80_Stage0_PRM	Exact_Stop_t0.35	32	8	calls	wait_s	2.0	1.9484	1379.1949	8+8+1+1+1+3+1+3+1+2+1+1+1	3.3811	1435.0577	16.1032	1065.6154	1143.5313	True	True
+reserve_80_Stage0_PRM	Exact_Stop_t0.35	32	8	calls	wait_s	5.0	4.5272	1177.5485	8+8+1+3+1+5+1+4+1	4.9284	1181.354	17.937	1064.6432	1143.5313	True	True
+reserve_80_Stage0_PRM	Exact_Stop_t0.35	32	8	calls	wait_s	10.0	9.6275	1097.2583	8+8+4+1+8+3	10.659	1109.3923	18.6246	1045.9384	1143.5313	False	False
+reserve_80_Stage0_PRM	Exact_Stop_t0.35	32	8	calls	wait_s	25.0	18.6246	1030.5695	8+8+8+1+7	19.4842	1058.4822	21.0315	1038.1567	1143.5313	False	False
+reserve_80_Stage0_PRM	Exact_Stop_t0.35	32	8	tokens	rounds	0.0	0.0	7.8125	8+8+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1	0.1765	7.6625	6.3025	3.75	4.2875	True	True
+reserve_80_Stage0_PRM	Exact_Stop_t0.35	32	8	tokens	rounds	1.0	0.9728	5.025	8+8+3+2+1+3+1+1+2+1+1+1	1.2559	5.075	10.096	3.425	4.2875	True	True
+reserve_80_Stage0_PRM	Exact_Stop_t0.35	32	8	tokens	rounds	2.0	1.9497	4.3875	8+8+3+3+3+2+2+2+1	1.9497	4.5	13.7774	3.35	4.2875	True	True
+reserve_80_Stage0_PRM	Exact_Stop_t0.35	32	8	tokens	rounds	5.0	4.9743	3.8	8+8+6+3+2+2+2+1	5.7726	3.8125	17.4533	3.3	4.2875	False	False
+reserve_80_Stage0_PRM	Exact_Stop_t0.35	32	8	tokens	rounds	10.0	9.4102	3.4125	8+8+6+7+3	10.7685	3.45	17.4533	3.3	4.2875	False	False
+reserve_80_Stage0_PRM	Exact_Stop_t0.35	32	8	tokens	rounds	25.0	17.4533	3.3	8+8+8+8	17.4533	3.3	17.4533	3.3	4.2875	False	False
+reserve_80_Stage0_PRM	Exact_Stop_t0.35	32	8	tokens	wait_s	0.0	0.0	1612.7478	8+8+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1	0.1765	1611.4163	6.3025	1141.6981	1143.5313	True	True
+reserve_80_Stage0_PRM	Exact_Stop_t0.35	32	8	tokens	wait_s	1.0	0.9942	1413.6024	8+8+2+1+3+1+2+1+1+1+1+1+1+1	1.6923	1446.2653	11.2644	1096.1538	1143.5313	True	True
+reserve_80_Stage0_PRM	Exact_Stop_t0.35	32	8	tokens	wait_s	2.0	1.9669	1308.1376	8+8+1+3+1+3+1+1+1+2+1+1+1	3.5674	1355.8123	13.6352	1045.9384	1143.5313	True	True
+reserve_80_Stage0_PRM	Exact_Stop_t0.35	32	8	tokens	wait_s	5.0	4.8698	1162.5072	8+8+1+4+5+1+2+3	6.6782	1201.2683	17.4533	1038.1567	1143.5313	True	True
+reserve_80_Stage0_PRM	Exact_Stop_t0.35	32	8	tokens	wait_s	10.0	9.756	1057.4735	8+8+8+1+4+3	11.8523	1089.9488	17.4533	1038.1567	1143.5313	False	False
+reserve_80_Stage0_PRM	Exact_Stop_t0.35	32	8	tokens	wait_s	25.0	13.3767	1030.5695	8+8+8+1+7	15.4498	1058.4822	17.4533	1038.1567	1143.5313	False	False
+reserve_80_Stage0_PRM	Exact_Stop_t0.35	32	8	usd	rounds	0.0	0.0	7.8125	8+8+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1	0.2207	7.6625	5.5542	3.75	4.2875	True	True
+reserve_80_Stage0_PRM	Exact_Stop_t0.35	32	8	usd	rounds	1.0	0.9034	4.9625	8+8+2+2+2+4+2+1+1+2	1.3539	4.9625	8.8926	3.3875	4.2875	True	True
+reserve_80_Stage0_PRM	Exact_Stop_t0.35	32	8	usd	rounds	2.0	1.9871	4.3	8+8+4+2+4+1+2+1+1+1	2.9732	4.3625	11.6059	3.35	4.2875	True	True
+reserve_80_Stage0_PRM	Exact_Stop_t0.35	32	8	usd	rounds	5.0	4.7693	3.65	8+8+6+4+3+1+2	5.4125	3.6375	15.2233	3.3	4.2875	False	False
+reserve_80_Stage0_PRM	Exact_Stop_t0.35	32	8	usd	rounds	10.0	8.8926	3.3875	8+8+6+8+2	8.8926	3.3875	15.2233	3.3	4.2875	False	False
+reserve_80_Stage0_PRM	Exact_Stop_t0.35	32	8	usd	rounds	25.0	15.2233	3.3	8+8+8+8	15.2233	3.3	15.2233	3.3	4.2875	False	False
+reserve_80_Stage0_PRM	Exact_Stop_t0.35	32	8	usd	wait_s	0.0	0.0	1612.7478	8+8+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1	0.2207	1611.4163	5.5542	1141.6981	1143.5313	True	True
+reserve_80_Stage0_PRM	Exact_Stop_t0.35	32	8	usd	wait_s	1.0	0.9976	1328.0203	8+8+2+1+3+4+1+1+1+1+1+1	2.1714	1377.4489	9.1703	1096.1538	1143.5313	True	True
+reserve_80_Stage0_PRM	Exact_Stop_t0.35	32	8	usd	wait_s	2.0	1.9871	1260.234	8+8+4+2+4+1+2+1+1+1	3.9832	1292.4397	11.566	1045.9384	1143.5313	True	True
+reserve_80_Stage0_PRM	Exact_Stop_t0.35	32	8	usd	wait_s	5.0	4.2509	1122.3419	8+8+6+4+1+3+1+1	6.3052	1144.1354	15.2233	1038.1567	1143.5313	False	True
+reserve_80_Stage0_PRM	Exact_Stop_t0.35	32	8	usd	wait_s	10.0	9.0187	1038.7688	8+8+8+1+5+1+1	10.8156	1060.3196	15.2233	1038.1567	1143.5313	False	False
+reserve_80_Stage0_PRM	Exact_Stop_t0.35	32	8	usd	wait_s	25.0	11.4593	1030.5695	8+8+8+1+7	13.6837	1058.4822	15.2233	1038.1567	1143.5313	False	False
+reserve_80_Stage0_PRM	Exact_Stop_t0.45	32	8	calls	rounds	0.0	0.0	8.625	8+8+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1	0.0552	8.6125	2.0442	6.8625	4.325	True	True
+reserve_80_Stage0_PRM	Exact_Stop_t0.45	32	8	calls	rounds	1.0	0.9945	6.8125	8+8+1+2+2+1+1+2+1+1+1+2+1+1	1.547	6.8	7.7348	5.15	4.325	True	True
+reserve_80_Stage0_PRM	Exact_Stop_t0.45	32	8	calls	rounds	2.0	1.989	5.7375	8+8+2+2+2+3+1+1+1+2+1+1	2.7624	5.775	10.3867	4.5125	4.325	True	True
+reserve_80_Stage0_PRM	Exact_Stop_t0.45	32	8	calls	rounds	5.0	4.9724	4.425	8+8+3+3+4+4+1+1	6.1326	4.5125	15.5801	3.6	4.325	True	True
+reserve_80_Stage0_PRM	Exact_Stop_t0.45	32	8	calls	rounds	10.0	9.7238	3.725	8+8+5+6+4+1	10.884	3.775	15.1381	3.5125	4.325	False	False
+reserve_80_Stage0_PRM	Exact_Stop_t0.45	32	8	calls	rounds	25.0	18.895	3.3625	8+8+8+8	18.895	3.3625	18.895	3.3625	4.325	False	False
+reserve_80_Stage0_PRM	Exact_Stop_t0.45	32	8	calls	wait_s	0.0	0.0	1632.9605	8+8+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1	0.0552	1641.8935	2.0442	1555.0803	1131.3534	True	True
+reserve_80_Stage0_PRM	Exact_Stop_t0.45	32	8	calls	wait_s	1.0	0.9945	1515.6659	8+8+1+1+1+1+1+1+1+3+1+3+1+1	1.8232	1508.8188	7.7348	1295.6759	1131.3534	True	True
+reserve_80_Stage0_PRM	Exact_Stop_t0.45	32	8	calls	wait_s	2.0	1.8785	1382.0876	8+8+1+3+1+1+1+3+1+1+2+1+1	2.9834	1399.4931	10.663	1223.4797	1131.3534	True	True
+reserve_80_Stage0_PRM	Exact_Stop_t0.45	32	8	calls	wait_s	5.0	4.6409	1214.431	8+8+1+3+1+5+1+4+1	5.9669	1236.7755	15.5801	1126.9483	1131.3534	True	True
+reserve_80_Stage0_PRM	Exact_Stop_t0.45	32	8	calls	wait_s	10.0	9.8343	1113.9312	8+8+1+5+8+1+1	10.8287	1131.6138	15.1381	1105.097	1131.3534	False	True
+reserve_80_Stage0_PRM	Exact_Stop_t0.45	32	8	calls	wait_s	25.0	16.9613	1045.7679	8+8+8+1+7	16.4088	1061.9184	18.895	1053.4641	1131.3534	False	False
+reserve_80_Stage0_PRM	Exact_Stop_t0.45	32	8	tokens	rounds	0.0	0.0	8.625	8+8+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1	0.1387	8.6125	1.6185	6.3625	4.325	True	True
+reserve_80_Stage0_PRM	Exact_Stop_t0.45	32	8	tokens	rounds	1.0	0.953	5.6625	8+8+3+2+2+2+1+1+1+1+1+1+1	1.7364	5.675	3.5334	4.825	4.325	True	True
+reserve_80_Stage0_PRM	Exact_Stop_t0.45	32	8	tokens	rounds	2.0	1.921	5.025	8+8+3+2+2+3+2+2+1+1	3.6785	4.975	3.782	4.4125	4.325	True	True
+reserve_80_Stage0_PRM	Exact_Stop_t0.45	32	8	tokens	rounds	5.0	4.9289	4.1625	8+8+5+4+2+2+2+1	7.8931	4.15	8.2791	3.7	4.325	False	False
+reserve_80_Stage0_PRM	Exact_Stop_t0.45	32	8	tokens	rounds	10.0	9.8598	3.5375	8+8+7+5+4	10.3677	3.5875	15.9249	3.3625	4.325	False	False
+reserve_80_Stage0_PRM	Exact_Stop_t0.45	32	8	tokens	rounds	25.0	15.9249	3.3625	8+8+8+8	15.9249	3.3625	15.9249	3.3625	4.325	False	False
+reserve_80_Stage0_PRM	Exact_Stop_t0.45	32	8	tokens	wait_s	0.0	0.0	1632.9605	8+8+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1	0.1387	1641.8935	1.6185	1562.446	1131.3534	True	True
+reserve_80_Stage0_PRM	Exact_Stop_t0.45	32	8	tokens	wait_s	1.0	0.964	1436.0238	8+8+1+2+3+1+2+1+1+1+2+1+1	2.4751	1459.7234	3.5334	1401.7715	1131.3534	True	True
+reserve_80_Stage0_PRM	Exact_Stop_t0.45	32	8	tokens	wait_s	2.0	1.9207	1333.3774	8+8+3+3+1+3+1+2+1+1+1	4.0772	1384.249	3.782	1304.4138	1131.3534	True	True
+reserve_80_Stage0_PRM	Exact_Stop_t0.45	32	8	tokens	wait_s	5.0	4.9765	1182.0395	8+8+1+4+5+1+3+1+1	8.7747	1258.7943	8.7628	1139.292	1131.3534	True	True
+reserve_80_Stage0_PRM	Exact_Stop_t0.45	32	8	tokens	wait_s	10.0	9.1321	1083.3249	8+8+1+7+1+5+1+1	11.935	1122.7375	15.9249	1053.4641	1131.3534	False	False
+reserve_80_Stage0_PRM	Exact_Stop_t0.45	32	8	tokens	wait_s	25.0	13.4925	1045.7679	8+8+8+1+7	13.3615	1061.9184	15.9249	1053.4641	1131.3534	False	False
+reserve_80_Stage0_PRM	Exact_Stop_t0.45	32	8	usd	rounds	0.0	0.0	8.625	8+8+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1	0.0395	8.6125	0.995	6.3625	4.325	True	True
+reserve_80_Stage0_PRM	Exact_Stop_t0.45	32	8	usd	rounds	1.0	0.7416	5.575	8+8+2+2+2+2+2+2+2+2	1.0445	5.5625	2.3871	4.4625	4.325	True	True
+reserve_80_Stage0_PRM	Exact_Stop_t0.45	32	8	usd	rounds	2.0	1.5358	4.825	8+8+4+2+2+2+2+2+2	2.1533	4.775	3.9702	4.2625	4.325	True	True
+reserve_80_Stage0_PRM	Exact_Stop_t0.45	32	8	usd	rounds	5.0	4.8216	3.9	8+8+6+4+2+2+2	6.0004	3.95	7.681	3.825	4.325	False	False
+reserve_80_Stage0_PRM	Exact_Stop_t0.45	32	8	usd	rounds	10.0	9.7232	3.5125	8+8+6+8+2	10.3082	3.5625	14.2117	3.3625	4.325	False	False
+reserve_80_Stage0_PRM	Exact_Stop_t0.45	32	8	usd	rounds	25.0	14.2117	3.3625	8+8+8+8	14.2117	3.3625	14.2117	3.3625	4.325	False	False
+reserve_80_Stage0_PRM	Exact_Stop_t0.45	32	8	usd	wait_s	0.0	0.0	1632.9605	8+8+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1	0.0395	1641.8935	0.995	1562.446	1131.3534	True	True
+reserve_80_Stage0_PRM	Exact_Stop_t0.45	32	8	usd	wait_s	1.0	0.8794	1362.2348	8+8+1+3+2+1+3+2+2+1+1	1.485	1377.6282	2.3871	1320.4952	1131.3534	True	True
+reserve_80_Stage0_PRM	Exact_Stop_t0.45	32	8	usd	wait_s	2.0	1.918	1289.0312	8+8+4+2+1+3+1+3+1+1	3.7008	1330.3931	3.9702	1287.002	1131.3534	True	True
+reserve_80_Stage0_PRM	Exact_Stop_t0.45	32	8	usd	wait_s	5.0	4.8209	1173.6346	8+8+4+6+1+3+1+1	8.2161	1220.9941	7.681	1177.9941	1131.3534	True	True
+reserve_80_Stage0_PRM	Exact_Stop_t0.45	32	8	usd	wait_s	10.0	9.5342	1055.4489	8+8+8+1+5+1+1	10.0622	1069.9173	14.2117	1053.4641	1131.3534	False	False
+reserve_80_Stage0_PRM	Exact_Stop_t0.45	32	8	usd	wait_s	25.0	12.0663	1045.7679	8+8+8+1+7	12.2405	1061.9184	14.2117	1053.4641	1131.3534	False	False
+reserve_80_Stage0_PRM	Exact_Stop_t0.55	32	8	calls	rounds	0.0	0.0	11.1875	8+6+1+1+1+1+1+1+1+1+1+1+1+1+1+2+1+1+1	0.1605	10.85	3.4778	9.4875	4.275	True	True
+reserve_80_Stage0_PRM	Exact_Stop_t0.55	32	8	calls	rounds	1.0	0.9631	6.6	8+8+4+1+1+1+1+1+1+1+2+1+1+1	1.0166	6.625	4.4944	6.3125	4.275	True	True
+reserve_80_Stage0_PRM	Exact_Stop_t0.55	32	8	calls	rounds	2.0	1.9797	5.325	8+8+4+2+2+1+1+3+1+1+1	2.5147	5.375	4.8154	5.525	4.275	True	True
+reserve_80_Stage0_PRM	Exact_Stop_t0.55	32	8	calls	rounds	5.0	4.9224	4.075	8+8+5+4+2+4+1	5.297	4.075	8.9888	4.3125	4.275	False	False
+reserve_80_Stage0_PRM	Exact_Stop_t0.55	32	8	calls	rounds	10.0	9.3098	3.5	8+8+8+3+5	9.7913	3.5	10.3264	3.6875	4.275	False	False
+reserve_80_Stage0_PRM	Exact_Stop_t0.55	32	8	calls	rounds	25.0	13.8577	3.325	8+8+8+8	13.8577	3.325	10.2194	3.5	4.275	False	False
+reserve_80_Stage0_PRM	Exact_Stop_t0.55	32	8	calls	wait_s	0.0	0.0	1650.6106	8+6+1+1+1+1+1+1+1+1+1+1+1+1+1+2+1+1+1	0.1605	1644.0103	3.4778	1615.1746	1063.126	True	True
+reserve_80_Stage0_PRM	Exact_Stop_t0.55	32	8	calls	wait_s	1.0	0.9631	1230.565	8+8+4+1+1+1+1+1+1+1+2+1+1+1	1.1236	1245.4263	4.2269	1377.0313	1063.126	True	True
+reserve_80_Stage0_PRM	Exact_Stop_t0.55	32	8	calls	wait_s	2.0	1.8727	1154.9315	8+8+4+1+3+1+1+1+2+1+2	2.0332	1169.4718	4.8154	1339.4525	1063.126	True	True
+reserve_80_Stage0_PRM	Exact_Stop_t0.55	32	8	calls	wait_s	5.0	4.9759	1069.2542	8+8+6+1+2+4+1+1+1	6.4205	1096.5589	8.8818	1220.4659	1063.126	True	True
+reserve_80_Stage0_PRM	Exact_Stop_t0.55	32	8	calls	wait_s	10.0	9.8448	971.1845	8+8+8+1+6+1	9.9518	980.1622	10.3264	1070.2428	1063.126	False	False
+reserve_80_Stage0_PRM	Exact_Stop_t0.55	32	8	calls	wait_s	25.0	10.8614	965.5092	8+8+8+1+7	10.8614	965.5092	10.2194	1009.6754	1063.126	False	False
+reserve_80_Stage0_PRM	Exact_Stop_t0.55	32	8	tokens	rounds	0.0	0.0	11.1875	8+6+1+1+1+1+1+1+1+1+1+1+1+1+1+2+1+1+1	0.2459	10.85	4.016	8.3875	4.275	True	True
+reserve_80_Stage0_PRM	Exact_Stop_t0.55	32	8	tokens	rounds	1.0	0.9273	6.7375	8+7+2+3+1+2+1+1+1+3+1+2	2.1349	6.6625	4.7601	6.5125	4.275	True	True
+reserve_80_Stage0_PRM	Exact_Stop_t0.55	32	8	tokens	rounds	2.0	1.9226	5.6375	8+7+2+4+2+2+1+3+1+2	3.1439	5.5625	4.9081	5.5	4.275	True	True
+reserve_80_Stage0_PRM	Exact_Stop_t0.55	32	8	tokens	rounds	5.0	4.9027	4.1125	8+8+5+4+1+4+2	5.6378	4.175	5.7068	4.7875	4.275	False	False
+reserve_80_Stage0_PRM	Exact_Stop_t0.55	32	8	tokens	rounds	10.0	9.6152	3.5	8+8+8+3+5	9.5823	3.475	7.8996	4.075	4.275	False	False
+reserve_80_Stage0_PRM	Exact_Stop_t0.55	32	8	tokens	rounds	25.0	13.9579	3.325	8+8+8+8	13.9579	3.325	10.5235	3.5	4.275	False	False
+reserve_80_Stage0_PRM	Exact_Stop_t0.55	32	8	tokens	wait_s	0.0	0.0	1650.6106	8+6+1+1+1+1+1+1+1+1+1+1+1+1+1+2+1+1+1	0.2459	1644.0103	4.016	1598.3199	1063.126	True	True
+reserve_80_Stage0_PRM	Exact_Stop_t0.55	32	8	tokens	wait_s	1.0	0.8711	1362.753	8+8+1+2+1+1+2+1+1+1+3+1+2	1.3208	1329.5135	4.7601	1387.2022	1063.126	True	True
+reserve_80_Stage0_PRM	Exact_Stop_t0.55	32	8	tokens	wait_s	2.0	1.9064	1180.9241	8+8+1+3+1+3+1+1+3+1+2	2.632	1192.5096	5.91	1299.6533	1063.126	True	True
+reserve_80_Stage0_PRM	Exact_Stop_t0.55	32	8	tokens	wait_s	5.0	4.9441	1083.7389	8+8+1+6+2+2+3+2	6.9433	1082.3037	7.6624	1163.1338	1063.126	True	True
+reserve_80_Stage0_PRM	Exact_Stop_t0.55	32	8	tokens	wait_s	10.0	9.9328	971.9171	8+8+8+1+5+2	10.589	993.0564	7.6624	1163.1338	1063.126	False	False
+reserve_80_Stage0_PRM	Exact_Stop_t0.55	32	8	tokens	wait_s	25.0	11.6736	965.5092	8+8+8+1+7	11.6736	965.5092	10.5235	1009.6754	1063.126	False	False
+reserve_80_Stage0_PRM	Exact_Stop_t0.55	32	8	usd	rounds	0.0	0.0	11.1875	8+6+1+1+1+1+1+1+1+1+1+1+1+1+1+2+1+1+1	0.4503	10.85	2.9412	8.3875	4.275	True	True
+reserve_80_Stage0_PRM	Exact_Stop_t0.55	32	8	usd	rounds	1.0	0.9552	6.0625	8+8+2+2+2+2+2+1+2+1+2	1.277	6.225	3.8417	5.1125	4.275	True	True
+reserve_80_Stage0_PRM	Exact_Stop_t0.55	32	8	usd	rounds	2.0	1.8374	4.875	8+8+4+2+2+2+4+2	2.2786	5.05	4.7973	4.975	4.275	True	True
+reserve_80_Stage0_PRM	Exact_Stop_t0.55	32	8	usd	rounds	5.0	4.8425	3.9125	8+8+4+6+4+2	4.8425	3.9125	4.512	4.2125	4.275	False	False
+reserve_80_Stage0_PRM	Exact_Stop_t0.55	32	8	usd	rounds	10.0	9.949	3.4875	8+8+8+5+2+1	9.5388	3.4375	9.9203	3.6875	4.275	False	False
+reserve_80_Stage0_PRM	Exact_Stop_t0.55	32	8	usd	rounds	25.0	12.4653	3.325	8+8+8+8	12.4653	3.325	9.1795	3.5	4.275	False	False
+reserve_80_Stage0_PRM	Exact_Stop_t0.55	32	8	usd	wait_s	0.0	0.0	1650.6106	8+6+1+1+1+1+1+1+1+1+1+1+1+1+1+2+1+1+1	0.4503	1644.0103	2.9412	1598.3199	1063.126	True	True
+reserve_80_Stage0_PRM	Exact_Stop_t0.55	32	8	usd	wait_s	1.0	0.9957	1231.9941	8+8+1+3+1+2+1+1+1+3+1+1+1	1.1117	1226.3074	4.2684	1299.6533	1063.126	True	True
+reserve_80_Stage0_PRM	Exact_Stop_t0.55	32	8	usd	wait_s	2.0	1.9208	1144.0562	8+8+4+1+3+1+1+4+2	2.9626	1178.0998	5.9042	1201.0497	1063.126	True	True
+reserve_80_Stage0_PRM	Exact_Stop_t0.55	32	8	usd	wait_s	5.0	4.9485	1029.9183	8+8+1+7+1+1+1+3+2	6.1795	1066.1615	6.4471	1163.1338	1063.126	False	True
+reserve_80_Stage0_PRM	Exact_Stop_t0.55	32	8	usd	wait_s	10.0	8.9396	971.9171	8+8+8+1+5+2	9.5192	980.1622	6.4471	1163.1338	1063.126	False	False
+reserve_80_Stage0_PRM	Exact_Stop_t0.55	32	8	usd	wait_s	25.0	10.655	965.5092	8+8+8+1+7	10.655	965.5092	9.1795	1009.6754	1063.126	False	False
+reserve_80_Stage0_PRM	Exact_VoteLock	32	8	calls	rounds	0.0	0.0	7.275	8+8+1+1+1+1+1+1+1+1+1+1+1+1+1+2+1	0.176	7.2625	12.4927	3.975	4.1	True	True
+reserve_80_Stage0_PRM	Exact_VoteLock	32	8	calls	rounds	1.0	0.9971	6.1125	8+8+2+1+1+1+1+1+2+2+1+1+2+1	1.5249	6.1375	16.1877	3.5875	4.1	True	True
+reserve_80_Stage0_PRM	Exact_VoteLock	32	8	calls	rounds	2.0	1.9941	5.0375	8+8+2+2+2+1+2+2+2+2+1	2.4047	5.1625	16.4223	3.5	4.1	True	True
+reserve_80_Stage0_PRM	Exact_VoteLock	32	8	calls	rounds	5.0	4.9267	4.075	8+8+3+3+3+4+3	5.1613	4.1625	17.2434	3.3125	4.1	False	True
+reserve_80_Stage0_PRM	Exact_VoteLock	32	8	calls	rounds	10.0	9.1496	3.575	8+8+5+4+4+3	9.5601	3.6	17.5367	3.225	4.1	False	False
+reserve_80_Stage0_PRM	Exact_VoteLock	32	8	calls	rounds	25.0	19.6481	3.1875	8+8+8+8	19.5894	3.2125	19.6481	3.1875	4.1	False	False
+reserve_80_Stage0_PRM	Exact_VoteLock	32	8	calls	wait_s	0.0	0.0	1516.1674	8+8+1+1+1+1+1+1+1+1+1+1+1+1+1+2+1	0.176	1521.0952	12.4927	1141.9473	1085.3242	True	True
+reserve_80_Stage0_PRM	Exact_VoteLock	32	8	calls	wait_s	1.0	0.9971	1421.5038	8+8+1+1+1+2+1+1+2+3+1+3	1.5249	1470.2597	16.1877	1063.4173	1085.3242	True	True
+reserve_80_Stage0_PRM	Exact_VoteLock	32	8	calls	wait_s	2.0	1.8768	1312.4175	8+8+1+1+1+3+1+2+3+1+3	3.1672	1376.0482	16.5396	1039.1819	1085.3242	True	True
+reserve_80_Stage0_PRM	Exact_VoteLock	32	8	calls	wait_s	5.0	4.6334	1171.8955	8+8+1+3+1+4+4+3	5.1613	1194.2612	17.0674	1030.2015	1085.3242	True	True
+reserve_80_Stage0_PRM	Exact_VoteLock	32	8	calls	wait_s	10.0	9.2669	1079.3407	8+8+1+5+1+7+1+1	12.1994	1131.9951	17.478	999.9284	1085.3242	False	True
+reserve_80_Stage0_PRM	Exact_VoteLock	32	8	calls	wait_s	25.0	18.0059	992.8618	8+8+8+1+7	17.8299	1013.2671	18.0059	992.8618	1085.3242	False	False
+reserve_80_Stage0_PRM	Exact_VoteLock	32	8	tokens	rounds	0.0	0.0	7.275	8+8+1+1+1+1+1+1+1+1+1+1+1+1+1+2+1	0.1934	7.2625	7.6186	3.775	4.1	True	True
+reserve_80_Stage0_PRM	Exact_VoteLock	32	8	tokens	rounds	1.0	0.9709	5.0	8+8+3+2+1+1+1+1+2+2+3	1.3203	4.9375	10.13	3.325	4.1	True	True
+reserve_80_Stage0_PRM	Exact_VoteLock	32	8	tokens	rounds	2.0	1.8289	4.4125	8+8+3+3+1+2+2+2+3	2.3487	4.4625	11.6583	3.225	4.1	True	True
+reserve_80_Stage0_PRM	Exact_VoteLock	32	8	tokens	rounds	5.0	4.9746	3.775	8+8+5+2+4+2+3	6.0806	3.8	15.6115	3.1875	4.1	False	False
+reserve_80_Stage0_PRM	Exact_VoteLock	32	8	tokens	rounds	10.0	9.7851	3.275	8+8+7+6+3	9.3832	3.3	15.6115	3.1875	4.1	False	False
+reserve_80_Stage0_PRM	Exact_VoteLock	32	8	tokens	rounds	25.0	15.6115	3.1875	8+8+8+8	15.4689	3.2125	15.6115	3.1875	4.1	False	False
+reserve_80_Stage0_PRM	Exact_VoteLock	32	8	tokens	wait_s	0.0	0.0	1516.1674	8+8+1+1+1+1+1+1+1+1+1+1+1+1+1+2+1	0.1934	1521.0952	7.6186	1138.1157	1085.3242	True	True
+reserve_80_Stage0_PRM	Exact_VoteLock	32	8	tokens	wait_s	1.0	0.9828	1326.1886	8+8+2+1+3+1+1+1+2+1+1+2+1	2.0181	1374.7299	10.7968	1030.2015	1085.3242	True	True
+reserve_80_Stage0_PRM	Exact_VoteLock	32	8	tokens	wait_s	2.0	1.9741	1247.9866	8+8+3+3+1+1+1+3+1+3	2.9249	1303.0064	11.2381	999.9284	1085.3242	True	True
+reserve_80_Stage0_PRM	Exact_VoteLock	32	8	tokens	wait_s	5.0	4.9342	1117.9717	8+8+6+1+2+2+2+3	7.0233	1170.1481	12.2082	992.8618	1085.3242	True	True
+reserve_80_Stage0_PRM	Exact_VoteLock	32	8	tokens	wait_s	10.0	9.798	1008.3577	8+8+8+1+4+3	9.907	1044.4261	12.2082	992.8618	1085.3242	False	False
+reserve_80_Stage0_PRM	Exact_VoteLock	32	8	tokens	wait_s	25.0	12.2082	992.8618	8+8+8+1+7	12.3336	1013.2671	12.2082	992.8618	1085.3242	False	False
+reserve_80_Stage0_PRM	Exact_VoteLock	32	8	usd	rounds	0.0	0.0	7.275	8+8+1+1+1+1+1+1+1+1+1+1+1+1+1+2+1	0.1451	7.2625	7.5252	3.775	4.1	True	True
+reserve_80_Stage0_PRM	Exact_VoteLock	32	8	usd	rounds	1.0	0.7345	4.9375	8+8+2+2+2+2+2+2+1+3	0.8361	4.9875	9.6073	3.275	4.1	True	True
+reserve_80_Stage0_PRM	Exact_VoteLock	32	8	usd	rounds	2.0	1.8887	4.2375	8+8+4+2+2+2+2+1+3	1.9904	4.2875	9.8775	3.225	4.1	True	True
+reserve_80_Stage0_PRM	Exact_VoteLock	32	8	usd	rounds	5.0	4.9888	3.5875	8+8+6+3+2+2+3	5.5074	3.65	12.8385	3.1875	4.1	False	False
+reserve_80_Stage0_PRM	Exact_VoteLock	32	8	usd	rounds	10.0	9.8775	3.225	8+8+8+5+3	9.6762	3.275	12.8385	3.1875	4.1	False	False
+reserve_80_Stage0_PRM	Exact_VoteLock	32	8	usd	rounds	25.0	12.8385	3.1875	8+8+8+8	12.7989	3.2125	12.8385	3.1875	4.1	False	False
+reserve_80_Stage0_PRM	Exact_VoteLock	32	8	usd	wait_s	0.0	0.0	1516.1674	8+8+1+1+1+1+1+1+1+1+1+1+1+1+1+2+1	0.1451	1521.0952	7.5252	1138.1157	1085.3242	True	True
+reserve_80_Stage0_PRM	Exact_VoteLock	32	8	usd	wait_s	1.0	0.9561	1263.2188	8+8+1+3+2+1+1+1+3+1+3	1.3907	1289.9103	8.428	1030.2015	1085.3242	True	True
+reserve_80_Stage0_PRM	Exact_VoteLock	32	8	usd	wait_s	2.0	1.9736	1207.6912	8+8+1+3+1+3+1+3+1+2+1	3.0103	1242.9117	9.8418	992.8618	1085.3242	True	True
+reserve_80_Stage0_PRM	Exact_VoteLock	32	8	usd	wait_s	5.0	4.7743	1088.617	8+8+6+1+2+4+3	5.9467	1129.0935	9.8418	992.8618	1085.3242	True	True
+reserve_80_Stage0_PRM	Exact_VoteLock	32	8	usd	wait_s	10.0	9.8418	992.8618	8+8+8+1+7	9.4998	1004.0893	9.8418	992.8618	1085.3242	False	False
+reserve_80_Stage0_PRM	Exact_VoteLock	32	8	usd	wait_s	25.0	9.8418	992.8618	8+8+8+1+7	10.627	1013.2671	9.8418	992.8618	1085.3242	False	False
+reserve_80_Stage2b_PRM	S_sparse_t0.45	32	8	calls	rounds	0.0	0.0	3.675	2+1+1+2+5+1+5+1+3+1+1+2+1+2+2+2	2.4055	3.5375			2.8125	True	True
+reserve_80_Stage2b_PRM	S_sparse_t0.45	32	8	calls	rounds	1.0	0.6873	3.3125	2+1+1+2+5+1+6+4+1+3+2+2+2	3.2646	3.2375			2.8125	True	True
+reserve_80_Stage2b_PRM	S_sparse_t0.45	32	8	calls	rounds	2.0	1.89	2.875	2+2+2+5+1+6+4+1+3+2+2+2	4.1237	2.825			2.8125	True	True
+reserve_80_Stage2b_PRM	S_sparse_t0.45	32	8	calls	rounds	5.0	4.9828	2.3375	2+2+7+7+5+2+1+2+2+2	7.0447	2.35			2.8125	False	False
+reserve_80_Stage2b_PRM	S_sparse_t0.45	32	8	calls	rounds	10.0	9.2784	2.2	2+2+8+6+8+4+2	11.3402	2.2375			2.8125	False	False
+reserve_80_Stage2b_PRM	S_sparse_t0.45	32	8	calls	rounds	25.0	22.3368	1.675	4+8+6+8+4+2	23.5395	1.7			2.8125	False	False
+reserve_80_Stage2b_PRM	S_sparse_t0.45	32	8	calls	wait_s	0.0	0.0	1102.2656	2+1+1+2+5+1+5+1+3+1+1+2+1+2+2+2	2.4055	1052.3902			869.6698	True	True
+reserve_80_Stage2b_PRM	S_sparse_t0.45	32	8	calls	wait_s	1.0	0.6873	958.7205	2+1+1+2+5+1+6+4+1+3+2+2+2	3.6082	939.4641			869.6698	True	True
+reserve_80_Stage2b_PRM	S_sparse_t0.45	32	8	calls	wait_s	2.0	1.89	876.3841	2+1+1+2+6+6+4+1+3+4+2	5.6701	877.327			869.6698	True	True
+reserve_80_Stage2b_PRM	S_sparse_t0.45	32	8	calls	wait_s	5.0	4.9828	742.2902	2+1+1+7+7+5+5+2+2	7.2165	756.2291			869.6698	False	False
+reserve_80_Stage2b_PRM	S_sparse_t0.45	32	8	calls	wait_s	10.0	9.2784	696.3605	2+2+8+6+8+4+2	10.4811	707.1241			869.6698	False	False
+reserve_80_Stage2b_PRM	S_sparse_t0.45	32	8	calls	wait_s	25.0	22.3368	598.6143	4+8+6+8+4+2	25.6014	619.4536			869.6698	False	False
+reserve_80_Stage2b_PRM	S_sparse_t0.45	32	8	tokens	rounds	0.0	0.0	3.675	2+1+1+2+5+1+5+1+3+1+1+2+1+2+2+2	3.0113	3.5375			2.8125	True	True
+reserve_80_Stage2b_PRM	S_sparse_t0.45	32	8	tokens	rounds	1.0	0.8215	2.9375	2+2+2+5+1+6+3+2+2+1+2+2+2	4.9335	2.825			2.8125	True	True
+reserve_80_Stage2b_PRM	S_sparse_t0.45	32	8	tokens	rounds	2.0	1.9042	2.6125	2+2+7+1+6+3+2+3+2+2+2	5.5437	2.55			2.8125	False	False
+reserve_80_Stage2b_PRM	S_sparse_t0.45	32	8	tokens	rounds	5.0	4.5772	2.2625	2+2+8+6+5+3+4+2	8.309	2.2875			2.8125	False	False
+reserve_80_Stage2b_PRM	S_sparse_t0.45	32	8	tokens	rounds	10.0	8.7926	1.7375	4+8+6+5+3+4+2	11.2622	1.7625			2.8125	False	False
+reserve_80_Stage2b_PRM	S_sparse_t0.45	32	8	tokens	rounds	25.0	24.8943	1.575	7+8+8+3+2+2+2	25.3784	1.5875			2.8125	False	False
+reserve_80_Stage2b_PRM	S_sparse_t0.45	32	8	tokens	wait_s	0.0	0.0	1102.2656	2+1+1+2+5+1+5+1+3+1+1+2+1+2+2+2	3.0113	1052.3902			869.6698	True	True
+reserve_80_Stage2b_PRM	S_sparse_t0.45	32	8	tokens	wait_s	1.0	0.9491	975.1953	2+1+1+3+4+1+6+4+1+2+1+2+2+2	5.4369	942.9627			869.6698	True	True
+reserve_80_Stage2b_PRM	S_sparse_t0.45	32	8	tokens	wait_s	2.0	1.9079	846.8937	2+1+1+7+1+6+4+1+3+2+2+2	4.7447	821.8062			869.6698	False	False
+reserve_80_Stage2b_PRM	S_sparse_t0.45	32	8	tokens	wait_s	5.0	4.5772	728.4332	2+2+8+6+5+3+4+2	8.4423	743.7371			869.6698	False	False
+reserve_80_Stage2b_PRM	S_sparse_t0.45	32	8	tokens	wait_s	10.0	8.7926	630.6869	4+8+6+5+3+4+2	12.5928	649.5339			869.6698	False	False
+reserve_80_Stage2b_PRM	S_sparse_t0.45	32	8	tokens	wait_s	25.0	16.2076	585.8329	3+8+7+8+4+2	23.7753	606.4678			869.6698	False	False
+reserve_80_Stage2b_PRM	S_sparse_t0.45	32	8	usd	rounds	0.0	0.0	3.675	2+1+1+2+5+1+5+1+3+1+1+2+1+2+2+2	2.2371	3.5375			2.8125	True	True
+reserve_80_Stage2b_PRM	S_sparse_t0.45	32	8	usd	rounds	1.0	0.9224	2.65	2+2+2+6+6+4+1+3+4+2	3.2014	2.5625			2.8125	False	False
+reserve_80_Stage2b_PRM	S_sparse_t0.45	32	8	usd	rounds	2.0	1.6125	2.375	2+2+8+6+4+1+3+4+2	4.3938	2.4			2.8125	False	False
+reserve_80_Stage2b_PRM	S_sparse_t0.45	32	8	usd	rounds	5.0	4.9279	1.9875	4+8+6+3+1+1+3+2+2+2	7.0147	2.0125			2.8125	False	False
+reserve_80_Stage2b_PRM	S_sparse_t0.45	32	8	usd	rounds	10.0	9.9601	1.675	4+8+6+8+4+2	10.9161	1.7			2.8125	False	False
+reserve_80_Stage2b_PRM	S_sparse_t0.45	32	8	usd	rounds	25.0	24.2226	1.5875	6+8+8+8+2	24.4047	1.6125			2.8125	False	False
+reserve_80_Stage2b_PRM	S_sparse_t0.45	32	8	usd	wait_s	0.0	0.0	1102.2656	2+1+1+2+5+1+5+1+3+1+1+2+1+2+2+2	2.2371	1052.3902			869.6698	True	True
+reserve_80_Stage2b_PRM	S_sparse_t0.45	32	8	usd	wait_s	1.0	0.9485	846.2208	2+2+7+1+6+4+1+2+1+2+2+2	3.2645	813.5017			869.6698	False	False
+reserve_80_Stage2b_PRM	S_sparse_t0.45	32	8	usd	wait_s	2.0	1.6125	742.3705	2+2+8+6+4+1+3+4+2	4.1084	751.8206			869.6698	False	False
+reserve_80_Stage2b_PRM	S_sparse_t0.45	32	8	usd	wait_s	5.0	4.9279	697.6333	4+8+6+3+1+1+3+2+2+2	9.2453	705.8553			869.6698	False	False
+reserve_80_Stage2b_PRM	S_sparse_t0.45	32	8	usd	wait_s	10.0	9.9601	598.6143	4+8+6+8+4+2	12.0456	614.3782			869.6698	False	False
+reserve_80_Stage2b_PRM	S_sparse_t0.45	32	8	usd	wait_s	25.0	15.2841	585.8329	3+8+7+8+4+2	20.209	604.8374			869.6698	False	False
+reserve_80_Stage2b_PRM	S_sparse_t0.35	32	8	calls	rounds	0.0	0.0	2.375	2+2+1+1+8+7+1+3+3+2+1+1	1.7544	2.35			2.4	False	False
+reserve_80_Stage2b_PRM	S_sparse_t0.35	32	8	calls	rounds	1.0	0.4386	2.2375	2+2+1+1+8+8+3+3+3+1	2.6316	2.225			2.4	False	False
+reserve_80_Stage2b_PRM	S_sparse_t0.35	32	8	calls	rounds	2.0	1.9737	1.9625	2+3+1+8+8+3+3+3+1	4.1667	2.025			2.4	False	False
+reserve_80_Stage2b_PRM	S_sparse_t0.35	32	8	calls	rounds	5.0	4.8246	1.8875	2+3+1+8+8+8+1+1	7.4561	1.9			2.4	False	False
+reserve_80_Stage2b_PRM	S_sparse_t0.35	32	8	calls	rounds	10.0	8.3333	1.725	2+4+8+8+8+1+1	8.5526	1.7375			2.4	False	False
+reserve_80_Stage2b_PRM	S_sparse_t0.35	32	8	calls	rounds	25.0	21.2719	1.675	2+7+8+8+6+1	26.0965	1.7125			2.4	False	False
+reserve_80_Stage2b_PRM	S_sparse_t0.35	32	8	calls	wait_s	0.0	0.0	696.933	2+2+1+1+7+8+1+3+3+2+1+1	1.7544	687.6152			738.3878	False	False
+reserve_80_Stage2b_PRM	S_sparse_t0.35	32	8	calls	wait_s	1.0	0.4386	639.8676	2+2+1+1+8+8+3+3+3+1	2.6316	630.1541			738.3878	False	False
+reserve_80_Stage2b_PRM	S_sparse_t0.35	32	8	calls	wait_s	2.0	1.9737	610.9058	2+3+1+8+8+3+3+3+1	5.0439	619.4009			738.3878	False	False
+reserve_80_Stage2b_PRM	S_sparse_t0.35	32	8	calls	wait_s	5.0	4.8246	573.3462	2+3+1+8+8+8+1+1	7.0175	588.5691			738.3878	False	False
+reserve_80_Stage2b_PRM	S_sparse_t0.35	32	8	calls	wait_s	10.0	8.3333	523.5566	2+4+8+8+8+1+1	8.3333	523.5566			738.3878	False	False
+reserve_80_Stage2b_PRM	S_sparse_t0.35	32	8	calls	wait_s	25.0	21.2719	513.7944	2+7+8+8+6+1	25.6579	530.8045			738.3878	False	False
+reserve_80_Stage2b_PRM	S_sparse_t0.35	32	8	tokens	rounds	0.0	0.0	2.375	2+2+1+1+8+7+1+3+3+2+1+1	2.3182	2.35			2.4	False	False
+reserve_80_Stage2b_PRM	S_sparse_t0.35	32	8	tokens	rounds	1.0	0.8533	1.9875	2+3+1+8+8+3+3+2+1+1	2.8387	2.025			2.4	False	False
+reserve_80_Stage2b_PRM	S_sparse_t0.35	32	8	tokens	rounds	2.0	1.1313	1.9625	2+3+1+8+8+3+3+3+1	4.0554	1.95			2.4	False	False
+reserve_80_Stage2b_PRM	S_sparse_t0.35	32	8	tokens	rounds	5.0	4.667	1.8	2+4+8+8+3+3+3+1	7.5308	1.8625			2.4	False	False
+reserve_80_Stage2b_PRM	S_sparse_t0.35	32	8	tokens	rounds	10.0	9.8523	1.7125	4+2+8+8+3+3+3+1	11.3302	1.7625			2.4	False	False
+reserve_80_Stage2b_PRM	S_sparse_t0.35	32	8	tokens	rounds	25.0	23.2532	1.3625	6+8+8+8+1+1	22.1977	1.375			2.4	False	False
+reserve_80_Stage2b_PRM	S_sparse_t0.35	32	8	tokens	wait_s	0.0	0.0	696.933	2+2+1+1+7+8+1+3+3+2+1+1	2.3182	687.6152			738.3878	False	False
+reserve_80_Stage2b_PRM	S_sparse_t0.35	32	8	tokens	wait_s	1.0	0.8533	613.5188	2+3+1+8+8+3+3+2+1+1	2.7138	615.2317			738.3878	False	False
+reserve_80_Stage2b_PRM	S_sparse_t0.35	32	8	tokens	wait_s	2.0	1.1313	610.9058	2+3+1+8+8+3+3+3+1	5.8011	606.8968			738.3878	False	False
+reserve_80_Stage2b_PRM	S_sparse_t0.35	32	8	tokens	wait_s	5.0	4.667	561.1161	2+4+8+8+3+3+3+1	8.9136	586.8928			738.3878	False	False
+reserve_80_Stage2b_PRM	S_sparse_t0.35	32	8	tokens	wait_s	10.0	8.6466	523.5566	2+4+8+8+8+1+1	10.0665	543.1559			738.3878	False	False
+reserve_80_Stage2b_PRM	S_sparse_t0.35	32	8	tokens	wait_s	25.0	23.2532	455.8987	6+8+8+8+1+1	23.946	468.3769			738.3878	False	False
+reserve_80_Stage2b_PRM	S_sparse_t0.35	32	8	usd	rounds	0.0	0.0	2.375	2+2+1+1+8+7+1+3+3+2+1+1	1.7542	2.35			2.4	False	False
+reserve_80_Stage2b_PRM	S_sparse_t0.35	32	8	usd	rounds	1.0	0.6171	2.1	2+2+2+8+8+3+3+2+1+1	2.6748	2.0375			2.4	False	False
+reserve_80_Stage2b_PRM	S_sparse_t0.35	32	8	usd	rounds	2.0	1.9701	1.825	2+4+8+8+3+3+2+1+1	3.5959	1.8875			2.4	False	False
+reserve_80_Stage2b_PRM	S_sparse_t0.35	32	8	usd	rounds	5.0	3.6396	1.7375	2+4+8+8+6+3+1	5.1009	1.7375			2.4	False	False
+reserve_80_Stage2b_PRM	S_sparse_t0.35	32	8	usd	rounds	10.0	8.0761	1.65	4+2+8+8+6+3+1	10.0389	1.65			2.4	False	False
+reserve_80_Stage2b_PRM	S_sparse_t0.35	32	8	usd	rounds	25.0	17.6642	1.3625	6+8+8+8+1+1	18.2026	1.375			2.4	False	False
+reserve_80_Stage2b_PRM	S_sparse_t0.35	32	8	usd	wait_s	0.0	0.0	696.933	2+2+1+1+7+8+1+3+3+2+1+1	1.7542	687.6152			738.3878	False	False
+reserve_80_Stage2b_PRM	S_sparse_t0.35	32	8	usd	wait_s	1.0	0.6231	639.8676	2+2+1+1+8+8+3+3+3+1	2.907	625.2844			738.3878	False	False
+reserve_80_Stage2b_PRM	S_sparse_t0.35	32	8	usd	wait_s	2.0	1.9701	563.7291	2+4+8+8+3+3+2+1+1	3.4113	591.0272			738.3878	False	False
+reserve_80_Stage2b_PRM	S_sparse_t0.35	32	8	usd	wait_s	5.0	3.6396	537.9886	2+4+8+8+6+3+1	5.1009	534.4372			738.3878	False	False
+reserve_80_Stage2b_PRM	S_sparse_t0.35	32	8	usd	wait_s	10.0	5.795	523.5566	2+4+8+8+8+1+1	12.4845	560.5109			738.3878	False	False
+reserve_80_Stage2b_PRM	S_sparse_t0.35	32	8	usd	wait_s	25.0	17.6642	455.8987	6+8+8+8+1+1	17.6642	455.8987			738.3878	False	False
+reserve_80_Stage2b_PRM	Exact_Stop_t0.35	32	8	calls	rounds	0.0	0.0	5.7	8+8+1+1+1+1+1+1+1+2+2+1+1+1+1+1	0.4391	5.675			3.6625	True	True
+reserve_80_Stage2b_PRM	Exact_Stop_t0.35	32	8	calls	rounds	1.0	0.941	4.9625	8+8+1+1+2+2+1+2+3+2+1+1	1.6311	4.975			3.6625	True	True
+reserve_80_Stage2b_PRM	Exact_Stop_t0.35	32	8	calls	rounds	2.0	1.9448	4.5625	8+8+1+2+2+2+2+4+2+1	2.8231	4.5875			3.6625	True	True
+reserve_80_Stage2b_PRM	Exact_Stop_t0.35	32	8	calls	rounds	5.0	4.9561	3.825	8+8+2+4+3+3+3+1	5.9598	3.85			3.6625	True	True
+reserve_80_Stage2b_PRM	Exact_Stop_t0.35	32	8	calls	rounds	10.0	9.9749	3.4375	8+8+4+3+8+1	10.5395	3.4875			3.6625	False	False
+reserve_80_Stage2b_PRM	Exact_Stop_t0.35	32	8	calls	rounds	25.0	20.5144	3.1375	8+8+7+8+1	21.5182	3.1375			3.6625	False	False
+reserve_80_Stage2b_PRM	Exact_Stop_t0.35	32	8	calls	wait_s	0.0	0.0	1325.7991	8+8+1+1+1+1+1+1+1+2+2+1+1+1+1+1	0.4391	1327.4181			997.4426	True	True
+reserve_80_Stage2b_PRM	Exact_Stop_t0.35	32	8	calls	wait_s	1.0	0.8156	1219.9393	8+8+1+1+1+2+1+1+5+1+2+1	1.5684	1220.5517			997.4426	True	True
+reserve_80_Stage2b_PRM	Exact_Stop_t0.35	32	8	calls	wait_s	2.0	1.9448	1139.4105	8+8+1+1+1+3+1+6+3	2.2585	1151.7683			997.4426	True	True
+reserve_80_Stage2b_PRM	Exact_Stop_t0.35	32	8	calls	wait_s	5.0	4.8306	1049.651	8+8+1+3+1+4+6+1	5.7089	1070.0357			997.4426	True	True
+reserve_80_Stage2b_PRM	Exact_Stop_t0.35	32	8	calls	wait_s	10.0	8.2811	981.0087	8+8+1+5+1+8+1	9.724	988.8008			997.4426	False	False
+reserve_80_Stage2b_PRM	Exact_Stop_t0.35	32	8	calls	wait_s	25.0	15.9348	945.7346	8+8+1+8+7	16.2484	970.0391			997.4426	False	False
+reserve_80_Stage2b_PRM	Exact_Stop_t0.35	32	8	tokens	rounds	0.0	0.0	5.7	8+8+1+1+1+1+1+1+1+2+2+1+1+1+1+1	0.8397	5.675			3.6625	True	True
+reserve_80_Stage2b_PRM	Exact_Stop_t0.35	32	8	tokens	rounds	1.0	0.9113	4.6375	8+8+2+1+2+1+1+2+3+1+1+1+1	1.678	4.6375			3.6625	True	True
+reserve_80_Stage2b_PRM	Exact_Stop_t0.35	32	8	tokens	rounds	2.0	1.9829	4.125	8+8+3+2+1+1+2+3+2+1+1	3.3875	4.15			3.6625	True	True
+reserve_80_Stage2b_PRM	Exact_Stop_t0.35	32	8	tokens	rounds	5.0	4.798	3.6	8+8+3+4+5+2+1+1	5.9525	3.65			3.6625	False	False
+reserve_80_Stage2b_PRM	Exact_Stop_t0.35	32	8	tokens	rounds	10.0	8.9983	3.35	8+8+5+4+6+1	11.78	3.3875			3.6625	False	False
+reserve_80_Stage2b_PRM	Exact_Stop_t0.35	32	8	tokens	rounds	25.0	18.9973	3.125	8+8+8+8	18.0266	3.1375			3.6625	False	False
+reserve_80_Stage2b_PRM	Exact_Stop_t0.35	32	8	tokens	wait_s	0.0	0.0	1325.7991	8+8+1+1+1+1+1+1+1+2+2+1+1+1+1+1	0.8397	1327.4181			997.4426	True	True
+reserve_80_Stage2b_PRM	Exact_Stop_t0.35	32	8	tokens	wait_s	1.0	0.8565	1226.4925	8+8+1+2+2+1+1+2+3+1+2+1	2.1686	1234.2049			997.4426	True	True
+reserve_80_Stage2b_PRM	Exact_Stop_t0.35	32	8	tokens	wait_s	2.0	1.9839	1155.6899	8+8+1+2+3+1+2+3+1+2+1	3.3987	1190.0295			997.4426	True	True
+reserve_80_Stage2b_PRM	Exact_Stop_t0.35	32	8	tokens	wait_s	5.0	4.8219	1050.9016	8+8+1+4+2+5+1+3	6.4728	1060.2906			997.4426	True	True
+reserve_80_Stage2b_PRM	Exact_Stop_t0.35	32	8	tokens	wait_s	10.0	9.3531	963.6762	8+8+1+6+7+1+1	9.6912	967.4896			997.4426	False	False
+reserve_80_Stage2b_PRM	Exact_Stop_t0.35	32	8	tokens	wait_s	25.0	14.6677	945.7346	8+8+1+8+7	16.1327	970.0391			997.4426	False	False
+reserve_80_Stage2b_PRM	Exact_Stop_t0.35	32	8	usd	rounds	0.0	0.0	5.7	8+8+1+1+1+1+1+1+1+2+2+1+1+1+1+1	0.8067	5.675			3.6625	True	True
+reserve_80_Stage2b_PRM	Exact_Stop_t0.35	32	8	usd	rounds	1.0	0.6722	4.275	8+8+2+2+2+1+2+3+2+2	1.772	4.275			3.6625	True	True
+reserve_80_Stage2b_PRM	Exact_Stop_t0.35	32	8	usd	rounds	2.0	1.8444	3.975	8+8+2+4+1+2+3+2+2	2.7095	3.9875			3.6625	True	True
+reserve_80_Stage2b_PRM	Exact_Stop_t0.35	32	8	usd	rounds	5.0	4.6102	3.625	8+8+4+3+2+3+2+2	5.9819	3.6125			3.6625	False	False
+reserve_80_Stage2b_PRM	Exact_Stop_t0.35	32	8	usd	rounds	10.0	9.2777	3.25	8+8+6+6+4	9.2777	3.275			3.6625	False	False
+reserve_80_Stage2b_PRM	Exact_Stop_t0.35	32	8	usd	rounds	25.0	15.9696	3.125	8+8+8+8	15.7024	3.1375			3.6625	False	False
+reserve_80_Stage2b_PRM	Exact_Stop_t0.35	32	8	usd	wait_s	0.0	0.0	1325.7991	8+8+1+1+1+1+1+1+1+2+2+1+1+1+1+1	0.8067	1327.4181			997.4426	True	True
+reserve_80_Stage2b_PRM	Exact_Stop_t0.35	32	8	usd	wait_s	1.0	0.9071	1166.593	8+8+2+1+3+1+2+3+1+1+1+1	1.698	1200.8851			997.4426	True	True
+reserve_80_Stage2b_PRM	Exact_Stop_t0.35	32	8	usd	wait_s	2.0	1.9687	1109.4796	8+8+1+3+1+1+1+5+1+1+1+1	2.4333	1161.748			997.4426	True	True
+reserve_80_Stage2b_PRM	Exact_Stop_t0.35	32	8	usd	wait_s	5.0	4.9764	1002.923	8+8+1+5+1+5+1+3	5.0182	1020.6283			997.4426	True	True
+reserve_80_Stage2b_PRM	Exact_Stop_t0.35	32	8	usd	wait_s	10.0	9.6181	963.6762	8+8+1+6+7+1+1	10.5984	983.1561			997.4426	False	False
+reserve_80_Stage2b_PRM	Exact_Stop_t0.35	32	8	usd	wait_s	25.0	14.266	945.7346	8+8+1+8+7	15.1948	970.0391			997.4426	False	False
+reserve_80_Stage2b_PRM	Exact_Stop_t0.45	32	8	calls	rounds	0.0	0.0	6.3	8+8+1+1+1+1+1+1+1+2+1+1+1+1+1+1+1	0.4263	6.25			3.7375	True	True
+reserve_80_Stage2b_PRM	Exact_Stop_t0.45	32	8	calls	rounds	1.0	0.9744	5.375	8+8+1+1+2+2+1+2+2+2+1+1+1	2.0706	5.3625			3.7375	True	True
+reserve_80_Stage2b_PRM	Exact_Stop_t0.45	32	8	calls	rounds	2.0	1.8879	4.7875	8+8+1+2+3+3+2+1+1+1+1+1	2.6797	4.8125			3.7375	True	True
+reserve_80_Stage2b_PRM	Exact_Stop_t0.45	32	8	calls	rounds	5.0	4.9939	4.0	8+8+2+4+4+3+1+1+1	6.0901	4.05			3.7375	True	True
+reserve_80_Stage2b_PRM	Exact_Stop_t0.45	32	8	calls	rounds	10.0	9.866	3.5	8+8+3+8+4+1	10.5968	3.6			3.7375	False	False
+reserve_80_Stage2b_PRM	Exact_Stop_t0.45	32	8	calls	rounds	25.0	20.8283	3.225	8+8+7+8+1	20.8283	3.225			3.7375	False	False
+reserve_80_Stage2b_PRM	Exact_Stop_t0.45	32	8	calls	wait_s	0.0	0.0	1410.7136	8+8+1+1+1+1+1+1+1+2+1+1+1+1+1+1+1	0.4263	1433.1974			1028.9577	True	True
+reserve_80_Stage2b_PRM	Exact_Stop_t0.45	32	8	calls	wait_s	1.0	0.9135	1252.421	8+8+1+1+1+3+1+3+1+1+1+1+1+1	1.5834	1277.3325			1028.9577	True	True
+reserve_80_Stage2b_PRM	Exact_Stop_t0.45	32	8	calls	wait_s	2.0	1.9488	1199.3413	8+8+1+1+1+3+1+5+1+2+1	3.6541	1235.8867			1028.9577	True	True
+reserve_80_Stage2b_PRM	Exact_Stop_t0.45	32	8	calls	wait_s	5.0	4.933	1093.7855	8+8+1+3+1+6+3+1+1	5.9683	1120.7881			1028.9577	True	True
+reserve_80_Stage2b_PRM	Exact_Stop_t0.45	32	8	calls	wait_s	10.0	9.1961	1020.7047	8+8+1+5+8+1+1	10.9013	1038.0544			1028.9577	False	True
+reserve_80_Stage2b_PRM	Exact_Stop_t0.45	32	8	calls	wait_s	25.0	14.2509	980.3698	8+8+1+8+6+1	14.2509	986.7962			1028.9577	False	False
+reserve_80_Stage2b_PRM	Exact_Stop_t0.45	32	8	tokens	rounds	0.0	0.0	6.3	8+8+1+1+1+1+1+1+1+2+1+1+1+1+1+1+1	0.7961	6.25			3.7375	True	True
+reserve_80_Stage2b_PRM	Exact_Stop_t0.45	32	8	tokens	rounds	1.0	0.9817	4.95	8+8+2+1+2+2+2+1+1+2+1+1+1	2.8202	5.0			3.7375	True	True
+reserve_80_Stage2b_PRM	Exact_Stop_t0.45	32	8	tokens	rounds	2.0	1.9054	4.45	8+8+3+2+2+2+1+1+2+1+1+1	3.5105	4.4875			3.7375	True	True
+reserve_80_Stage2b_PRM	Exact_Stop_t0.45	32	8	tokens	rounds	5.0	4.8618	3.725	8+8+3+4+4+4+1	7.1244	3.7625			3.7375	False	True
+reserve_80_Stage2b_PRM	Exact_Stop_t0.45	32	8	tokens	rounds	10.0	9.3925	3.4125	8+8+5+6+4+1	12.0135	3.4375			3.7375	False	False
+reserve_80_Stage2b_PRM	Exact_Stop_t0.45	32	8	tokens	rounds	25.0	15.235	3.225	8+8+7+8+1	15.235	3.225			3.7375	False	False
+reserve_80_Stage2b_PRM	Exact_Stop_t0.45	32	8	tokens	wait_s	0.0	0.0	1410.7136	8+8+1+1+1+1+1+1+1+2+1+1+1+1+1+1+1	0.7961	1433.1974			1028.9577	True	True
+reserve_80_Stage2b_PRM	Exact_Stop_t0.45	32	8	tokens	wait_s	1.0	0.8685	1292.4654	8+8+1+1+1+3+1+2+1+1+2+1+1+1	2.4266	1326.0663			1028.9577	True	True
+reserve_80_Stage2b_PRM	Exact_Stop_t0.45	32	8	tokens	wait_s	2.0	1.8462	1214.1055	8+8+1+2+3+1+3+1+2+2+1	4.1496	1257.2855			1028.9577	True	True
+reserve_80_Stage2b_PRM	Exact_Stop_t0.45	32	8	tokens	wait_s	5.0	4.8022	1104.3124	8+8+1+3+1+5+1+3+1+1	7.9852	1146.8182			1028.9577	True	True
+reserve_80_Stage2b_PRM	Exact_Stop_t0.45	32	8	tokens	wait_s	10.0	9.1509	1028.5016	8+8+1+6+6+2+1	11.9427	1053.2839			1028.9577	False	True
+reserve_80_Stage2b_PRM	Exact_Stop_t0.45	32	8	tokens	wait_s	25.0	14.2344	980.3698	8+8+1+8+6+1	14.2344	986.7962			1028.9577	False	False
+reserve_80_Stage2b_PRM	Exact_Stop_t0.45	32	8	usd	rounds	0.0	0.0	6.3	8+8+1+1+1+1+1+1+1+2+1+1+1+1+1+1+1	0.5732	6.25			3.7375	True	True
+reserve_80_Stage2b_PRM	Exact_Stop_t0.45	32	8	usd	rounds	1.0	0.7208	4.5875	8+8+2+2+2+1+3+2+2+1+1	2.3538	4.5375			3.7375	True	True
+reserve_80_Stage2b_PRM	Exact_Stop_t0.45	32	8	usd	rounds	2.0	1.86	4.3	8+8+2+3+2+3+2+2+1+1	3.0795	4.3125			3.7375	True	True
+reserve_80_Stage2b_PRM	Exact_Stop_t0.45	32	8	usd	rounds	5.0	4.8068	3.75	8+8+4+3+3+4+1+1	6.3592	3.775			3.7375	True	True
+reserve_80_Stage2b_PRM	Exact_Stop_t0.45	32	8	usd	rounds	10.0	9.6408	3.3375	8+8+6+6+3+1	9.527	3.3625			3.7375	False	False
+reserve_80_Stage2b_PRM	Exact_Stop_t0.45	32	8	usd	rounds	25.0	16.2015	3.225	8+8+7+8+1	16.2015	3.225			3.7375	False	False
+reserve_80_Stage2b_PRM	Exact_Stop_t0.45	32	8	usd	wait_s	0.0	0.0	1410.7136	8+8+1+1+1+1+1+1+1+2+1+1+1+1+1+1+1	0.5732	1433.1974			1028.9577	True	True
+reserve_80_Stage2b_PRM	Exact_Stop_t0.45	32	8	usd	wait_s	1.0	0.9983	1221.3791	8+8+2+1+3+1+3+1+2+1+1+1	2.8722	1261.8395			1028.9577	True	True
+reserve_80_Stage2b_PRM	Exact_Stop_t0.45	32	8	usd	wait_s	2.0	1.7336	1192.6542	8+8+2+1+3+4+1+3+1+1	4.77	1221.3309			1028.9577	True	True
+reserve_80_Stage2b_PRM	Exact_Stop_t0.45	32	8	usd	wait_s	5.0	4.939	1078.7424	8+8+1+3+1+7+1+1+1+1	7.0828	1113.6501			1028.9577	True	True
+reserve_80_Stage2b_PRM	Exact_Stop_t0.45	32	8	usd	wait_s	10.0	8.9536	1020.7047	8+8+1+5+8+1+1	13.0039	1042.0622			1028.9577	False	True
+reserve_80_Stage2b_PRM	Exact_Stop_t0.45	32	8	usd	wait_s	25.0	15.5263	980.3698	8+8+1+8+6+1	15.5263	986.7962			1028.9577	False	False
+reserve_80_Stage2b_PRM	Exact_Stop_t0.55	32	8	calls	rounds	0.0	0.0	10.525	8+6+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+2	0.2772	9.8125			4.025	True	True
+reserve_80_Stage2b_PRM	Exact_Stop_t0.55	32	8	calls	rounds	1.0	0.9978	5.6625	8+8+4+1+1+1+1+2+1+1+1+1+2	1.663	5.7875			4.025	True	True
+reserve_80_Stage2b_PRM	Exact_Stop_t0.55	32	8	calls	rounds	2.0	1.9401	4.925	8+8+4+1+2+2+2+2+1+2	3.0488	4.925			4.025	True	True
+reserve_80_Stage2b_PRM	Exact_Stop_t0.55	32	8	calls	rounds	5.0	4.7672	3.8	8+8+5+3+5+1+2	6.5965	3.825			4.025	False	False
+reserve_80_Stage2b_PRM	Exact_Stop_t0.55	32	8	calls	rounds	10.0	9.9778	3.275	8+8+7+7+2	10.5322	3.3			4.025	False	False
+reserve_80_Stage2b_PRM	Exact_Stop_t0.55	32	8	calls	rounds	25.0	13.082	3.1875	8+8+8+8	13.082	3.1875			4.025	False	False
+reserve_80_Stage2b_PRM	Exact_Stop_t0.55	32	8	calls	wait_s	0.0	0.0	1713.5227	8+6+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+2	0.2772	1676.9663			1101.2497	True	True
+reserve_80_Stage2b_PRM	Exact_Stop_t0.55	32	8	calls	wait_s	1.0	0.9978	1269.7299	8+8+4+1+1+1+1+1+2+1+1+1+2	1.2749	1292.6523			1101.2497	True	True
+reserve_80_Stage2b_PRM	Exact_Stop_t0.55	32	8	calls	wait_s	2.0	1.8847	1208.145	8+8+4+1+1+1+2+3+1+3	2.6053	1217.9286			1101.2497	True	True
+reserve_80_Stage2b_PRM	Exact_Stop_t0.55	32	8	calls	wait_s	5.0	4.878	1080.3703	8+8+6+1+2+3+1+3	5.2106	1087.3196			1101.2497	False	False
+reserve_80_Stage2b_PRM	Exact_Stop_t0.55	32	8	calls	wait_s	10.0	9.9778	995.9436	8+8+7+7+2	10.4767	1011.2183			1101.2497	False	False
+reserve_80_Stage2b_PRM	Exact_Stop_t0.55	32	8	calls	wait_s	25.0	13.082	975.5988	8+8+8+8	13.082	983.1893			1101.2497	False	False
+reserve_80_Stage2b_PRM	Exact_Stop_t0.55	32	8	tokens	rounds	0.0	0.0	10.525	8+6+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+2	0.6295	9.8125			4.025	True	True
+reserve_80_Stage2b_PRM	Exact_Stop_t0.55	32	8	tokens	rounds	1.0	0.9645	6.3	8+7+4+1+1+1+1+2+2+1+1+1+2	2.1689	6.1875			4.025	True	True
+reserve_80_Stage2b_PRM	Exact_Stop_t0.55	32	8	tokens	rounds	2.0	1.9521	5.175	8+8+3+2+2+2+2+1+1+1+2	2.8959	5.075			4.025	True	True
+reserve_80_Stage2b_PRM	Exact_Stop_t0.55	32	8	tokens	rounds	5.0	4.9678	3.8375	8+8+6+2+3+2+1+2	6.7793	3.9125			4.025	False	False
+reserve_80_Stage2b_PRM	Exact_Stop_t0.55	32	8	tokens	rounds	10.0	9.5439	3.25	8+8+8+5+3	10.3527	3.2875			4.025	False	False
+reserve_80_Stage2b_PRM	Exact_Stop_t0.55	32	8	tokens	rounds	25.0	12.8621	3.1875	8+8+8+8	12.8621	3.1875			4.025	False	False
+reserve_80_Stage2b_PRM	Exact_Stop_t0.55	32	8	tokens	wait_s	0.0	0.0	1713.5227	8+6+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+2	0.6295	1676.9663			1101.2497	True	True
+reserve_80_Stage2b_PRM	Exact_Stop_t0.55	32	8	tokens	wait_s	1.0	0.9279	1418.6211	8+8+3+1+1+1+1+1+1+1+1+1+1+1+2	1.8935	1398.7155			1101.2497	True	True
+reserve_80_Stage2b_PRM	Exact_Stop_t0.55	32	8	tokens	wait_s	2.0	1.9929	1215.9021	8+8+4+1+1+1+2+3+1+1+2	2.4983	1249.2799			1101.2497	True	True
+reserve_80_Stage2b_PRM	Exact_Stop_t0.55	32	8	tokens	wait_s	5.0	4.9514	1075.7309	8+8+1+5+1+5+1+1+2	6.2668	1115.1557			1101.2497	False	True
+reserve_80_Stage2b_PRM	Exact_Stop_t0.55	32	8	tokens	wait_s	10.0	9.8253	984.7846	8+8+8+1+5+2	11.2357	1004.1803			1101.2497	False	False
+reserve_80_Stage2b_PRM	Exact_Stop_t0.55	32	8	tokens	wait_s	25.0	12.8621	975.5988	8+8+8+8	12.8621	983.1893			1101.2497	False	False
+reserve_80_Stage2b_PRM	Exact_Stop_t0.55	32	8	usd	rounds	0.0	0.0	10.525	8+6+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+2	0.8225	9.8125			4.025	True	True
+reserve_80_Stage2b_PRM	Exact_Stop_t0.55	32	8	usd	rounds	1.0	0.9094	5.9125	8+8+2+2+2+1+1+2+2+1+1+2	2.0428	5.7375			4.025	True	True
+reserve_80_Stage2b_PRM	Exact_Stop_t0.55	32	8	usd	rounds	2.0	1.6955	4.625	8+8+4+2+2+2+2+2+2	2.7975	4.6125			4.025	True	True
+reserve_80_Stage2b_PRM	Exact_Stop_t0.55	32	8	usd	rounds	5.0	4.885	3.6875	8+8+6+4+2+2+2	5.8763	3.7125			4.025	False	False
+reserve_80_Stage2b_PRM	Exact_Stop_t0.55	32	8	usd	rounds	10.0	9.2108	3.2125	8+8+8+6+2	10.1804	3.2625			4.025	False	False
+reserve_80_Stage2b_PRM	Exact_Stop_t0.55	32	8	usd	rounds	25.0	11.3182	3.1875	8+8+8+8	11.3182	3.1875			4.025	False	False
+reserve_80_Stage2b_PRM	Exact_Stop_t0.55	32	8	usd	wait_s	0.0	0.0	1713.5227	8+6+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+2	0.8225	1676.9663			1101.2497	True	True
+reserve_80_Stage2b_PRM	Exact_Stop_t0.55	32	8	usd	wait_s	1.0	0.9811	1306.8944	8+8+1+3+1+1+1+1+1+2+1+1+1+2	1.781	1340.6649			1101.2497	True	True
+reserve_80_Stage2b_PRM	Exact_Stop_t0.55	32	8	usd	wait_s	2.0	1.641	1215.9021	8+8+4+1+1+1+2+3+1+1+2	3.1592	1231.2121			1101.2497	True	True
+reserve_80_Stage2b_PRM	Exact_Stop_t0.55	32	8	usd	wait_s	5.0	4.9991	1030.8092	8+8+6+1+5+1+3	4.8842	1030.8092			1101.2497	False	False
+reserve_80_Stage2b_PRM	Exact_Stop_t0.55	32	8	usd	wait_s	10.0	9.2108	983.5278	8+8+8+6+2	9.9765	987.7333			1101.2497	False	False
+reserve_80_Stage2b_PRM	Exact_Stop_t0.55	32	8	usd	wait_s	25.0	11.3182	975.5988	8+8+8+8	11.3182	983.1893			1101.2497	False	False
+reserve_80_Stage2b_PRM	Exact_VoteLock	32	8	calls	rounds	0.0	0.0	5.725	8+8+1+1+1+1+1+1+1+1+1+1+2+1+2+1	0.6305	5.6875			3.6125	True	True
+reserve_80_Stage2b_PRM	Exact_VoteLock	32	8	calls	rounds	1.0	0.9458	5.0125	8+8+1+1+1+2+2+2+4+2+1	1.8285	5.025			3.6125	True	True
+reserve_80_Stage2b_PRM	Exact_VoteLock	32	8	calls	rounds	2.0	1.9546	4.575	8+8+1+2+2+2+2+3+1+3	3.1526	4.6375			3.6125	True	True
+reserve_80_Stage2b_PRM	Exact_VoteLock	32	8	calls	rounds	5.0	4.9811	3.7875	8+8+2+4+3+4+2+1	6.053	3.875			3.6125	True	True
+reserve_80_Stage2b_PRM	Exact_VoteLock	32	8	calls	rounds	10.0	9.4578	3.4375	8+8+3+6+7	10.1513	3.4625			3.6125	False	False
+reserve_80_Stage2b_PRM	Exact_VoteLock	32	8	calls	rounds	25.0	24.4641	3.15	8+8+8+5+3	25.0315	3.1875			3.6125	False	False
+reserve_80_Stage2b_PRM	Exact_VoteLock	32	8	calls	wait_s	0.0	0.0	1318.11	8+8+1+1+1+1+1+1+1+1+1+1+2+1+2+1	0.6305	1317.3806			987.1387	True	True
+reserve_80_Stage2b_PRM	Exact_VoteLock	32	8	calls	wait_s	1.0	0.9458	1218.6991	8+8+1+1+1+1+1+3+1+3+1+3	1.8285	1244.8803			987.1387	True	True
+reserve_80_Stage2b_PRM	Exact_VoteLock	32	8	calls	wait_s	2.0	1.9546	1157.7871	8+8+1+1+1+3+1+2+7	2.7743	1208.2114			987.1387	True	True
+reserve_80_Stage2b_PRM	Exact_VoteLock	32	8	calls	wait_s	5.0	4.918	1037.327	8+8+1+3+1+4+7	5.1702	1051.9854			987.1387	True	True
+reserve_80_Stage2b_PRM	Exact_VoteLock	32	8	calls	wait_s	10.0	9.3947	995.9587	8+8+1+5+1+8+1	11.2232	1041.2381			987.1387	True	True
+reserve_80_Stage2b_PRM	Exact_VoteLock	32	8	calls	wait_s	25.0	15.6368	940.563	8+8+1+8+7	15.6368	954.4134			987.1387	False	False
+reserve_80_Stage2b_PRM	Exact_VoteLock	32	8	tokens	rounds	0.0	0.0	5.725	8+8+1+1+1+1+1+1+1+1+1+1+2+1+2+1	1.4289	5.6875			3.6125	True	True
+reserve_80_Stage2b_PRM	Exact_VoteLock	32	8	tokens	rounds	1.0	0.9979	4.7	8+8+2+1+2+1+1+1+1+1+3+2+1	2.8741	4.6875			3.6125	True	True
+reserve_80_Stage2b_PRM	Exact_VoteLock	32	8	tokens	rounds	2.0	1.9262	4.2375	8+8+3+2+1+1+1+1+1+3+2+1	3.9025	4.1875			3.6125	True	True
+reserve_80_Stage2b_PRM	Exact_VoteLock	32	8	tokens	rounds	5.0	4.7217	3.6125	8+8+3+4+2+4+3	6.4685	3.7			3.6125	False	True
+reserve_80_Stage2b_PRM	Exact_VoteLock	32	8	tokens	rounds	10.0	9.453	3.3125	8+8+5+4+7	11.7019	3.3875			3.6125	False	False
+reserve_80_Stage2b_PRM	Exact_VoteLock	32	8	tokens	rounds	25.0	19.1509	3.1125	8+8+8+8	19.1509	3.1375			3.6125	False	False
+reserve_80_Stage2b_PRM	Exact_VoteLock	32	8	tokens	wait_s	0.0	0.0	1318.11	8+8+1+1+1+1+1+1+1+1+1+1+2+1+2+1	1.4289	1317.3806			987.1387	True	True
+reserve_80_Stage2b_PRM	Exact_VoteLock	32	8	tokens	wait_s	1.0	0.9684	1239.2778	8+8+1+2+2+1+1+1+1+3+1+2+1	2.7356	1251.1743			987.1387	True	True
+reserve_80_Stage2b_PRM	Exact_VoteLock	32	8	tokens	wait_s	2.0	1.9533	1184.1496	8+8+1+2+3+1+1+1+1+2+1+3	3.9434	1214.1774			987.1387	True	True
+reserve_80_Stage2b_PRM	Exact_VoteLock	32	8	tokens	wait_s	5.0	4.7631	1048.0994	8+8+1+4+3+1+3+1+3	6.1118	1072.9765			987.1387	True	True
+reserve_80_Stage2b_PRM	Exact_VoteLock	32	8	tokens	wait_s	10.0	9.8166	989.1131	8+8+1+6+5+1+3	10.88	1006.5399			987.1387	True	True
+reserve_80_Stage2b_PRM	Exact_VoteLock	32	8	tokens	wait_s	25.0	14.1052	940.563	8+8+1+8+7	14.1052	954.4134			987.1387	False	False
+reserve_80_Stage2b_PRM	Exact_VoteLock	32	8	usd	rounds	0.0	0.0	5.725	8+8+1+1+1+1+1+1+1+1+1+1+2+1+2+1	1.3346	5.6875			3.6125	True	True
+reserve_80_Stage2b_PRM	Exact_VoteLock	32	8	usd	rounds	1.0	0.8023	4.2125	8+8+2+2+2+2+2+2+1+3	2.0529	4.2125			3.6125	True	True
+reserve_80_Stage2b_PRM	Exact_VoteLock	32	8	usd	rounds	2.0	1.9805	3.9125	8+8+2+4+2+2+2+1+3	3.5093	3.9375			3.6125	True	True
+reserve_80_Stage2b_PRM	Exact_VoteLock	32	8	usd	rounds	5.0	4.7377	3.5625	8+8+4+4+2+2+1+3	6.5075	3.575			3.6125	False	False
+reserve_80_Stage2b_PRM	Exact_VoteLock	32	8	usd	rounds	10.0	8.7461	3.25	8+8+6+4+6	9.7445	3.2875			3.6125	False	False
+reserve_80_Stage2b_PRM	Exact_VoteLock	32	8	usd	rounds	25.0	16.0371	3.1125	8+8+8+8	16.0371	3.1375			3.6125	False	False
+reserve_80_Stage2b_PRM	Exact_VoteLock	32	8	usd	wait_s	0.0	0.0	1318.11	8+8+1+1+1+1+1+1+1+1+1+1+2+1+2+1	1.3346	1317.3806			987.1387	True	True
+reserve_80_Stage2b_PRM	Exact_VoteLock	32	8	usd	wait_s	1.0	0.9964	1190.7367	8+8+2+1+3+2+1+1+2+1+2+1	2.8049	1231.0188			987.1387	True	True
+reserve_80_Stage2b_PRM	Exact_VoteLock	32	8	usd	wait_s	2.0	1.9071	1141.1057	8+8+1+3+1+1+2+1+3+1+3	4.0557	1164.5204			987.1387	True	True
+reserve_80_Stage2b_PRM	Exact_VoteLock	32	8	usd	wait_s	5.0	4.846	1036.4631	8+8+1+5+1+3+2+1+3	7.4855	1086.9783			987.1387	True	True
+reserve_80_Stage2b_PRM	Exact_VoteLock	32	8	usd	wait_s	10.0	9.849	962.8935	8+8+1+7+1+6+1	10.0171	1002.3907			987.1387	False	True
+reserve_80_Stage2b_PRM	Exact_VoteLock	32	8	usd	wait_s	25.0	14.0463	940.563	8+8+1+8+7	14.0463	954.4134			987.1387	False	False

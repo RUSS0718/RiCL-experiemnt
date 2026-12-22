@@ -35,20 +35,6 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from ricl_experiment.pact import (
-    PRUNE_EPS,
-    STABLE_GAP_EPS,
-    assemble_trace_paths,
-    audit_cluster_label_conflicts,
-    build_fixed40_grid,
-    evaluate_f2r_p0,
-    evaluate_modern_baselines_p0,
-    evaluate_odd_layer_certificate_p0,
-    evaluate_policy_grid_p0,
-    load_raw_score_rows,
-    precompute_prefix_grid_states,
-)
-from ricl_experiment.pact.math_equivalence import online_prefix_cluster_answers
 from scripts.run_pact_wp16_suite import MATH_SOURCE_COHORTS, _git_head
 from scripts.run_wp17_stage2_collect import is_truncated_trace
 from scripts.run_wp18_18_0_grading_audit import (
@@ -71,6 +57,20 @@ from scripts.run_wp18_issue85_p0_audit import (
 )
 from scripts.wp17_common import load_all_diagnostic_cohorts, sha256_file
 from scripts.wp18_core import WP18_OUT_ROOT
+from sharppar.parallel import (
+    PRUNE_EPS,
+    STABLE_GAP_EPS,
+    assemble_trace_paths,
+    audit_cluster_label_conflicts,
+    build_fixed40_grid,
+    evaluate_f2r_p0,
+    evaluate_modern_baselines_p0,
+    evaluate_odd_layer_certificate_p0,
+    evaluate_policy_grid_p0,
+    load_raw_score_rows,
+    precompute_prefix_grid_states,
+)
+from sharppar.parallel.math_equivalence import online_prefix_cluster_answers
 
 OUT_DIR = WP18_OUT_ROOT / "issue85_p1_dev"
 DEVMATH_COHORTS: tuple[str, ...] = tuple(c for c in MATH_SOURCE_COHORTS if c != "frozen200")

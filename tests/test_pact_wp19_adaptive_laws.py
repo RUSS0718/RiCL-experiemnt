@@ -5,7 +5,7 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-from ricl_experiment.pact import (
+from sharppar.parallel import (
     DecisionConfig,
     PolicySpec,
     build_fixed_schedule_edge_matrices,
@@ -21,7 +21,7 @@ from ricl_experiment.pact import (
     simulate_fixed_batch_schedule_path,
     solve_exact_fixed_schedule_pareto_dp,
 )
-from ricl_experiment.pact.stopping_theory import _make_trace
+from sharppar.parallel.stopping_theory import _make_trace
 
 
 def _mk(ans: str | None, *, side: str = "A", tokens: int = 100, lat: float = 1.0) -> dict[str, object]:

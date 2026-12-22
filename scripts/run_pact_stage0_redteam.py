@@ -42,13 +42,30 @@ import numpy as np
 from scipy.stats import beta as beta_dist
 from scipy.stats import spearmanr
 
-from ricl_experiment.evaluation.trustworthy import (
+from scripts.eval_wp14_blind import BLIND90_DIR, DM100_DIR, _load_bundle_dataset
+from scripts.run_pact_phase3_suite import (
+    _has_valid_correct,
+    _load_rf_artifacts,
+    _prefix_traces_for_pact_tier,
+)
+from scripts.run_pact_upgrade_suite import (
+    GATE0A_DIR,
+    PHASE4_DIR,
+    STAGE2_DIR,
+    TRACK2_DIR,
+    _load_all_datasets,
+    _load_jsonl,
+    _run_esc_causal,
+    _score_fn_from_map,
+    _summarize_selective_draws,
+)
+from sharppar.evaluation.trustworthy import (
     TrustworthyItem,
     calibrate_ltt_threshold,
     compute_selective_metrics,
 )
-from ricl_experiment.motivation_v5.ms1_censored import compute_auroc
-from ricl_experiment.pact import (
+from sharppar.motivation_v5.ms1_censored import compute_auroc
+from sharppar.parallel import (
     PactRoutingConfig,
     analyze_early_stop_mechanism,
     apply_platt_calibrator,
@@ -67,23 +84,10 @@ from ricl_experiment.pact import (
     serialize_calibrator,
     weighted_tie_averaged_aurc_batch,
 )
-from ricl_experiment.pact.evaluation import (
+from sharppar.parallel.evaluation import (
     _summarize_bootstrap_diff,
     _weighted_risk_at_cov_batch,
     compute_optimal_aurc,
-)
-from scripts.eval_wp14_blind import BLIND90_DIR, DM100_DIR, _load_bundle_dataset
-from scripts.run_pact_phase3_suite import _has_valid_correct, _load_rf_artifacts, _prefix_traces_for_pact_tier
-from scripts.run_pact_upgrade_suite import (
-    GATE0A_DIR,
-    PHASE4_DIR,
-    STAGE2_DIR,
-    TRACK2_DIR,
-    _load_all_datasets,
-    _load_jsonl,
-    _run_esc_causal,
-    _score_fn_from_map,
-    _summarize_selective_draws,
 )
 
 OUT_DIR = REPO_ROOT / "results" / "pact_stage0_redteam"

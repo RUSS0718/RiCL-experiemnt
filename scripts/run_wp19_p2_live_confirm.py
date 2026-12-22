@@ -48,34 +48,7 @@ if str(REPO_ROOT) not in sys.path:
 if str(REPO_ROOT / "src") not in sys.path:
     sys.path.insert(0, str(REPO_ROOT / "src"))
 
-import ricl_experiment.care_study.client_pool as _client_pool_mod
-from ricl_experiment.baselines.cisc import build_math_cot_prompt
-from ricl_experiment.care_study.client_pool import CARE_MODELS
-from ricl_experiment.care_study.datasets import CareProblem
-from ricl_experiment.motivation_v4.client import AllKeysExhaustedError, CallRecord
-from ricl_experiment.pact.adaptive_parallel_laws import compute_protocol_safe_static_schedule
-from ricl_experiment.pact.baselines_p1 import _prefix_canons
-from ricl_experiment.pact.certification import build_provenance_manifest
-from ricl_experiment.pact.math_equivalence import compare_math_answers
-from ricl_experiment.pact.policy_engine import (
-    DecisionConfig,
-    PolicySpec,
-    build_prefix_state,
-    sanitize_prefix_traces,
-)
-from ricl_experiment.pact.safe_parallel import (
-    compute_max_safe_batch_size,
-    evaluate_certified_depth_decision,
-    simulate_fixed_batch_schedule_path,
-    simulate_safe_parallel_path,
-    simulate_serial_certified_path,
-)
-from ricl_experiment.runtime.providers.chat_completions import (
-    ProviderHTTPError,
-    ProviderOutcomeUnknownError,
-    ProviderProtocolError,
-    ProviderTimeoutError,
-)
+import sharppar.care_study.client_pool as _client_pool_mod
 from scripts.build_wp18_19_master_pool import (
     _collect_open_math_candidates_and_inventory,
     audit_math_candidate_quality,
@@ -99,6 +72,33 @@ from scripts.run_wp17_stage2_collect import resolve_max_reasoning_chars
 from scripts.run_wp19_p1_advantage_laws import _paired_power_stats
 from scripts.run_wp19_p4_generalization import _is_causal_invalid_trace
 from scripts.wp17_common import _probe_openai_keys, load_jsonl, sha256_file, write_jsonl
+from sharppar.baselines.cisc import build_math_cot_prompt
+from sharppar.care_study.client_pool import CARE_MODELS
+from sharppar.care_study.datasets import CareProblem
+from sharppar.motivation_v4.client import AllKeysExhaustedError, CallRecord
+from sharppar.parallel.adaptive_parallel_laws import compute_protocol_safe_static_schedule
+from sharppar.parallel.baselines_p1 import _prefix_canons
+from sharppar.parallel.certification import build_provenance_manifest
+from sharppar.parallel.math_equivalence import compare_math_answers
+from sharppar.parallel.policy_engine import (
+    DecisionConfig,
+    PolicySpec,
+    build_prefix_state,
+    sanitize_prefix_traces,
+)
+from sharppar.parallel.sharp_parallel import (
+    compute_max_safe_batch_size,
+    evaluate_certified_depth_decision,
+    simulate_fixed_batch_schedule_path,
+    simulate_safe_parallel_path,
+    simulate_serial_certified_path,
+)
+from sharppar.runtime.providers.chat_completions import (
+    ProviderHTTPError,
+    ProviderOutcomeUnknownError,
+    ProviderProtocolError,
+    ProviderTimeoutError,
+)
 
 OUT_DIR = REPO_ROOT / "results" / "pact_wp19" / "p2_live_confirm"
 DATASET_DIR = OUT_DIR / "dataset"
@@ -432,7 +432,7 @@ def build_planb_hard100_dataset(*, overwrite: bool = False) -> dict[str, Any]:
         raise AssertionError(f"Expected tau={PLANB_TAU} static {expected_psafe}, got {psafe_info['schedule']}")
 
     plan_a_lock = build_p2_live_dataset(overwrite=False)
-    smoke_p_rows = load_jsonl(Path(plan_a_lock["dataset"]["paths"]["smoke10_problems"]))
+    smoke_p_rows = load_jsonl(_resolve_locked_repo_path(plan_a_lock["dataset"]["paths"]["smoke10_problems"]))
     smoke_gids = {str(r["question_group_id"]) for r in smoke_p_rows}
     smoke_fps = {str(r["fingerprint"]) for r in smoke_p_rows}
     pilot_rows = load_jsonl(PILOT300_PROBS_PATH)
@@ -513,6 +513,21 @@ def build_planb_hard100_dataset(*, overwrite: bool = False) -> dict[str, Any]:
     return lock_payload
 
 
+def _resolve_locked_repo_path(raw: str | Path) -> Path:
+    """Resolve locked manifest paths relocated across repo renames without mutating JSON."""
+    cand = Path(raw)
+    if cand.exists():
+        return cand
+    norm = str(raw).replace("\\", "/")
+    marker = "/results/"
+    if marker in norm:
+        rel = "results/" + norm.split(marker, 1)[1]
+        relocated = REPO_ROOT / rel
+        if relocated.exists():
+            return relocated
+    return cand
+
+
 def load_split_problems(split_name: str, *, limit: int | None = None) -> list[CareProblem]:
     """Load stratified problem rows and reference answers for ``smoke10``, ``main100``, or ``main100_hard``."""
     if split_name == "main100_hard":
@@ -522,8 +537,8 @@ def load_split_problems(split_name: str, *, limit: int | None = None) -> list[Ca
     else:
         raise ValueError(f"Unsupported split: {split_name!r}")
     ds = lock["dataset"]
-    p_path = Path(ds["paths"][f"{split_name}_problems"])
-    k_path = Path(ds["paths"][f"{split_name}_answer_key"])
+    p_path = _resolve_locked_repo_path(ds["paths"][f"{split_name}_problems"])
+    k_path = _resolve_locked_repo_path(ds["paths"][f"{split_name}_answer_key"])
     if sha256_file(p_path) != ds["sha256"][f"{split_name}_problems"]:
         raise AssertionError(f"SHA-256 mismatch on {p_path}")
     if sha256_file(k_path) != ds["sha256"][f"{split_name}_answer_key"]:

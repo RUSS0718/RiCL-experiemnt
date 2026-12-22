@@ -35,7 +35,11 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from ricl_experiment.pact import (
+from scripts.run_pact_wp16_suite import _git_head
+from scripts.run_wp18_issue85_p0_audit import _write_json
+from scripts.run_wp18_issue85_p1_dev import DEVMATH_COHORTS, load_devmath711_strict
+from scripts.wp17_common import load_jsonl
+from sharppar.parallel import (
     LTT_DELTA,
     apply_k4_reject_mask_lossless_on_s_odd8,
     build_fixed40_grid,
@@ -46,8 +50,8 @@ from ricl_experiment.pact import (
     extract_k4_feature_matrix,
     run_sc_crossfit_split,
 )
-from ricl_experiment.pact.stopping_theory import evaluate_lossless_odd_certificate_general_p0
-from ricl_experiment.pact.wp19_learn import (
+from sharppar.parallel.stopping_theory import evaluate_lossless_odd_certificate_general_p0
+from sharppar.parallel.wp19_learn import (
     QUESTION_TEXT_FEATURE_NAMES,
     build_strict_four_way_gid_split,
     build_strict_oof_k4_learn_arm,
@@ -55,10 +59,6 @@ from ricl_experiment.pact.wp19_learn import (
     partition_positions_by_gid,
     run_strict_4way_k4_learn_split_multi_m,
 )
-from scripts.run_pact_wp16_suite import _git_head
-from scripts.run_wp18_issue85_p0_audit import _write_json
-from scripts.run_wp18_issue85_p1_dev import DEVMATH_COHORTS, load_devmath711_strict
-from scripts.wp17_common import load_jsonl
 
 OUT_DIR = REPO_ROOT / "results" / "pact_wp19" / "e3_learn_nofeatures"
 ALPHA = 0.15

@@ -1,0 +1,67 @@
+ablation	pool	config	rounds_l0	rounds_l1b	rounds_bstar	delta_r_l0_bstar	delta_r_l1b_bstar	wait_l0_s	wait_bstar_s	aux_metric	overshoot_violations
+1_hyperparam_sensitivity	K32_Combined_60_PRM	het=True,m=0.0	2.3	2.1333	2.1333	0.1667	0.0	634.96	578.42	0.0	0
+1_hyperparam_sensitivity	K32_Combined_60_PRM	het=True,m=0.5	2.4833	2.3167	2.3167	0.1667	0.0	666.07	604.94	0.0	0
+1_hyperparam_sensitivity	K32_Combined_60_PRM	het=True,m=1.0	2.7333	2.5667	2.5667	0.1667	0.0	672.27	616.86	0.0	0
+1_hyperparam_sensitivity	K32_Combined_60_PRM	het=True,m=2.0	2.3667	2.0833	2.0833	0.2833	0.0	624.87	533.95	0.0	0
+1_hyperparam_sensitivity	K32_Combined_60_PRM	het=False,m=0.0	2.3	2.1333	2.1333	0.1667	0.0	634.96	578.42	0.0	0
+1_hyperparam_sensitivity	K32_Combined_60_PRM	het=False,m=0.5	2.4833	2.3167	2.3167	0.1667	0.0	666.07	604.94	0.0	0
+1_hyperparam_sensitivity	K32_Combined_60_PRM	het=False,m=1.0	2.7333	2.5667	2.5667	0.1667	0.0	672.27	616.86	0.0	0
+1_hyperparam_sensitivity	K32_Combined_60_PRM	het=False,m=2.0	2.3667	2.0833	2.0833	0.2833	0.0	624.87	533.95	0.0	0
+1_hyperparam_sensitivity	main100_hard_Binary	het=True,m=0.0	1.67	1.64	1.64	0.03	0.0	319.35	307.64	0.0	0
+1_hyperparam_sensitivity	main100_hard_Binary	het=True,m=0.5	1.72	1.69	1.69	0.03	0.0	329.87	318.17	0.0	0
+1_hyperparam_sensitivity	main100_hard_Binary	het=True,m=1.0	1.72	1.69	1.69	0.03	0.0	329.87	318.17	0.0	0
+1_hyperparam_sensitivity	main100_hard_Binary	het=True,m=2.0	1.82	1.65	1.65	0.17	0.0	421.72	372.34	0.0	0
+1_hyperparam_sensitivity	main100_hard_Binary	het=False,m=0.0	1.67	1.64	1.64	0.03	0.0	319.35	307.64	0.0	0
+1_hyperparam_sensitivity	main100_hard_Binary	het=False,m=0.5	1.72	1.69	1.69	0.03	0.0	329.87	318.17	0.0	0
+1_hyperparam_sensitivity	main100_hard_Binary	het=False,m=1.0	1.72	1.69	1.69	0.03	0.0	329.87	318.17	0.0	0
+1_hyperparam_sensitivity	main100_hard_Binary	het=False,m=2.0	1.82	1.65	1.65	0.17	0.0	421.72	372.34	0.0	0
+2_checkpoint_topology	K32_Combined_60_PRM	Dense_1..32	6.1667		3.0333	3.1333		1178.81	667.45	1.7661	0
+2_checkpoint_topology	K32_Combined_60_PRM	Even_2..32	3.9833		2.9333	1.05		1020.25	703.66	1.4499	0
+2_checkpoint_topology	K32_Combined_60_PRM	Sparse_flagship	2.7333		2.5667	0.1667		672.27	616.86	1.0898	0
+2_checkpoint_topology	K32_Combined_60_PRM	Exponential_4_8_16_32	2.05		2.05	0.0		621.82	624.19	0.9962	0
+2_checkpoint_topology	main100_hard_Binary	Dense_1..32	2.76		1.81	0.95		389.86	319.08	1.2218	0
+2_checkpoint_topology	main100_hard_Binary	Even_2..32	2.1		1.94	0.16		382.42	343.45	1.1134	0
+2_checkpoint_topology	main100_hard_Binary	Sparse_flagship	1.72		1.69	0.03		329.87	318.17	1.0368	0
+2_checkpoint_topology	main100_hard_Binary	Exponential_4_8_16_32	1.42		1.42	0.0		285.84	285.84	1.0	0
+3_latency_skew_and_fail_rate	K32_Combined_60_PRM	homo_1to1,p_fail=0.00	2.7333		2.5667	0.1667		830.21	784.06	5.56	0
+3_latency_skew_and_fail_rate	K32_Combined_60_PRM	homo_1to1,p_fail=0.05	2.9333		2.7333	0.2		894.0	843.21	5.68	0
+3_latency_skew_and_fail_rate	K32_Combined_60_PRM	homo_1to1,p_fail=0.10	3.0833		2.8667	0.2167		948.96	887.59	6.47	0
+3_latency_skew_and_fail_rate	K32_Combined_60_PRM	homo_1to1,p_fail=0.20	3.6167		3.3	0.3167		1127.94	1065.11	5.57	0
+3_latency_skew_and_fail_rate	K32_Combined_60_PRM	het_1to3_real,p_fail=0.00	2.7333		2.5667	0.1667		831.77	793.45	4.61	0
+3_latency_skew_and_fail_rate	K32_Combined_60_PRM	het_1to3_real,p_fail=0.05	2.8667		2.6833	0.1833		875.67	831.34	5.06	0
+3_latency_skew_and_fail_rate	K32_Combined_60_PRM	het_1to3_real,p_fail=0.10	3.1833		2.9667	0.2167		1002.15	954.61	4.74	0
+3_latency_skew_and_fail_rate	K32_Combined_60_PRM	het_1to3_real,p_fail=0.20	3.4167		3.1	0.3167		1089.07	1033.21	5.13	0
+3_latency_skew_and_fail_rate	main100_hard_Binary	homo_1to1,p_fail=0.00	1.72		1.69	0.03		466.0	463.56	0.52	0
+3_latency_skew_and_fail_rate	main100_hard_Binary	homo_1to1,p_fail=0.05	1.87		1.8	0.07		514.51	502.0	2.43	0
+3_latency_skew_and_fail_rate	main100_hard_Binary	homo_1to1,p_fail=0.10	2.09		1.99	0.1		567.8	553.33	2.55	0
+3_latency_skew_and_fail_rate	main100_hard_Binary	homo_1to1,p_fail=0.20	2.7		2.61	0.09		760.72	746.37	1.89	0
+3_latency_skew_and_fail_rate	main100_hard_Binary	het_1to3_real,p_fail=0.00	1.72		1.69	0.03		520.18	514.23	1.14	0
+3_latency_skew_and_fail_rate	main100_hard_Binary	het_1to3_real,p_fail=0.05	1.85		1.79	0.06		556.35	545.84	1.89	0
+3_latency_skew_and_fail_rate	main100_hard_Binary	het_1to3_real,p_fail=0.10	2.12		2.02	0.1		662.53	634.38	4.25	0
+3_latency_skew_and_fail_rate	main100_hard_Binary	het_1to3_real,p_fail=0.20	2.68		2.52	0.16		838.49	800.3	4.55	0
+4_nonmonotone_tightness_cost	K32_Combined_60_PRM	CISC_raw_softmax	1.7333	2.0	1.7333	0.0	0.0			0.0	0
+4_nonmonotone_tightness_cost	K32_Combined_60_PRM	CISC_minmax_softmax	1.3333	2.0	1.3333	0.0	0.0			0.0	0
+4_nonmonotone_tightness_cost	K32_Combined_60_PRM	ReASC_ClusterMean_Conservative_vs_Exact	5.0667		3.55	1.5167				42.72	0
+4_nonmonotone_tightness_cost	main100_hard_Binary	CISC_raw_softmax	1.44	2.0	1.37	0.07	6.0			5.11	0
+4_nonmonotone_tightness_cost	main100_hard_Binary	CISC_minmax_softmax	1.44	2.0	1.37	0.07	6.0			5.11	0
+4_nonmonotone_tightness_cost	main100_hard_Binary	ReASC_ClusterMean_Conservative_vs_Exact	1.58		1.58	0.0				0.0	0
+5_microbenchmark_us	H=8	b_star_S		56.1	112.62				99.5	0.1126	0
+5_microbenchmark_us	H=8	level1b_S		46.5	108.46				73.41	0.1085	0
+5_microbenchmark_us	H=8	b_star_VoteLock		57.75	192.75				117.1	0.1928	0
+5_microbenchmark_us	H=8	b_star_ASC		11.8	35.6				21.7	0.0356	0
+5_microbenchmark_us	H=16	b_star_S		47.7	123.62				84.05	0.1236	0
+5_microbenchmark_us	H=16	level1b_S		49.8	102.41				89.82	0.1024	0
+5_microbenchmark_us	H=16	b_star_VoteLock		93.1	171.11				149.22	0.1711	0
+5_microbenchmark_us	H=16	b_star_ASC		9.2	16.0				9.4	0.016	0
+5_microbenchmark_us	H=32	b_star_S		61.0	111.2				97.31	0.1112	0
+5_microbenchmark_us	H=32	level1b_S		62.9	138.93				106.71	0.1389	0
+5_microbenchmark_us	H=32	b_star_VoteLock		247.85	465.12				415.4	0.4651	0
+5_microbenchmark_us	H=32	b_star_ASC		17.0	34.1				30.31	0.0341	0
+5_microbenchmark_us	H=64	b_star_S		82.9	171.32				151.2	0.1713	0
+5_microbenchmark_us	H=64	level1b_S		85.8	167.2				149.91	0.1672	0
+5_microbenchmark_us	H=64	b_star_VoteLock		772.1	1587.97				1311.07	1.588	0
+5_microbenchmark_us	H=64	b_star_ASC		19.9	39.41				35.6	0.0394	0
+5_microbenchmark_us	H=128	b_star_S		131.4	260.21				219.31	0.2602	0
+5_microbenchmark_us	H=128	level1b_S		134.1	262.31				206.7	0.2623	0
+5_microbenchmark_us	H=128	b_star_VoteLock		2751.3	4746.56				3981.17	4.7466	0
+5_microbenchmark_us	H=128	b_star_ASC		28.8	52.81				42.0	0.0528	0

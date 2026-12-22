@@ -8,13 +8,13 @@ from typing import Any
 
 import numpy as np
 
-from ricl_experiment.pact.baselines_p1 import evaluate_policy_grid_p0
-from ricl_experiment.pact.policy_engine import (
+from sharppar.parallel.baselines_p1 import evaluate_policy_grid_p0
+from sharppar.parallel.policy_engine import (
     DecisionConfig,
     PolicySpec,
     build_prefix_state,
 )
-from ricl_experiment.pact.safe_parallel import (
+from sharppar.parallel.sharp_parallel import (
     analyze_t4_attainability_and_slack,
     build_wall_clock_latency_counterexample,
     compute_max_safe_batch_from_state,
@@ -28,7 +28,7 @@ from ricl_experiment.pact.safe_parallel import (
     simulate_serial_certified_path,
     verify_dp_min_sync_rounds,
 )
-from ricl_experiment.pact.stopping_theory import evaluate_lossless_certificate_schedule_p0
+from sharppar.parallel.stopping_theory import evaluate_lossless_certificate_schedule_p0
 
 
 def _tr(

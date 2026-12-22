@@ -37,7 +37,18 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from ricl_experiment.pact import (
+from scripts.run_pact_wp16_suite import _git_head
+from scripts.run_wp18_18_1_mainline_offline import _make_group_split_positions
+from scripts.run_wp18_issue85_b2_b3 import _eval_split_full_and_cond
+from scripts.run_wp18_issue85_p0_audit import _write_json
+from scripts.run_wp18_issue85_p1_dev import (
+    DEVMATH_COHORTS,
+    build_p0_arm_suite,
+    load_devmath711_strict,
+)
+from scripts.wp17_common import load_all_diagnostic_cohorts
+from scripts.wp18_core import paired_cost_ratio_bootstrap
+from sharppar.parallel import (
     K4_FEATURE_NAMES,
     LTT_DELTA,
     apply_k4_reject_mask_lossless_on_s_odd8,
@@ -56,17 +67,6 @@ from ricl_experiment.pact import (
     run_joint_power_mc_pair,
     run_sc_crossfit_split,
 )
-from scripts.run_pact_wp16_suite import _git_head
-from scripts.run_wp18_18_1_mainline_offline import _make_group_split_positions
-from scripts.run_wp18_issue85_b2_b3 import _eval_split_full_and_cond
-from scripts.run_wp18_issue85_p0_audit import _write_json
-from scripts.run_wp18_issue85_p1_dev import (
-    DEVMATH_COHORTS,
-    build_p0_arm_suite,
-    load_devmath711_strict,
-)
-from scripts.wp17_common import load_all_diagnostic_cohorts
-from scripts.wp18_core import paired_cost_ratio_bootstrap
 
 OUT_DIR = REPO_ROOT / "results" / "pact_wp18" / "issue85_layer4_power"
 ALPHA = 0.15

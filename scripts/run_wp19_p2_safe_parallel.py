@@ -31,7 +31,15 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from ricl_experiment.pact import (
+from scripts.run_pact_wp16_suite import _git_head
+from scripts.run_wp18_18_1_mainline_offline import _make_group_split_positions
+from scripts.run_wp18_issue85_p0_audit import _write_json
+from scripts.run_wp18_issue85_p1_dev import load_devmath711_strict
+from scripts.run_wp18_pilot300_eval import TRACES_PATH as PILOT_TRACES_PATH
+from scripts.run_wp19_e8_historical_check import _load_stage2_queue_strict
+from scripts.run_wp19_p1_p4_theory_validation import _load_pilot300_lower_pool
+from scripts.wp17_common import load_all_diagnostic_cohorts
+from sharppar.parallel import (
     LTT_DELTA,
     DecisionConfig,
     PolicySpec,
@@ -39,9 +47,9 @@ from ricl_experiment.pact import (
     calibrate_ltt_arm_p0,
     evaluate_policy_grid_p0,
 )
-from ricl_experiment.pact.certification import build_provenance_manifest
-from ricl_experiment.pact.feasibility_model import make_three_way_group_split
-from ricl_experiment.pact.safe_parallel import (
+from sharppar.parallel.certification import build_provenance_manifest
+from sharppar.parallel.feasibility_model import make_three_way_group_split
+from sharppar.parallel.sharp_parallel import (
     analyze_t4_attainability_and_slack,
     build_wall_clock_latency_counterexample,
     compute_max_safe_batch_size,
@@ -53,15 +61,7 @@ from ricl_experiment.pact.safe_parallel import (
     simulate_safe_parallel_path,
     verify_dp_min_sync_rounds,
 )
-from ricl_experiment.pact.stopping_theory import compute_lossless_saving_bounds
-from scripts.run_pact_wp16_suite import _git_head
-from scripts.run_wp18_18_1_mainline_offline import _make_group_split_positions
-from scripts.run_wp18_issue85_p0_audit import _write_json
-from scripts.run_wp18_issue85_p1_dev import load_devmath711_strict
-from scripts.run_wp18_pilot300_eval import TRACES_PATH as PILOT_TRACES_PATH
-from scripts.run_wp19_e8_historical_check import _load_stage2_queue_strict
-from scripts.run_wp19_p1_p4_theory_validation import _load_pilot300_lower_pool
-from scripts.wp17_common import load_all_diagnostic_cohorts
+from sharppar.parallel.stopping_theory import compute_lossless_saving_bounds
 
 OUT_DIR = REPO_ROOT / "results" / "pact_wp19" / "p2_safe_parallel"
 ALPHA = 0.15
@@ -1233,9 +1233,9 @@ def main() -> None:
         "provenance": build_provenance_manifest(
             code_paths=[
                 __file__,
-                REPO_ROOT / "src" / "ricl_experiment" / "pact" / "safe_parallel.py",
-                REPO_ROOT / "src" / "ricl_experiment" / "pact" / "stopping_theory.py",
-                REPO_ROOT / "src" / "ricl_experiment" / "pact" / "policy_engine.py",
+                REPO_ROOT / "src" / "sharppar" / "parallel" / "sharp_parallel.py",
+                REPO_ROOT / "src" / "sharppar" / "parallel" / "stopping_theory.py",
+                REPO_ROOT / "src" / "sharppar" / "parallel" / "policy_engine.py",
             ],
             input_paths={
                 "pilot300_traces": PILOT_TRACES_PATH,

@@ -12,7 +12,8 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from ricl_experiment.pact import (
+from scripts.run_wp18_issue85_mechanisms import evaluate_m2_k4_counterfactuals
+from sharppar.parallel import (
     K4_FEATURE_NAMES,
     audit_case_logprobs_availability,
     build_fixed40_grid,
@@ -30,7 +31,6 @@ from ricl_experiment.pact import (
     predict_linear,
     score_sc_net_utility,
 )
-from scripts.run_wp18_issue85_mechanisms import evaluate_m2_k4_counterfactuals
 
 
 def _mk_seq(

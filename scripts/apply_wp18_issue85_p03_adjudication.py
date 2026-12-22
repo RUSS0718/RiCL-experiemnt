@@ -36,17 +36,6 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from ricl_experiment.pact import (
-    DecisionConfig,
-    PolicySpec,
-    audit_cluster_label_conflicts,
-    compute_missing_retry_bounds,
-    replay_path_offline,
-)
-from ricl_experiment.pact.math_equivalence import (
-    offline_grade_math_answer,
-    online_prefix_cluster_answers,
-)
 from scripts.run_wp17_stage2_collect import is_truncated_trace
 from scripts.run_wp18_18_0_grading_audit import _build_graded_seq
 from scripts.run_wp18_issue85_p0_audit import (
@@ -68,6 +57,17 @@ from scripts.run_wp18_pilot300_eval import (
 )
 from scripts.wp17_common import load_jsonl, sha256_file
 from scripts.wp18_core import fixed40_taus
+from sharppar.parallel import (
+    DecisionConfig,
+    PolicySpec,
+    audit_cluster_label_conflicts,
+    compute_missing_retry_bounds,
+    replay_path_offline,
+)
+from sharppar.parallel.math_equivalence import (
+    offline_grade_math_answer,
+    online_prefix_cluster_answers,
+)
 
 VALID_VERDICTS: frozenset[str] = frozenset({"CORRECT", "INCORRECT", "BAD_KEY_OR_UNSOLVABLE"})
 
@@ -570,7 +570,7 @@ def apply_adjudication(
             "adjudicated_csv": sha256_file(csv_path),
             "blind_review_pack_jsonl": sha256_file(pack_path),
             "blind_review_private_mapping_json": sha256_file(priv_path),
-            "math_equivalence_py": sha256_file(REPO_ROOT / "src" / "ricl_experiment" / "pact" / "math_equivalence.py"),
+            "math_equivalence_py": sha256_file(REPO_ROOT / "src" / "sharppar" / "parallel" / "math_equivalence.py"),
         },
         "candidate_verdict_counts": candidate_verdict_counts,
         "problem_verdict_counts": problem_verdict_counts,

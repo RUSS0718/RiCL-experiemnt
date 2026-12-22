@@ -9,8 +9,8 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from ricl_experiment.pact import ensure_canonical_answers
 from scripts.build_wp17_stage2_datasets import grade_task_answer, normalize_open_qa_slug
+from sharppar.parallel import ensure_canonical_answers
 
 
 def test_open_qa_lemma1_canonical_clustering() -> None:

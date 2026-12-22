@@ -35,24 +35,24 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from ricl_experiment.pact import (
-    LTT_DELTA,
-    build_fixed40_grid,
-    calibrate_ltt_arm_p0,
-    evaluate_f2r_p0,
-    evaluate_policy_grid_p0,
-)
-from ricl_experiment.pact.stopping_theory import evaluate_lossless_odd_certificate_general_p0
-from ricl_experiment.pact.wp19_learn import (
-    build_strict_oof_k4_learn_arm,
-    extract_question_text_feature_matrix,
-)
 from scripts.run_pact_wp16_suite import _git_head
 from scripts.run_wp18_18_1_mainline_offline import _make_group_split_positions
 from scripts.run_wp18_issue85_p0_audit import _write_json
 from scripts.run_wp18_issue85_p1_dev import load_devmath711_strict
 from scripts.run_wp19_e3_learn import load_devmath711_question_texts
 from scripts.wp17_common import load_all_diagnostic_cohorts
+from sharppar.parallel import (
+    LTT_DELTA,
+    build_fixed40_grid,
+    calibrate_ltt_arm_p0,
+    evaluate_f2r_p0,
+    evaluate_policy_grid_p0,
+)
+from sharppar.parallel.stopping_theory import evaluate_lossless_odd_certificate_general_p0
+from sharppar.parallel.wp19_learn import (
+    build_strict_oof_k4_learn_arm,
+    extract_question_text_feature_matrix,
+)
 
 OUT_DIR = REPO_ROOT / "results" / "pact_wp19" / "e6_pzs_paired"
 SHARED_5_COHORTS: tuple[str, ...] = (
@@ -363,7 +363,7 @@ def main() -> None:
     qmap_571 = dict(zip(pool_711["full_pids"], qt_711, strict=True))
     qt_571 = [qmap_571[fp] for fp in pool_adapt["full_pids"]]
     xq_571 = extract_question_text_feature_matrix(qt_571)
-    from ricl_experiment.pact import extract_k4_feature_matrix
+    from sharppar.parallel import extract_k4_feature_matrix
     xj_adapt = np.hstack([xq_571, extract_k4_feature_matrix(pool_adapt["paths"], pool_adapt["scores"])])
     xj_zs = np.hstack([xq_571, extract_k4_feature_matrix(pool_zs["paths"], pool_zs["scores"])])
 

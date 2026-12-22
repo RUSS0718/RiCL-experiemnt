@@ -38,9 +38,6 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from ricl_experiment.care_study.datasets import CareProblem
-from ricl_experiment.care_study.pool_builder import normalize_care_answer
-from ricl_experiment.pact import compute_tpcs_support
 from scripts.run_pact_b3_batch_throughput import _clip01, _SafeHttpPrmClient
 from scripts.run_pact_b3_v3_randomized_live import _generate_tracked_trace, _TelemetrySSEClient
 from scripts.wp17_common import (
@@ -49,6 +46,9 @@ from scripts.wp17_common import (
     load_jsonl,
     write_jsonl,
 )
+from sharppar.care_study.datasets import CareProblem
+from sharppar.care_study.pool_builder import normalize_care_answer
+from sharppar.parallel import compute_tpcs_support
 
 OUT_DIR = WP17_OUT_ROOT / "live_b3d3_resample"
 SCRATCH_EP = Path(r"C:\Users\CQX\.gemini\antigravity\brain\033213e2-0340-4863-9c67-3bea082e48c2\scratch\prm_endpoint.json")

@@ -39,8 +39,6 @@ if str(REPO_ROOT) not in sys.path:
 
 import numpy as np
 
-from ricl_experiment.pact import compute_tpcs_support, ensure_canonical_answers
-from ricl_experiment.pact.evaluation import _summarize_bootstrap_diff
 from scripts.eval_pact_b1_blind260 import B1_ALPHAS, _load_new140_dataset, _merge_blind260
 from scripts.eval_pact_p1_blind120 import _load_p1_dataset
 from scripts.run_pact_b3_batch_throughput import _load_offline_sim_records
@@ -73,6 +71,8 @@ from scripts.run_pact_tierA_stress_suite import (
     _shrink,
     _ub_tpcs_vec,
 )
+from sharppar.parallel import compute_tpcs_support, ensure_canonical_answers
+from sharppar.parallel.evaluation import _summarize_bootstrap_diff
 
 OUT_DIR = REPO_ROOT / "results" / "pact_ab_refinement"
 FIXED_GRID_DESC = np.round(np.linspace(0.99, 0.05, 48), 4)

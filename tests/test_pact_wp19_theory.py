@@ -7,14 +7,14 @@ import random
 import numpy as np
 import pytest
 
-from ricl_experiment.pact.baselines_p1 import evaluate_policy_grid_p0
-from ricl_experiment.pact.policy_engine import (
+from sharppar.parallel.baselines_p1 import evaluate_policy_grid_p0
+from sharppar.parallel.policy_engine import (
     DecisionConfig,
     PolicySpec,
     build_prefix_state,
     replay_path_offline,
 )
-from ricl_experiment.pact.stopping_theory import (
+from sharppar.parallel.stopping_theory import (
     assert_prefix_masses_realizable,
     certify_prefix_stopping,
     compute_lossless_saving_bounds,

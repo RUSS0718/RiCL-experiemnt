@@ -54,25 +54,6 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from ricl_experiment.pact.baselines_p1 import evaluate_policy_grid_p0
-from ricl_experiment.pact.certification import (
-    LTT_DELTA,
-    build_fixed40_grid,
-    build_provenance_manifest,
-    calibrate_ltt_arm_p0,
-)
-from ricl_experiment.pact.feasibility_model import compute_min_answered_for_errors
-from ricl_experiment.pact.integrity import (
-    _is_trace_truncated_row,
-    assemble_trace_paths,
-    load_raw_score_rows,
-)
-from ricl_experiment.pact.policy_engine import DecisionConfig, PolicySpec
-from ricl_experiment.pact.safe_parallel import (
-    evaluate_safe_parallel_grid,
-    precompute_full_depth_states,
-    simulate_fixed_batch_schedule_path,
-)
 from scripts.run_pact_wp16_suite import _git_head
 from scripts.run_wp17_stage2_eval import STAGE2_DATA_DIR, STAGE2_TRACES_DIR
 from scripts.run_wp18_18_0_grading_audit import _build_graded_seq, _grade_seq_traces
@@ -81,6 +62,25 @@ from scripts.run_wp18_issue85_p0_audit import _write_json
 from scripts.run_wp18_issue85_p1_dev import load_devmath711_strict
 from scripts.run_wp19_e8_historical_check import _load_stage2_queue_strict
 from scripts.wp17_common import load_all_diagnostic_cohorts, load_jsonl
+from sharppar.parallel.baselines_p1 import evaluate_policy_grid_p0
+from sharppar.parallel.certification import (
+    LTT_DELTA,
+    build_fixed40_grid,
+    build_provenance_manifest,
+    calibrate_ltt_arm_p0,
+)
+from sharppar.parallel.feasibility_model import compute_min_answered_for_errors
+from sharppar.parallel.integrity import (
+    _is_trace_truncated_row,
+    assemble_trace_paths,
+    load_raw_score_rows,
+)
+from sharppar.parallel.policy_engine import DecisionConfig, PolicySpec
+from sharppar.parallel.sharp_parallel import (
+    evaluate_safe_parallel_grid,
+    precompute_full_depth_states,
+    simulate_fixed_batch_schedule_path,
+)
 
 OUT_DIR = REPO_ROOT / "results" / "pact_wp19" / "p4_generalization"
 GPQA_DIR = REPO_ROOT / "results" / "wodag_v2_phase4" / "gpqa_diamond"
@@ -1671,12 +1671,12 @@ def main() -> None:
         "provenance": build_provenance_manifest(
             code_paths=[
                 __file__,
-                REPO_ROOT / "src" / "ricl_experiment" / "pact" / "safe_parallel.py",
-                REPO_ROOT / "src" / "ricl_experiment" / "pact" / "baselines_p1.py",
-                REPO_ROOT / "src" / "ricl_experiment" / "pact" / "certification.py",
-                REPO_ROOT / "src" / "ricl_experiment" / "pact" / "integrity.py",
-                REPO_ROOT / "src" / "ricl_experiment" / "pact" / "policy_engine.py",
-                REPO_ROOT / "src" / "ricl_experiment" / "pact" / "stopping_theory.py",
+                REPO_ROOT / "src" / "sharppar" / "parallel" / "sharp_parallel.py",
+                REPO_ROOT / "src" / "sharppar" / "parallel" / "baselines_p1.py",
+                REPO_ROOT / "src" / "sharppar" / "parallel" / "certification.py",
+                REPO_ROOT / "src" / "sharppar" / "parallel" / "integrity.py",
+                REPO_ROOT / "src" / "sharppar" / "parallel" / "policy_engine.py",
+                REPO_ROOT / "src" / "sharppar" / "parallel" / "stopping_theory.py",
             ],
             input_paths={
                 "stage2_manifest": STAGE2_DATA_DIR / "stage2_datasets_manifest.json",

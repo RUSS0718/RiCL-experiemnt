@@ -32,25 +32,25 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from ricl_experiment.pact import (
+from scripts.run_pact_wp16_suite import _git_head
+from scripts.run_wp18_issue85_p0_audit import _write_json
+from scripts.run_wp18_issue85_p1_dev import load_devmath711_strict
+from sharppar.parallel import (
     LTT_DELTA,
     build_fixed40_grid,
     calibrate_ltt_arm_p0,
     evaluate_policy_grid_p0,
 )
-from ricl_experiment.pact.certification import build_provenance_manifest
-from ricl_experiment.pact.feasibility_model import (
+from sharppar.parallel.certification import build_provenance_manifest
+from sharppar.parallel.feasibility_model import (
     compute_min_answered_for_errors,
     fit_feasibility_predictor,
     make_three_way_group_split,
     predict_b_star_holdout_probability,
     predict_fixed_cap_three_way_eval,
 )
-from ricl_experiment.pact.phase_diagram import compute_min_feasible_budget_point
-from ricl_experiment.pact.stopping_theory import evaluate_lossless_odd_certificate_general_p0
-from scripts.run_pact_wp16_suite import _git_head
-from scripts.run_wp18_issue85_p0_audit import _write_json
-from scripts.run_wp18_issue85_p1_dev import load_devmath711_strict
+from sharppar.parallel.phase_diagram import compute_min_feasible_budget_point
+from sharppar.parallel.stopping_theory import evaluate_lossless_odd_certificate_general_p0
 
 OUT_DIR = REPO_ROOT / "results" / "pact_wp19" / "batch1_reconcile"
 ALPHA = 0.15
@@ -357,8 +357,8 @@ def main() -> None:
         "provenance": build_provenance_manifest(
             code_paths=[
                 __file__,
-                REPO_ROOT / "src" / "ricl_experiment" / "pact" / "feasibility_model.py",
-                REPO_ROOT / "src" / "ricl_experiment" / "pact" / "stopping_theory.py",
+                REPO_ROOT / "src" / "sharppar" / "parallel" / "feasibility_model.py",
+                REPO_ROOT / "src" / "sharppar" / "parallel" / "stopping_theory.py",
             ],
             config={"alpha": ALPHA, "gamma": GAMMA, "budget_frac": BUDGET_FRAC, "n_hypotheses": N_HYP, "n_folds": N_FOLDS},
             seeds={"three_way_seeds": list(range(202600, 202600 + N_FOLDS))},

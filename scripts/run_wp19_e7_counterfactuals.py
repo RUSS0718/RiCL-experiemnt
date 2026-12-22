@@ -38,7 +38,15 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from ricl_experiment.pact import (
+from scripts.run_pact_wp16_suite import _git_head
+from scripts.run_wp17_stage2_collect import is_truncated_trace
+from scripts.run_wp18_18_1_mainline_offline import _make_group_split_positions
+from scripts.run_wp18_issue85_p0_audit import _write_json
+from scripts.run_wp18_issue85_p1_dev import DEVMATH_COHORTS, load_devmath711_strict
+from scripts.run_wp19_e3_learn import load_devmath711_question_texts
+from scripts.run_wp19_e6_pzs_paired import SHARED_5_COHORTS
+from scripts.wp17_common import load_all_diagnostic_cohorts
+from sharppar.parallel import (
     LTT_DELTA,
     DecisionConfig,
     PolicySpec,
@@ -51,20 +59,12 @@ from ricl_experiment.pact import (
     extract_k4_feature_matrix,
     grade_canonical_submission,
 )
-from ricl_experiment.pact.math_equivalence import online_prefix_cluster_answers
-from ricl_experiment.pact.wp19_learn import (
+from sharppar.parallel.math_equivalence import online_prefix_cluster_answers
+from sharppar.parallel.wp19_learn import (
     extract_question_text_feature_matrix,
     partition_positions_by_gid,
     run_strict_4way_k4_learn_split_multi_m,
 )
-from scripts.run_pact_wp16_suite import _git_head
-from scripts.run_wp17_stage2_collect import is_truncated_trace
-from scripts.run_wp18_18_1_mainline_offline import _make_group_split_positions
-from scripts.run_wp18_issue85_p0_audit import _write_json
-from scripts.run_wp18_issue85_p1_dev import DEVMATH_COHORTS, load_devmath711_strict
-from scripts.run_wp19_e3_learn import load_devmath711_question_texts
-from scripts.run_wp19_e6_pzs_paired import SHARED_5_COHORTS
-from scripts.wp17_common import load_all_diagnostic_cohorts
 
 OUT_DIR = REPO_ROOT / "results" / "pact_wp19" / "e7_counterfactuals"
 ALPHA = 0.15
@@ -222,7 +222,7 @@ def _evaluate_k4_counterfactuals_with_s_odd8(
                 if dec.action != "continue":
                     return (dec.action == "accept"), dec.canonical_answer, k_cp, float(st.cum_tokens)
             else:
-                from ricl_experiment.pact.stopping_theory import certify_prefix_stopping
+                from sharppar.parallel.stopping_theory import certify_prefix_stopping
                 cert = certify_prefix_stopping(st, pol_s, cfg, exact_tie_aware=False)
                 if cert["action"] != "continue":
                     return (cert["action"] == "accept"), cert["canonical_answer"], k_cp, float(st.cum_tokens)
@@ -327,7 +327,7 @@ def _evaluate_e3_allocator_conditional_utility(pool: Mapping[str, Any], qtexts: 
     xj = np.hstack([xq, xp])
 
     all_idx = np.arange(len(paths), dtype=np.int64)
-    from ricl_experiment.pact.wp19_learn import build_strict_four_way_gid_split
+    from sharppar.parallel.wp19_learn import build_strict_four_way_gid_split
     out_alloc: dict[str, Any] = {}
     for fname, x_mat in (("Question_only", xq), ("Prefix_only", xp), ("Joint", xj)):
         realized_u_cont = []

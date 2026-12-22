@@ -18,7 +18,7 @@ repos:
         name: Ruff check on WP-17 and hardened modules
         entry: uv run python -m ruff check
         language: system
-        files: ^(scripts/(wp17_common|run_wp17_.*|build_wp17_.*|colab_l4_prm_service|run_pact_b3_v3_randomized_live)\.py|src/ricl_experiment/(pact/(__init__|certification|support)|care_study/client_pool)\.py|tests/test_(pact_certification|wp17_.*|repo_guardrails)\.py)$
+        files: ^(scripts/(wp17_common|run_wp17_.*|build_wp17_.*|colab_l4_prm_service|run_pact_b3_v3_randomized_live)\.py|src/sharppar/(parallel/(__init__|certification|support)|care_study/client_pool)\.py|tests/test_(pact_certification|wp17_.*|repo_guardrails)\.py)$
 
       - id: pytest-guardrails
         name: Run fast guardrail & WP-17 collection/eval unit tests

@@ -5,7 +5,7 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-from ricl_experiment.pact.feasibility_model import (
+from sharppar.parallel.feasibility_model import (
     compute_min_answered_for_errors,
     fit_feasibility_predictor,
     make_three_way_group_split,
@@ -14,8 +14,8 @@ from ricl_experiment.pact.feasibility_model import (
     predict_fixed_cap_three_way_eval,
     predict_lossless_feasibility_shift,
 )
-from ricl_experiment.pact.phase_diagram import compute_min_feasible_budget_point
-from ricl_experiment.pact.power_gate import precompute_max_allowed_errors, vectorized_select_ltt_arm
+from sharppar.parallel.phase_diagram import compute_min_feasible_budget_point
+from sharppar.parallel.power_gate import precompute_max_allowed_errors, vectorized_select_ltt_arm
 
 
 def _make_synthetic_population(n_pop: int = 800, seed: int = 2026) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:

@@ -55,29 +55,6 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from ricl_experiment.pact import (
-    LTT_DELTA,
-    DecisionConfig,
-    PolicySpec,
-    PrefixState,
-    assemble_trace_paths,
-    build_fixed40_grid,
-    build_fixed_schedule_edge_matrices,
-    build_provenance_manifest,
-    calibrate_ltt_arm_p0,
-    compute_max_safe_batch_from_state,
-    compute_overshoot_price_to_match,
-    compute_protocol_safe_static_schedule,
-    enumerate_compositions_capped,
-    evaluate_certified_depth_decision,
-    evaluate_policy_grid_p0,
-    evaluate_safe_parallel_grid,
-    load_raw_score_rows,
-    precompute_full_depth_states,
-    select_best_fixed_under_cap,
-    simulate_fixed_batch_schedule_path,
-    solve_exact_fixed_schedule_pareto_dp,
-)
 from scripts.run_pact_wp16_suite import _git_head
 from scripts.run_wp17_stage2_eval import STAGE2_DATA_DIR, STAGE2_TRACES_DIR
 from scripts.run_wp18_18_1_mainline_offline import _make_group_split_positions
@@ -110,6 +87,29 @@ from scripts.run_wp19_p5_cost_latency import (
     _vectorized_fixed_schedule_tensors,
 )
 from scripts.wp17_common import load_all_diagnostic_cohorts, load_jsonl
+from sharppar.parallel import (
+    LTT_DELTA,
+    DecisionConfig,
+    PolicySpec,
+    PrefixState,
+    assemble_trace_paths,
+    build_fixed40_grid,
+    build_fixed_schedule_edge_matrices,
+    build_provenance_manifest,
+    calibrate_ltt_arm_p0,
+    compute_max_safe_batch_from_state,
+    compute_overshoot_price_to_match,
+    compute_protocol_safe_static_schedule,
+    enumerate_compositions_capped,
+    evaluate_certified_depth_decision,
+    evaluate_policy_grid_p0,
+    evaluate_safe_parallel_grid,
+    load_raw_score_rows,
+    precompute_full_depth_states,
+    select_best_fixed_under_cap,
+    simulate_fixed_batch_schedule_path,
+    solve_exact_fixed_schedule_pareto_dp,
+)
 
 OUT_DIR = REPO_ROOT / "results" / "pact_wp19" / "p0_fair_pareto"
 P4_JSON_PATH = REPO_ROOT / "results" / "pact_wp19" / "p4_generalization" / "p4_generalization.json"
@@ -2545,9 +2545,9 @@ def main() -> None:
         "provenance": build_provenance_manifest(
             code_paths=[
                 __file__,
-                REPO_ROOT / "src" / "ricl_experiment" / "pact" / "adaptive_parallel_laws.py",
-                REPO_ROOT / "src" / "ricl_experiment" / "pact" / "safe_parallel.py",
-                REPO_ROOT / "src" / "ricl_experiment" / "pact" / "certification.py",
+                REPO_ROOT / "src" / "sharppar" / "parallel" / "adaptive_parallel_laws.py",
+                REPO_ROOT / "src" / "sharppar" / "parallel" / "sharp_parallel.py",
+                REPO_ROOT / "src" / "sharppar" / "parallel" / "certification.py",
             ],
             input_paths={
                 "p4_generalization": P4_JSON_PATH,

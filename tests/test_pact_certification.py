@@ -7,15 +7,15 @@ import math
 import numpy as np
 import pytest
 
-from ricl_experiment import pact
-from ricl_experiment.pact import (
+from sharppar import parallel
+from sharppar.parallel import (
     build_fixed40_grid,
     compute_monotone_upper_concave_hull,
     compute_tpcs_support,
     group_disjoint_split,
     summarize_selective_risk,
 )
-from ricl_experiment.pact.support import _aggregate_weighted_clusters
+from sharppar.parallel.support import _aggregate_weighted_clusters
 
 
 def test_public_exports_in_pact_package() -> None:
@@ -26,8 +26,8 @@ def test_public_exports_in_pact_package() -> None:
         "group_disjoint_split",
     )
     for name in expected:
-        assert hasattr(pact, name)
-        assert name in pact.__all__
+        assert hasattr(parallel, name)
+        assert name in parallel.__all__
 
 
 def test_build_fixed40_grid_exact_formula_and_validation() -> None:

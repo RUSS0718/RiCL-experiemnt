@@ -41,30 +41,6 @@ if str(REPO_ROOT) not in sys.path:
 if str(REPO_ROOT / "src") not in sys.path:
     sys.path.insert(0, str(REPO_ROOT / "src"))
 
-from ricl_experiment.baselines.cisc import build_math_cot_prompt
-from ricl_experiment.care_study.client_pool import CARE_MODELS
-from ricl_experiment.care_study.datasets import CareProblem
-from ricl_experiment.datasets.manifest import normalize_problem, problem_fingerprint
-from ricl_experiment.motivation_v4.client import AllKeysExhaustedError, CallRecord
-from ricl_experiment.pact.baselines_p1 import _prefix_canons
-from ricl_experiment.pact.certification import build_provenance_manifest
-from ricl_experiment.pact.fixed_resource import (
-    audit_naive_counting_vs_bstar,
-    compute_naive_binary_counting_batch,
-    evaluate_fixed_resource_productivity,
-)
-from ricl_experiment.pact.math_equivalence import compare_math_answers
-from ricl_experiment.pact.policy_engine import (
-    DecisionConfig,
-    PolicySpec,
-    build_prefix_state,
-    sanitize_prefix_traces,
-)
-from ricl_experiment.pact.safe_parallel import (
-    compute_max_safe_batch_size,
-    evaluate_certified_depth_decision,
-    simulate_serial_certified_path,
-)
 from scripts.run_pact_b3_batch_throughput import _SlotController
 from scripts.run_pact_p1_online_router import (
     _build_trace_dict,
@@ -94,6 +70,30 @@ from scripts.run_wp19_p2_live_confirm import (
 )
 from scripts.run_wp19_p4_generalization import _is_causal_invalid_trace
 from scripts.wp17_common import _probe_openai_keys, load_jsonl, sha256_file, write_jsonl
+from sharppar.baselines.cisc import build_math_cot_prompt
+from sharppar.care_study.client_pool import CARE_MODELS
+from sharppar.care_study.datasets import CareProblem
+from sharppar.datasets.manifest import normalize_problem, problem_fingerprint
+from sharppar.motivation_v4.client import AllKeysExhaustedError, CallRecord
+from sharppar.parallel.baselines_p1 import _prefix_canons
+from sharppar.parallel.certification import build_provenance_manifest
+from sharppar.parallel.fixed_resource import (
+    audit_naive_counting_vs_bstar,
+    compute_naive_binary_counting_batch,
+    evaluate_fixed_resource_productivity,
+)
+from sharppar.parallel.math_equivalence import compare_math_answers
+from sharppar.parallel.policy_engine import (
+    DecisionConfig,
+    PolicySpec,
+    build_prefix_state,
+    sanitize_prefix_traces,
+)
+from sharppar.parallel.sharp_parallel import (
+    compute_max_safe_batch_size,
+    evaluate_certified_depth_decision,
+    simulate_serial_certified_path,
+)
 
 TRACK1_SOURCES_DIR = Path(r"D:\project\RiCL_experiment\data\track1-sources")
 BEYOND_AIME_PARQUET = TRACK1_SOURCES_DIR / "beyondaime.parquet"

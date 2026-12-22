@@ -27,19 +27,6 @@ if str(REPO_ROOT) not in sys.path:
 if str(REPO_ROOT / "src") not in sys.path:
     sys.path.insert(0, str(REPO_ROOT / "src"))
 
-from ricl_experiment.pact.adaptive_parallel_laws import compute_protocol_safe_static_schedule
-from ricl_experiment.pact.baselines_p1 import _prefix_canons
-from ricl_experiment.pact.fixed_resource import (
-    audit_naive_counting_vs_bstar,
-    compute_pass1_horizon_regime_map,
-    evaluate_fixed_resource_productivity,
-)
-from ricl_experiment.pact.math_equivalence import compare_math_answers
-from ricl_experiment.pact.policy_engine import DecisionConfig, PolicySpec, sanitize_prefix_traces
-from ricl_experiment.pact.safe_parallel import (
-    simulate_fixed_batch_schedule_path,
-    simulate_safe_parallel_path,
-)
 from scripts.run_wp19_p1_advantage_laws import _load_all_pools
 from scripts.run_wp19_p2_live_confirm import (
     OUT_DIR as WP19_P2_OUT_DIR,
@@ -50,6 +37,19 @@ from scripts.run_wp19_p2_live_confirm import (
     _slot_wall_latency,
 )
 from scripts.wp17_common import load_jsonl
+from sharppar.parallel.adaptive_parallel_laws import compute_protocol_safe_static_schedule
+from sharppar.parallel.baselines_p1 import _prefix_canons
+from sharppar.parallel.fixed_resource import (
+    audit_naive_counting_vs_bstar,
+    compute_pass1_horizon_regime_map,
+    evaluate_fixed_resource_productivity,
+)
+from sharppar.parallel.math_equivalence import compare_math_answers
+from sharppar.parallel.policy_engine import DecisionConfig, PolicySpec, sanitize_prefix_traces
+from sharppar.parallel.sharp_parallel import (
+    simulate_fixed_batch_schedule_path,
+    simulate_safe_parallel_path,
+)
 
 OUT_DIR = REPO_ROOT / "results" / "pact_wp20"
 PRM_MAIN100_DIR = OUT_DIR / "prm_main100_hard"

@@ -33,29 +33,6 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from ricl_experiment.pact import (
-    LTT_DELTA,
-    assemble_trace_paths,
-    build_fixed40_grid,
-    compute_missing_retry_bounds,
-    evaluate_policy_grid_p0,
-    load_raw_score_rows,
-    precompute_prefix_grid_states,
-)
-from ricl_experiment.pact.certification import build_provenance_manifest
-from ricl_experiment.pact.feasibility_model import (
-    fit_feasibility_predictor,
-    predict_arm_feasibility_ex_ante,
-    predict_b_star_holdout_probability,
-    predict_lossless_feasibility_shift,
-)
-from ricl_experiment.pact.phase_diagram import compute_min_feasible_budget_point
-from ricl_experiment.pact.power_gate import precompute_max_allowed_errors, vectorized_select_ltt_arm
-from ricl_experiment.pact.stopping_theory import (
-    compute_lossless_saving_bounds,
-    evaluate_lossless_certificate_schedule_p0,
-    evaluate_lossless_odd_certificate_general_p0,
-)
 from scripts.run_pact_wp16_suite import _git_head
 from scripts.run_wp18_18_0_grading_audit import (
     _build_graded_seq,
@@ -72,6 +49,29 @@ from scripts.run_wp18_issue85_p1_dev import load_devmath711_strict
 from scripts.run_wp18_pilot300_eval import TRACES_PATH as PILOT_TRACES_PATH
 from scripts.run_wp19_e8_historical_check import _load_stage2_queue_strict
 from scripts.wp17_common import load_all_diagnostic_cohorts, load_jsonl
+from sharppar.parallel import (
+    LTT_DELTA,
+    assemble_trace_paths,
+    build_fixed40_grid,
+    compute_missing_retry_bounds,
+    evaluate_policy_grid_p0,
+    load_raw_score_rows,
+    precompute_prefix_grid_states,
+)
+from sharppar.parallel.certification import build_provenance_manifest
+from sharppar.parallel.feasibility_model import (
+    fit_feasibility_predictor,
+    predict_arm_feasibility_ex_ante,
+    predict_b_star_holdout_probability,
+    predict_lossless_feasibility_shift,
+)
+from sharppar.parallel.phase_diagram import compute_min_feasible_budget_point
+from sharppar.parallel.power_gate import precompute_max_allowed_errors, vectorized_select_ltt_arm
+from sharppar.parallel.stopping_theory import (
+    compute_lossless_saving_bounds,
+    evaluate_lossless_certificate_schedule_p0,
+    evaluate_lossless_odd_certificate_general_p0,
+)
 
 OUT_DIR = REPO_ROOT / "results" / "pact_wp19" / "p1_p4_theory_validation"
 E3_NPZ_PATH = REPO_ROOT / "results" / "pact_wp19" / "e3_learn_nofeatures" / "e3_oof_frozen_arms.npz"
@@ -922,8 +922,8 @@ def main() -> None:
         "provenance": build_provenance_manifest(
             code_paths=[
                 __file__,
-                REPO_ROOT / "src" / "ricl_experiment" / "pact" / "stopping_theory.py",
-                REPO_ROOT / "src" / "ricl_experiment" / "pact" / "feasibility_model.py",
+                REPO_ROOT / "src" / "sharppar" / "parallel" / "stopping_theory.py",
+                REPO_ROOT / "src" / "sharppar" / "parallel" / "feasibility_model.py",
             ],
             input_paths={
                 "e3_oof": E3_NPZ_PATH,

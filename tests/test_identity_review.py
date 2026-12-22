@@ -1,5 +1,5 @@
 
-from ricl_experiment.datasets.manifest import (
+from sharppar.datasets.manifest import (
     PINNED_SOURCES,
     SamplingPlan,
     SourceSnapshot,

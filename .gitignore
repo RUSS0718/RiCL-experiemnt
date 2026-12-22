@@ -18,3 +18,4 @@ results/wodag_v2_checkpoints/kaggle_*/
 *.bak.jsonl
 results/pact_wp14_*/pools/
 results/pact_wp14_*/collection_status*.json
+_archive_legacy_versions/

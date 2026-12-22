@@ -1,0 +1,9 @@
+{
+  "wave_h": 32,
+  "gz_path": "/content/whitebox_runs/qwen3_8b_fp8_math500_l5_16k/traces_wave32.jsonl.gz",
+  "n_lines": 1920,
+  "gz_bytes": 2667834,
+  "raw_sha256": "120900ad06e038823f511d23cef2025a9fb2cf527c8b9feb157dc2a3f82d8169",
+  "gz_sha256": "7dc20c4b7d9e6a6825a950aad307b62215aa6cb780f9183457f72617abb13ff2",
+  "created_utc": "2026-12-19T18:04:54.978733+00:00"
+}

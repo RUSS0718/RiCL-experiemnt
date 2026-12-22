@@ -1,0 +1,305 @@
+{
+  "schema_version": "wp21_external_method_taxonomy_v1",
+  "provenance_tiers": [
+    "faithful_original",
+    "protocol_adapted",
+    "custom_proxy_baseline"
+  ],
+  "validation": {
+    "n_methods": 15,
+    "n_symbols_verified": 49,
+    "imports_checked": true,
+    "counts_by_tier": {
+      "faithful_original": 6,
+      "protocol_adapted": 7,
+      "custom_proxy_baseline": 2
+    },
+    "canonical_ids": [
+      "Exact_VoteLock",
+      "ASC_Dirichlet",
+      "ESC_block",
+      "CISC_raw_softmax",
+      "DeepConf_Offline",
+      "DeepConf_Online",
+      "ESC_sliding_adapted",
+      "ReASC_LTT_adapted",
+      "ReASC_native_k1_adapted",
+      "ReASC_ClusterMean_adapted",
+      "F2R_prefix_adapted",
+      "RASC_monotone_adapted",
+      "CISC_conservative_bstar_adapted",
+      "BayesStop_L3_Proxy",
+      "DSC_Offline_Difficulty_Proxy"
+    ]
+  },
+  "methods": [
+    {
+      "canonical_id": "Exact_VoteLock",
+      "legacy_code_aliases": [
+        "Exact_VoteLock",
+        "VoteLock",
+        "VoteLock(exact)",
+        "VoteLock_exact",
+        "VoteLock_exact_tie",
+        "VoteLock_default_eps",
+        "VoteLock_strict_no_tie",
+        "Li_Li_2026_VoteLock"
+      ],
+      "provenance_tier": "faithful_original",
+      "paper_reference": "Li & Li (2026), Finite-Budget Winner-Locking Early Stopping (VoteLock)",
+      "code_symbols": [
+        "ricl_experiment.pact.external_safe_parallel:evaluate_votelock_decision",
+        "ricl_experiment.pact.external_safe_parallel:compute_votelock_max_safe_batch",
+        "ricl_experiment.pact.external_safe_parallel:simulate_votelock_path",
+        "ricl_experiment.pact.wp21_p0_theory_hardening:evaluate_votelock_mode_decision",
+        "ricl_experiment.pact.wp21_p0_theory_hardening:compute_votelock_strict_no_tie_max_safe_batch",
+        "ricl_experiment.pact.wp21_p0_theory_hardening:compute_votelock_history_reachable_l1b_batch"
+      ],
+      "exact_differences_from_original": "Implements the exact finite-horizon plurality winner-locking criterion; additionally audits all three tie-breaking boundary semantics (exact_tie_aware, default_eps, strict_no_tie) and compiles lossless zero-overshoot parallel batch sizes b*_VoteLock.",
+      "claim_scope": "Faithful algorithmic reproduction for exact plurality winner-locking; supports direct comparison of serial/static/L1b/b* rounds, cross-application overshoot on selective rules, and lossless operator inclusion."
+    },
+    {
+      "canonical_id": "ASC_Dirichlet",
+      "legacy_code_aliases": [
+        "ASC",
+        "ASC_Dirichlet",
+        "ASC_ICLR_2024"
+      ],
+      "provenance_tier": "faithful_original",
+      "paper_reference": "Aggarwal et al. (ICLR 2024), Let's Sample Step by Step: Adaptive-Consistency (ASC)",
+      "code_symbols": [
+        "ricl_experiment.pact.formal_theory_wp21:asc_dirichlet_stop_prob",
+        "ricl_experiment.pact.formal_theory_wp21:evaluate_asc_dirichlet_prefix",
+        "ricl_experiment.pact.formal_theory_wp21:compute_asc_dirichlet_max_safe_batch",
+        "ricl_experiment.pact.formal_theory_wp21:compute_asc_protocol_safe_static_schedule",
+        "ricl_experiment.pact.formal_theory_wp21:simulate_asc_dirichlet_path"
+      ],
+      "exact_differences_from_original": "Faithful unweighted-count symmetric Dirichlet (alpha=0.5) Beta-CDF stopping probability P(theta_1 > theta_2 | n_1 + alpha, n_2 + alpha) >= conf_thresh; compiled into exact zero-overshoot parallel batch b*_ASC under finite horizon H.",
+      "claim_scope": "Faithful algorithmic reproduction of ASC Dirichlet stopping; supports exact H<=6 oracle verification, pathwise round dominance of b*_ASC, and VoteLock cross-application audit."
+    },
+    {
+      "canonical_id": "ESC_block",
+      "legacy_code_aliases": [
+        "ESC",
+        "ESC_block",
+        "Block_ESC"
+      ],
+      "provenance_tier": "faithful_original",
+      "paper_reference": "Li et al. (2024), Escape Sky-High Cost: Early-Stopping Self-Consistency (ESC)",
+      "code_symbols": [
+        "ricl_experiment.pact.external_safe_parallel:compute_esc_max_safe_batch",
+        "ricl_experiment.pact.external_safe_parallel:simulate_esc_path",
+        "ricl_experiment.pact.external_safe_parallel:verify_f2r_esc_h_le_6_oracle"
+      ],
+      "exact_differences_from_original": "Faithful disjoint fixed-block window-w unanimity early stopping (mode='block'); evaluated under finite horizon H with exact zero-overshoot parallel step compilation.",
+      "claim_scope": "Faithful algorithmic reproduction of fixed-block ESC; establishes the zero-overshoot block-aligned baseline alongside sliding-window adaptation."
+    },
+    {
+      "canonical_id": "CISC_raw_softmax",
+      "legacy_code_aliases": [
+        "CISC",
+        "CISC_raw_softmax",
+        "CISC_Normalized"
+      ],
+      "provenance_tier": "faithful_original",
+      "paper_reference": "Taubenfeld et al. (ACL 2025 Findings), Confidence Improves Self-Consistency (CISC)",
+      "code_symbols": [
+        "ricl_experiment.pact.formal_theory_wp21:evaluate_cisc_prefix",
+        "ricl_experiment.pact.formal_theory_wp21:compute_cisc_exact_safe_batch",
+        "ricl_experiment.pact.formal_theory_wp21:simulate_cisc_path"
+      ],
+      "exact_differences_from_original": "Faithful temperature-scaled softmax confidence-weighted voting (norm_mode='raw_softmax') evaluated causally along finite-horizon prefixes with exact safe-batch compilation.",
+      "claim_scope": "Faithful algorithmic reproduction of raw-softmax CISC confidence aggregation under unified trace-level confidence scores."
+    },
+    {
+      "canonical_id": "DeepConf_Offline",
+      "legacy_code_aliases": [
+        "DeepConf_Offline",
+        "DeepConf-Offline"
+      ],
+      "provenance_tier": "faithful_original",
+      "paper_reference": "Fu et al. (2025), Deep Think with Confidence (DeepConf-Offline)",
+      "code_symbols": [
+        "ricl_experiment.pact.formal_theory_wp21:evaluate_deepconf_offline_and_bstar"
+      ],
+      "exact_differences_from_original": "Faithful offline percentile retention (eta in {0.90, 0.50, 0.10}) over token-level lowest_group_conf (w=2048, w=512) using real top-20 logprob traces on AIME 2024+2025.",
+      "claim_scope": "Faithful reproduction of DeepConf-Offline confidence filtering on real white-box token logprobs as an offline post-generation reference."
+    },
+    {
+      "canonical_id": "DeepConf_Online",
+      "legacy_code_aliases": [
+        "DeepConf_Online",
+        "DeepConf-Online",
+        "DeepConf_w2048_w8_eta90",
+        "DeepConf_w2048_w8_eta50",
+        "DeepConf_w2048_w8_eta10",
+        "DeepConf_w2048_w16_eta90",
+        "DeepConf_w2048_w16_eta50",
+        "DeepConf_w2048_w16_eta10",
+        "DeepConf_w512_w16_eta50"
+      ],
+      "provenance_tier": "faithful_original",
+      "paper_reference": "Fu et al. (2025), Deep Think with Confidence (DeepConf-Online)",
+      "code_symbols": [
+        "ricl_experiment.pact.formal_theory_wp21:evaluate_deepconf_offline_and_bstar"
+      ],
+      "exact_differences_from_original": "Faithful online warmup-quantile threshold (warmup in {8, 16}, eta in {0.90, 0.50, 0.10}) applied strictly causally to idx >= warmup using token-stride min-group-confidence curves (w=2048, w=512) and composed orthogonally with b*.",
+      "claim_scope": "Faithful algorithmic reproduction of DeepConf-Online token-level trace pruning on real open-weight logprob traces; supports orthogonal token+round savings claims."
+    },
+    {
+      "canonical_id": "ESC_sliding_adapted",
+      "legacy_code_aliases": [
+        "ESC_sliding",
+        "Sliding_ESC"
+      ],
+      "provenance_tier": "protocol_adapted",
+      "paper_reference": "Li et al. (2024), ESC (adapted to causal sliding-window checks)",
+      "code_symbols": [
+        "ricl_experiment.pact.external_safe_parallel:compute_esc_max_safe_batch",
+        "ricl_experiment.pact.external_safe_parallel:simulate_esc_path",
+        "ricl_experiment.pact.external_safe_parallel:verify_f2r_esc_h_le_6_oracle"
+      ],
+      "exact_differences_from_original": "Replaces disjoint fixed-block boundaries from original ESC_block with an overlapping sliding window of length w checked causally at every depth k >= w.",
+      "claim_scope": "Protocol-adapted sliding-window variant demonstrating b* compilation and non-trivial round compression over static schedules when unanimity can fire at any depth."
+    },
+    {
+      "canonical_id": "ReASC_LTT_adapted",
+      "legacy_code_aliases": [
+        "ReASC_LTT",
+        "ReASC"
+      ],
+      "provenance_tier": "protocol_adapted",
+      "paper_reference": "Kim et al. (ACL 2026 Findings), Reasoning-Aware Self-Consistency (ReASC)",
+      "code_symbols": [
+        "ricl_experiment.pact.external_safe_parallel:evaluate_reas_prefix",
+        "ricl_experiment.pact.external_safe_parallel:compute_reas_max_safe_batch",
+        "ricl_experiment.pact.external_safe_parallel:compute_reas_minimax_l1b_batch",
+        "ricl_experiment.pact.external_safe_parallel:simulate_reas_path"
+      ],
+      "exact_differences_from_original": "Adapts ReASC cumulative confidence-mass ratio stopping to our unified LTT sparse/dense checkable-depth selective-prediction protocol with bounded weights in [0, 1].",
+      "claim_scope": "Protocol-adapted ReASC variant for unified finite-horizon replay, L1b vs b* separation, and VoteLock cross-application failure analysis."
+    },
+    {
+      "canonical_id": "ReASC_native_k1_adapted",
+      "legacy_code_aliases": [
+        "ReASC_native_k1"
+      ],
+      "provenance_tier": "protocol_adapted",
+      "paper_reference": "Kim et al. (ACL 2026 Findings), ReASC (adapted to k=1 entry checkpoint)",
+      "code_symbols": [
+        "ricl_experiment.pact.external_safe_parallel:evaluate_reas_prefix",
+        "ricl_experiment.pact.external_safe_parallel:compute_reas_max_safe_batch",
+        "ricl_experiment.pact.external_safe_parallel:simulate_reas_path"
+      ],
+      "exact_differences_from_original": "Enables allow_k1=True single-trace early acceptance gate on depth k=1 within the unified finite-horizon causal replay harness.",
+      "claim_scope": "Protocol-adapted k=1 ReASC variant validating b* zero-overshoot compilation when depth-1 stopping is active."
+    },
+    {
+      "canonical_id": "ReASC_ClusterMean_adapted",
+      "legacy_code_aliases": [
+        "ReASC_ClusterMean"
+      ],
+      "provenance_tier": "protocol_adapted",
+      "paper_reference": "Kim et al. (ACL 2026 Findings), ReASC (cluster-mean non-monotone variant)",
+      "code_symbols": [
+        "ricl_experiment.pact.external_safe_parallel:evaluate_reas_cluster_mean_prefix",
+        "ricl_experiment.pact.external_safe_parallel:compute_reas_cluster_mean_safe_batch",
+        "ricl_experiment.pact.external_safe_parallel:audit_compiler_non_monotonicity_boundaries"
+      ],
+      "exact_differences_from_original": "Aggregates cluster scores by arithmetic mean rather than cumulative sum, intentionally breaking single-leader suffix monotonicity to test compiler failure boundaries.",
+      "claim_scope": "Protocol-adapted non-monotone boundary stress test characterizing where naive single-leader extremal-suffix closure fails and requires multi-candidate safe compilation."
+    },
+    {
+      "canonical_id": "F2R_prefix_adapted",
+      "legacy_code_aliases": [
+        "F2R"
+      ],
+      "provenance_tier": "protocol_adapted",
+      "paper_reference": "First-to-Repeat (F2R) repeated-answer early stopping (prefix-causal adaptation)",
+      "code_symbols": [
+        "ricl_experiment.pact.external_safe_parallel:compute_f2r_max_safe_batch",
+        "ricl_experiment.pact.external_safe_parallel:simulate_f2r_path",
+        "ricl_experiment.pact.external_safe_parallel:verify_f2r_esc_h_le_6_oracle"
+      ],
+      "exact_differences_from_original": "Adapts repeat-count early stopping (halt when any valid canonical cluster reaches m repeats) to causal prefix-only canonicalization and finite horizon H.",
+      "claim_scope": "Protocol-adapted frequency-threshold rule used to test multi-candidate extremal closure and VoteLock cross-application overshoot."
+    },
+    {
+      "canonical_id": "RASC_monotone_adapted",
+      "legacy_code_aliases": [
+        "RASC"
+      ],
+      "provenance_tier": "protocol_adapted",
+      "paper_reference": "Wan et al. (ACL 2025), Reasoning-Aware Self-Consistency (RASC, monotone adaptation)",
+      "code_symbols": [
+        "ricl_experiment.pact.formal_theory_wp21:evaluate_rasc_prefix",
+        "ricl_experiment.pact.formal_theory_wp21:compute_rasc_max_safe_batch",
+        "ricl_experiment.pact.formal_theory_wp21:simulate_rasc_path"
+      ],
+      "exact_differences_from_original": "Replaces external heuristic sufficiency classifier with bounded [0, 1] PRM/quality scores under joint agreement-share + shrunk quality-mass thresholds satisfying multi-candidate extremal-suffix closure.",
+      "claim_scope": "Protocol-adapted monotone quality+agreement stopping baseline demonstrating exact O(|D|*k) multi-candidate b*_RASC compilation with zero overshoot."
+    },
+    {
+      "canonical_id": "CISC_conservative_bstar_adapted",
+      "legacy_code_aliases": [
+        "CISC_conservative",
+        "CISC_minmax_softmax"
+      ],
+      "provenance_tier": "protocol_adapted",
+      "paper_reference": "Taubenfeld et al. (ACL 2025 Findings), CISC (minmax non-monotone safe-batch adaptation)",
+      "code_symbols": [
+        "ricl_experiment.pact.formal_theory_wp21:compute_cisc_conservative_safe_batch",
+        "ricl_experiment.pact.formal_theory_wp21:build_cisc_non_monotonicity_witness",
+        "ricl_experiment.pact.formal_theory_wp21:simulate_cisc_path"
+      ],
+      "exact_differences_from_original": "Adds prefix-level min-max normalization before softmax (which breaks endpoint monotonicity via interior-score stretch) and compiles a conservative sound safe-batch envelope preventing overshoot.",
+      "claim_scope": "Protocol-adapted non-monotone CISC variant paired with an explicit interior counterexample and conservative zero-overshoot compiler fallback."
+    },
+    {
+      "canonical_id": "BayesStop_L3_Proxy",
+      "legacy_code_aliases": [
+        "BayesStop_L3",
+        "BayesStop_L3_Proxy",
+        "BayesStop_L3_DP_a0.5_c0.005",
+        "BayesStop_L3_DP_a0.5_c0.01",
+        "BayesStop_L3_DP_a1.0_c0.01",
+        "BayesStop_L3_Post_a0.5_p0.75",
+        "BayesStop_L3_Post_a0.5_p0.85",
+        "BayesStop_L3_Proxy_DP_a0.5_c0.005",
+        "BayesStop_L3_Proxy_DP_a0.5_c0.01",
+        "BayesStop_L3_Proxy_DP_a1.0_c0.01",
+        "BayesStop_L3_Proxy_Post_a0.5_p0.75",
+        "BayesStop_L3_Proxy_Post_a0.5_p0.85",
+        "ICML_2026_BayesStop_L3"
+      ],
+      "provenance_tier": "custom_proxy_baseline",
+      "paper_reference": "Custom proxy inspired by ICML 2026 Optimal Bayesian Stopping (L=3 aggregation); NOT the original authors' official implementation",
+      "code_symbols": [
+        "ricl_experiment.pact.wp21_theory_unification:BayesStopConfig",
+        "ricl_experiment.pact.wp21_theory_unification:solve_bayes_stop_dp_table",
+        "ricl_experiment.pact.wp21_theory_unification:evaluate_bayes_stop_from_counts",
+        "ricl_experiment.pact.wp21_theory_unification:compute_bayes_stop_max_safe_batch",
+        "ricl_experiment.pact.wp21_theory_unification:compute_bayes_stop_static_schedule",
+        "ricl_experiment.pact.wp21_theory_unification:simulate_bayes_stop_path",
+        "ricl_experiment.pact.wp21_theory_unification:run_p1c_bayes_l3_vs_bstar"
+      ],
+      "exact_differences_from_original": "Constructs a finite-horizon symmetric Dirichlet-Multinomial backward-induction DP and posterior-mode threshold proxy over Top-L (L=3) unweighted count tuples plus a lumped tail prior (alpha_tail); does not use the original authors' codebase, empirical prior fitting, or infinite-horizon/asymptotic stopping policy.",
+      "claim_scope": "Custom proxy baseline only: demonstrates (a) orthogonality of our two-sided b* compiler on Bayesian DP/posterior rules with 0 overshoot and (b) structural online truncation risk of Top-L (L=3) state compression; makes NO claim of reproducing the original ICML 2026 authors' exact empirical accuracy or official implementation."
+    },
+    {
+      "canonical_id": "DSC_Offline_Difficulty_Proxy",
+      "legacy_code_aliases": [
+        "DSC",
+        "DSC_ICLR_2025",
+        "DSC_Offline_Difficulty_Proxy"
+      ],
+      "provenance_tier": "custom_proxy_baseline",
+      "paper_reference": "Custom offline difficulty-stratified budget proxy inspired by Wang et al. (ICLR 2025, DSC); NOT the original authors' learned online difficulty router",
+      "code_symbols": [
+        "ricl_experiment.pact.formal_theory_wp21:simulate_dsc_difficulty_budget"
+      ],
+      "exact_differences_from_original": "Uses offline difficulty scalar thresholding (median split into static easy_k vs hard_k budgets) rather than training the original DSC prompt-level difficulty estimator and multi-tier dynamic scheduler.",
+      "claim_scope": "Custom proxy baseline only: illustrates static difficulty-stratified budgeting vs per-instance adaptive zero-overshoot b*; makes NO claim of reproducing official DSC."
+    }
+  ]
+}

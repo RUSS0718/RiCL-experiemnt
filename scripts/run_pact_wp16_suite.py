@@ -37,8 +37,6 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from ricl_experiment.datasets.hard310 import is_near_duplicate
-from ricl_experiment.datasets.manifest import normalize_problem, problem_fingerprint
 from scripts.eval_pact_b1_blind260 import _load_new140_dataset
 from scripts.eval_pact_p1_blind120 import _load_p1_dataset
 from scripts.run_pact_stage0_redteam import _load_all_redteam_datasets
@@ -49,6 +47,8 @@ from scripts.wp16_evaluators import (
     prefix_decisions_safe,
 )
 from scripts.wp16_experiments import run_stage_p0b, run_stage_p0c, run_stage_p1, run_stage_p2
+from sharppar.datasets.hard310 import is_near_duplicate
+from sharppar.datasets.manifest import normalize_problem, problem_fingerprint
 
 OUT_DIR = REPO_ROOT / "results" / "pact_wp16"
 LOCK_PATH = OUT_DIR / "wp16_protocol_lock.json"

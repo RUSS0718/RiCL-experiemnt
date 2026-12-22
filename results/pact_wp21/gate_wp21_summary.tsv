@@ -1,0 +1,39 @@
+dataset	policy	B	padded_problems	calls_rounds_tax_pct	calls_wait_tax_pct	tokens_wait_tax_pct	usd_wait_tax_pct
+Pilot300_H8	S_t0.35	2	0	1.22	1.22	3.67	4.33
+Pilot300_H8	S_t0.35	4	0	1.22	3.34	2.26	1.94
+Pilot300_H8	S_t0.35	8	0	1.22	3.34	2.26	1.94
+Pilot300_H8	S_t0.45	2	0	1.17	1.17	3.79	4.49
+Pilot300_H8	S_t0.45	4	0	1.17	2.08	5.1	5.75
+Pilot300_H8	S_t0.45	8	0	1.17	2.08	5.1	5.75
+Pilot300_H8	P_t0.35	2	0	1.24	1.24	2.09	2.48
+Pilot300_H8	P_t0.35	4	0	1.24	1.24	2.09	2.48
+Pilot300_H8	P_t0.35	8	0	1.24	1.24	2.09	2.48
+Pilot300_H8	Exact_Stop_t0.35	2	0	13.22	13.22	9.12	10.48
+Pilot300_H8	Exact_Stop_t0.35	4	0	13.22	13.22	9.12	10.48
+Pilot300_H8	Exact_Stop_t0.35	8	0	0.0	0.0	0.0	0.0
+Pilot300_H8	K2_then_Exact_t0.35	2	0	1.32	1.32	4.05	4.78
+Pilot300_H8	K2_then_Exact_t0.35	4	0	1.32	1.32	4.05	4.78
+Pilot300_H8	K2_then_Exact_t0.35	8	0	1.32	1.32	4.05	4.78
+K32_Combined_60_PRM	S_sparse_t0.45	8	0	1.68	1.89	1.01	
+K32_Combined_60_PRM	S_sparse_t0.35	8	0	1.97	2.81	1.64	
+K32_Combined_60_PRM	P_sparse_t0.55	8	0	1.53	5.17	2.73	
+K32_Combined_60_PRM	Exact_Stop_t0.35	8	0	7.35	13.36	6.18	
+K32_Combined_60_PRM	Exact_Stop_t0.45	8	0	5.79	10.06	9.61	
+K32_Combined_60_PRM	Exact_VoteLock	8	0	5.41	5.17	4.01	
+K32_Combined_60_Binary	S_sparse_t0.45	8	0	3.34	3.62	2.6	
+K32_Combined_60_Binary	S_sparse_t0.35	8	0	1.39	0.83	0.76	
+K32_Combined_60_Binary	P_sparse_t0.55	8	0	2.11	4.47	4.19	
+K32_Combined_60_Binary	Exact_Stop_t0.35	8	0	3.34			
+K32_Combined_60_Binary	Exact_Stop_t0.45	8	0	3.01	5.75	6.65	
+K32_Combined_60_Binary	Exact_VoteLock	8	0	1.68	2.69	2.45	
+main100_hard_Binary_H16_Complete	Exact_Stop_t0.55	8	0	5.16	6.31	5.29	5.28
+main100_hard_Binary_H16_Complete	S_t0.45	8	0	0.81	1.61	3.21	2.74
+main100_hard_Binary_H16_Complete	P_t0.45	8	0	0.59	1.48	1.79	2.08
+main100_hard_Binary	Exact_Stop_t0.55	8	0	6.48	10.12	7.26	7.19
+main100_hard_Binary	S_sparse_t0.45	8	3	0.68	1.81	3.77	2.53
+main100_hard_Binary	S_sparse_t0.35	8	1	0.56	0.0	0.0	0.0
+main100_hard_Stage0PRM	Exact_Stop_t0.55	8	20	3.47	7.95	3.92	3.99
+main100_hard_Stage0PRM	S_sparse_t0.45	8	3	0.86	4.72	4.61	4.09
+main100_hard_Stage0PRM	S_sparse_t0.35	8	3	0.39	0.0	0.0	0.0
+GateB_60_SamePolicy_Binary	S_sparse_t0.45	8	0	0.28	0.28	0.23	0.12
+GateB_60_SamePolicy_Stage0PRM	S_sparse_t0.45	8	5	1.89	6.5	1.72	0.87

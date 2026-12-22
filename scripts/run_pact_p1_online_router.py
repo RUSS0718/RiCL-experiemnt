@@ -65,15 +65,19 @@ def _refresh_hkcu_keys(key_names: list[str]) -> list[str]:
 
 _REFRESHED = _refresh_hkcu_keys(["JIYUAN_1", "JIYUAN_2", "JIYUAN_3", "API_KEY_GUO"])
 
-from ricl_experiment.baselines.cisc import build_math_cot_prompt
-from ricl_experiment.care_study.client_pool import CARE_MODELS, CareSSEClient
-from ricl_experiment.care_study.datasets import CareProblem
-from ricl_experiment.care_study.pool_builder import _load_keyed_jsonl, collect_traces, normalize_care_answer
-from ricl_experiment.evaluation.answer import extract_final_answer
-from ricl_experiment.motivation_v4.client import AllKeysExhaustedError, CallRecord
-from ricl_experiment.motivation_v5.grading import is_answer_correct
-from ricl_experiment.pact import compute_tpcs_support, ensure_canonical_answers
-from ricl_experiment.runtime.providers.track1 import AIGCPRO_HOST
+from sharppar.baselines.cisc import build_math_cot_prompt
+from sharppar.care_study.client_pool import CARE_MODELS, CareSSEClient
+from sharppar.care_study.datasets import CareProblem
+from sharppar.care_study.pool_builder import (
+    _load_keyed_jsonl,
+    collect_traces,
+    normalize_care_answer,
+)
+from sharppar.evaluation.answer import extract_final_answer
+from sharppar.motivation_v4.client import AllKeysExhaustedError, CallRecord
+from sharppar.motivation_v5.grading import is_answer_correct
+from sharppar.parallel import compute_tpcs_support, ensure_canonical_answers
+from sharppar.runtime.providers.track1 import AIGCPRO_HOST
 
 CARE_MODELS["qwen3.8-flash"]["key_order"] = ("JIYUAN_1", "JIYUAN_2", "JIYUAN_3")
 CARE_MODELS["deepseek-v4.1-flash-1017"] = {
@@ -589,7 +593,7 @@ def _run_score_missing_s2b(prm_client: _HttpPrmClient, out_dir: Path, *, batch_s
 
 def _run_dry_run_mock() -> None:
     """Exercise full online-pact (T1_ACCEPT, T2_PRUNE_ABSTAIN, T2_ACCEPT, T3_ACCEPT) + online-fixedk4 locally."""
-    from scripts.colab_l4_prm_service import _ThreadingHTTPServer, _make_handler
+    from scripts.colab_l4_prm_service import _make_handler, _ThreadingHTTPServer
 
     probs = _load_problems(limit=4)
 

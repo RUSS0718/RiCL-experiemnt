@@ -28,25 +28,6 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from ricl_experiment.pact import (
-    LTT_DELTA,
-    audit_case_logprobs_availability,
-    calibrate_conformal_thinking_split,
-    calibrate_ltt_arm_p0,
-    evaluate_conformal_thinking_p0,
-    evaluate_f2r_native_p0,
-    evaluate_f2r_p0,
-    evaluate_next_sample_batch_alloc_p0,
-    evaluate_next_sample_stream_p0,
-    evaluate_policy_grid_p0,
-    evaluate_random_k_independent_weights,
-    evaluate_reas_native_k1_p0,
-)
-from ricl_experiment.pact.stopping_theory import evaluate_lossless_odd_certificate_general_p0
-from ricl_experiment.pact.wp19_learn import (
-    build_strict_four_way_gid_split,
-    partition_positions_by_gid,
-)
 from scripts.build_wp18_round1_dataset import FROZEN_COST_RATES_USD
 from scripts.run_pact_wp16_suite import _git_head
 from scripts.run_wp18_18_1_mainline_offline import (
@@ -62,6 +43,25 @@ from scripts.run_wp18_issue85_p1_dev import (
     load_devmath711_strict,
 )
 from scripts.wp17_common import load_all_diagnostic_cohorts
+from sharppar.parallel import (
+    LTT_DELTA,
+    audit_case_logprobs_availability,
+    calibrate_conformal_thinking_split,
+    calibrate_ltt_arm_p0,
+    evaluate_conformal_thinking_p0,
+    evaluate_f2r_native_p0,
+    evaluate_f2r_p0,
+    evaluate_next_sample_batch_alloc_p0,
+    evaluate_next_sample_stream_p0,
+    evaluate_policy_grid_p0,
+    evaluate_random_k_independent_weights,
+    evaluate_reas_native_k1_p0,
+)
+from sharppar.parallel.stopping_theory import evaluate_lossless_odd_certificate_general_p0
+from sharppar.parallel.wp19_learn import (
+    build_strict_four_way_gid_split,
+    partition_positions_by_gid,
+)
 
 OUT_DIR = REPO_ROOT / "results" / "pact_wp19" / "e2_e4_fairness"
 E3_NPZ_PATH = REPO_ROOT / "results" / "pact_wp19" / "e3_learn_nofeatures" / "e3_oof_frozen_arms.npz"

@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 from unittest.mock import patch
 
-from ricl_experiment.evaluation.trustworthy import (
+from sharppar.evaluation.trustworthy import (
     TrustworthyItem,
     calibrate_ltt_threshold,
     compute_risk_coverage_curve,
@@ -16,8 +16,8 @@ from ricl_experiment.evaluation.trustworthy import (
     evaluate_trustworthy_report,
     paired_group_bootstrap_ci,
 )
-from ricl_experiment.track1 import CandidateProblem
-from ricl_experiment.track1_phase_c import run_budget_matched_sc
+from sharppar.track1 import CandidateProblem
+from sharppar.track1_phase_c import run_budget_matched_sc
 
 
 def _items_fixture() -> list[TrustworthyItem]:
@@ -162,8 +162,8 @@ def test_budget_matched_sc_respects_token_limit(tmp_path: Path) -> None:
 
     with (
         patch.dict("os.environ", {"BASE_URL": "http://127.0.0.1:8000/v1", "MODEL": "Qwen/Qwen3-8B", "API_KEY": "vllm-local-key-9f8e7d6c", "RICL_RUNTIME_REV": "a" * 40}),
-        patch("ricl_experiment.track1_phase_c.load_problem_split", return_value=probs),
-        patch("ricl_experiment.track1_phase_c.subprocess.run", side_effect=_fake_sub),
+        patch("sharppar.track1_phase_c.load_problem_split", return_value=probs),
+        patch("sharppar.track1_phase_c.subprocess.run", side_effect=_fake_sub),
     ):
         summary = run_budget_matched_sc(
             tmp_path,

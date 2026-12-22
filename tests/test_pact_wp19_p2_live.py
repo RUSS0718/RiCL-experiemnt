@@ -12,9 +12,9 @@ from typing import Any
 import pytest
 
 import scripts.run_wp19_p2_live_confirm as p2_live
-from ricl_experiment.care_study.datasets import CareProblem
-from ricl_experiment.motivation_v4.client import AllKeysExhaustedError, CallRecord
-from ricl_experiment.runtime.providers.chat_completions import (
+from sharppar.care_study.datasets import CareProblem
+from sharppar.motivation_v4.client import AllKeysExhaustedError, CallRecord
+from sharppar.runtime.providers.chat_completions import (
     ChatCompletionReply,
     ProviderHTTPError,
 )

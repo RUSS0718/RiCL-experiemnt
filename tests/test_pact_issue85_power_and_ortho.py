@@ -13,7 +13,8 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from ricl_experiment.pact import (
+from scripts.wp18_core import paired_binary_score_ci, paired_cost_ratio_bootstrap
+from sharppar.parallel import (
     apply_k4_reject_mask_lossless_on_s_odd8,
     assert_s_odd8_active_k4_parity,
     assert_vectorized_ltt_parity,
@@ -25,7 +26,6 @@ from ricl_experiment.pact import (
     precompute_max_allowed_errors,
     run_joint_power_mc_pair,
 )
-from scripts.wp18_core import paired_binary_score_ci, paired_cost_ratio_bootstrap
 
 
 def _mk_seq(pid: str, gid: str, ans_list: list[str], corr_list: list[bool], tokens: int = 100) -> list[dict]:

@@ -33,9 +33,17 @@ if str(REPO_ROOT) not in sys.path:
 
 import numpy as np
 
-from ricl_experiment.evaluation.trustworthy import TrustworthyItem
-from ricl_experiment.motivation_v5.ms1_censored import compute_auroc
-from ricl_experiment.pact import (
+from scripts.run_pact_upgrade_suite import (
+    _load_all_datasets,
+    _load_jsonl,
+    _run_asc_causal,
+    _run_esc_causal,
+    _score_fn_from_map,
+    _summarize_selective_draws,
+)
+from sharppar.evaluation.trustworthy import TrustworthyItem
+from sharppar.motivation_v5.ms1_censored import compute_auroc
+from sharppar.parallel import (
     PactRoutingConfig,
     analyze_early_stop_mechanism,
     apply_platt_calibrator,
@@ -51,14 +59,6 @@ from ricl_experiment.pact import (
     paired_cluster_bootstrap_selective,
     route_2x2_ablation,
     route_prefix_causal,
-)
-from scripts.run_pact_upgrade_suite import (
-    _load_all_datasets,
-    _load_jsonl,
-    _run_asc_causal,
-    _run_esc_causal,
-    _score_fn_from_map,
-    _summarize_selective_draws,
 )
 
 OUT_DIR = REPO_ROOT / "results" / "pact_phase3"

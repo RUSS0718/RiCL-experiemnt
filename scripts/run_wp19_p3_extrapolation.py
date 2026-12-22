@@ -43,22 +43,6 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from ricl_experiment.pact import LTT_DELTA, calibrate_ltt_arm_p0
-from ricl_experiment.pact.certification import build_provenance_manifest
-from ricl_experiment.pact.feasibility_model import (
-    FeasibilityPredictor,
-    compute_min_answered_for_errors,
-    fit_feasibility_predictor,
-    predict_arm_feasibility_ex_ante,
-    predict_b_star_holdout_probability,
-    predict_fixed_cap_three_way_eval,
-    predict_lossless_feasibility_shift,
-)
-from ricl_experiment.pact.phase_diagram import compute_min_feasible_budget_point
-from ricl_experiment.pact.power_gate import (
-    precompute_max_allowed_errors,
-    vectorized_select_ltt_arm,
-)
 from scripts.run_pact_wp16_suite import _git_head
 from scripts.run_wp18_18_1_mainline_offline import _make_group_split_positions
 from scripts.run_wp18_issue85_p0_audit import _write_json
@@ -72,6 +56,22 @@ from scripts.run_wp19_p1_p4_theory_validation import (
     _load_pilot300_lower_pool,
 )
 from scripts.wp17_common import load_all_diagnostic_cohorts
+from sharppar.parallel import LTT_DELTA, calibrate_ltt_arm_p0
+from sharppar.parallel.certification import build_provenance_manifest
+from sharppar.parallel.feasibility_model import (
+    FeasibilityPredictor,
+    compute_min_answered_for_errors,
+    fit_feasibility_predictor,
+    predict_arm_feasibility_ex_ante,
+    predict_b_star_holdout_probability,
+    predict_fixed_cap_three_way_eval,
+    predict_lossless_feasibility_shift,
+)
+from sharppar.parallel.phase_diagram import compute_min_feasible_budget_point
+from sharppar.parallel.power_gate import (
+    precompute_max_allowed_errors,
+    vectorized_select_ltt_arm,
+)
 
 OUT_DIR = REPO_ROOT / "results" / "pact_wp19" / "p3_extrapolation"
 ALPHA = 0.15
@@ -2127,10 +2127,10 @@ def main() -> None:
         "provenance": build_provenance_manifest(
             code_paths=[
                 __file__,
-                REPO_ROOT / "src" / "ricl_experiment" / "pact" / "feasibility_model.py",
-                REPO_ROOT / "src" / "ricl_experiment" / "pact" / "phase_diagram.py",
-                REPO_ROOT / "src" / "ricl_experiment" / "pact" / "certification.py",
-                REPO_ROOT / "src" / "ricl_experiment" / "pact" / "power_gate.py",
+                REPO_ROOT / "src" / "sharppar" / "parallel" / "feasibility_model.py",
+                REPO_ROOT / "src" / "sharppar" / "parallel" / "phase_diagram.py",
+                REPO_ROOT / "src" / "sharppar" / "parallel" / "certification.py",
+                REPO_ROOT / "src" / "sharppar" / "parallel" / "power_gate.py",
             ],
             input_paths={
                 "pilot300_traces": PILOT_TRACES_PATH,

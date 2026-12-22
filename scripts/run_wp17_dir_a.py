@@ -38,7 +38,6 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from ricl_experiment.pact import compute_tpcs_support, ensure_canonical_answers
 from scripts.run_pact_p0_frontier import LTT_DELTA, MAX_GRID_POINTS, _data_independent_fixed_grid
 from scripts.run_pact_stage0_redteam import _split_group_ids_50_50
 from scripts.run_pact_wp16_suite import SOURCE_COHORTS
@@ -55,6 +54,7 @@ from scripts.wp16_experiments import (
     _pred_ridge,
 )
 from scripts.wp17_common import WP17_OUT_ROOT, load_all_diagnostic_cohorts
+from sharppar.parallel import compute_tpcs_support, ensure_canonical_answers
 
 DIR_A_OUT = WP17_OUT_ROOT / "dir_a"
 

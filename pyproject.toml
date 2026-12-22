@@ -1,7 +1,7 @@
 [project]
-name = "ricl-experiment"
+name = "sharppar"
 version = "0.1.0"
-description = "Reproducible experiments for the RiCL Motivation Study"
+description = "SharpPar: Parallelism Without Overshoot for Selective LLM Reasoning"
 readme = "README.md"
 authors = [
     { name = "RUSS0718", email = "3534543332@qq.com" },
@@ -19,7 +19,7 @@ dependencies = [
 ]
 
 [project.scripts]
-ricl-experiment = "ricl_experiment.cli:main"
+sharppar = "sharppar.cli:main"
 
 [dependency-groups]
 dev = [

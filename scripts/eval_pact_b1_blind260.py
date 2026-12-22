@@ -28,7 +28,6 @@ if str(REPO_ROOT) not in sys.path:
 
 import numpy as np
 
-from ricl_experiment.wodag_v2.evaluation import pre_canonicalize_records
 from scripts.eval_pact_p1_blind120 import _load_p1_dataset, _summarize_pool_profile
 from scripts.run_pact_p0_frontier import K_LEVELS
 from scripts.run_pact_tierA_stress_suite import (
@@ -39,6 +38,7 @@ from scripts.run_pact_tierA_stress_suite import (
     _evaluate_dataset_tierA,
 )
 from scripts.run_pact_upgrade_suite import _load_jsonl
+from sharppar.wodag_v2.evaluation import pre_canonicalize_records
 
 P1_DS_DIR = REPO_ROOT / "results" / "pact_p1_blind120" / "dataset"
 B1_DIR = REPO_ROOT / "results" / "pact_b1_blind260"

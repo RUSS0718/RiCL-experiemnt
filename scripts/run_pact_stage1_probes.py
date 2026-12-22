@@ -34,14 +34,6 @@ if str(REPO_ROOT) not in sys.path:
 
 import numpy as np
 
-from ricl_experiment.evaluation.trustworthy import TrustworthyItem
-from ricl_experiment.pact import (
-    compute_tpcs_support,
-    ensure_canonical_answers,
-    fit_platt_calibrator,
-    serialize_calibrator,
-)
-from ricl_experiment.pact.evaluation import _summarize_bootstrap_diff
 from scripts.run_pact_stage0_redteam import (
     ALL_7_DATASETS,
     LOCK_PATH,
@@ -63,7 +55,19 @@ from scripts.run_pact_stage0_redteam import (
     _precompute_bootstrap_curves,
     _split_group_ids_50_50,
 )
-from scripts.run_pact_upgrade_suite import STAGE2_DIR, _score_fn_from_map, _summarize_selective_draws
+from scripts.run_pact_upgrade_suite import (
+    STAGE2_DIR,
+    _score_fn_from_map,
+    _summarize_selective_draws,
+)
+from sharppar.evaluation.trustworthy import TrustworthyItem
+from sharppar.parallel import (
+    compute_tpcs_support,
+    ensure_canonical_answers,
+    fit_platt_calibrator,
+    serialize_calibrator,
+)
+from sharppar.parallel.evaluation import _summarize_bootstrap_diff
 
 OUT_DIR = REPO_ROOT / "results" / "pact_stage1_probes"
 VOI_FEAT_NAMES: tuple[str, ...] = (

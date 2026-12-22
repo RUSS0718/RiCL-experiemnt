@@ -52,7 +52,6 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from ricl_experiment.pact.math_equivalence import online_prefix_cluster_answers
 from scripts.build_wp18_round1_dataset import FROZEN_COST_RATES_USD
 from scripts.run_pact_p0_frontier import _interpolate_isocost_ref, _monotone_upper_concave_hull
 from scripts.run_pact_stage0_redteam import _split_group_ids_50_50
@@ -78,6 +77,7 @@ from scripts.wp18_core import (
     paired_binary_score_ci,
     paired_cost_ratio_bootstrap,
 )
+from sharppar.parallel.math_equivalence import online_prefix_cluster_answers
 
 OUT_DIR = WP18_OUT_ROOT / "stage18_1_offline"
 LTT_DELTA = 0.10
@@ -1274,7 +1274,7 @@ def main() -> None:
     fig_path = _make_figure(dev_canon, dev_20splits_agg["0.65x"]["0.10"], sim_out)
 
     hashes = {
-        "math_equivalence.py": sha256_file(REPO_ROOT / "src" / "ricl_experiment" / "pact" / "math_equivalence.py"),
+        "math_equivalence.py": sha256_file(REPO_ROOT / "src" / "sharppar" / "parallel" / "math_equivalence.py"),
         "wp18_core.py": sha256_file(REPO_ROOT / "scripts" / "wp18_core.py"),
         "wp16_evaluators.py": sha256_file(REPO_ROOT / "scripts" / "wp16_evaluators.py"),
         "run_wp18_18_1_mainline_offline.py": sha256_file(Path(__file__).resolve()),
@@ -1500,7 +1500,7 @@ def main() -> None:
         "## 4. 一键离线复现命令",
         "",
         "```powershell",
-        r"Set-Location D:\project\RiCL-woDAG-v2",
+        r"Set-Location D:\project\SharpPar",
         r".\.venv\Scripts\python.exe -B scripts\run_wp18_18_1_mainline_offline.py",
         "```",
     ])

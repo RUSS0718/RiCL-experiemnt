@@ -41,7 +41,6 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from ricl_experiment.pact import compute_tpcs_support, ensure_canonical_answers
 from scripts.run_pact_p0_frontier import (
     LTT_DELTA,
     MAX_GRID_POINTS,
@@ -65,6 +64,7 @@ from scripts.wp16_experiments import (
     _paired_diff_summary,
 )
 from scripts.wp17_common import WP17_OUT_ROOT, load_all_diagnostic_cohorts
+from sharppar.parallel import compute_tpcs_support, ensure_canonical_answers
 
 DIR_B_OUT = WP17_OUT_ROOT / "dir_b"
 K_CHOICES: tuple[int, ...] = (2, 4, 6, 8)

@@ -1,0 +1,10 @@
+{
+  "schema_version": "wp21_stage4_prm_bundle_meta_v1",
+  "generated_utc": "2026-12-18T06:48:47.608885+00:00",
+  "split_tag": "reserve_80",
+  "n_problems": 80,
+  "n_anchor_traces": 2560,
+  "n_to_score": 2061,
+  "n_skipped": 499,
+  "gz_bytes": 774020
+}

@@ -25,15 +25,15 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from ricl_experiment.pact import build_fixed40_grid, evaluate_policy_grid_p0
-from ricl_experiment.pact.certification import build_provenance_manifest
-from ricl_experiment.pact.stopping_theory import (
-    evaluate_lossless_odd_certificate_general_p0,
-    verify_p1_t1_t2_t3_p2_suite,
-)
 from scripts.run_pact_wp16_suite import _git_head
 from scripts.run_wp18_issue85_p0_audit import _write_json
 from scripts.run_wp18_issue85_p1_dev import load_devmath711_strict
+from sharppar.parallel import build_fixed40_grid, evaluate_policy_grid_p0
+from sharppar.parallel.certification import build_provenance_manifest
+from sharppar.parallel.stopping_theory import (
+    evaluate_lossless_odd_certificate_general_p0,
+    verify_p1_t1_t2_t3_p2_suite,
+)
 
 OUT_DIR = REPO_ROOT / "results" / "pact_wp19" / "e1_theory"
 
@@ -194,8 +194,8 @@ def main() -> None:
         "provenance": build_provenance_manifest(
             code_paths=[
                 __file__,
-                REPO_ROOT / "src" / "ricl_experiment" / "pact" / "stopping_theory.py",
-                REPO_ROOT / "src" / "ricl_experiment" / "pact" / "policy_engine.py",
+                REPO_ROOT / "src" / "sharppar" / "parallel" / "stopping_theory.py",
+                REPO_ROOT / "src" / "sharppar" / "parallel" / "policy_engine.py",
             ],
             config={"n_random_trials": 2000},
             seeds={"suite_seed": 20261215, "large_horizon_seed": 20261234},

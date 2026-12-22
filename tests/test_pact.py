@@ -13,8 +13,8 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from ricl_experiment.evaluation.trustworthy import TrustworthyItem
-from ricl_experiment.pact import (
+from sharppar.evaluation.trustworthy import TrustworthyItem
+from sharppar.parallel import (
     STEP_FEATURE_NAMES,
     STEP_FEATURE_NAMES_NO_LENGTH,
     PactRoutingConfig,
@@ -49,7 +49,7 @@ from ricl_experiment.pact import (
     route_2x2_ablation,
     route_prefix_causal,
 )
-from ricl_experiment.wodag_v2 import RoutingConfig, route_hetero_problem
+from sharppar.wodag_v2 import RoutingConfig, route_hetero_problem
 
 
 def _make_trace(
@@ -657,7 +657,7 @@ def test_monotone_upper_concave_hull_invariants() -> None:
 
 def test_data_independent_fixed_grid_and_sequential_prefix_clustering() -> None:
     """LTT grid must be strictly independent of calibration data; sequential clustering must preserve prefix labels."""
-    from ricl_experiment.pact import ensure_canonical_answers
+    from sharppar.parallel import ensure_canonical_answers
     from scripts.run_pact_p0_frontier import _candidate_thresholds, _data_independent_fixed_grid
 
     g_std = _data_independent_fixed_grid(1.0, 40)

@@ -30,9 +30,6 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from ricl_experiment.care_study.datasets import CareProblem
-from ricl_experiment.motivation_v4.client import CallRecord
-from ricl_experiment.pact import compute_tpcs_support, ensure_canonical_answers
 from scripts.run_pact_b3_batch_throughput import _clip01, _SafeHttpPrmClient, _SlotController
 from scripts.run_pact_b3_v3_randomized_live import (
     DEFAULT_NEW140_KEY,
@@ -55,6 +52,9 @@ from scripts.run_pact_p1_online_router import (
 )
 from scripts.run_pact_upgrade_suite import _load_jsonl
 from scripts.wp16_evaluators import eval_modern_baselines_paths
+from sharppar.care_study.datasets import CareProblem
+from sharppar.motivation_v4.client import CallRecord
+from sharppar.parallel import compute_tpcs_support, ensure_canonical_answers
 
 MODERN_ARMS: tuple[str, str] = ("reasc_ltt", "dualthr_ltt")
 ALL_FIVE_ARMS: tuple[str, ...] = ("exact_stop", "full_pact", "reasc_ltt", "dualthr_ltt", "fixed_k8")

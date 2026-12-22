@@ -25,10 +25,6 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from ricl_experiment.pact.math_equivalence import (
-    offline_grade_math_answer,
-    online_prefix_cluster_answers,
-)
 from scripts.build_wp18_round1_dataset import ROUND1_DIR
 from scripts.run_pact_wp16_suite import _git_head
 from scripts.run_wp17_stage2_collect import is_truncated_trace
@@ -55,6 +51,10 @@ from scripts.wp18_core import (
     extract_prefix_features,
     stratified_paired_interaction_bootstrap,
     wilson_ci,
+)
+from sharppar.parallel.math_equivalence import (
+    offline_grade_math_answer,
+    online_prefix_cluster_answers,
 )
 
 ROUND1_1_DIR = WP18_OUT_ROOT / "round1_1"

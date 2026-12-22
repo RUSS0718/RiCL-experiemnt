@@ -35,7 +35,20 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from ricl_experiment.pact import (
+from scripts.run_pact_wp16_suite import _git_head
+from scripts.run_wp18_18_0_grading_audit import _build_graded_seq, _grade_seq_traces
+from scripts.run_wp18_18_1_mainline_offline import (
+    _assemble_k_tensors,
+    _make_group_split_positions,
+    _sample_random_ks_by_gid,
+    _uniform_mixture_for_budget,
+)
+from scripts.run_wp18_issue85_p0_audit import _load_pilot300_bundle, _write_json
+from scripts.run_wp18_issue85_p1_dev import build_p0_arm_suite, load_devmath711_strict
+from scripts.run_wp18_pilot300_eval import TRACES_PATH as PILOT_TRACES_PATH
+from scripts.run_wp19_e3_learn import load_devmath711_question_texts
+from scripts.wp17_common import load_all_diagnostic_cohorts, load_jsonl, sha256_file
+from sharppar.parallel import (
     LTT_DELTA,
     assert_vectorized_ltt_parity,
     build_bootstrap_weights,
@@ -51,26 +64,13 @@ from ricl_experiment.pact import (
     extract_k4_feature_matrix,
     precompute_max_allowed_errors,
 )
-from ricl_experiment.pact.certification import build_provenance_manifest
-from ricl_experiment.pact.power_gate import run_wp19_joint_power_gate_pair
-from ricl_experiment.pact.stopping_theory import evaluate_lossless_odd_certificate_general_p0
-from ricl_experiment.pact.wp19_learn import (
+from sharppar.parallel.certification import build_provenance_manifest
+from sharppar.parallel.power_gate import run_wp19_joint_power_gate_pair
+from sharppar.parallel.stopping_theory import evaluate_lossless_odd_certificate_general_p0
+from sharppar.parallel.wp19_learn import (
     build_strict_oof_k4_learn_arm,
     extract_question_text_feature_matrix,
 )
-from scripts.run_pact_wp16_suite import _git_head
-from scripts.run_wp18_18_0_grading_audit import _build_graded_seq, _grade_seq_traces
-from scripts.run_wp18_18_1_mainline_offline import (
-    _assemble_k_tensors,
-    _make_group_split_positions,
-    _sample_random_ks_by_gid,
-    _uniform_mixture_for_budget,
-)
-from scripts.run_wp18_issue85_p0_audit import _load_pilot300_bundle, _write_json
-from scripts.run_wp18_issue85_p1_dev import build_p0_arm_suite, load_devmath711_strict
-from scripts.run_wp18_pilot300_eval import TRACES_PATH as PILOT_TRACES_PATH
-from scripts.run_wp19_e3_learn import load_devmath711_question_texts
-from scripts.wp17_common import load_all_diagnostic_cohorts, load_jsonl, sha256_file
 
 OUT_DIR = REPO_ROOT / "results" / "pact_wp19" / "g3_dev_power_gate"
 E3_JSON_PATH = REPO_ROOT / "results" / "pact_wp19" / "e3_learn_nofeatures" / "e3_metadata_free_learn.json"
@@ -764,8 +764,8 @@ def main() -> None:
         "provenance": build_provenance_manifest(
             code_paths=[
                 __file__,
-                REPO_ROOT / "src" / "ricl_experiment" / "pact" / "power_gate.py",
-                REPO_ROOT / "src" / "ricl_experiment" / "pact" / "certification.py",
+                REPO_ROOT / "src" / "sharppar" / "parallel" / "power_gate.py",
+                REPO_ROOT / "src" / "sharppar" / "parallel" / "certification.py",
             ],
             input_paths={
                 "e3_summary": E3_JSON_PATH,

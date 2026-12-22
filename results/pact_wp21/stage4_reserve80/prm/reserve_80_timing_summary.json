@@ -1,0 +1,13 @@
+{
+  "gpu": "NVIDIA L4",
+  "lora_sha256": "af8239b2ecc60aee9db3d2d2b6accc97cdc9f08a263f72f8011637d2cd8c9687",
+  "vram_peak_gb": 14.52,
+  "stage0_p_zs": {
+    "n": 2061,
+    "mean_ms": 251.94
+  },
+  "stage2b_p_adapt": {
+    "n": 2061,
+    "mean_ms": 392.28
+  }
+}

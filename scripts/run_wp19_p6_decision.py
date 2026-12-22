@@ -27,9 +27,9 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from ricl_experiment.pact.certification import build_provenance_manifest
 from scripts.run_pact_wp16_suite import _git_head
 from scripts.run_wp18_issue85_p0_audit import _write_json
+from sharppar.parallel.certification import build_provenance_manifest
 
 WP19_ROOT = REPO_ROOT / "results" / "pact_wp19"
 

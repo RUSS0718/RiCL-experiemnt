@@ -15,7 +15,8 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from ricl_experiment.pact import (
+from scripts.apply_wp18_issue85_p03_adjudication import validate_and_load_adjudicated_csv
+from sharppar.parallel import (
     VALID_POLICY_NAMES,
     DecisionConfig,
     IntegrityError,
@@ -35,7 +36,6 @@ from ricl_experiment.pact import (
     simulate_stream_online,
     summarize_selective_risk,
 )
-from scripts.apply_wp18_issue85_p03_adjudication import validate_and_load_adjudicated_csv
 
 
 def _mk_prob(pid: str, gid: str | None = None, *, split: str | None = None, src: str = "omni_short") -> dict:

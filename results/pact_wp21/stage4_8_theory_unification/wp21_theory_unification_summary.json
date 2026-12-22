@@ -1,0 +1,3299 @@
+{
+  "schema_version": "wp21_stage4_8_theory_unification_v2",
+  "generated_utc": "2026-12-18T15:18:14.045032+00:00",
+  "elapsed_s": 257.75,
+  "p0a_unified_l1b_analytical": {
+    "n_cells": 341,
+    "exhaustive_states_checked": 238489,
+    "exhaustive_unified_mismatches": 0,
+    "exhaustive_legacy_mismatches": 0,
+    "exhaustive_old_vs_new_diff_states": 0,
+    "exhaustive_spurious_sep_eliminated": 0,
+    "empirical_states_checked": 58931,
+    "empirical_unified_mismatches": 0,
+    "empirical_legacy_mismatches": 0,
+    "empirical_old_vs_new_diff_states": 8,
+    "empirical_spurious_sep_eliminated": 8,
+    "total_states_checked": 297420,
+    "total_unified_mismatches": 0,
+    "s_sparse_035_default_diff_count": 4,
+    "s_sparse_035_default_spurious_sep_eliminated": 4,
+    "empirical_diff_states": [
+      {
+        "dataset": "Reserve_80_Binary",
+        "policy": "S_sparse(0.35)",
+        "exact_tie_aware": false,
+        "problem_idx": 52,
+        "k": 7,
+        "w1": 4.0,
+        "w2_obs": 2.0,
+        "old_w2_lb": 0.0,
+        "new_w2_lb": 2.0,
+        "old_b_l1b": 2,
+        "new_b_l1b": 3,
+        "b_star": 3,
+        "old_separated": true,
+        "new_separated": false,
+        "spurious_separation_eliminated": true
+      },
+      {
+        "dataset": "Reserve_80_Binary",
+        "policy": "S_sparse(0.35)",
+        "exact_tie_aware": true,
+        "problem_idx": 52,
+        "k": 7,
+        "w1": 4.0,
+        "w2_obs": 2.0,
+        "old_w2_lb": 0.0,
+        "new_w2_lb": 2.0,
+        "old_b_l1b": 2,
+        "new_b_l1b": 3,
+        "b_star": 3,
+        "old_separated": true,
+        "new_separated": false,
+        "spurious_separation_eliminated": true
+      },
+      {
+        "dataset": "K32_Combined_60_Binary",
+        "policy": "S_sparse(0.35)",
+        "exact_tie_aware": false,
+        "problem_idx": 22,
+        "k": 19,
+        "w1": 8.0,
+        "w2_obs": 6.0,
+        "old_w2_lb": 0.0,
+        "new_w2_lb": 6.0,
+        "old_b_l1b": 2,
+        "new_b_l1b": 3,
+        "b_star": 3,
+        "old_separated": true,
+        "new_separated": false,
+        "spurious_separation_eliminated": true
+      },
+      {
+        "dataset": "K32_Combined_60_Binary",
+        "policy": "S_sparse(0.35)",
+        "exact_tie_aware": false,
+        "problem_idx": 22,
+        "k": 25,
+        "w1": 11.0,
+        "w2_obs": 9.0,
+        "old_w2_lb": 0.0,
+        "new_w2_lb": 9.0,
+        "old_b_l1b": 1,
+        "new_b_l1b": 3,
+        "b_star": 3,
+        "old_separated": true,
+        "new_separated": false,
+        "spurious_separation_eliminated": true
+      },
+      {
+        "dataset": "K32_Combined_60_Binary",
+        "policy": "S_sparse(0.35)",
+        "exact_tie_aware": false,
+        "problem_idx": 24,
+        "k": 7,
+        "w1": 4.0,
+        "w2_obs": 3.0,
+        "old_w2_lb": 0.0,
+        "new_w2_lb": 2.0,
+        "old_b_l1b": 2,
+        "new_b_l1b": 3,
+        "b_star": 3,
+        "old_separated": true,
+        "new_separated": false,
+        "spurious_separation_eliminated": true
+      },
+      {
+        "dataset": "K32_Combined_60_Binary",
+        "policy": "S_sparse(0.35)",
+        "exact_tie_aware": true,
+        "problem_idx": 22,
+        "k": 19,
+        "w1": 8.0,
+        "w2_obs": 6.0,
+        "old_w2_lb": 0.0,
+        "new_w2_lb": 6.0,
+        "old_b_l1b": 2,
+        "new_b_l1b": 3,
+        "b_star": 3,
+        "old_separated": true,
+        "new_separated": false,
+        "spurious_separation_eliminated": true
+      },
+      {
+        "dataset": "K32_Combined_60_Binary",
+        "policy": "S_sparse(0.35)",
+        "exact_tie_aware": true,
+        "problem_idx": 22,
+        "k": 25,
+        "w1": 11.0,
+        "w2_obs": 9.0,
+        "old_w2_lb": 0.0,
+        "new_w2_lb": 9.0,
+        "old_b_l1b": 1,
+        "new_b_l1b": 3,
+        "b_star": 3,
+        "old_separated": true,
+        "new_separated": false,
+        "spurious_separation_eliminated": true
+      },
+      {
+        "dataset": "K32_Combined_60_Binary",
+        "policy": "S_sparse(0.35)",
+        "exact_tie_aware": true,
+        "problem_idx": 24,
+        "k": 7,
+        "w1": 4.0,
+        "w2_obs": 3.0,
+        "old_w2_lb": 0.0,
+        "new_w2_lb": 2.0,
+        "old_b_l1b": 2,
+        "new_b_l1b": 3,
+        "b_star": 3,
+        "old_separated": true,
+        "new_separated": false,
+        "spurious_separation_eliminated": true
+      }
+    ],
+    "sample_exhaustive_diff_states": []
+  },
+  "p0b_three_layer_distinction": {
+    "layer1_and_layer3_readout_minimality": {
+      "n_cells": 570,
+      "i2_positive_regime_k_ge_2_collisions": 0,
+      "i2plus_exact_tie_k_ge_2_collisions": 0,
+      "i2plus_ru_all_modes_k_ge_2_collisions": 0,
+      "i2plus_1_all_k_collisions": 0,
+      "votelock_strict_no_tie_1d_gap_collisions": 0,
+      "votelock_exact_tie_aware_1d_gap_plus_collisions": 0,
+      "votelock_default_eps_1d_gap_plus_collisions_without_has_ru": 20,
+      "votelock_default_eps_posw_1d_gap_plus_collisions_without_has_ru": 8,
+      "votelock_default_eps_1d_gap_plus_ru_collisions": 0,
+      "pact_threshold_1d_gap_plus_ru_collisions_by_policy": {
+        "P": 170,
+        "S": 244,
+        "Reject_Only": 120,
+        "Exact_Stop": 264,
+        "K2_then_Exact_Stop": 263
+      },
+      "pact_coordinate_ablation_total_collisions": {
+        "drop_k": 5804,
+        "drop_w1": 1820,
+        "I_1_drop_w2": 546,
+        "I_gap_plus_ru": 941
+      },
+      "minimal_witnesses": {
+        "PACT_threshold:drop_k": {
+          "family": "PACT_threshold",
+          "ablation": "drop_k",
+          "policy": "P",
+          "horizon": 4,
+          "C": [
+            2,
+            4
+          ],
+          "D": [
+            2,
+            4
+          ],
+          "tau": 0.25,
+          "exact_tie_aware": false,
+          "shared_projection": [
+            "0.0",
+            "0.0",
+            "False",
+            "False"
+          ],
+          "k_a": 2,
+          "k_b": 3,
+          "h_a": [
+            [
+              null,
+              0.0
+            ],
+            [
+              null,
+              0.0
+            ]
+          ],
+          "h_b": [
+            [
+              null,
+              0.0
+            ],
+            [
+              null,
+              0.0
+            ],
+            [
+              null,
+              0.0
+            ]
+          ],
+          "b_star_a": 2,
+          "b_star_b": 1
+        },
+        "Reject_Only:drop_k": {
+          "family": "Reject_Only",
+          "ablation": "drop_k",
+          "policy": "Reject_Only",
+          "horizon": 4,
+          "C": [
+            2,
+            4
+          ],
+          "D": [
+            2,
+            4
+          ],
+          "tau": 0.25,
+          "exact_tie_aware": false,
+          "shared_projection": [
+            "0.0",
+            "0.0",
+            "False",
+            "False"
+          ],
+          "k_a": 2,
+          "k_b": 3,
+          "h_a": [
+            [
+              null,
+              0.0
+            ],
+            [
+              null,
+              0.0
+            ]
+          ],
+          "h_b": [
+            [
+              null,
+              0.0
+            ],
+            [
+              null,
+              0.0
+            ],
+            [
+              null,
+              0.0
+            ]
+          ],
+          "b_star_a": 2,
+          "b_star_b": 1
+        },
+        "VoteLock_exact_tie_aware:drop_k": {
+          "family": "VoteLock_exact_tie_aware",
+          "ablation": "drop_k",
+          "policy": "VoteLock_exact_tie_aware",
+          "horizon": 4,
+          "C": [
+            2,
+            4
+          ],
+          "D": [
+            2,
+            4
+          ],
+          "tau": null,
+          "exact_tie_aware": true,
+          "shared_projection": [
+            "0.0",
+            "0.0",
+            "False",
+            "False"
+          ],
+          "k_a": 2,
+          "k_b": 3,
+          "h_a": [
+            [
+              null,
+              0.0
+            ],
+            [
+              null,
+              0.0
+            ]
+          ],
+          "h_b": [
+            [
+              null,
+              0.0
+            ],
+            [
+              null,
+              0.0
+            ],
+            [
+              null,
+              0.0
+            ]
+          ],
+          "b_star_a": 2,
+          "b_star_b": 1
+        },
+        "VoteLock_default_eps:drop_k": {
+          "family": "VoteLock_default_eps",
+          "ablation": "drop_k",
+          "policy": "VoteLock_default_eps",
+          "horizon": 4,
+          "C": [
+            2,
+            4
+          ],
+          "D": [
+            2,
+            4
+          ],
+          "tau": null,
+          "exact_tie_aware": false,
+          "shared_projection": [
+            "0.0",
+            "0.0",
+            "False",
+            "False"
+          ],
+          "k_a": 2,
+          "k_b": 3,
+          "h_a": [
+            [
+              null,
+              0.0
+            ],
+            [
+              null,
+              0.0
+            ]
+          ],
+          "h_b": [
+            [
+              null,
+              0.0
+            ],
+            [
+              null,
+              0.0
+            ],
+            [
+              null,
+              0.0
+            ]
+          ],
+          "b_star_a": 2,
+          "b_star_b": 1
+        },
+        "VoteLock_strict_no_tie:drop_k": {
+          "family": "VoteLock_strict_no_tie",
+          "ablation": "drop_k",
+          "policy": "VoteLock_strict_no_tie",
+          "horizon": 4,
+          "C": [
+            2,
+            4
+          ],
+          "D": [
+            2,
+            4
+          ],
+          "tau": null,
+          "exact_tie_aware": false,
+          "shared_projection": [
+            "0.0",
+            "0.0",
+            "False",
+            "False"
+          ],
+          "k_a": 2,
+          "k_b": 3,
+          "h_a": [
+            [
+              null,
+              0.0
+            ],
+            [
+              null,
+              0.0
+            ]
+          ],
+          "h_b": [
+            [
+              null,
+              0.0
+            ],
+            [
+              null,
+              0.0
+            ],
+            [
+              null,
+              0.0
+            ]
+          ],
+          "b_star_a": 2,
+          "b_star_b": 1
+        },
+        "PACT_threshold:I_1_drop_w2": {
+          "family": "PACT_threshold",
+          "ablation": "I_1_drop_w2",
+          "policy": "P",
+          "horizon": 4,
+          "C": [
+            2,
+            4
+          ],
+          "D": [
+            2,
+            3,
+            4
+          ],
+          "tau": 0.35,
+          "exact_tie_aware": false,
+          "shared_projection": [
+            "2",
+            "1.0"
+          ],
+          "k_a": 2,
+          "k_b": 2,
+          "h_a": [
+            [
+              null,
+              0.0
+            ],
+            [
+              "C0",
+              1.0
+            ]
+          ],
+          "h_b": [
+            [
+              "C0",
+              1.0
+            ],
+            [
+              "C1",
+              1.0
+            ]
+          ],
+          "b_star_a": 1,
+          "b_star_b": 2
+        },
+        "PACT_threshold:I_gap": {
+          "family": "PACT_threshold",
+          "ablation": "I_gap",
+          "policy": "P",
+          "horizon": 4,
+          "C": [
+            2,
+            4
+          ],
+          "D": [
+            2,
+            3,
+            4
+          ],
+          "tau": 0.35,
+          "exact_tie_aware": false,
+          "shared_projection": [
+            "2",
+            "0.0"
+          ],
+          "k_a": 2,
+          "k_b": 2,
+          "h_a": [
+            [
+              null,
+              0.0
+            ],
+            [
+              null,
+              0.0
+            ]
+          ],
+          "h_b": [
+            [
+              "C0",
+              1.0
+            ],
+            [
+              "C1",
+              1.0
+            ]
+          ],
+          "b_star_a": 1,
+          "b_star_b": 2
+        },
+        "PACT_threshold:I_gap_plus": {
+          "family": "PACT_threshold",
+          "ablation": "I_gap_plus",
+          "policy": "P",
+          "horizon": 4,
+          "C": [
+            2,
+            4
+          ],
+          "D": [
+            2,
+            3,
+            4
+          ],
+          "tau": 0.35,
+          "exact_tie_aware": false,
+          "shared_projection": [
+            "2",
+            "0.0",
+            "True",
+            "False"
+          ],
+          "k_a": 2,
+          "k_b": 2,
+          "h_a": [
+            [
+              null,
+              0.0
+            ],
+            [
+              "C0",
+              0.0
+            ]
+          ],
+          "h_b": [
+            [
+              "C0",
+              1.0
+            ],
+            [
+              "C1",
+              1.0
+            ]
+          ],
+          "b_star_a": 1,
+          "b_star_b": 2
+        },
+        "PACT_threshold:I_gap_plus_ru": {
+          "family": "PACT_threshold",
+          "ablation": "I_gap_plus_ru",
+          "policy": "P",
+          "horizon": 4,
+          "C": [
+            2,
+            4
+          ],
+          "D": [
+            2,
+            3,
+            4
+          ],
+          "tau": 0.35,
+          "exact_tie_aware": false,
+          "shared_projection": [
+            "2",
+            "0.0",
+            "True",
+            "True",
+            "False"
+          ],
+          "k_a": 2,
+          "k_b": 2,
+          "h_a": [
+            [
+              "C0",
+              0.0
+            ],
+            [
+              "C1",
+              0.0
+            ]
+          ],
+          "h_b": [
+            [
+              "C0",
+              1.0
+            ],
+            [
+              "C1",
+              1.0
+            ]
+          ],
+          "b_star_a": 1,
+          "b_star_b": 2
+        },
+        "VoteLock_default_eps:I_1_drop_w2": {
+          "family": "VoteLock_default_eps",
+          "ablation": "I_1_drop_w2",
+          "policy": "VoteLock_default_eps",
+          "horizon": 4,
+          "C": [
+            2,
+            4
+          ],
+          "D": [
+            2,
+            3,
+            4
+          ],
+          "tau": null,
+          "exact_tie_aware": false,
+          "shared_projection": [
+            "2",
+            "0.0"
+          ],
+          "k_a": 2,
+          "k_b": 2,
+          "h_a": [
+            [
+              null,
+              0.0
+            ],
+            [
+              null,
+              0.0
+            ]
+          ],
+          "h_b": [
+            [
+              "C0",
+              0.0
+            ],
+            [
+              "C1",
+              0.0
+            ]
+          ],
+          "b_star_a": 1,
+          "b_star_b": 2
+        },
+        "VoteLock_default_eps:drop_w1": {
+          "family": "VoteLock_default_eps",
+          "ablation": "drop_w1",
+          "policy": "VoteLock_default_eps",
+          "horizon": 4,
+          "C": [
+            2,
+            4
+          ],
+          "D": [
+            2,
+            3,
+            4
+          ],
+          "tau": null,
+          "exact_tie_aware": false,
+          "shared_projection": [
+            "2",
+            "0.0",
+            "False",
+            "True"
+          ],
+          "k_a": 2,
+          "k_b": 2,
+          "h_a": [
+            [
+              "C0",
+              0.0
+            ],
+            [
+              "C1",
+              0.0
+            ]
+          ],
+          "h_b": [
+            [
+              "C0",
+              1.0
+            ],
+            [
+              "C1",
+              0.0
+            ]
+          ],
+          "b_star_a": 2,
+          "b_star_b": 1
+        },
+        "VoteLock_default_eps:I_gap": {
+          "family": "VoteLock_default_eps",
+          "ablation": "I_gap",
+          "policy": "VoteLock_default_eps",
+          "horizon": 4,
+          "C": [
+            2,
+            4
+          ],
+          "D": [
+            2,
+            3,
+            4
+          ],
+          "tau": null,
+          "exact_tie_aware": false,
+          "shared_projection": [
+            "2",
+            "0.0"
+          ],
+          "k_a": 2,
+          "k_b": 2,
+          "h_a": [
+            [
+              null,
+              0.0
+            ],
+            [
+              null,
+              0.0
+            ]
+          ],
+          "h_b": [
+            [
+              "C0",
+              0.0
+            ],
+            [
+              "C1",
+              0.0
+            ]
+          ],
+          "b_star_a": 1,
+          "b_star_b": 2
+        },
+        "VoteLock_default_eps:I_gap_plus": {
+          "family": "VoteLock_default_eps",
+          "ablation": "I_gap_plus",
+          "policy": "VoteLock_default_eps",
+          "horizon": 4,
+          "C": [
+            2,
+            4
+          ],
+          "D": [
+            2,
+            3,
+            4
+          ],
+          "tau": null,
+          "exact_tie_aware": false,
+          "shared_projection": [
+            "2",
+            "0.0",
+            "True",
+            "False"
+          ],
+          "k_a": 2,
+          "k_b": 2,
+          "h_a": [
+            [
+              null,
+              0.0
+            ],
+            [
+              "C0",
+              0.0
+            ]
+          ],
+          "h_b": [
+            [
+              "C0",
+              0.0
+            ],
+            [
+              "C1",
+              0.0
+            ]
+          ],
+          "b_star_a": 1,
+          "b_star_b": 2
+        },
+        "VoteLock_default_eps:I_2": {
+          "family": "VoteLock_default_eps",
+          "ablation": "I_2",
+          "policy": "VoteLock_default_eps",
+          "horizon": 4,
+          "C": [
+            2,
+            4
+          ],
+          "D": [
+            2,
+            3,
+            4
+          ],
+          "tau": null,
+          "exact_tie_aware": false,
+          "shared_projection": [
+            "2",
+            "0.0",
+            "0.0"
+          ],
+          "k_a": 2,
+          "k_b": 2,
+          "h_a": [
+            [
+              null,
+              0.0
+            ],
+            [
+              null,
+              0.0
+            ]
+          ],
+          "h_b": [
+            [
+              "C0",
+              0.0
+            ],
+            [
+              "C1",
+              0.0
+            ]
+          ],
+          "b_star_a": 1,
+          "b_star_b": 2
+        },
+        "VoteLock_strict_no_tie:I_1_drop_w2": {
+          "family": "VoteLock_strict_no_tie",
+          "ablation": "I_1_drop_w2",
+          "policy": "VoteLock_strict_no_tie",
+          "horizon": 4,
+          "C": [
+            2,
+            4
+          ],
+          "D": [
+            2,
+            3,
+            4
+          ],
+          "tau": null,
+          "exact_tie_aware": false,
+          "shared_projection": [
+            "2",
+            "1.0"
+          ],
+          "k_a": 2,
+          "k_b": 2,
+          "h_a": [
+            [
+              null,
+              0.0
+            ],
+            [
+              "C0",
+              1.0
+            ]
+          ],
+          "h_b": [
+            [
+              "C0",
+              1.0
+            ],
+            [
+              "C1",
+              1.0
+            ]
+          ],
+          "b_star_a": 1,
+          "b_star_b": 2
+        },
+        "VoteLock_strict_no_tie:drop_w1": {
+          "family": "VoteLock_strict_no_tie",
+          "ablation": "drop_w1",
+          "policy": "VoteLock_strict_no_tie",
+          "horizon": 4,
+          "C": [
+            2,
+            4
+          ],
+          "D": [
+            2,
+            3,
+            4
+          ],
+          "tau": null,
+          "exact_tie_aware": false,
+          "shared_projection": [
+            "2",
+            "0.0",
+            "False",
+            "False"
+          ],
+          "k_a": 2,
+          "k_b": 2,
+          "h_a": [
+            [
+              null,
+              0.0
+            ],
+            [
+              null,
+              0.0
+            ]
+          ],
+          "h_b": [
+            [
+              null,
+              0.0
+            ],
+            [
+              "C0",
+              1.0
+            ]
+          ],
+          "b_star_a": 2,
+          "b_star_b": 1
+        },
+        "PACT_threshold:drop_w1": {
+          "family": "PACT_threshold",
+          "ablation": "drop_w1",
+          "policy": "S",
+          "horizon": 4,
+          "C": [
+            2,
+            4
+          ],
+          "D": [
+            2,
+            3,
+            4
+          ],
+          "tau": 0.25,
+          "exact_tie_aware": false,
+          "shared_projection": [
+            "2",
+            "0.5",
+            "False",
+            "True"
+          ],
+          "k_a": 2,
+          "k_b": 2,
+          "h_a": [
+            [
+              "C0",
+              0.5
+            ],
+            [
+              "C1",
+              0.5
+            ]
+          ],
+          "h_b": [
+            [
+              "C0",
+              1.0
+            ],
+            [
+              "C1",
+              0.5
+            ]
+          ],
+          "b_star_a": 2,
+          "b_star_b": 1
+        },
+        "Reject_Only:drop_w1": {
+          "family": "Reject_Only",
+          "ablation": "drop_w1",
+          "policy": "Reject_Only",
+          "horizon": 6,
+          "C": [
+            2,
+            4,
+            6
+          ],
+          "D": [
+            2,
+            4,
+            6
+          ],
+          "tau": 0.35,
+          "exact_tie_aware": false,
+          "shared_projection": [
+            "2",
+            "0.0",
+            "False",
+            "False"
+          ],
+          "k_a": 2,
+          "k_b": 2,
+          "h_a": [
+            [
+              null,
+              0.0
+            ],
+            [
+              null,
+              0.0
+            ]
+          ],
+          "h_b": [
+            [
+              null,
+              0.0
+            ],
+            [
+              "C0",
+              1.0
+            ]
+          ],
+          "b_star_a": 2,
+          "b_star_b": 4
+        },
+        "Reject_Only:I_gap": {
+          "family": "Reject_Only",
+          "ablation": "I_gap",
+          "policy": "Reject_Only",
+          "horizon": 6,
+          "C": [
+            2,
+            4,
+            6
+          ],
+          "D": [
+            2,
+            4,
+            6
+          ],
+          "tau": 0.35,
+          "exact_tie_aware": false,
+          "shared_projection": [
+            "2",
+            "0.0"
+          ],
+          "k_a": 2,
+          "k_b": 2,
+          "h_a": [
+            [
+              null,
+              0.0
+            ],
+            [
+              null,
+              0.0
+            ]
+          ],
+          "h_b": [
+            [
+              "C0",
+              1.0
+            ],
+            [
+              "C1",
+              1.0
+            ]
+          ],
+          "b_star_a": 2,
+          "b_star_b": 4
+        },
+        "Reject_Only:I_gap_plus": {
+          "family": "Reject_Only",
+          "ablation": "I_gap_plus",
+          "policy": "Reject_Only",
+          "horizon": 6,
+          "C": [
+            2,
+            4,
+            6
+          ],
+          "D": [
+            2,
+            4,
+            6
+          ],
+          "tau": 0.35,
+          "exact_tie_aware": false,
+          "shared_projection": [
+            "2",
+            "0.0",
+            "True",
+            "False"
+          ],
+          "k_a": 2,
+          "k_b": 2,
+          "h_a": [
+            [
+              null,
+              0.0
+            ],
+            [
+              "C0",
+              0.0
+            ]
+          ],
+          "h_b": [
+            [
+              "C0",
+              1.0
+            ],
+            [
+              "C1",
+              1.0
+            ]
+          ],
+          "b_star_a": 2,
+          "b_star_b": 4
+        },
+        "Reject_Only:I_gap_plus_ru": {
+          "family": "Reject_Only",
+          "ablation": "I_gap_plus_ru",
+          "policy": "Reject_Only",
+          "horizon": 6,
+          "C": [
+            2,
+            4,
+            6
+          ],
+          "D": [
+            2,
+            4,
+            6
+          ],
+          "tau": 0.35,
+          "exact_tie_aware": false,
+          "shared_projection": [
+            "2",
+            "0.0",
+            "True",
+            "True",
+            "False"
+          ],
+          "k_a": 2,
+          "k_b": 2,
+          "h_a": [
+            [
+              "C0",
+              0.0
+            ],
+            [
+              "C1",
+              0.0
+            ]
+          ],
+          "h_b": [
+            [
+              "C0",
+              1.0
+            ],
+            [
+              "C1",
+              1.0
+            ]
+          ],
+          "b_star_a": 2,
+          "b_star_b": 4
+        },
+        "PACT_threshold:I_2": {
+          "family": "PACT_threshold",
+          "ablation": "I_2",
+          "policy": "Exact_Stop",
+          "horizon": 6,
+          "C": [
+            2,
+            4,
+            6
+          ],
+          "D": [
+            2,
+            4,
+            6
+          ],
+          "tau": 0.25,
+          "exact_tie_aware": false,
+          "shared_projection": [
+            "2",
+            "0.0",
+            "0.0"
+          ],
+          "k_a": 2,
+          "k_b": 2,
+          "h_a": [
+            [
+              null,
+              0.0
+            ],
+            [
+              null,
+              0.0
+            ]
+          ],
+          "h_b": [
+            [
+              "C0",
+              0.0
+            ],
+            [
+              "C1",
+              0.0
+            ]
+          ],
+          "b_star_a": 2,
+          "b_star_b": 4
+        },
+        "VoteLock_exact_tie_aware:I_1_drop_w2": {
+          "family": "VoteLock_exact_tie_aware",
+          "ablation": "I_1_drop_w2",
+          "policy": "VoteLock_exact_tie_aware",
+          "horizon": 6,
+          "C": [
+            2,
+            4,
+            6
+          ],
+          "D": [
+            2,
+            4,
+            6
+          ],
+          "tau": null,
+          "exact_tie_aware": true,
+          "shared_projection": [
+            "3",
+            "1.0"
+          ],
+          "k_a": 3,
+          "k_b": 3,
+          "h_a": [
+            [
+              null,
+              0.0
+            ],
+            [
+              null,
+              0.0
+            ],
+            [
+              "C0",
+              1.0
+            ]
+          ],
+          "h_b": [
+            [
+              null,
+              0.0
+            ],
+            [
+              "C0",
+              0.0
+            ],
+            [
+              "C1",
+              1.0
+            ]
+          ],
+          "b_star_a": 1,
+          "b_star_b": 3
+        },
+        "VoteLock_exact_tie_aware:drop_w1": {
+          "family": "VoteLock_exact_tie_aware",
+          "ablation": "drop_w1",
+          "policy": "VoteLock_exact_tie_aware",
+          "horizon": 6,
+          "C": [
+            2,
+            6
+          ],
+          "D": [
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "tau": null,
+          "exact_tie_aware": true,
+          "shared_projection": [
+            "2",
+            "0.0",
+            "False",
+            "False"
+          ],
+          "k_a": 2,
+          "k_b": 2,
+          "h_a": [
+            [
+              null,
+              0.0
+            ],
+            [
+              null,
+              0.0
+            ]
+          ],
+          "h_b": [
+            [
+              "C0",
+              1.0
+            ],
+            [
+              "C0",
+              1.0
+            ]
+          ],
+          "b_star_a": 2,
+          "b_star_b": 1
+        },
+        "VoteLock_exact_tie_aware:I_gap": {
+          "family": "VoteLock_exact_tie_aware",
+          "ablation": "I_gap",
+          "policy": "VoteLock_exact_tie_aware",
+          "horizon": 6,
+          "C": [
+            2,
+            4,
+            6
+          ],
+          "D": [
+            2,
+            4,
+            6
+          ],
+          "tau": null,
+          "exact_tie_aware": true,
+          "shared_projection": [
+            "3",
+            "1.0"
+          ],
+          "k_a": 3,
+          "k_b": 3,
+          "h_a": [
+            [
+              null,
+              0.0
+            ],
+            [
+              null,
+              0.0
+            ],
+            [
+              "C0",
+              1.0
+            ]
+          ],
+          "h_b": [
+            [
+              null,
+              0.0
+            ],
+            [
+              "C0",
+              0.0
+            ],
+            [
+              "C1",
+              1.0
+            ]
+          ],
+          "b_star_a": 1,
+          "b_star_b": 3
+        },
+        "VoteLock_exact_tie_aware:I_2": {
+          "family": "VoteLock_exact_tie_aware",
+          "ablation": "I_2",
+          "policy": "VoteLock_exact_tie_aware",
+          "horizon": 6,
+          "C": [
+            2,
+            4,
+            6
+          ],
+          "D": [
+            2,
+            4,
+            6
+          ],
+          "tau": null,
+          "exact_tie_aware": true,
+          "shared_projection": [
+            "3",
+            "1.0",
+            "0.0"
+          ],
+          "k_a": 3,
+          "k_b": 3,
+          "h_a": [
+            [
+              null,
+              0.0
+            ],
+            [
+              null,
+              0.0
+            ],
+            [
+              "C0",
+              1.0
+            ]
+          ],
+          "h_b": [
+            [
+              null,
+              0.0
+            ],
+            [
+              "C0",
+              0.0
+            ],
+            [
+              "C1",
+              1.0
+            ]
+          ],
+          "b_star_a": 1,
+          "b_star_b": 3
+        }
+      }
+    },
+    "layer2_negative_ambush_counterexamples": {
+      "n_ls_verified": 4,
+      "all_verified": true,
+      "all_trigger_real_overshoot": true,
+      "all_trigger_decision_mismatch": true,
+      "counterexamples": [
+        {
+          "L": 1,
+          "horizon": 13,
+          "k_collision": 2,
+          "ambush_cluster": "C2",
+          "h_a_prefix": [
+            "C1",
+            "C2"
+          ],
+          "h_b_prefix": [
+            "C1",
+            null
+          ],
+          "shared_top_L_state": [
+            [
+              "C1",
+              1.0
+            ]
+          ],
+          "extension_symbol": [
+            "C2",
+            1.0
+          ],
+          "post_ext_true_w1_a": 2.0,
+          "post_ext_true_w1_b": 1.0,
+          "post_ext_votelock_bstar_a": 4,
+          "post_ext_votelock_bstar_b": 5,
+          "votelock_serial_k": 8,
+          "votelock_trunc_decision_k": 12,
+          "votelock_trunc_overshoot_calls": 2,
+          "votelock_trunc_decision_mismatch": true,
+          "exact_stop_serial_k": 8,
+          "exact_stop_trunc_decision_k": 11,
+          "exact_stop_trunc_overshoot_calls": 2,
+          "exact_stop_trunc_decision_mismatch": true,
+          "verified": true
+        },
+        {
+          "L": 2,
+          "horizon": 14,
+          "k_collision": 3,
+          "ambush_cluster": "C3",
+          "h_a_prefix": [
+            "C1",
+            "C2",
+            "C3"
+          ],
+          "h_b_prefix": [
+            "C1",
+            "C2",
+            null
+          ],
+          "shared_top_L_state": [
+            [
+              "C1",
+              1.0
+            ],
+            [
+              "C2",
+              1.0
+            ]
+          ],
+          "extension_symbol": [
+            "C3",
+            1.0
+          ],
+          "post_ext_true_w1_a": 2.0,
+          "post_ext_true_w1_b": 1.0,
+          "post_ext_votelock_bstar_a": 4,
+          "post_ext_votelock_bstar_b": 5,
+          "votelock_serial_k": 9,
+          "votelock_trunc_decision_k": 14,
+          "votelock_trunc_overshoot_calls": 2,
+          "votelock_trunc_decision_mismatch": true,
+          "exact_stop_serial_k": 9,
+          "exact_stop_trunc_decision_k": 12,
+          "exact_stop_trunc_overshoot_calls": 2,
+          "exact_stop_trunc_decision_mismatch": true,
+          "verified": true
+        },
+        {
+          "L": 3,
+          "horizon": 17,
+          "k_collision": 4,
+          "ambush_cluster": "C4",
+          "h_a_prefix": [
+            "C1",
+            "C2",
+            "C3",
+            "C4"
+          ],
+          "h_b_prefix": [
+            "C1",
+            "C2",
+            "C3",
+            null
+          ],
+          "shared_top_L_state": [
+            [
+              "C1",
+              1.0
+            ],
+            [
+              "C2",
+              1.0
+            ],
+            [
+              "C3",
+              1.0
+            ]
+          ],
+          "extension_symbol": [
+            "C4",
+            1.0
+          ],
+          "post_ext_true_w1_a": 2.0,
+          "post_ext_true_w1_b": 1.0,
+          "post_ext_votelock_bstar_a": 5,
+          "post_ext_votelock_bstar_b": 6,
+          "votelock_serial_k": 11,
+          "votelock_trunc_decision_k": 17,
+          "votelock_trunc_overshoot_calls": 2,
+          "votelock_trunc_decision_mismatch": true,
+          "exact_stop_serial_k": 11,
+          "exact_stop_trunc_decision_k": 14,
+          "exact_stop_trunc_overshoot_calls": 2,
+          "exact_stop_trunc_decision_mismatch": true,
+          "verified": true
+        },
+        {
+          "L": 4,
+          "horizon": 18,
+          "k_collision": 5,
+          "ambush_cluster": "C5",
+          "h_a_prefix": [
+            "C1",
+            "C2",
+            "C3",
+            "C4",
+            "C5"
+          ],
+          "h_b_prefix": [
+            "C1",
+            "C2",
+            "C3",
+            "C4",
+            null
+          ],
+          "shared_top_L_state": [
+            [
+              "C1",
+              1.0
+            ],
+            [
+              "C2",
+              1.0
+            ],
+            [
+              "C3",
+              1.0
+            ],
+            [
+              "C4",
+              1.0
+            ]
+          ],
+          "extension_symbol": [
+            "C5",
+            1.0
+          ],
+          "post_ext_true_w1_a": 2.0,
+          "post_ext_true_w1_b": 1.0,
+          "post_ext_votelock_bstar_a": 5,
+          "post_ext_votelock_bstar_b": 6,
+          "votelock_serial_k": 12,
+          "votelock_trunc_decision_k": 18,
+          "votelock_trunc_overshoot_calls": 2,
+          "votelock_trunc_decision_mismatch": true,
+          "exact_stop_serial_k": 12,
+          "exact_stop_trunc_decision_k": 15,
+          "exact_stop_trunc_overshoot_calls": 2,
+          "exact_stop_trunc_decision_mismatch": true,
+          "verified": true
+        }
+      ]
+    },
+    "layer2_positive_right_congruence_and_cardinalities": {
+      "n_cells": 8,
+      "q_recursive_exact_rc_collisions": 0,
+      "i2_rc_collisions": 89,
+      "i2plus_rc_collisions": 95,
+      "top2_with_ids_rc_collisions": 107,
+      "top3_with_ids_rc_collisions": 33,
+      "rows": [
+        {
+          "layer": "L2_recursive_congruence_cardinality",
+          "horizon": 4,
+          "weight_grid": "0.0,1.0",
+          "policy": "S",
+          "D_size": 3,
+          "n_alive_states": 25,
+          "card_Q_readout_minimal_global": 3,
+          "card_Q_readout_minimal_by_k": 5,
+          "card_I_gap_plus": 11,
+          "card_I_2": 9,
+          "card_I_2_plus": 11,
+          "card_Q_recursive_exact": 25,
+          "rc_coll_I_2": 1,
+          "rc_coll_I_2_plus": 2,
+          "rc_coll_Top_2_with_IDs": 0,
+          "rc_coll_Top_3_with_IDs": 0,
+          "rc_coll_Q_recursive_exact": 0
+        },
+        {
+          "layer": "L2_recursive_congruence_cardinality",
+          "horizon": 5,
+          "weight_grid": "0.0,1.0",
+          "policy": "Exact_Stop",
+          "D_size": 4,
+          "n_alive_states": 65,
+          "card_Q_readout_minimal_global": 3,
+          "card_Q_readout_minimal_by_k": 6,
+          "card_I_gap_plus": 17,
+          "card_I_2": 16,
+          "card_I_2_plus": 20,
+          "card_Q_recursive_exact": 65,
+          "rc_coll_I_2": 4,
+          "rc_coll_I_2_plus": 5,
+          "rc_coll_Top_2_with_IDs": 1,
+          "rc_coll_Top_3_with_IDs": 0,
+          "rc_coll_Q_recursive_exact": 0
+        },
+        {
+          "layer": "L2_recursive_congruence_cardinality",
+          "horizon": 5,
+          "weight_grid": "0.0,1.0",
+          "policy": "VoteLock_exact",
+          "D_size": 5,
+          "n_alive_states": 64,
+          "card_Q_readout_minimal_global": 3,
+          "card_Q_readout_minimal_by_k": 6,
+          "card_I_gap_plus": 17,
+          "card_I_2": 17,
+          "card_I_2_plus": 20,
+          "card_Q_recursive_exact": 64,
+          "rc_coll_I_2": 4,
+          "rc_coll_I_2_plus": 5,
+          "rc_coll_Top_2_with_IDs": 1,
+          "rc_coll_Top_3_with_IDs": 0,
+          "rc_coll_Q_recursive_exact": 0
+        },
+        {
+          "layer": "L2_recursive_congruence_cardinality",
+          "horizon": 6,
+          "weight_grid": "0.0,1.0",
+          "policy": "S",
+          "D_size": 5,
+          "n_alive_states": 134,
+          "card_Q_readout_minimal_global": 4,
+          "card_Q_readout_minimal_by_k": 8,
+          "card_I_gap_plus": 24,
+          "card_I_2": 20,
+          "card_I_2_plus": 29,
+          "card_Q_recursive_exact": 134,
+          "rc_coll_I_2": 9,
+          "rc_coll_I_2_plus": 10,
+          "rc_coll_Top_2_with_IDs": 7,
+          "rc_coll_Top_3_with_IDs": 1,
+          "rc_coll_Q_recursive_exact": 0
+        },
+        {
+          "layer": "L2_recursive_congruence_cardinality",
+          "horizon": 6,
+          "weight_grid": "0.0,1.0",
+          "policy": "Exact_Stop",
+          "D_size": 5,
+          "n_alive_states": 169,
+          "card_Q_readout_minimal_global": 4,
+          "card_Q_readout_minimal_by_k": 9,
+          "card_I_gap_plus": 23,
+          "card_I_2": 24,
+          "card_I_2_plus": 31,
+          "card_Q_recursive_exact": 169,
+          "rc_coll_I_2": 9,
+          "rc_coll_I_2_plus": 11,
+          "rc_coll_Top_2_with_IDs": 7,
+          "rc_coll_Top_3_with_IDs": 1,
+          "rc_coll_Q_recursive_exact": 0
+        },
+        {
+          "layer": "L2_recursive_congruence_cardinality",
+          "horizon": 6,
+          "weight_grid": "0.0,1.0",
+          "policy": "VoteLock_exact",
+          "D_size": 6,
+          "n_alive_states": 168,
+          "card_Q_readout_minimal_global": 4,
+          "card_Q_readout_minimal_by_k": 9,
+          "card_I_gap_plus": 23,
+          "card_I_2": 25,
+          "card_I_2_plus": 31,
+          "card_Q_recursive_exact": 168,
+          "rc_coll_I_2": 9,
+          "rc_coll_I_2_plus": 11,
+          "rc_coll_Top_2_with_IDs": 7,
+          "rc_coll_Top_3_with_IDs": 1,
+          "rc_coll_Q_recursive_exact": 0
+        },
+        {
+          "layer": "L2_recursive_congruence_cardinality",
+          "horizon": 6,
+          "weight_grid": "0.0,0.5,1.0",
+          "policy": "S",
+          "D_size": 5,
+          "n_alive_states": 591,
+          "card_Q_readout_minimal_global": 4,
+          "card_Q_readout_minimal_by_k": 8,
+          "card_I_gap_plus": 39,
+          "card_I_2": 48,
+          "card_I_2_plus": 78,
+          "card_Q_recursive_exact": 591,
+          "rc_coll_I_2": 26,
+          "rc_coll_I_2_plus": 25,
+          "rc_coll_Top_2_with_IDs": 42,
+          "rc_coll_Top_3_with_IDs": 15,
+          "rc_coll_Q_recursive_exact": 0
+        },
+        {
+          "layer": "L2_recursive_congruence_cardinality",
+          "horizon": 6,
+          "weight_grid": "0.0,0.5,1.0",
+          "policy": "VoteLock_exact",
+          "D_size": 6,
+          "n_alive_states": 840,
+          "card_Q_readout_minimal_global": 4,
+          "card_Q_readout_minimal_by_k": 9,
+          "card_I_gap_plus": 38,
+          "card_I_2": 58,
+          "card_I_2_plus": 85,
+          "card_Q_recursive_exact": 840,
+          "rc_coll_I_2": 27,
+          "rc_coll_I_2_plus": 26,
+          "rc_coll_Top_2_with_IDs": 42,
+          "rc_coll_Top_3_with_IDs": 15,
+          "rc_coll_Q_recursive_exact": 0
+        }
+      ]
+    }
+  },
+  "p1c_votelock_differentiation": {
+    "n_cross_cells": 50,
+    "n_inclusion_cells": 15,
+    "mean_votelock_overshoot_prob_rate_across_all": 0.7176,
+    "max_votelock_overshoot_prob_rate": 1.0,
+    "max_votelock_extra_token_waste_pct": 139.928,
+    "total_bstar_overshoots": 0,
+    "inclusion_rows": [
+      {
+        "dataset": "Reserve_80_Binary",
+        "mode": "exact_tie_aware",
+        "n_problems": 80,
+        "cov_pct": 98.75,
+        "selective_risk_pct": 11.392,
+        "rounds_serial": 18.95,
+        "rounds_l0_static": 4.95,
+        "rounds_l1b_hist": 3.3875,
+        "rounds_bstar": 3.125,
+        "delta_rounds_l0_minus_bstar": 1.825,
+        "wait_l0_s": 1199.19,
+        "wait_bstar_s": 899.08,
+        "wait_saved_s": 300.1,
+        "bstar_overshoots": 0,
+        "bstar_mismatches": 0
+      },
+      {
+        "dataset": "Reserve_80_Binary",
+        "mode": "default_eps",
+        "n_problems": 80,
+        "cov_pct": 98.75,
+        "selective_risk_pct": 11.392,
+        "rounds_serial": 19.1625,
+        "rounds_l0_static": 5.1625,
+        "rounds_l1b_hist": 3.6,
+        "rounds_bstar": 3.1875,
+        "delta_rounds_l0_minus_bstar": 1.975,
+        "wait_l0_s": 1221.77,
+        "wait_bstar_s": 913.57,
+        "wait_saved_s": 308.2,
+        "bstar_overshoots": 0,
+        "bstar_mismatches": 0
+      },
+      {
+        "dataset": "Reserve_80_Binary",
+        "mode": "strict_no_tie",
+        "n_problems": 80,
+        "cov_pct": 98.75,
+        "selective_risk_pct": 11.392,
+        "rounds_serial": 19.6625,
+        "rounds_l0_static": 5.6625,
+        "rounds_l1b_hist": 3.75,
+        "rounds_bstar": 3.5,
+        "delta_rounds_l0_minus_bstar": 2.1625,
+        "wait_l0_s": 1302.13,
+        "wait_bstar_s": 973.33,
+        "wait_saved_s": 328.8,
+        "bstar_overshoots": 0,
+        "bstar_mismatches": 0
+      },
+      {
+        "dataset": "Reserve_80_Stage0_PRM",
+        "mode": "exact_tie_aware",
+        "n_problems": 80,
+        "cov_pct": 98.75,
+        "selective_risk_pct": 11.392,
+        "rounds_serial": 21.3125,
+        "rounds_l0_static": 7.3125,
+        "rounds_l1b_hist": 4.3125,
+        "rounds_bstar": 4.1,
+        "delta_rounds_l0_minus_bstar": 3.2125,
+        "wait_l0_s": 1521.6,
+        "wait_bstar_s": 1085.32,
+        "wait_saved_s": 436.27,
+        "bstar_overshoots": 0,
+        "bstar_mismatches": 0
+      },
+      {
+        "dataset": "Reserve_80_Stage0_PRM",
+        "mode": "default_eps",
+        "n_problems": 80,
+        "cov_pct": 98.75,
+        "selective_risk_pct": 11.392,
+        "rounds_serial": 21.3125,
+        "rounds_l0_static": 7.3125,
+        "rounds_l1b_hist": 4.3125,
+        "rounds_bstar": 4.1,
+        "delta_rounds_l0_minus_bstar": 3.2125,
+        "wait_l0_s": 1521.6,
+        "wait_bstar_s": 1085.32,
+        "wait_saved_s": 436.27,
+        "bstar_overshoots": 0,
+        "bstar_mismatches": 0
+      },
+      {
+        "dataset": "Reserve_80_Stage0_PRM",
+        "mode": "strict_no_tie",
+        "n_problems": 80,
+        "cov_pct": 98.75,
+        "selective_risk_pct": 11.392,
+        "rounds_serial": 21.3125,
+        "rounds_l0_static": 7.3125,
+        "rounds_l1b_hist": 4.3,
+        "rounds_bstar": 4.0875,
+        "delta_rounds_l0_minus_bstar": 3.225,
+        "wait_l0_s": 1521.6,
+        "wait_bstar_s": 1083.66,
+        "wait_saved_s": 437.94,
+        "bstar_overshoots": 0,
+        "bstar_mismatches": 0
+      },
+      {
+        "dataset": "Reserve_80_Stage2b_PRM",
+        "mode": "exact_tie_aware",
+        "n_problems": 80,
+        "cov_pct": 98.75,
+        "selective_risk_pct": 11.392,
+        "rounds_serial": 19.825,
+        "rounds_l0_static": 5.825,
+        "rounds_l1b_hist": 3.75,
+        "rounds_bstar": 3.6125,
+        "delta_rounds_l0_minus_bstar": 2.2125,
+        "wait_l0_s": 1331.27,
+        "wait_bstar_s": 987.14,
+        "wait_saved_s": 344.13,
+        "bstar_overshoots": 0,
+        "bstar_mismatches": 0
+      },
+      {
+        "dataset": "Reserve_80_Stage2b_PRM",
+        "mode": "default_eps",
+        "n_problems": 80,
+        "cov_pct": 98.75,
+        "selective_risk_pct": 11.392,
+        "rounds_serial": 19.825,
+        "rounds_l0_static": 5.825,
+        "rounds_l1b_hist": 3.75,
+        "rounds_bstar": 3.6125,
+        "delta_rounds_l0_minus_bstar": 2.2125,
+        "wait_l0_s": 1331.27,
+        "wait_bstar_s": 987.14,
+        "wait_saved_s": 344.13,
+        "bstar_overshoots": 0,
+        "bstar_mismatches": 0
+      },
+      {
+        "dataset": "Reserve_80_Stage2b_PRM",
+        "mode": "strict_no_tie",
+        "n_problems": 80,
+        "cov_pct": 98.75,
+        "selective_risk_pct": 11.392,
+        "rounds_serial": 19.825,
+        "rounds_l0_static": 5.825,
+        "rounds_l1b_hist": 3.7375,
+        "rounds_bstar": 3.6,
+        "delta_rounds_l0_minus_bstar": 2.225,
+        "wait_l0_s": 1331.27,
+        "wait_bstar_s": 985.48,
+        "wait_saved_s": 345.8,
+        "bstar_overshoots": 0,
+        "bstar_mismatches": 0
+      },
+      {
+        "dataset": "K32_Combined_60_Binary",
+        "mode": "exact_tie_aware",
+        "n_problems": 60,
+        "cov_pct": 100.0,
+        "selective_risk_pct": 15.0,
+        "rounds_serial": 19.5667,
+        "rounds_l0_static": 5.5667,
+        "rounds_l1b_hist": 3.8333,
+        "rounds_bstar": 3.2,
+        "delta_rounds_l0_minus_bstar": 2.3667,
+        "wait_l0_s": 1183.64,
+        "wait_bstar_s": 783.36,
+        "wait_saved_s": 400.28,
+        "bstar_overshoots": 0,
+        "bstar_mismatches": 0
+      },
+      {
+        "dataset": "K32_Combined_60_Binary",
+        "mode": "default_eps",
+        "n_problems": 60,
+        "cov_pct": 100.0,
+        "selective_risk_pct": 15.0,
+        "rounds_serial": 19.85,
+        "rounds_l0_static": 5.85,
+        "rounds_l1b_hist": 4.1167,
+        "rounds_bstar": 3.2833,
+        "delta_rounds_l0_minus_bstar": 2.5667,
+        "wait_l0_s": 1206.01,
+        "wait_bstar_s": 795.21,
+        "wait_saved_s": 410.8,
+        "bstar_overshoots": 0,
+        "bstar_mismatches": 0
+      },
+      {
+        "dataset": "K32_Combined_60_Binary",
+        "mode": "strict_no_tie",
+        "n_problems": 60,
+        "cov_pct": 100.0,
+        "selective_risk_pct": 15.0,
+        "rounds_serial": 20.35,
+        "rounds_l0_static": 6.35,
+        "rounds_l1b_hist": 4.35,
+        "rounds_bstar": 3.7333,
+        "delta_rounds_l0_minus_bstar": 2.6167,
+        "wait_l0_s": 1223.35,
+        "wait_bstar_s": 798.19,
+        "wait_saved_s": 425.16,
+        "bstar_overshoots": 0,
+        "bstar_mismatches": 0
+      },
+      {
+        "dataset": "K32_Combined_60_PRM",
+        "mode": "exact_tie_aware",
+        "n_problems": 60,
+        "cov_pct": 100.0,
+        "selective_risk_pct": 15.0,
+        "rounds_serial": 20.95,
+        "rounds_l0_static": 6.95,
+        "rounds_l1b_hist": 4.3167,
+        "rounds_bstar": 3.8667,
+        "delta_rounds_l0_minus_bstar": 3.0833,
+        "wait_l0_s": 1276.91,
+        "wait_bstar_s": 836.51,
+        "wait_saved_s": 440.4,
+        "bstar_overshoots": 0,
+        "bstar_mismatches": 0
+      },
+      {
+        "dataset": "K32_Combined_60_PRM",
+        "mode": "default_eps",
+        "n_problems": 60,
+        "cov_pct": 100.0,
+        "selective_risk_pct": 15.0,
+        "rounds_serial": 20.95,
+        "rounds_l0_static": 6.95,
+        "rounds_l1b_hist": 4.3167,
+        "rounds_bstar": 3.8667,
+        "delta_rounds_l0_minus_bstar": 3.0833,
+        "wait_l0_s": 1276.91,
+        "wait_bstar_s": 836.51,
+        "wait_saved_s": 440.4,
+        "bstar_overshoots": 0,
+        "bstar_mismatches": 0
+      },
+      {
+        "dataset": "K32_Combined_60_PRM",
+        "mode": "strict_no_tie",
+        "n_problems": 60,
+        "cov_pct": 100.0,
+        "selective_risk_pct": 15.0,
+        "rounds_serial": 20.95,
+        "rounds_l0_static": 6.95,
+        "rounds_l1b_hist": 4.3167,
+        "rounds_bstar": 3.8667,
+        "delta_rounds_l0_minus_bstar": 3.0833,
+        "wait_l0_s": 1276.91,
+        "wait_bstar_s": 836.51,
+        "wait_saved_s": 440.4,
+        "bstar_overshoots": 0,
+        "bstar_mismatches": 0
+      }
+    ]
+  },
+  "p1c_bayes_l3_differentiation": {
+    "h_le_6_oracle": {
+      "n_cells": 15,
+      "total_states_checked": 369,
+      "total_mismatches": 0,
+      "total_overshoots": 0,
+      "rows": [
+        {
+          "horizon": 4,
+          "config": "BayesStop_L3_Proxy_DP_a0.5_c0.005",
+          "canonical_method_id": "BayesStop_L3_Proxy",
+          "display_label": "BayesStop_L3_Proxy (ICML-2026-inspired finite-horizon proxy) [BayesStop_L3_Proxy_DP_a0.5_c0.005]",
+          "provenance_tier": "custom_proxy_baseline",
+          "states_checked": 9,
+          "mismatches": 0,
+          "overshoots": 0
+        },
+        {
+          "horizon": 4,
+          "config": "BayesStop_L3_Proxy_DP_a0.5_c0.01",
+          "canonical_method_id": "BayesStop_L3_Proxy",
+          "display_label": "BayesStop_L3_Proxy (ICML-2026-inspired finite-horizon proxy) [BayesStop_L3_Proxy_DP_a0.5_c0.01]",
+          "provenance_tier": "custom_proxy_baseline",
+          "states_checked": 9,
+          "mismatches": 0,
+          "overshoots": 0
+        },
+        {
+          "horizon": 4,
+          "config": "BayesStop_L3_Proxy_DP_a1.0_c0.02",
+          "canonical_method_id": "BayesStop_L3_Proxy",
+          "display_label": "BayesStop_L3_Proxy (ICML-2026-inspired finite-horizon proxy) [BayesStop_L3_Proxy_DP_a1.0_c0.02]",
+          "provenance_tier": "custom_proxy_baseline",
+          "states_checked": 8,
+          "mismatches": 0,
+          "overshoots": 0
+        },
+        {
+          "horizon": 4,
+          "config": "BayesStop_L3_Proxy_Post_a0.5_p0.75",
+          "canonical_method_id": "BayesStop_L3_Proxy",
+          "display_label": "BayesStop_L3_Proxy (ICML-2026-inspired finite-horizon proxy) [BayesStop_L3_Proxy_Post_a0.5_p0.75]",
+          "provenance_tier": "custom_proxy_baseline",
+          "states_checked": 15,
+          "mismatches": 0,
+          "overshoots": 0
+        },
+        {
+          "horizon": 4,
+          "config": "BayesStop_L3_Proxy_Post_a0.5_p0.85",
+          "canonical_method_id": "BayesStop_L3_Proxy",
+          "display_label": "BayesStop_L3_Proxy (ICML-2026-inspired finite-horizon proxy) [BayesStop_L3_Proxy_Post_a0.5_p0.85]",
+          "provenance_tier": "custom_proxy_baseline",
+          "states_checked": 15,
+          "mismatches": 0,
+          "overshoots": 0
+        },
+        {
+          "horizon": 5,
+          "config": "BayesStop_L3_Proxy_DP_a0.5_c0.005",
+          "canonical_method_id": "BayesStop_L3_Proxy",
+          "display_label": "BayesStop_L3_Proxy (ICML-2026-inspired finite-horizon proxy) [BayesStop_L3_Proxy_DP_a0.5_c0.005]",
+          "provenance_tier": "custom_proxy_baseline",
+          "states_checked": 17,
+          "mismatches": 0,
+          "overshoots": 0
+        },
+        {
+          "horizon": 5,
+          "config": "BayesStop_L3_Proxy_DP_a0.5_c0.01",
+          "canonical_method_id": "BayesStop_L3_Proxy",
+          "display_label": "BayesStop_L3_Proxy (ICML-2026-inspired finite-horizon proxy) [BayesStop_L3_Proxy_DP_a0.5_c0.01]",
+          "provenance_tier": "custom_proxy_baseline",
+          "states_checked": 17,
+          "mismatches": 0,
+          "overshoots": 0
+        },
+        {
+          "horizon": 5,
+          "config": "BayesStop_L3_Proxy_DP_a1.0_c0.02",
+          "canonical_method_id": "BayesStop_L3_Proxy",
+          "display_label": "BayesStop_L3_Proxy (ICML-2026-inspired finite-horizon proxy) [BayesStop_L3_Proxy_DP_a1.0_c0.02]",
+          "provenance_tier": "custom_proxy_baseline",
+          "states_checked": 13,
+          "mismatches": 0,
+          "overshoots": 0
+        },
+        {
+          "horizon": 5,
+          "config": "BayesStop_L3_Proxy_Post_a0.5_p0.75",
+          "canonical_method_id": "BayesStop_L3_Proxy",
+          "display_label": "BayesStop_L3_Proxy (ICML-2026-inspired finite-horizon proxy) [BayesStop_L3_Proxy_Post_a0.5_p0.75]",
+          "provenance_tier": "custom_proxy_baseline",
+          "states_checked": 30,
+          "mismatches": 0,
+          "overshoots": 0
+        },
+        {
+          "horizon": 5,
+          "config": "BayesStop_L3_Proxy_Post_a0.5_p0.85",
+          "canonical_method_id": "BayesStop_L3_Proxy",
+          "display_label": "BayesStop_L3_Proxy (ICML-2026-inspired finite-horizon proxy) [BayesStop_L3_Proxy_Post_a0.5_p0.85]",
+          "provenance_tier": "custom_proxy_baseline",
+          "states_checked": 31,
+          "mismatches": 0,
+          "overshoots": 0
+        },
+        {
+          "horizon": 6,
+          "config": "BayesStop_L3_Proxy_DP_a0.5_c0.005",
+          "canonical_method_id": "BayesStop_L3_Proxy",
+          "display_label": "BayesStop_L3_Proxy (ICML-2026-inspired finite-horizon proxy) [BayesStop_L3_Proxy_DP_a0.5_c0.005]",
+          "provenance_tier": "custom_proxy_baseline",
+          "states_checked": 33,
+          "mismatches": 0,
+          "overshoots": 0
+        },
+        {
+          "horizon": 6,
+          "config": "BayesStop_L3_Proxy_DP_a0.5_c0.01",
+          "canonical_method_id": "BayesStop_L3_Proxy",
+          "display_label": "BayesStop_L3_Proxy (ICML-2026-inspired finite-horizon proxy) [BayesStop_L3_Proxy_DP_a0.5_c0.01]",
+          "provenance_tier": "custom_proxy_baseline",
+          "states_checked": 30,
+          "mismatches": 0,
+          "overshoots": 0
+        },
+        {
+          "horizon": 6,
+          "config": "BayesStop_L3_Proxy_DP_a1.0_c0.02",
+          "canonical_method_id": "BayesStop_L3_Proxy",
+          "display_label": "BayesStop_L3_Proxy (ICML-2026-inspired finite-horizon proxy) [BayesStop_L3_Proxy_DP_a1.0_c0.02]",
+          "provenance_tier": "custom_proxy_baseline",
+          "states_checked": 18,
+          "mismatches": 0,
+          "overshoots": 0
+        },
+        {
+          "horizon": 6,
+          "config": "BayesStop_L3_Proxy_Post_a0.5_p0.75",
+          "canonical_method_id": "BayesStop_L3_Proxy",
+          "display_label": "BayesStop_L3_Proxy (ICML-2026-inspired finite-horizon proxy) [BayesStop_L3_Proxy_Post_a0.5_p0.75]",
+          "provenance_tier": "custom_proxy_baseline",
+          "states_checked": 61,
+          "mismatches": 0,
+          "overshoots": 0
+        },
+        {
+          "horizon": 6,
+          "config": "BayesStop_L3_Proxy_Post_a0.5_p0.85",
+          "canonical_method_id": "BayesStop_L3_Proxy",
+          "display_label": "BayesStop_L3_Proxy (ICML-2026-inspired finite-horizon proxy) [BayesStop_L3_Proxy_Post_a0.5_p0.85]",
+          "provenance_tier": "custom_proxy_baseline",
+          "states_checked": 63,
+          "mismatches": 0,
+          "overshoots": 0
+        }
+      ]
+    },
+    "orthogonality_rows": [
+      {
+        "dataset": "Reserve_80_Binary",
+        "config": "BayesStop_L3_Proxy_DP_a0.5_c0.005",
+        "canonical_method_id": "BayesStop_L3_Proxy",
+        "display_label": "BayesStop_L3_Proxy (ICML-2026-inspired finite-horizon proxy) [BayesStop_L3_Proxy_DP_a0.5_c0.005]",
+        "provenance_tier": "custom_proxy_baseline",
+        "n_problems": 80,
+        "cov_pct": 98.75,
+        "c100_pct": 87.5,
+        "selective_risk_pct": 11.392,
+        "decision_diff_vs_S_sparse_045_rate": 0.1125,
+        "decision_diff_vs_VoteLock_rate": 0.0,
+        "mean_k_used": 4.45,
+        "rounds_serial": 4.45,
+        "rounds_fixed_B8": 1.075,
+        "fixed_B8_overshoot_prob_rate": 0.9875,
+        "fixed_B8_mean_extra_calls": 4.15,
+        "fixed_B8_extra_token_waste_pct": 68.562,
+        "rounds_l0_static": 2.45,
+        "rounds_bstar": 2.1375,
+        "wait_serial_s": 649.13,
+        "wait_l0_static_s": 566.81,
+        "wait_bstar_s": 529.24,
+        "bstar_overshoots": 0,
+        "bstar_mismatches": 0
+      },
+      {
+        "dataset": "Reserve_80_Binary",
+        "config": "BayesStop_L3_Proxy_DP_a0.5_c0.01",
+        "canonical_method_id": "BayesStop_L3_Proxy",
+        "display_label": "BayesStop_L3_Proxy (ICML-2026-inspired finite-horizon proxy) [BayesStop_L3_Proxy_DP_a0.5_c0.01]",
+        "provenance_tier": "custom_proxy_baseline",
+        "n_problems": 80,
+        "cov_pct": 98.75,
+        "c100_pct": 87.5,
+        "selective_risk_pct": 11.392,
+        "decision_diff_vs_S_sparse_045_rate": 0.1125,
+        "decision_diff_vs_VoteLock_rate": 0.0,
+        "mean_k_used": 3.2,
+        "rounds_serial": 3.2,
+        "rounds_fixed_B8": 1.0625,
+        "fixed_B8_overshoot_prob_rate": 0.9875,
+        "fixed_B8_mean_extra_calls": 5.3,
+        "fixed_B8_extra_token_waste_pct": 118.939,
+        "rounds_l0_static": 2.2,
+        "rounds_bstar": 1.9875,
+        "wait_serial_s": 478.97,
+        "wait_l0_static_s": 440.88,
+        "wait_bstar_s": 421.46,
+        "bstar_overshoots": 0,
+        "bstar_mismatches": 0
+      },
+      {
+        "dataset": "Reserve_80_Binary",
+        "config": "BayesStop_L3_Proxy_DP_a1.0_c0.01",
+        "canonical_method_id": "BayesStop_L3_Proxy",
+        "display_label": "BayesStop_L3_Proxy (ICML-2026-inspired finite-horizon proxy) [BayesStop_L3_Proxy_DP_a1.0_c0.01]",
+        "provenance_tier": "custom_proxy_baseline",
+        "n_problems": 80,
+        "cov_pct": 98.75,
+        "c100_pct": 87.5,
+        "selective_risk_pct": 11.392,
+        "decision_diff_vs_S_sparse_045_rate": 0.1125,
+        "decision_diff_vs_VoteLock_rate": 0.0,
+        "mean_k_used": 3.1375,
+        "rounds_serial": 3.1375,
+        "rounds_fixed_B8": 1.0375,
+        "fixed_B8_overshoot_prob_rate": 0.9625,
+        "fixed_B8_mean_extra_calls": 5.1625,
+        "fixed_B8_extra_token_waste_pct": 113.431,
+        "rounds_l0_static": 2.1375,
+        "rounds_bstar": 1.9375,
+        "wait_serial_s": 472.24,
+        "wait_l0_static_s": 434.15,
+        "wait_bstar_s": 416.65,
+        "bstar_overshoots": 0,
+        "bstar_mismatches": 0
+      },
+      {
+        "dataset": "Reserve_80_Binary",
+        "config": "BayesStop_L3_Proxy_Post_a0.5_p0.75",
+        "canonical_method_id": "BayesStop_L3_Proxy",
+        "display_label": "BayesStop_L3_Proxy (ICML-2026-inspired finite-horizon proxy) [BayesStop_L3_Proxy_Post_a0.5_p0.75]",
+        "provenance_tier": "custom_proxy_baseline",
+        "n_problems": 80,
+        "cov_pct": 98.75,
+        "c100_pct": 87.5,
+        "selective_risk_pct": 11.392,
+        "decision_diff_vs_S_sparse_045_rate": 0.1125,
+        "decision_diff_vs_VoteLock_rate": 0.0,
+        "mean_k_used": 14.7,
+        "rounds_serial": 14.7,
+        "rounds_fixed_B8": 2.1375,
+        "fixed_B8_overshoot_prob_rate": 0.6,
+        "fixed_B8_mean_extra_calls": 2.4,
+        "fixed_B8_extra_token_waste_pct": 5.646,
+        "rounds_l0_static": 11.7,
+        "rounds_bstar": 2.7,
+        "wait_serial_s": 2860.09,
+        "wait_l0_static_s": 2637.18,
+        "wait_bstar_s": 1029.59,
+        "bstar_overshoots": 0,
+        "bstar_mismatches": 0
+      },
+      {
+        "dataset": "Reserve_80_Binary",
+        "config": "BayesStop_L3_Proxy_Post_a0.5_p0.85",
+        "canonical_method_id": "BayesStop_L3_Proxy",
+        "display_label": "BayesStop_L3_Proxy (ICML-2026-inspired finite-horizon proxy) [BayesStop_L3_Proxy_Post_a0.5_p0.85]",
+        "provenance_tier": "custom_proxy_baseline",
+        "n_problems": 80,
+        "cov_pct": 98.75,
+        "c100_pct": 87.5,
+        "selective_risk_pct": 11.392,
+        "decision_diff_vs_S_sparse_045_rate": 0.1125,
+        "decision_diff_vs_VoteLock_rate": 0.0,
+        "mean_k_used": 20.175,
+        "rounds_serial": 20.175,
+        "rounds_fixed_B8": 2.55,
+        "fixed_B8_overshoot_prob_rate": 0.1375,
+        "fixed_B8_mean_extra_calls": 0.225,
+        "fixed_B8_extra_token_waste_pct": 0.492,
+        "rounds_l0_static": 13.175,
+        "rounds_bstar": 2.6125,
+        "wait_serial_s": 3375.17,
+        "wait_l0_static_s": 2688.86,
+        "wait_bstar_s": 985.24,
+        "bstar_overshoots": 0,
+        "bstar_mismatches": 0
+      },
+      {
+        "dataset": "K32_Combined_60_Binary",
+        "config": "BayesStop_L3_Proxy_DP_a0.5_c0.005",
+        "canonical_method_id": "BayesStop_L3_Proxy",
+        "display_label": "BayesStop_L3_Proxy (ICML-2026-inspired finite-horizon proxy) [BayesStop_L3_Proxy_DP_a0.5_c0.005]",
+        "provenance_tier": "custom_proxy_baseline",
+        "n_problems": 60,
+        "cov_pct": 100.0,
+        "c100_pct": 83.333,
+        "selective_risk_pct": 16.667,
+        "decision_diff_vs_S_sparse_045_rate": 0.1333,
+        "decision_diff_vs_VoteLock_rate": 0.0167,
+        "mean_k_used": 5.05,
+        "rounds_serial": 5.05,
+        "rounds_fixed_B8": 1.15,
+        "fixed_B8_overshoot_prob_rate": 0.9667,
+        "fixed_B8_mean_extra_calls": 4.15,
+        "fixed_B8_extra_token_waste_pct": 37.966,
+        "rounds_l0_static": 3.05,
+        "rounds_bstar": 2.3833,
+        "wait_serial_s": 754.96,
+        "wait_l0_static_s": 671.53,
+        "wait_bstar_s": 565.51,
+        "bstar_overshoots": 0,
+        "bstar_mismatches": 0
+      },
+      {
+        "dataset": "K32_Combined_60_Binary",
+        "config": "BayesStop_L3_Proxy_DP_a0.5_c0.01",
+        "canonical_method_id": "BayesStop_L3_Proxy",
+        "display_label": "BayesStop_L3_Proxy (ICML-2026-inspired finite-horizon proxy) [BayesStop_L3_Proxy_DP_a0.5_c0.01]",
+        "provenance_tier": "custom_proxy_baseline",
+        "n_problems": 60,
+        "cov_pct": 100.0,
+        "c100_pct": 83.333,
+        "selective_risk_pct": 16.667,
+        "decision_diff_vs_S_sparse_045_rate": 0.1333,
+        "decision_diff_vs_VoteLock_rate": 0.0167,
+        "mean_k_used": 3.85,
+        "rounds_serial": 3.85,
+        "rounds_fixed_B8": 1.1333,
+        "fixed_B8_overshoot_prob_rate": 0.9833,
+        "fixed_B8_mean_extra_calls": 5.2167,
+        "fixed_B8_extra_token_waste_pct": 65.078,
+        "rounds_l0_static": 2.85,
+        "rounds_bstar": 2.3667,
+        "wait_serial_s": 640.66,
+        "wait_l0_static_s": 597.68,
+        "wait_bstar_s": 545.94,
+        "bstar_overshoots": 0,
+        "bstar_mismatches": 0
+      },
+      {
+        "dataset": "K32_Combined_60_Binary",
+        "config": "BayesStop_L3_Proxy_DP_a1.0_c0.01",
+        "canonical_method_id": "BayesStop_L3_Proxy",
+        "display_label": "BayesStop_L3_Proxy (ICML-2026-inspired finite-horizon proxy) [BayesStop_L3_Proxy_DP_a1.0_c0.01]",
+        "provenance_tier": "custom_proxy_baseline",
+        "n_problems": 60,
+        "cov_pct": 100.0,
+        "c100_pct": 81.667,
+        "selective_risk_pct": 18.333,
+        "decision_diff_vs_S_sparse_045_rate": 0.15,
+        "decision_diff_vs_VoteLock_rate": 0.0333,
+        "mean_k_used": 3.7333,
+        "rounds_serial": 3.7333,
+        "rounds_fixed_B8": 1.0833,
+        "fixed_B8_overshoot_prob_rate": 0.95,
+        "fixed_B8_mean_extra_calls": 4.9333,
+        "fixed_B8_extra_token_waste_pct": 56.532,
+        "rounds_l0_static": 2.7333,
+        "rounds_bstar": 2.2833,
+        "wait_serial_s": 628.43,
+        "wait_l0_static_s": 585.44,
+        "wait_bstar_s": 534.66,
+        "bstar_overshoots": 0,
+        "bstar_mismatches": 0
+      },
+      {
+        "dataset": "K32_Combined_60_Binary",
+        "config": "BayesStop_L3_Proxy_Post_a0.5_p0.75",
+        "canonical_method_id": "BayesStop_L3_Proxy",
+        "display_label": "BayesStop_L3_Proxy (ICML-2026-inspired finite-horizon proxy) [BayesStop_L3_Proxy_Post_a0.5_p0.75]",
+        "provenance_tier": "custom_proxy_baseline",
+        "n_problems": 60,
+        "cov_pct": 100.0,
+        "c100_pct": 85.0,
+        "selective_risk_pct": 15.0,
+        "decision_diff_vs_S_sparse_045_rate": 0.1333,
+        "decision_diff_vs_VoteLock_rate": 0.0,
+        "mean_k_used": 13.6,
+        "rounds_serial": 13.6,
+        "rounds_fixed_B8": 2.0167,
+        "fixed_B8_overshoot_prob_rate": 0.6333,
+        "fixed_B8_mean_extra_calls": 2.5333,
+        "fixed_B8_extra_token_waste_pct": 5.141,
+        "rounds_l0_static": 10.6,
+        "rounds_bstar": 2.4,
+        "wait_serial_s": 2260.78,
+        "wait_l0_static_s": 2062.31,
+        "wait_bstar_s": 732.86,
+        "bstar_overshoots": 0,
+        "bstar_mismatches": 0
+      },
+      {
+        "dataset": "K32_Combined_60_Binary",
+        "config": "BayesStop_L3_Proxy_Post_a0.5_p0.85",
+        "canonical_method_id": "BayesStop_L3_Proxy",
+        "display_label": "BayesStop_L3_Proxy (ICML-2026-inspired finite-horizon proxy) [BayesStop_L3_Proxy_Post_a0.5_p0.85]",
+        "provenance_tier": "custom_proxy_baseline",
+        "n_problems": 60,
+        "cov_pct": 100.0,
+        "c100_pct": 85.0,
+        "selective_risk_pct": 15.0,
+        "decision_diff_vs_S_sparse_045_rate": 0.1333,
+        "decision_diff_vs_VoteLock_rate": 0.0,
+        "mean_k_used": 17.8333,
+        "rounds_serial": 17.8333,
+        "rounds_fixed_B8": 2.2333,
+        "fixed_B8_overshoot_prob_rate": 0.0333,
+        "fixed_B8_mean_extra_calls": 0.0333,
+        "fixed_B8_extra_token_waste_pct": 0.08,
+        "rounds_l0_static": 10.8333,
+        "rounds_bstar": 2.25,
+        "wait_serial_s": 2560.86,
+        "wait_l0_static_s": 2002.76,
+        "wait_bstar_s": 694.58,
+        "bstar_overshoots": 0,
+        "bstar_mismatches": 0
+      }
+    ],
+    "truncation_cluster_stats": [
+      {
+        "dataset": "Reserve_80_Binary",
+        "n_problems": 80,
+        "problems_with_ge_4_clusters": 9,
+        "problems_with_ge_4_clusters_pct": 11.25,
+        "max_clusters_observed": 7,
+        "rank_ge4_comeback_to_top2_probs": 1,
+        "rank_ge4_comeback_to_top2_prefixes": 21,
+        "rank_ge4_comeback_to_final_winner_probs": 0
+      },
+      {
+        "dataset": "Reserve_80_Stage0_PRM",
+        "n_problems": 80,
+        "problems_with_ge_4_clusters": 9,
+        "problems_with_ge_4_clusters_pct": 11.25,
+        "max_clusters_observed": 7,
+        "rank_ge4_comeback_to_top2_probs": 1,
+        "rank_ge4_comeback_to_top2_prefixes": 21,
+        "rank_ge4_comeback_to_final_winner_probs": 0
+      },
+      {
+        "dataset": "Reserve_80_Stage2b_PRM",
+        "n_problems": 80,
+        "problems_with_ge_4_clusters": 9,
+        "problems_with_ge_4_clusters_pct": 11.25,
+        "max_clusters_observed": 7,
+        "rank_ge4_comeback_to_top2_probs": 1,
+        "rank_ge4_comeback_to_top2_prefixes": 5,
+        "rank_ge4_comeback_to_final_winner_probs": 0
+      },
+      {
+        "dataset": "K32_Combined_60_Binary",
+        "n_problems": 60,
+        "problems_with_ge_4_clusters": 12,
+        "problems_with_ge_4_clusters_pct": 20.0,
+        "max_clusters_observed": 17,
+        "rank_ge4_comeback_to_top2_probs": 2,
+        "rank_ge4_comeback_to_top2_prefixes": 31,
+        "rank_ge4_comeback_to_final_winner_probs": 1
+      },
+      {
+        "dataset": "K32_Combined_60_PRM",
+        "n_problems": 60,
+        "problems_with_ge_4_clusters": 12,
+        "problems_with_ge_4_clusters_pct": 20.0,
+        "max_clusters_observed": 17,
+        "rank_ge4_comeback_to_top2_probs": 2,
+        "rank_ge4_comeback_to_top2_prefixes": 18,
+        "rank_ge4_comeback_to_final_winner_probs": 0
+      }
+    ],
+    "truncation_exec_rows": [
+      {
+        "dataset": "Reserve_80_Binary",
+        "L_trunc": 3,
+        "policy": "S_sparse(0.35)",
+        "n_problems": 80,
+        "alive_states": 352,
+        "w1_w2_distorted_states": 0,
+        "unsafe_bstar_states": 0,
+        "sched_only_overshoot_probs": 0,
+        "sched_only_extra_calls": 0,
+        "full_trunc_decision_mismatch_probs": 0,
+        "full_trunc_answer_or_action_mismatch_probs": 0,
+        "full_trunc_stop_depth_mismatch_probs": 0,
+        "full_trunc_overshoot_probs": 0
+      },
+      {
+        "dataset": "Reserve_80_Binary",
+        "L_trunc": 3,
+        "policy": "S_sparse(0.45)",
+        "n_problems": 80,
+        "alive_states": 439,
+        "w1_w2_distorted_states": 0,
+        "unsafe_bstar_states": 0,
+        "sched_only_overshoot_probs": 0,
+        "sched_only_extra_calls": 0,
+        "full_trunc_decision_mismatch_probs": 0,
+        "full_trunc_answer_or_action_mismatch_probs": 0,
+        "full_trunc_stop_depth_mismatch_probs": 0,
+        "full_trunc_overshoot_probs": 0
+      },
+      {
+        "dataset": "Reserve_80_Binary",
+        "L_trunc": 3,
+        "policy": "Exact_Stop(0.35)",
+        "n_problems": 80,
+        "alive_states": 1467,
+        "w1_w2_distorted_states": 9,
+        "unsafe_bstar_states": 0,
+        "sched_only_overshoot_probs": 0,
+        "sched_only_extra_calls": 0,
+        "full_trunc_decision_mismatch_probs": 1,
+        "full_trunc_answer_or_action_mismatch_probs": 0,
+        "full_trunc_stop_depth_mismatch_probs": 1,
+        "full_trunc_overshoot_probs": 0
+      },
+      {
+        "dataset": "Reserve_80_Binary",
+        "L_trunc": 3,
+        "policy": "VoteLock_exact",
+        "n_problems": 80,
+        "alive_states": 1436,
+        "w1_w2_distorted_states": 8,
+        "unsafe_bstar_states": 0,
+        "sched_only_overshoot_probs": 0,
+        "sched_only_extra_calls": 0,
+        "full_trunc_decision_mismatch_probs": 0,
+        "full_trunc_answer_or_action_mismatch_probs": 0,
+        "full_trunc_stop_depth_mismatch_probs": 0,
+        "full_trunc_overshoot_probs": 0
+      },
+      {
+        "dataset": "Reserve_80_Binary",
+        "L_trunc": 2,
+        "policy": "S_sparse(0.35)",
+        "n_problems": 80,
+        "alive_states": 352,
+        "w1_w2_distorted_states": 6,
+        "unsafe_bstar_states": 0,
+        "sched_only_overshoot_probs": 0,
+        "sched_only_extra_calls": 0,
+        "full_trunc_decision_mismatch_probs": 1,
+        "full_trunc_answer_or_action_mismatch_probs": 0,
+        "full_trunc_stop_depth_mismatch_probs": 1,
+        "full_trunc_overshoot_probs": 0
+      },
+      {
+        "dataset": "Reserve_80_Binary",
+        "L_trunc": 2,
+        "policy": "S_sparse(0.45)",
+        "n_problems": 80,
+        "alive_states": 439,
+        "w1_w2_distorted_states": 11,
+        "unsafe_bstar_states": 0,
+        "sched_only_overshoot_probs": 0,
+        "sched_only_extra_calls": 0,
+        "full_trunc_decision_mismatch_probs": 0,
+        "full_trunc_answer_or_action_mismatch_probs": 0,
+        "full_trunc_stop_depth_mismatch_probs": 0,
+        "full_trunc_overshoot_probs": 0
+      },
+      {
+        "dataset": "Reserve_80_Binary",
+        "L_trunc": 2,
+        "policy": "Exact_Stop(0.35)",
+        "n_problems": 80,
+        "alive_states": 1467,
+        "w1_w2_distorted_states": 33,
+        "unsafe_bstar_states": 0,
+        "sched_only_overshoot_probs": 0,
+        "sched_only_extra_calls": 0,
+        "full_trunc_decision_mismatch_probs": 2,
+        "full_trunc_answer_or_action_mismatch_probs": 0,
+        "full_trunc_stop_depth_mismatch_probs": 2,
+        "full_trunc_overshoot_probs": 0
+      },
+      {
+        "dataset": "Reserve_80_Binary",
+        "L_trunc": 2,
+        "policy": "VoteLock_exact",
+        "n_problems": 80,
+        "alive_states": 1436,
+        "w1_w2_distorted_states": 32,
+        "unsafe_bstar_states": 0,
+        "sched_only_overshoot_probs": 0,
+        "sched_only_extra_calls": 0,
+        "full_trunc_decision_mismatch_probs": 2,
+        "full_trunc_answer_or_action_mismatch_probs": 0,
+        "full_trunc_stop_depth_mismatch_probs": 2,
+        "full_trunc_overshoot_probs": 0
+      },
+      {
+        "dataset": "Reserve_80_Stage0_PRM",
+        "L_trunc": 3,
+        "policy": "S_sparse(0.35)",
+        "n_problems": 80,
+        "alive_states": 563,
+        "w1_w2_distorted_states": 0,
+        "unsafe_bstar_states": 0,
+        "sched_only_overshoot_probs": 0,
+        "sched_only_extra_calls": 0,
+        "full_trunc_decision_mismatch_probs": 0,
+        "full_trunc_answer_or_action_mismatch_probs": 0,
+        "full_trunc_stop_depth_mismatch_probs": 0,
+        "full_trunc_overshoot_probs": 0
+      },
+      {
+        "dataset": "Reserve_80_Stage0_PRM",
+        "L_trunc": 3,
+        "policy": "S_sparse(0.45)",
+        "n_problems": 80,
+        "alive_states": 782,
+        "w1_w2_distorted_states": 5,
+        "unsafe_bstar_states": 0,
+        "sched_only_overshoot_probs": 0,
+        "sched_only_extra_calls": 0,
+        "full_trunc_decision_mismatch_probs": 0,
+        "full_trunc_answer_or_action_mismatch_probs": 0,
+        "full_trunc_stop_depth_mismatch_probs": 0,
+        "full_trunc_overshoot_probs": 0
+      },
+      {
+        "dataset": "Reserve_80_Stage0_PRM",
+        "L_trunc": 3,
+        "policy": "Exact_Stop(0.35)",
+        "n_problems": 80,
+        "alive_states": 1665,
+        "w1_w2_distorted_states": 10,
+        "unsafe_bstar_states": 0,
+        "sched_only_overshoot_probs": 0,
+        "sched_only_extra_calls": 0,
+        "full_trunc_decision_mismatch_probs": 1,
+        "full_trunc_answer_or_action_mismatch_probs": 0,
+        "full_trunc_stop_depth_mismatch_probs": 1,
+        "full_trunc_overshoot_probs": 0
+      },
+      {
+        "dataset": "Reserve_80_Stage0_PRM",
+        "L_trunc": 3,
+        "policy": "VoteLock_exact",
+        "n_problems": 80,
+        "alive_states": 1625,
+        "w1_w2_distorted_states": 10,
+        "unsafe_bstar_states": 0,
+        "sched_only_overshoot_probs": 0,
+        "sched_only_extra_calls": 0,
+        "full_trunc_decision_mismatch_probs": 1,
+        "full_trunc_answer_or_action_mismatch_probs": 0,
+        "full_trunc_stop_depth_mismatch_probs": 1,
+        "full_trunc_overshoot_probs": 0
+      },
+      {
+        "dataset": "Reserve_80_Stage0_PRM",
+        "L_trunc": 2,
+        "policy": "S_sparse(0.35)",
+        "n_problems": 80,
+        "alive_states": 563,
+        "w1_w2_distorted_states": 0,
+        "unsafe_bstar_states": 0,
+        "sched_only_overshoot_probs": 0,
+        "sched_only_extra_calls": 0,
+        "full_trunc_decision_mismatch_probs": 0,
+        "full_trunc_answer_or_action_mismatch_probs": 0,
+        "full_trunc_stop_depth_mismatch_probs": 0,
+        "full_trunc_overshoot_probs": 0
+      },
+      {
+        "dataset": "Reserve_80_Stage0_PRM",
+        "L_trunc": 2,
+        "policy": "S_sparse(0.45)",
+        "n_problems": 80,
+        "alive_states": 782,
+        "w1_w2_distorted_states": 5,
+        "unsafe_bstar_states": 0,
+        "sched_only_overshoot_probs": 0,
+        "sched_only_extra_calls": 0,
+        "full_trunc_decision_mismatch_probs": 0,
+        "full_trunc_answer_or_action_mismatch_probs": 0,
+        "full_trunc_stop_depth_mismatch_probs": 0,
+        "full_trunc_overshoot_probs": 0
+      },
+      {
+        "dataset": "Reserve_80_Stage0_PRM",
+        "L_trunc": 2,
+        "policy": "Exact_Stop(0.35)",
+        "n_problems": 80,
+        "alive_states": 1665,
+        "w1_w2_distorted_states": 21,
+        "unsafe_bstar_states": 0,
+        "sched_only_overshoot_probs": 0,
+        "sched_only_extra_calls": 0,
+        "full_trunc_decision_mismatch_probs": 1,
+        "full_trunc_answer_or_action_mismatch_probs": 0,
+        "full_trunc_stop_depth_mismatch_probs": 1,
+        "full_trunc_overshoot_probs": 0
+      },
+      {
+        "dataset": "Reserve_80_Stage0_PRM",
+        "L_trunc": 2,
+        "policy": "VoteLock_exact",
+        "n_problems": 80,
+        "alive_states": 1625,
+        "w1_w2_distorted_states": 20,
+        "unsafe_bstar_states": 0,
+        "sched_only_overshoot_probs": 0,
+        "sched_only_extra_calls": 0,
+        "full_trunc_decision_mismatch_probs": 2,
+        "full_trunc_answer_or_action_mismatch_probs": 0,
+        "full_trunc_stop_depth_mismatch_probs": 2,
+        "full_trunc_overshoot_probs": 0
+      },
+      {
+        "dataset": "Reserve_80_Stage2b_PRM",
+        "L_trunc": 3,
+        "policy": "S_sparse(0.35)",
+        "n_problems": 80,
+        "alive_states": 376,
+        "w1_w2_distorted_states": 0,
+        "unsafe_bstar_states": 0,
+        "sched_only_overshoot_probs": 0,
+        "sched_only_extra_calls": 0,
+        "full_trunc_decision_mismatch_probs": 0,
+        "full_trunc_answer_or_action_mismatch_probs": 0,
+        "full_trunc_stop_depth_mismatch_probs": 0,
+        "full_trunc_overshoot_probs": 0
+      },
+      {
+        "dataset": "Reserve_80_Stage2b_PRM",
+        "L_trunc": 3,
+        "policy": "S_sparse(0.45)",
+        "n_problems": 80,
+        "alive_states": 502,
+        "w1_w2_distorted_states": 0,
+        "unsafe_bstar_states": 0,
+        "sched_only_overshoot_probs": 0,
+        "sched_only_extra_calls": 0,
+        "full_trunc_decision_mismatch_probs": 0,
+        "full_trunc_answer_or_action_mismatch_probs": 0,
+        "full_trunc_stop_depth_mismatch_probs": 0,
+        "full_trunc_overshoot_probs": 0
+      },
+      {
+        "dataset": "Reserve_80_Stage2b_PRM",
+        "L_trunc": 3,
+        "policy": "Exact_Stop(0.35)",
+        "n_problems": 80,
+        "alive_states": 1514,
+        "w1_w2_distorted_states": 0,
+        "unsafe_bstar_states": 0,
+        "sched_only_overshoot_probs": 0,
+        "sched_only_extra_calls": 0,
+        "full_trunc_decision_mismatch_probs": 0,
+        "full_trunc_answer_or_action_mismatch_probs": 0,
+        "full_trunc_stop_depth_mismatch_probs": 0,
+        "full_trunc_overshoot_probs": 0
+      },
+      {
+        "dataset": "Reserve_80_Stage2b_PRM",
+        "L_trunc": 3,
+        "policy": "VoteLock_exact",
+        "n_problems": 80,
+        "alive_states": 1506,
+        "w1_w2_distorted_states": 0,
+        "unsafe_bstar_states": 0,
+        "sched_only_overshoot_probs": 0,
+        "sched_only_extra_calls": 0,
+        "full_trunc_decision_mismatch_probs": 0,
+        "full_trunc_answer_or_action_mismatch_probs": 0,
+        "full_trunc_stop_depth_mismatch_probs": 0,
+        "full_trunc_overshoot_probs": 0
+      },
+      {
+        "dataset": "Reserve_80_Stage2b_PRM",
+        "L_trunc": 2,
+        "policy": "S_sparse(0.35)",
+        "n_problems": 80,
+        "alive_states": 376,
+        "w1_w2_distorted_states": 0,
+        "unsafe_bstar_states": 0,
+        "sched_only_overshoot_probs": 0,
+        "sched_only_extra_calls": 0,
+        "full_trunc_decision_mismatch_probs": 0,
+        "full_trunc_answer_or_action_mismatch_probs": 0,
+        "full_trunc_stop_depth_mismatch_probs": 0,
+        "full_trunc_overshoot_probs": 0
+      },
+      {
+        "dataset": "Reserve_80_Stage2b_PRM",
+        "L_trunc": 2,
+        "policy": "S_sparse(0.45)",
+        "n_problems": 80,
+        "alive_states": 502,
+        "w1_w2_distorted_states": 17,
+        "unsafe_bstar_states": 0,
+        "sched_only_overshoot_probs": 0,
+        "sched_only_extra_calls": 0,
+        "full_trunc_decision_mismatch_probs": 0,
+        "full_trunc_answer_or_action_mismatch_probs": 0,
+        "full_trunc_stop_depth_mismatch_probs": 0,
+        "full_trunc_overshoot_probs": 0
+      },
+      {
+        "dataset": "Reserve_80_Stage2b_PRM",
+        "L_trunc": 2,
+        "policy": "Exact_Stop(0.35)",
+        "n_problems": 80,
+        "alive_states": 1514,
+        "w1_w2_distorted_states": 41,
+        "unsafe_bstar_states": 0,
+        "sched_only_overshoot_probs": 0,
+        "sched_only_extra_calls": 0,
+        "full_trunc_decision_mismatch_probs": 2,
+        "full_trunc_answer_or_action_mismatch_probs": 0,
+        "full_trunc_stop_depth_mismatch_probs": 2,
+        "full_trunc_overshoot_probs": 0
+      },
+      {
+        "dataset": "Reserve_80_Stage2b_PRM",
+        "L_trunc": 2,
+        "policy": "VoteLock_exact",
+        "n_problems": 80,
+        "alive_states": 1506,
+        "w1_w2_distorted_states": 41,
+        "unsafe_bstar_states": 0,
+        "sched_only_overshoot_probs": 0,
+        "sched_only_extra_calls": 0,
+        "full_trunc_decision_mismatch_probs": 4,
+        "full_trunc_answer_or_action_mismatch_probs": 1,
+        "full_trunc_stop_depth_mismatch_probs": 3,
+        "full_trunc_overshoot_probs": 0
+      },
+      {
+        "dataset": "K32_Combined_60_Binary",
+        "L_trunc": 3,
+        "policy": "S_sparse(0.35)",
+        "n_problems": 60,
+        "alive_states": 301,
+        "w1_w2_distorted_states": 21,
+        "unsafe_bstar_states": 9,
+        "sched_only_overshoot_probs": 0,
+        "sched_only_extra_calls": 0,
+        "full_trunc_decision_mismatch_probs": 1,
+        "full_trunc_answer_or_action_mismatch_probs": 0,
+        "full_trunc_stop_depth_mismatch_probs": 1,
+        "full_trunc_overshoot_probs": 0
+      },
+      {
+        "dataset": "K32_Combined_60_Binary",
+        "L_trunc": 3,
+        "policy": "S_sparse(0.45)",
+        "n_problems": 60,
+        "alive_states": 299,
+        "w1_w2_distorted_states": 18,
+        "unsafe_bstar_states": 6,
+        "sched_only_overshoot_probs": 0,
+        "sched_only_extra_calls": 0,
+        "full_trunc_decision_mismatch_probs": 1,
+        "full_trunc_answer_or_action_mismatch_probs": 0,
+        "full_trunc_stop_depth_mismatch_probs": 1,
+        "full_trunc_overshoot_probs": 0
+      },
+      {
+        "dataset": "K32_Combined_60_Binary",
+        "L_trunc": 3,
+        "policy": "Exact_Stop(0.35)",
+        "n_problems": 60,
+        "alive_states": 1077,
+        "w1_w2_distorted_states": 21,
+        "unsafe_bstar_states": 0,
+        "sched_only_overshoot_probs": 0,
+        "sched_only_extra_calls": 0,
+        "full_trunc_decision_mismatch_probs": 1,
+        "full_trunc_answer_or_action_mismatch_probs": 0,
+        "full_trunc_stop_depth_mismatch_probs": 1,
+        "full_trunc_overshoot_probs": 0
+      },
+      {
+        "dataset": "K32_Combined_60_Binary",
+        "L_trunc": 3,
+        "policy": "VoteLock_exact",
+        "n_problems": 60,
+        "alive_states": 1114,
+        "w1_w2_distorted_states": 24,
+        "unsafe_bstar_states": 11,
+        "sched_only_overshoot_probs": 0,
+        "sched_only_extra_calls": 0,
+        "full_trunc_decision_mismatch_probs": 1,
+        "full_trunc_answer_or_action_mismatch_probs": 1,
+        "full_trunc_stop_depth_mismatch_probs": 1,
+        "full_trunc_overshoot_probs": 0
+      },
+      {
+        "dataset": "K32_Combined_60_Binary",
+        "L_trunc": 2,
+        "policy": "S_sparse(0.35)",
+        "n_problems": 60,
+        "alive_states": 301,
+        "w1_w2_distorted_states": 36,
+        "unsafe_bstar_states": 9,
+        "sched_only_overshoot_probs": 0,
+        "sched_only_extra_calls": 0,
+        "full_trunc_decision_mismatch_probs": 2,
+        "full_trunc_answer_or_action_mismatch_probs": 0,
+        "full_trunc_stop_depth_mismatch_probs": 2,
+        "full_trunc_overshoot_probs": 0
+      },
+      {
+        "dataset": "K32_Combined_60_Binary",
+        "L_trunc": 2,
+        "policy": "S_sparse(0.45)",
+        "n_problems": 60,
+        "alive_states": 299,
+        "w1_w2_distorted_states": 35,
+        "unsafe_bstar_states": 6,
+        "sched_only_overshoot_probs": 0,
+        "sched_only_extra_calls": 0,
+        "full_trunc_decision_mismatch_probs": 1,
+        "full_trunc_answer_or_action_mismatch_probs": 0,
+        "full_trunc_stop_depth_mismatch_probs": 1,
+        "full_trunc_overshoot_probs": 0
+      },
+      {
+        "dataset": "K32_Combined_60_Binary",
+        "L_trunc": 2,
+        "policy": "Exact_Stop(0.35)",
+        "n_problems": 60,
+        "alive_states": 1077,
+        "w1_w2_distorted_states": 48,
+        "unsafe_bstar_states": 0,
+        "sched_only_overshoot_probs": 0,
+        "sched_only_extra_calls": 0,
+        "full_trunc_decision_mismatch_probs": 3,
+        "full_trunc_answer_or_action_mismatch_probs": 0,
+        "full_trunc_stop_depth_mismatch_probs": 3,
+        "full_trunc_overshoot_probs": 0
+      },
+      {
+        "dataset": "K32_Combined_60_Binary",
+        "L_trunc": 2,
+        "policy": "VoteLock_exact",
+        "n_problems": 60,
+        "alive_states": 1114,
+        "w1_w2_distorted_states": 50,
+        "unsafe_bstar_states": 11,
+        "sched_only_overshoot_probs": 0,
+        "sched_only_extra_calls": 0,
+        "full_trunc_decision_mismatch_probs": 4,
+        "full_trunc_answer_or_action_mismatch_probs": 1,
+        "full_trunc_stop_depth_mismatch_probs": 4,
+        "full_trunc_overshoot_probs": 0
+      },
+      {
+        "dataset": "K32_Combined_60_PRM",
+        "L_trunc": 3,
+        "policy": "S_sparse(0.35)",
+        "n_problems": 60,
+        "alive_states": 296,
+        "w1_w2_distorted_states": 0,
+        "unsafe_bstar_states": 0,
+        "sched_only_overshoot_probs": 0,
+        "sched_only_extra_calls": 0,
+        "full_trunc_decision_mismatch_probs": 0,
+        "full_trunc_answer_or_action_mismatch_probs": 0,
+        "full_trunc_stop_depth_mismatch_probs": 0,
+        "full_trunc_overshoot_probs": 0
+      },
+      {
+        "dataset": "K32_Combined_60_PRM",
+        "L_trunc": 3,
+        "policy": "S_sparse(0.45)",
+        "n_problems": 60,
+        "alive_states": 417,
+        "w1_w2_distorted_states": 0,
+        "unsafe_bstar_states": 0,
+        "sched_only_overshoot_probs": 0,
+        "sched_only_extra_calls": 0,
+        "full_trunc_decision_mismatch_probs": 0,
+        "full_trunc_answer_or_action_mismatch_probs": 0,
+        "full_trunc_stop_depth_mismatch_probs": 0,
+        "full_trunc_overshoot_probs": 0
+      },
+      {
+        "dataset": "K32_Combined_60_PRM",
+        "L_trunc": 3,
+        "policy": "Exact_Stop(0.35)",
+        "n_problems": 60,
+        "alive_states": 1138,
+        "w1_w2_distorted_states": 1,
+        "unsafe_bstar_states": 0,
+        "sched_only_overshoot_probs": 0,
+        "sched_only_extra_calls": 0,
+        "full_trunc_decision_mismatch_probs": 0,
+        "full_trunc_answer_or_action_mismatch_probs": 0,
+        "full_trunc_stop_depth_mismatch_probs": 0,
+        "full_trunc_overshoot_probs": 0
+      },
+      {
+        "dataset": "K32_Combined_60_PRM",
+        "L_trunc": 3,
+        "policy": "VoteLock_exact",
+        "n_problems": 60,
+        "alive_states": 1197,
+        "w1_w2_distorted_states": 1,
+        "unsafe_bstar_states": 0,
+        "sched_only_overshoot_probs": 0,
+        "sched_only_extra_calls": 0,
+        "full_trunc_decision_mismatch_probs": 0,
+        "full_trunc_answer_or_action_mismatch_probs": 0,
+        "full_trunc_stop_depth_mismatch_probs": 0,
+        "full_trunc_overshoot_probs": 0
+      },
+      {
+        "dataset": "K32_Combined_60_PRM",
+        "L_trunc": 2,
+        "policy": "S_sparse(0.35)",
+        "n_problems": 60,
+        "alive_states": 296,
+        "w1_w2_distorted_states": 0,
+        "unsafe_bstar_states": 0,
+        "sched_only_overshoot_probs": 0,
+        "sched_only_extra_calls": 0,
+        "full_trunc_decision_mismatch_probs": 0,
+        "full_trunc_answer_or_action_mismatch_probs": 0,
+        "full_trunc_stop_depth_mismatch_probs": 0,
+        "full_trunc_overshoot_probs": 0
+      },
+      {
+        "dataset": "K32_Combined_60_PRM",
+        "L_trunc": 2,
+        "policy": "S_sparse(0.45)",
+        "n_problems": 60,
+        "alive_states": 417,
+        "w1_w2_distorted_states": 19,
+        "unsafe_bstar_states": 0,
+        "sched_only_overshoot_probs": 0,
+        "sched_only_extra_calls": 0,
+        "full_trunc_decision_mismatch_probs": 0,
+        "full_trunc_answer_or_action_mismatch_probs": 0,
+        "full_trunc_stop_depth_mismatch_probs": 0,
+        "full_trunc_overshoot_probs": 0
+      },
+      {
+        "dataset": "K32_Combined_60_PRM",
+        "L_trunc": 2,
+        "policy": "Exact_Stop(0.35)",
+        "n_problems": 60,
+        "alive_states": 1138,
+        "w1_w2_distorted_states": 36,
+        "unsafe_bstar_states": 0,
+        "sched_only_overshoot_probs": 0,
+        "sched_only_extra_calls": 0,
+        "full_trunc_decision_mismatch_probs": 2,
+        "full_trunc_answer_or_action_mismatch_probs": 0,
+        "full_trunc_stop_depth_mismatch_probs": 2,
+        "full_trunc_overshoot_probs": 0
+      },
+      {
+        "dataset": "K32_Combined_60_PRM",
+        "L_trunc": 2,
+        "policy": "VoteLock_exact",
+        "n_problems": 60,
+        "alive_states": 1197,
+        "w1_w2_distorted_states": 36,
+        "unsafe_bstar_states": 0,
+        "sched_only_overshoot_probs": 0,
+        "sched_only_extra_calls": 0,
+        "full_trunc_decision_mismatch_probs": 2,
+        "full_trunc_answer_or_action_mismatch_probs": 0,
+        "full_trunc_stop_depth_mismatch_probs": 2,
+        "full_trunc_overshoot_probs": 0
+      }
+    ],
+    "pooled_140_binary_summary": {
+      "n_problems": 140,
+      "ge_4_clusters_probs": 21,
+      "ge_4_clusters_pct": 15.0,
+      "rank_ge4_to_top2_probs": 3,
+      "rank_ge4_to_final_winner_probs": 1
+    },
+    "l3_truncation_total_w1_w2_distorted_states": 128,
+    "l3_truncation_total_unsafe_bstar_states": 26,
+    "l3_truncation_total_sched_overshoot_probs": 0,
+    "l3_truncation_total_decision_mismatch_probs": 7
+  },
+  "p1c_positioning_matrix": [
+    {
+      "dimension": "1_research_object",
+      "Li_Li_2026_VoteLock": "Finite-budget plurality winner-locking stopping rule (accept-only)",
+      "BayesStop_L3_Proxy": "BayesStop_L3_Proxy (ICML-2026-inspired finite-horizon proxy): symmetric Dirichlet-Multinomial DP / posterior-mode stopping proxy over Top-3 counts",
+      "ASC_ICLR_2024": "Sequential Dirichlet confidence stopping rule (unweighted counts)",
+      "ESC_ReASC_CISC": "Heuristic / calibrated sequential stopping rules (window, mass-ratio, confidence-weighted)",
+      "Our_Framework_PACT_bstar": "Distribution-free exact zero-overshoot parallel compiler b* + selective-prediction PACT",
+      "Li_Li_2026_VoteLock_provenance_tier": "faithful_original",
+      "BayesStop_L3_Proxy_provenance_tier": "custom_proxy_baseline",
+      "ASC_ICLR_2024_provenance_tier": "faithful_original",
+      "ESC_ReASC_CISC_provenance_tier": "faithful_original (ESC_block, CISC_raw_softmax) | protocol_adapted (ESC_sliding_adapted, ReASC_*_adapted, CISC_conservative_bstar_adapted)",
+      "Our_Framework_PACT_bstar_provenance_tier": "primary_framework",
+      "verified_evidence_field": "p1c_votelock.n_inclusion_cells & p1c_bayes.orthogonality_rows",
+      "verified_metric": "compiles VoteLock (0 ov across 15 cells) & BayesStop_L3_Proxy (0 ov across 10 cells)"
+    },
+    {
+      "dimension": "2_guarantee_type",
+      "Li_Li_2026_VoteLock": "Exact terminal plurality-winner invariance (deterministic)",
+      "BayesStop_L3_Proxy": "BayesStop_L3_Proxy (ICML-2026-inspired finite-horizon proxy): finite-horizon backward-induction DP utility optimality under assumed symmetric prior & cost c",
+      "ASC_ICLR_2024": "Heuristic posterior confidence threshold P(theta_1 > theta_2) >= conf",
+      "ESC_ReASC_CISC": "Empirical / LTT-calibrated accuracy-cost tradeoff",
+      "Our_Framework_PACT_bstar": "Exact sample-path zero-overshoot + serial equivalence + pathwise round dominance",
+      "Li_Li_2026_VoteLock_provenance_tier": "faithful_original",
+      "BayesStop_L3_Proxy_provenance_tier": "custom_proxy_baseline",
+      "ASC_ICLR_2024_provenance_tier": "faithful_original",
+      "ESC_ReASC_CISC_provenance_tier": "faithful_original (ESC_block, CISC_raw_softmax) | protocol_adapted (ESC_sliding_adapted, ReASC_*_adapted, CISC_conservative_bstar_adapted)",
+      "Our_Framework_PACT_bstar_provenance_tier": "primary_framework",
+      "verified_evidence_field": "p0a.total_unified_mismatches & p1c_votelock.total_bstar_overshoots",
+      "verified_metric": "P0-A 0/297420 analytical mismatches; 0 b* overshoots across 50 cross cells"
+    },
+    {
+      "dimension": "3_prior_assumptions",
+      "Li_Li_2026_VoteLock": "Distribution-free (bounded weights)",
+      "BayesStop_L3_Proxy": "BayesStop_L3_Proxy (ICML-2026-inspired finite-horizon proxy): symmetric Dirichlet-Multinomial prior (alpha, alpha_tail) + fixed sample cost c",
+      "ASC_ICLR_2024": "Symmetric Dirichlet prior (alpha=0.5) on unweighted votes",
+      "ESC_ReASC_CISC": "Rule-specific thresholds / calibration pool (ReASC-LTT, CISC temp)",
+      "Our_Framework_PACT_bstar": "Completely prior-free & distribution-free (zero training/calibration for b*)",
+      "Li_Li_2026_VoteLock_provenance_tier": "faithful_original",
+      "BayesStop_L3_Proxy_provenance_tier": "custom_proxy_baseline",
+      "ASC_ICLR_2024_provenance_tier": "faithful_original",
+      "ESC_ReASC_CISC_provenance_tier": "faithful_original (ESC_block, CISC_raw_softmax) | protocol_adapted (ESC_sliding_adapted, ReASC_*_adapted, CISC_conservative_bstar_adapted)",
+      "Our_Framework_PACT_bstar_provenance_tier": "primary_framework",
+      "verified_evidence_field": "p1c_bayes.orthogonality_rows[*].decision_diff_vs_S_sparse_045_rate",
+      "verified_metric": "BayesStop_L3_Proxy oracle 0/369 mism; b* compiles all 5 prior/cost proxy configs with 0 overshoot"
+    },
+    {
+      "dimension": "4_abstention_reject_gating",
+      "Li_Li_2026_VoteLock": "None (plurality accept-only; no early reject or tau-threshold)",
+      "BayesStop_L3_Proxy": "BayesStop_L3_Proxy (ICML-2026-inspired finite-horizon proxy): cost-induced early stop on dispersion, not selective-risk tau abstention",
+      "ASC_ICLR_2024": "None (accept-only at early stop or terminal plurality)",
+      "ESC_ReASC_CISC": "Accept-only early stop (no two-sided tau early-reject pruning)",
+      "Our_Framework_PACT_bstar": "Two-sided early accept + early reject pruning + k=2 cross-family + sparse D\\C certificates",
+      "Li_Li_2026_VoteLock_provenance_tier": "faithful_original",
+      "BayesStop_L3_Proxy_provenance_tier": "custom_proxy_baseline",
+      "ASC_ICLR_2024_provenance_tier": "faithful_original",
+      "ESC_ReASC_CISC_provenance_tier": "faithful_original (ESC_block, CISC_raw_softmax) | protocol_adapted (ESC_sliding_adapted, ReASC_*_adapted, CISC_conservative_bstar_adapted)",
+      "Our_Framework_PACT_bstar_provenance_tier": "primary_framework",
+      "verified_evidence_field": "p1c_votelock.mean_votelock_overshoot_prob_rate_across_all",
+      "verified_metric": "Applying VoteLock formula to PACT/external rules causes up to 100.0% prob overshoot and 139.928% token waste"
+    },
+    {
+      "dimension": "5_readout_sufficient_statistic",
+      "Li_Li_2026_VoteLock": "1D gap collapses: (k, W1-W2) [strict_no_tie], +tie-bit [exact_tie], +has_ru [default_eps, w=0]",
+      "BayesStop_L3_Proxy": "BayesStop_L3_Proxy (ICML-2026-inspired finite-horizon proxy): Top-L unweighted count vector (k, n_1, ..., n_L) (for L=3: 4D count state)",
+      "ASC_ICLR_2024": "Unweighted top-2 counts (k, n_1, n_2) (fails under weighted I_2)",
+      "ESC_ReASC_CISC": "Rule-specific: tail streak (ESC), (k, W1, W_tot, n_valid) (ReASC), full conf vector (CISC)",
+      "Our_Framework_PACT_bstar": "Coordinate-minimal (k, W1, W2) [+tie-bit, +has_ru, +slot1_bit for k=1]; 1D gap strictly fails",
+      "Li_Li_2026_VoteLock_provenance_tier": "faithful_original",
+      "BayesStop_L3_Proxy_provenance_tier": "custom_proxy_baseline",
+      "ASC_ICLR_2024_provenance_tier": "faithful_original",
+      "ESC_ReASC_CISC_provenance_tier": "faithful_original (ESC_block, CISC_raw_softmax) | protocol_adapted (ESC_sliding_adapted, ReASC_*_adapted, CISC_conservative_bstar_adapted)",
+      "Our_Framework_PACT_bstar_provenance_tier": "primary_framework",
+      "verified_evidence_field": "p0b_readout.votelock_strict_no_tie_1d_gap_collisions & pact_threshold_1d_gap_plus_ru_collisions",
+      "verified_metric": "VoteLock 1D collapse 0 coll; PACT 1D gap collides on 1061 buckets; I_2^{+,1} 0 coll"
+    },
+    {
+      "dimension": "6_recursive_update_sufficient_state",
+      "Li_Li_2026_VoteLock": "Requires full active-cluster histogram + arrival order (Top-L fails ambush)",
+      "BayesStop_L3_Proxy": "BayesStop_L3_Proxy (ICML-2026-inspired finite-horizon proxy): truncated Top-L (L=3) state is NOT right-congruent online under rank>=4 comebacks",
+      "ASC_ICLR_2024": "Requires full active-cluster count histogram (for online tracking of rank>=3 comebacks)",
+      "ESC_ReASC_CISC": "Full cluster histogram (+ tail window for ESC, per-sample scores for CISC)",
+      "Our_Framework_PACT_bstar": "Exact Myhill-Nerode right-congruence via full active-cluster histogram + order + k<=2 flag",
+      "Li_Li_2026_VoteLock_provenance_tier": "faithful_original",
+      "BayesStop_L3_Proxy_provenance_tier": "custom_proxy_baseline",
+      "ASC_ICLR_2024_provenance_tier": "faithful_original",
+      "ESC_ReASC_CISC_provenance_tier": "faithful_original (ESC_block, CISC_raw_softmax) | protocol_adapted (ESC_sliding_adapted, ReASC_*_adapted, CISC_conservative_bstar_adapted)",
+      "Our_Framework_PACT_bstar_provenance_tier": "primary_framework",
+      "verified_evidence_field": "p0b_ambush & p0b_congruence & p1c_bayes.pooled_140_binary_summary",
+      "verified_metric": "Q_rec 0 RC coll vs Top-3 33 RC coll; L=1..4 ambush all overshoot>0; real 140-prob >=4 clusters=21/140"
+    },
+    {
+      "dimension": "7_parallel_zero_overshoot_optimality",
+      "Li_Li_2026_VoteLock": "Serial stopping rule (no general extremal-suffix parallel compiler)",
+      "BayesStop_L3_Proxy": "BayesStop_L3_Proxy (ICML-2026-inspired finite-horizon proxy): serial stopping proxy (naive Fixed-B=8 incurs high overshoot waste; compiled cleanly by b*)",
+      "ASC_ICLR_2024": "Serial stopping rule (our compiler adds exact b*_ASC with 0 overshoot)",
+      "ESC_ReASC_CISC": "Serial / fixed-window batching (our compiler adds b*_ESC, b*_ReASC, b*_CISC)",
+      "Our_Framework_PACT_bstar": "O(|D|) universal Extremal-Suffix Closure compiler achieving pathwise min sync rounds",
+      "Li_Li_2026_VoteLock_provenance_tier": "faithful_original",
+      "BayesStop_L3_Proxy_provenance_tier": "custom_proxy_baseline",
+      "ASC_ICLR_2024_provenance_tier": "faithful_original",
+      "ESC_ReASC_CISC_provenance_tier": "faithful_original (ESC_block, CISC_raw_softmax) | protocol_adapted (ESC_sliding_adapted, ReASC_*_adapted, CISC_conservative_bstar_adapted)",
+      "Our_Framework_PACT_bstar_provenance_tier": "primary_framework",
+      "verified_evidence_field": "p1c_votelock.inclusion_rows & p1c_bayes.orthogonality_rows",
+      "verified_metric": "Compresses VoteLock & BayesStop_L3_Proxy serial rounds to ~2-4 rounds with 0 overshoot vs Fixed-B8 overshoot up to 98.8%"
+    },
+    {
+      "dimension": "8_non_monotonicity_failure_boundary",
+      "Li_Li_2026_VoteLock": "Monotone in leader mass (always extremal-suffix closed)",
+      "BayesStop_L3_Proxy": "BayesStop_L3_Proxy (ICML-2026-inspired finite-horizon proxy): 2-sided extremal closed (leader-confirm + tail-dispersion) verified 0 mism on H<=6,32",
+      "ASC_ICLR_2024": "Monotone Beta CDF in (n1, n2) (1-sided extremal closed)",
+      "ESC_ReASC_CISC": "CISC softmax & ReASC-ClusterMean & Variance-Guarded break single-leader extremality",
+      "Our_Framework_PACT_bstar": "Explicitly characterizes extremal closure axiom + multi-candidate / conservative safe fallback",
+      "Li_Li_2026_VoteLock_provenance_tier": "faithful_original",
+      "BayesStop_L3_Proxy_provenance_tier": "custom_proxy_baseline",
+      "ASC_ICLR_2024_provenance_tier": "faithful_original",
+      "ESC_ReASC_CISC_provenance_tier": "faithful_original (ESC_block, CISC_raw_softmax) | protocol_adapted (ESC_sliding_adapted, ReASC_*_adapted, CISC_conservative_bstar_adapted)",
+      "Our_Framework_PACT_bstar_provenance_tier": "primary_framework",
+      "verified_evidence_field": "p1c_bayes.h_le_6_oracle & formal_theory_wp21.build_cisc_non_monotonicity_witness",
+      "verified_metric": "BayesStop_L3_Proxy 2-sided extremal verified 0/369 mism; L=3 online truncation yields 7 real decision mismatches"
+    }
+  ],
+  "external_method_taxonomy_validation": {
+    "n_methods": 15,
+    "n_symbols_verified": 49,
+    "imports_checked": true,
+    "counts_by_tier": {
+      "faithful_original": 6,
+      "protocol_adapted": 7,
+      "custom_proxy_baseline": 2
+    },
+    "canonical_ids": [
+      "Exact_VoteLock",
+      "ASC_Dirichlet",
+      "ESC_block",
+      "CISC_raw_softmax",
+      "DeepConf_Offline",
+      "DeepConf_Online",
+      "ESC_sliding_adapted",
+      "ReASC_LTT_adapted",
+      "ReASC_native_k1_adapted",
+      "ReASC_ClusterMean_adapted",
+      "F2R_prefix_adapted",
+      "RASC_monotone_adapted",
+      "CISC_conservative_bstar_adapted",
+      "BayesStop_L3_Proxy",
+      "DSC_Offline_Difficulty_Proxy"
+    ]
+  }
+}

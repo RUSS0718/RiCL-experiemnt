@@ -34,26 +34,6 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from ricl_experiment.pact import (
-    LTT_DELTA,
-    DecisionConfig,
-    PolicySpec,
-    build_fixed40_grid,
-    calibrate_ltt_arm_p0,
-    compute_missing_retry_bounds,
-    evaluate_policy_grid_p0,
-    reconcile_trace_billing,
-)
-from ricl_experiment.pact.certification import build_provenance_manifest
-from ricl_experiment.pact.safe_parallel import (
-    compute_max_safe_batch_from_state,
-    compute_max_safe_batch_size,
-    enumerate_fixed_batch_schedules,
-    evaluate_safe_parallel_grid,
-    precompute_full_depth_states,
-    simulate_fixed_batch_schedule_path,
-    simulate_safe_parallel_path,
-)
 from scripts.run_pact_wp16_suite import _git_head
 from scripts.run_wp18_18_0_grading_audit import _build_graded_seq, _grade_seq_traces
 from scripts.run_wp18_18_1_mainline_offline import _make_group_split_positions
@@ -63,6 +43,26 @@ from scripts.run_wp18_pilot300_eval import LOCK_PATH as PILOT_LOCK_PATH
 from scripts.run_wp18_pilot300_eval import PRM_DIR as PILOT_PRM_DIR
 from scripts.run_wp18_pilot300_eval import TRACES_PATH as PILOT_TRACES_PATH
 from scripts.wp17_common import load_all_diagnostic_cohorts, load_jsonl
+from sharppar.parallel import (
+    LTT_DELTA,
+    DecisionConfig,
+    PolicySpec,
+    build_fixed40_grid,
+    calibrate_ltt_arm_p0,
+    compute_missing_retry_bounds,
+    evaluate_policy_grid_p0,
+    reconcile_trace_billing,
+)
+from sharppar.parallel.certification import build_provenance_manifest
+from sharppar.parallel.sharp_parallel import (
+    compute_max_safe_batch_from_state,
+    compute_max_safe_batch_size,
+    enumerate_fixed_batch_schedules,
+    evaluate_safe_parallel_grid,
+    precompute_full_depth_states,
+    simulate_fixed_batch_schedule_path,
+    simulate_safe_parallel_path,
+)
 
 OUT_DIR = REPO_ROOT / "results" / "pact_wp19" / "p5_cost_latency"
 ALPHA = 0.15
@@ -1785,9 +1785,9 @@ def main() -> None:
         "provenance": build_provenance_manifest(
             code_paths=[
                 __file__,
-                REPO_ROOT / "src" / "ricl_experiment" / "pact" / "safe_parallel.py",
-                REPO_ROOT / "src" / "ricl_experiment" / "pact" / "billing.py",
-                REPO_ROOT / "src" / "ricl_experiment" / "pact" / "certification.py",
+                REPO_ROOT / "src" / "sharppar" / "parallel" / "sharp_parallel.py",
+                REPO_ROOT / "src" / "sharppar" / "parallel" / "billing.py",
+                REPO_ROOT / "src" / "sharppar" / "parallel" / "certification.py",
             ],
             input_paths={
                 "pilot300_traces": PILOT_TRACES_PATH,

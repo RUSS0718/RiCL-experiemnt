@@ -1,9 +1,9 @@
 
 import pytest
 
-from ricl_experiment.cli import main
-from ricl_experiment.core.model import build_request_body
-from ricl_experiment.datasets.manifest import (
+from sharppar.cli import main
+from sharppar.core.model import build_request_body
+from sharppar.datasets.manifest import (
     PINNED_SOURCES,
     SamplingPlan,
     SourceSnapshot,
@@ -14,11 +14,11 @@ from ricl_experiment.datasets.manifest import (
     prepare_manifest,
     prepare_sample_manifest,
 )
-from ricl_experiment.datasets.processbench import (
+from sharppar.datasets.processbench import (
     build_processbench_pools,
     validate_processbench_record,
 )
-from ricl_experiment.evaluation.answer import (
+from sharppar.evaluation.answer import (
     AnswerStatus,
     apply_review_outcome,
     classify_answer,
@@ -554,7 +554,7 @@ def test_phase_exclusion_prevents_selecting_any_trace_from_observed_question():
 
 
 def test_overlap_export_is_same_phase_ms2_ms3_and_preserves_group_ids(tmp_path):
-    from ricl_experiment.datasets.manifest import write_overlap_report
+    from sharppar.datasets.manifest import write_overlap_report
 
     left_path = tmp_path / "ms2.json"
     right_path = tmp_path / "ms3.json"
@@ -593,7 +593,7 @@ def test_overlap_export_is_same_phase_ms2_ms3_and_preserves_group_ids(tmp_path):
 
 
 def test_overlap_export_rejects_different_stages_and_replacement(tmp_path):
-    from ricl_experiment.datasets.manifest import write_overlap_report
+    from sharppar.datasets.manifest import write_overlap_report
 
     left_path = tmp_path / "ms2.json"
     right_path = tmp_path / "ms3.json"
@@ -621,7 +621,7 @@ def test_overlap_export_rejects_different_stages_and_replacement(tmp_path):
 
 
 def test_exclusion_export_requires_ms2_confirmation_and_is_unique(tmp_path):
-    from ricl_experiment.datasets.manifest import export_question_group_exclusions
+    from sharppar.datasets.manifest import export_question_group_exclusions
 
     manifest = tmp_path / "confirm.json"
     manifest.write_text(
@@ -687,7 +687,7 @@ def test_unresolved_identity_candidates_remain_in_review_audit(tmp_path):
         ),
         encoding="utf-8",
     )
-    snapshot = __import__("ricl_experiment.datasets.manifest", fromlist=["load_snapshot"]).load_snapshot(snapshot_path)
+    snapshot = __import__("sharppar.datasets.manifest", fromlist=["load_snapshot"]).load_snapshot(snapshot_path)
     prepared = prepare_manifest(
         snapshot,
         plan({format_stratum(["math500", "Algebra", 4, "no_image"]): 1}),

@@ -29,7 +29,6 @@ if str(REPO_ROOT) not in sys.path:
 
 import numpy as np
 
-from ricl_experiment.wodag_v2.evaluation import pre_canonicalize_records
 from scripts.run_pact_p0_frontier import (
     _build_p0_prefix_cache,
     _build_strategy_specs,
@@ -39,6 +38,7 @@ from scripts.run_pact_p0_frontier import (
 )
 from scripts.run_pact_stage0_redteam import _fmt_ci
 from scripts.run_pact_upgrade_suite import _load_jsonl
+from sharppar.wodag_v2.evaluation import pre_canonicalize_records
 
 P1_ALPHAS: tuple[float, ...] = (0.05, 0.10, 0.15, 0.20, 0.25, 0.30, 0.35, 0.40)
 P1_ABL_ALPHAS: tuple[float, ...] = (0.30, 0.35, 0.40)

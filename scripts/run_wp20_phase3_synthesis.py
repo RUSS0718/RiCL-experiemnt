@@ -17,11 +17,6 @@ if str(REPO_ROOT) not in sys.path:
 if str(REPO_ROOT / "src") not in sys.path:
     sys.path.insert(0, str(REPO_ROOT / "src"))
 
-from ricl_experiment.pact.fixed_resource import (
-    audit_naive_counting_vs_bstar,
-    evaluate_fixed_resource_productivity,
-)
-from ricl_experiment.pact.policy_engine import DecisionConfig, PolicySpec
 from scripts.diagnose_wp20_gate_a import _simulate_pool_arm
 from scripts.run_wp19_p2_live_confirm import _pad_traces_for_replay
 from scripts.run_wp20_frontier_live import (
@@ -32,6 +27,11 @@ from scripts.run_wp20_frontier_live import (
 from scripts.run_wp20_offline_suite import OUT_DIR as WP20_OUT_DIR
 from scripts.run_wp20_offline_suite import _extract_fixed_resource_table_rows
 from scripts.wp17_common import load_jsonl
+from sharppar.parallel.fixed_resource import (
+    audit_naive_counting_vs_bstar,
+    evaluate_fixed_resource_productivity,
+)
+from sharppar.parallel.policy_engine import DecisionConfig, PolicySpec
 
 FRONTIER_DIR = WP20_OUT_DIR / "frontier_live"
 FRONTIER_PRM_DIR = WP20_OUT_DIR / "prm_frontier"

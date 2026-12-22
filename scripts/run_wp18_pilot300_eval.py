@@ -45,7 +45,6 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from ricl_experiment.pact.math_equivalence import offline_grade_math_answer
 from scripts.build_wp18_pilot300_dataset import (
     PILOT300_DIR,
     PILOT_SOURCE_QUOTAS,
@@ -74,6 +73,7 @@ from scripts.wp18_core import (
     paired_cost_ratio_bootstrap,
     summarize_sfpg_records,
 )
+from sharppar.parallel.math_equivalence import offline_grade_math_answer
 
 LOCK_PATH = PILOT300_DIR / "wp18_pilot300_protocol_lock.json"
 TRACES_PATH = PILOT300_DIR / "traces_k8.jsonl"
@@ -471,7 +471,7 @@ def run_pilot300_evaluation() -> dict[str, Any]:
     assert sha256_file(keys_path) == lock["dataset"]["answer_key_sha256"], "Answer key SHA-256 mismatch!"
 
     for rel_key, rel_path in (
-        ("math_equivalence.py", REPO_ROOT / "src" / "ricl_experiment" / "pact" / "math_equivalence.py"),
+        ("math_equivalence.py", REPO_ROOT / "src" / "sharppar" / "parallel" / "math_equivalence.py"),
         ("wp18_core.py", REPO_ROOT / "scripts" / "wp18_core.py"),
         ("wp16_evaluators.py", REPO_ROOT / "scripts" / "wp16_evaluators.py"),
     ):

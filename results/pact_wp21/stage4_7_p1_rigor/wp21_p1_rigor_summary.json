@@ -1,8 +1,8 @@
 {
   "schema_version": "wp21_p1_rigor_summary_v1",
-  "generated_utc": "2026-12-18T15:15:50.450565+00:00",
-  "git_head": "f46a75d66d7c214d1e27d3bbc89dafd5f79dd386",
-  "elapsed_s": 111.9,
+  "generated_utc": "2026-12-22T16:05:33.317673+00:00",
+  "git_head": "ba3dd90b33fd9629839685935ac6f90a4189861c",
+  "elapsed_s": 119.68,
   "p1_1_zero_padding": {
     "audit": {
       "stage1_main_grid": {
@@ -90,9 +90,9 @@
         "padded_by_pool": {}
       },
       "stage4_p2a_external": {
-        "total_rows": 57,
+        "total_rows": 58,
         "padded_rows": 0,
-        "pad_free_rows": 57,
+        "pad_free_rows": 58,
         "padded_by_pool": {}
       }
     },

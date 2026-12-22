@@ -102,7 +102,7 @@ EXTERNAL_METHOD_TAXONOMY: tuple[ExternalMethodTaxonomyEntry, ...] = (
         canonical_id="ASC_Dirichlet",
         legacy_code_aliases=("ASC", "ASC_Dirichlet", "ASC_ICLR_2024"),
         provenance_tier="faithful_original",
-        paper_reference="Aggarwal et al. (ICLR 2024), Let's Sample Step by Step: Adaptive-Consistency (ASC)",
+        paper_reference="Aggarwal et al. (EMNLP 2023), Let's Sample Step by Step: Adaptive-Consistency (ASC)",
         code_symbols=(
             "sharppar.parallel.formal_theory_wp21:asc_dirichlet_stop_prob",
             "sharppar.parallel.formal_theory_wp21:evaluate_asc_dirichlet_prefix",
@@ -111,9 +111,11 @@ EXTERNAL_METHOD_TAXONOMY: tuple[ExternalMethodTaxonomyEntry, ...] = (
             "sharppar.parallel.formal_theory_wp21:simulate_asc_dirichlet_path",
         ),
         exact_differences_from_original=(
-            "Faithful unweighted-count symmetric Dirichlet (alpha=0.5) Beta-CDF stopping probability "
-            "P(theta_1 > theta_2 | n_1 + alpha, n_2 + alpha) >= conf_thresh; compiled into exact "
-            "zero-overshoot parallel batch b*_ASC under finite horizon H."
+            "Faithful unweighted-count symmetric Dirichlet Beta-CDF stopping probability "
+            "P(theta_1 > theta_2 | n_1 + alpha, n_2 + alpha) >= conf_thresh; default helper uses "
+            "alpha=0.5 while ASC_Dirichlet_Native_Beta1 (alpha=1.0, D=1..H, p=0.95) implements the "
+            "published Beta(1,1) per-sample criterion, reduced to exact zero-overshoot parallel batch "
+            "b*_ASC under finite horizon H."
         ),
         claim_scope=(
             "Faithful algorithmic reproduction of ASC Dirichlet stopping; supports exact H<=6 oracle "

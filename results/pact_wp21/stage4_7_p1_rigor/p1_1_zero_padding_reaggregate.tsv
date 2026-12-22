@@ -37,9 +37,9 @@ Stage_Audit	Stage3_Pareto	All_Horizons	Stage3_Pareto_Cells	All	460	38	6	32	30	ca
 Regime1_H32_Gold	Stage4_P2A_Lattice	H32_Complete_Gold	Reserve_80_Binary_H32	Binary	80	8	0	8	8	mean_delta_r_l0_minus_l3	2.3875	2.3875	2.3875	0.0	0.0	6.0625	6.0625	0	True
 Regime1_H32_Gold	Stage4_P2A_Lattice	H32_Complete_Gold	Reserve_80_Binary_H32	Binary	80	8	0	8	8	mean_delta_r_l1b_minus_l3	0.0891	0.0891	0.0891	0.0	0.0	0.325	0.325	0	True
 Regime1_H32_Gold	Stage4_P2A_Lattice	H32_Complete_Gold	Reserve_80_Binary_H32	Binary	80	8	0	8	8	mean_delta_w_l0_minus_l3_s	396.9775	396.9775	396.9775	0.0	0.0	613.33	613.33	0	True
-Regime1_H32_Gold	Stage4_P2A_External	H32_Complete_Gold	Reserve_80_Binary_H32	Binary	80	39	0	39	39	mean_delta_r_stat_minus_bstar	1.5696	1.5696	1.5696	0.0	0.0	6.2	6.2	0	True
-Regime1_H32_Gold	Stage4_P2A_External	H32_Complete_Gold	Reserve_80_Binary_H32	Binary	80	39	0	39	39	mean_delta_r_l1b_minus_bstar	0.3375	0.3375	0.3375	0.0	0.0	0.775	0.775	0	True
-Regime1_H32_Gold	Stage4_P2A_External	H32_Complete_Gold	Reserve_80_Binary_H32	Binary	80	39	0	39	39	mean_delta_w_stat_minus_bstar_s	218.5728	218.5728	218.5728	0.0	0.0	1037.05	1037.05	0	True
+Regime1_H32_Gold	Stage4_P2A_External	H32_Complete_Gold	Reserve_80_Binary_H32	Binary	80	40	0	40	40	mean_delta_r_stat_minus_bstar	1.5481	1.5481	1.5481	0.0	0.0	6.2	6.2	0	True
+Regime1_H32_Gold	Stage4_P2A_External	H32_Complete_Gold	Reserve_80_Binary_H32	Binary	80	40	0	40	40	mean_delta_r_l1b_minus_bstar	0.3375	0.3375	0.3375	0.0	0.0	0.775	0.775	0	True
+Regime1_H32_Gold	Stage4_P2A_External	H32_Complete_Gold	Reserve_80_Binary_H32	Binary	80	40	0	40	40	mean_delta_w_stat_minus_bstar_s	213.8417	213.8417	213.8417	0.0	0.0	1037.05	1037.05	0	True
 Regime1_H32_Gold	Stage4_P2A_Lattice	H32_Complete_Gold	Reserve_80_Stage0_PRM_H32	Stage0_PRM	80	8	0	8	8	mean_delta_r_l0_minus_l3	3.9031	3.9031	3.9031	0.0	0.0	7.0875	7.0875	0	True
 Regime1_H32_Gold	Stage4_P2A_Lattice	H32_Complete_Gold	Reserve_80_Stage0_PRM_H32	Stage0_PRM	80	8	0	8	8	mean_delta_r_l1b_minus_l3	0.0234	0.0234	0.0234	0.0	0.0	0.125	0.125	0	True
 Regime1_H32_Gold	Stage4_P2A_Lattice	H32_Complete_Gold	Reserve_80_Stage0_PRM_H32	Stage0_PRM	80	8	0	8	8	mean_delta_w_l0_minus_l3_s	562.3463	562.3463	562.3463	0.0	0.0	784.84	784.84	0	True

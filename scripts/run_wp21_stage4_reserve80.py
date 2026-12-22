@@ -94,6 +94,7 @@ from sharppar.parallel import (
     evaluate_certified_depth_decision,
     precompute_full_depth_states,
     sanitize_prefix_traces,
+    simulate_cisc_path,
     simulate_esc_path,
     simulate_f2r_path,
     simulate_information_lattice_path,
@@ -1875,6 +1876,56 @@ def synthesize_stage4_p2(
                     stat_key="protocol_safe_static",
                     bstar_key="bstar",
                 )
+
+    c_runs: list[dict[str, Any]] = []
+    acc_c_list: list[bool] = []
+    cor_c_list: list[bool] = []
+    for i in range(len(anchor_paths)):
+        res = simulate_cisc_path(
+            anchor_paths[i],
+            bin_ws[i],
+            HORIZON,
+            tau_cisc=0.75,
+            temp=0.2,
+            norm_mode="raw_softmax",
+            checkable_depths=FLAGSHIP_CHECKABLE_DEPTHS,
+            max_batch_size=8,
+            cluster_mode="v2_online",
+            latency_fn=_slot_wall_latency,
+        )
+        pad_flag = any(
+            bool(anchor_paths[i][j].get("_is_replay_pad")) for j in range(int(res["exact"]["calls_dispatched"]))
+        )
+        c_runs.append(
+            {
+                "serial": res["serial"],
+                "protocol_safe_static": res["protocol_safe_static"],
+                "exact": {**res["exact"], "padded_slot_accessed": pad_flag},
+                "fixed_batch": res["full_batch"],
+            }
+        )
+        acc_c = bool(res["serial"]["leader"] is not None and str(res["serial"]["decision_key"]).startswith("accept:"))
+        cor_c = _grade_submission(
+            anchor_paths[i],
+            int(res["serial"]["k_used"]),
+            acc_c,
+            res["serial"]["leader"],
+            ref=refs[i],
+            cluster_mode="v2_online",
+        )
+        acc_c_list.append(acc_c)
+        cor_c_list.append(cor_c)
+    _record_ext_batch(
+        w_view="Binary",
+        algo="Causal_CISC",
+        param="raw_softmax,tau=0.75",
+        b_cap=8,
+        runs=c_runs,
+        acc_f=acc_c_list,
+        cor_f=cor_c_list,
+        stat_key="protocol_safe_static",
+        bstar_key="exact",
+    )
 
     # 3. P2-A Fair Two-Layer Pareto Frontier & Static Overshoot Tax on Reserve 80
     dev_pool_bin = dev_pool_s0 = None

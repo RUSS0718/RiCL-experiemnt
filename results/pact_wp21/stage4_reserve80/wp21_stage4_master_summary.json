@@ -1,7 +1,7 @@
 {
   "schema_version": "wp21_stage4_master_summary_v1",
-  "generated_utc": "2026-12-18T08:30:00.145515+00:00",
-  "elapsed_s": 117.24,
+  "generated_utc": "2026-12-22T16:03:18.987775+00:00",
+  "elapsed_s": 118.51,
   "split_tag": "reserve_80",
   "preregistration_path": "PATH_B_EQUIVALENCE_AND_BOUNDARY_3ARM",
   "blind_integrity": {
@@ -11,8 +11,8 @@
   },
   "p2b_live_summary": {
     "schema_version": "wp21_stage4_live_summary_v1",
-    "generated_utc": "2026-12-18T08:28:10.431906+00:00",
-    "git_head": "f46a75d66d7c214d1e27d3bbc89dafd5f79dd386",
+    "generated_utc": "2026-12-22T16:01:28.559829+00:00",
+    "git_head": "ba3dd90b33fd9629839685935ac6f90a4189861c",
     "split_tag": "reserve_80",
     "flagship_policy": {
       "policy_name": "S",
@@ -4003,6 +4003,33 @@
       "wait_l0_static_s": 1362.49,
       "wait_bstar_s": 1362.49,
       "delta_w_stat_bstar_s": 0.0
+    },
+    {
+      "weight_view": "Binary",
+      "algorithm": "Causal_CISC",
+      "param": "raw_softmax,tau=0.75",
+      "horizon": 32,
+      "B": 8,
+      "n_problems": 80,
+      "cov_pct": 98.75,
+      "c100_pct": 86.25,
+      "selective_risk_pct": 12.658,
+      "mean_k_used": 3.475,
+      "padded_slot_accessed_problems": 0,
+      "safe_overshoot_violations": 0,
+      "rounds_fixed_B": 1.1125,
+      "fixed_B_overshoot_prob_rate": 0.9625,
+      "fixed_B_mean_extra_calls": 5.425,
+      "rounds_l0_static": 2.475,
+      "rounds_l1b_leader": null,
+      "rounds_bstar": 1.7625,
+      "delta_r_stat_bstar": 0.7125,
+      "ci95_dr_stat_bstar": "[0.075, 1.65]",
+      "delta_r_l1b_bstar": null,
+      "ci95_dr_l1b_bstar": null,
+      "wait_l0_static_s": 406.08,
+      "wait_bstar_s": 376.75,
+      "delta_w_stat_bstar_s": 29.33
     }
   ],
   "p2a_pareto_cells": [

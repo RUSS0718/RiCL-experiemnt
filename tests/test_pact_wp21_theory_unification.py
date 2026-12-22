@@ -7,7 +7,11 @@ import math
 
 import pytest
 
-from sharppar.parallel.external_parallel import compute_esc_max_safe_batch
+from sharppar.parallel.external_parallel import (
+    compute_esc_max_safe_batch,
+    compute_reas_max_safe_batch,
+    compute_reas_minimax_l1b_batch,
+)
 from sharppar.parallel.formal_theory_wp21 import (
     predict_l1b_vs_bstar_separation_analytical,
     verify_analytical_phase_transition_on_states,
@@ -217,6 +221,18 @@ def test_p0b_arbitrary_l_labeled_ambush_and_anon_histogram_failure() -> None:
             assert row["bstar_default_eps"] == [2, 3]
     with pytest.raises(ValueError):
         verify_arbitrary_l_labeled_ambush_separation(ls=(1, 2), max_batch_size=2)
+
+
+def test_reas_gain_beyond_w2_uses_wtot_and_nvalid() -> None:
+    # Both prefixes have identical (k=4, W_1=2, W_2=1) yet diverge under ReASC because
+    # compute_reas_max_safe_batch reads (k, W_1, W_tot, n_valid), not W_2:
+    #   (A, B, A, None) -> W_tot=3, n_valid=3 -> b*=2
+    #   (A, B, A, C)    -> W_tot=4, n_valid=4 -> b*=5
+    l1b = compute_reas_minimax_l1b_batch(4, 2.0, 32, allow_k1=False, max_batch_size=8)["b_safe"]
+    b_empty = compute_reas_max_safe_batch(4, 2.0, 3.0, 3, 32, allow_k1=False, max_batch_size=8)["b_star"]
+    b_c = compute_reas_max_safe_batch(4, 2.0, 4.0, 4, 32, allow_k1=False, max_batch_size=8)["b_star"]
+    assert l1b == 1
+    assert (b_empty, b_c) == (2, 5)
 
 
 def test_p1c_votelock_cross_failure_bayes_l3_oracle_and_positioning() -> None:

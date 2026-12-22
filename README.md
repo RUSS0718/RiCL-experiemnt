@@ -13,7 +13,7 @@ Adaptive and selective test-time scaling cuts compute by stopping early once eno
 
 **`SharpPar`** computes the exact **Maximum Safe Batch Size** $b^*(h_k)$ at every active prefix $h_k$ in **`0.057–0.143 ms`** median CPU time (`H=8..128`), guaranteeing:
 - **0 overshoot calls** and **0 decision mismatches** relative to `Serial-Exact`;
-- **Tightness:** issuing $b^*(h_k) + 1$ calls admits an explicit valid continuation that overshoots;
+- **Tightness:** whenever $b^*(h_k) < \min(B, H-k)$, issuing $b^*(h_k) + 1$ calls admits an explicit valid continuation that overshoots;
 - **DP-optimal synchronization rounds** among all overshoot-free online schedulers.
 
 ---
@@ -36,12 +36,12 @@ At any active prefix $h_k$, the **Safe Lookahead Radius** $d^*(h_k)$ and **Maxim
 
 $$d^*(h_k) := \min_{z \in \mathcal Z_{H-k}} \big[T_D(h_k \oplus z) - k\big], \qquad b^*(h_k) := \min\!\big(B,\; d^*(h_k)\big).$$
 
-The non-trivial core of the **Sharp Bound on Overshoot-Free Parallelism** is **Extremal-Suffix Coverage**: **SharpPar provides a shared reduction from exact parallel scheduling to extremal stopping queries**, collapsing an exponential continuation tree to scanning checkpoints $t \in D \cap (k, H]$ with $O(1)$ extremal probes ($O(|D|)$ total, sharing the same two closed-form probes across the cumulative-support selective family)—and identifying where this breaks:
+The non-trivial core of the **Sharp Bound on Overshoot-Free Parallelism** is **Extremal-Suffix Coverage**: **SharpPar provides a shared reduction from exact parallel scheduling to extremal stopping queries**, collapsing an exponential continuation tree to scanning checkpoints $t \in D \cap (k, H]$ with a uniformly constant number $O(1)$ of extremal probes per checkpoint ($O(|D|)$ total; sharing the same two closed-form probes across the cumulative-support $(W_1, W_2)$ family)—and identifying where this breaks:
 1. **Extremal-reject probe $R_{\text{rej}}$:** append $t - k$ zero-weight invalid traces $(\text{None}, 0.0)$ to test earliest early-abstention.
 2. **Extremal-accept probe $R_{\text{acc}}$:** append $t - k$ unit-weight leader traces $(c^*, 1.0)$ to test earliest accept/winner lock.
 3. **Failure / zero-headroom boundaries:** runner-up-triggered rules (single-cluster monotonicity does not imply extremal coverage), non-causal global `min-max` rescaling (breaks prefix monotonicity), and block-aligned rules (`ESC-Block` yields `0.0` adaptive round savings vs `6.20` on `ESC-Sliding`).
 
-Within the cumulative-support selective family, winner lock ($D_t$) and selective determination ($J_t$) decouple in time—lifting minimal one-step readout from 1D vote margin $(k, W_1 - W_2)$ to the irreducible 2D state $(k, W_1, W_2)$. Yet *the information sufficient for exact one-step parallelism can be insufficient for exact recursive state maintenance*: an arbitrary-$L$ labeled ambush construction breaks both fixed Top-$L$ truncation and anonymous sorted histograms, proving online recursive tracking requires the labeled candidate-weight map $\{c \mapsto S_c\}$ (with arrival order when tie-breaking is order-sensitive):
+Within the cumulative-support selective family, winner lock ($D_t$) and selective determination ($J_t$) decouple in time—lifting minimal one-step readout from 1D vote margin $(k, W_1 - W_2)$ to the irreducible 2D state $(k, W_1, W_2)$. Yet *the information sufficient for exact one-step parallelism can be insufficient for exact recursive state maintenance*: an arbitrary-$L$ labeled ambush construction proves that fixed Top-$L$ truncation and anonymous sorted histograms are insufficient, while the full labeled candidate-weight map $\{c \mapsto S_c\}$ (with arrival order when tie-breaking is order-sensitive) gives a sufficient right-congruent realization (without ruling out equivalent lossless compressions):
 
 $$\underbrace{\text{Static-Safe}}_{\text{Depth}} \;\leq\; \underbrace{\text{Leader-Safe}}_{\text{Depth + Leader}} \;\leq\; \underbrace{\mathbf{SharpPar}}_{\text{Sharp Bound}}.$$
 
@@ -58,20 +58,20 @@ $$\underbrace{\text{Static-Safe}}_{\text{Depth}} \;\leq\; \underbrace{\text{Lead
 | `Static-Safe` ($\mathcal L_0$) | 7.49 (0.00) | 0/80 / 0 | 5.51 | 1426.5 / 139.0 / 6965.8 | 10.79M | \$17.17 | 88.8% / 11.27% / 78.8 |
 | **`SharpPar` ($\mathcal L_2$, Ours)** | **6.53 (0.00)** | **0/80 / 0** | **2.55** | **900.3 / 128.7 / 3851.6** | **9.82M** | **\$15.24** | 88.8% / 12.68% / 77.5 |
 
-`SharpPar` cuts synchronization rounds by **53.7%** (`-2.96`, `p=1.3e-5`) and live wall-clock wait by **526.2s (-36.9%, `p=0.0026`)** over `Static-Safe`, while saving **28.8%** billed tokens (**27.6%** actual USD) over `Naive-Batch` (and **62.2%** USD vs `Full-Horizon`). On this unilateral-truncation flagship regime (`Seq-Select τ=0.45`), `Leader-Safe` matches `SharpPar` (`0/204` batch differences), while a separate naive binary-counting heuristic (`Naive-Count`) disagrees with `SharpPar`'s batch size on `181/204 (88.7%)` batches. Replicated on `AIME-Frontier-60` (`Naive-Batch`: `57/60 = 95.0%`, `+312` calls; `SharpPar`: `-1.95` rounds, `-512.8s` / `-41.0%`, `-29.9%` tokens vs `Naive-Batch`).
+`SharpPar` cuts synchronization rounds by **53.7%** (`-2.96`, `p=1.3e-5`) and live wall-clock wait by **526.2s (-36.9%, `p=0.0026`)** over `Static-Safe`, while saving **28.8%** billed tokens (**27.6%** actual USD) over `Naive-Batch` (and **62.2%** USD vs `Full-Horizon`). On this unilateral-truncation flagship regime (`Seq-Select τ=0.45`), `Leader-Safe` matches `SharpPar` on both **live execution (`0/204` batch differences, `2.55` rounds, `900.3s`)** and **complete-trajectory replay (`0/199` differences, `2.488` rounds, `796.9s`)**, while a separate naive binary-counting heuristic (`Naive-Count`) disagrees with `SharpPar`'s batch size on `181/204 (88.7%)` batches. Replicated on `AIME-Frontier-60` (`Naive-Batch`: `57/60 = 95.0%`, `+312` calls; `SharpPar`: `-1.95` rounds, `-512.8s` / `-41.0%`, `-29.9%` tokens vs `Naive-Batch`).
 
 ### 2. External Stopping Rules (Native Originals vs Causal/Monotone Adaptations)
 
 | External Stopping Rule | Fidelity | Benchmark (`H, B`) | `Naive-Batch` Overshoot (extra) | `Static-Safe` | `Leader-Safe` | **`SharpPar`** | Wait Saved vs $\mathcal L_0$ | Overshoot / Mismatch |
 | :--- | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | `VoteLock` (Li & Li, 2026, `PRM-7B`) | `Native` | `AIME-Frontier-80` (`32, 8`) | 92.5% (+4.19) | 7.313 | 4.313 | **4.100** | **-436.3s** | **0 / 0** |
-| `ASC` (`Beta(1,1), D=1..H, p=0.95`) | `Native` | `Omni-Horizon-60` (`32, 8`) | — | 7.183 | 4.717 | **3.083** | **-594.5s** (`-1.633` rds vs $\mathcal L_1$) | **0 / 0** |
-| `ASC` (`Beta(1,1), D=1..H, p=0.95`) | `Native` | `MathMix-300` (`8, 4`) | — | 1.983 | 1.597 | **1.343** | **-49.9s** (`-0.253` rds vs $\mathcal L_1$) | **0 / 0** |
-| `ESC-Block` (`w=4`, Li et al., ICLR'24) | `Native` | `AIME-Frontier-80` (`32, 8`) | 62.5% (+2.50) | 3.475 | — | **3.475** | `0.0s` (block-aligned) | **0 / 0** |
-| `ESC-Sliding` (`w=4`, Li et al., ICLR'24) | `Native` | `AIME-Frontier-80` (`32, 8`) | 70.0% (+2.86) | 9.638 | — | **3.438** | **-1037.1s** (`-6.200` rds) | **0 / 0** |
-| `ReASC-Monotone` (`LTT`, `B=4`, `PRM-7B`) | `Adapted` | `AIME-Frontier-80` (`32, 4`) | **67.5% (+1.30)** | 11.300 | 7.525 | **4.538** | **-746.7s** (`-2.988` rds vs $\mathcal L_1$) | **0 / 0** |
-| `ReASC-Monotone` (`LTT`, `B=8`, `PRM-7B`) | `Adapted` | `AIME-Frontier-80` (`32, 8`) | 70.0% (+3.70) | 11.300 | 7.250 | **3.938** | **-925.7s** (`-3.313` rds vs $\mathcal L_1$) | **0 / 0** |
-| `Causal-CISC` (`τ=0.75`, online causal) | `Adapted` | `Olympiad-100` (`32, 8`) | — | 1.440 | — | **1.370** | — | **0 / 0** |
+| `ASC` (`Beta(1,1), D=1..H, p=0.95`, EMNLP'23) | `Native` | `Omni-Horizon-60` (`32, 8`) | — | 7.183 | 4.717 | **3.083** | **-594.5s** (`-1.633` rds vs $\mathcal L_1$) | **0 / 0** |
+| `ASC` (`Beta(1,1), D=1..H, p=0.95`, EMNLP'23) | `Native` | `MathMix-300` (`8, 4`) | — | 1.983 | 1.597 | **1.343** | **-49.9s** (`-0.253` rds vs $\mathcal L_1$) | **0 / 0** |
+| `ESC-Block` (`w=4`, Li et al., ICLR'24, Alg. 1) | `Native` | `AIME-Frontier-80` (`32, 8`) | 62.5% (+2.50) | 3.475 | — | **3.475** | `0.0s` (block-aligned) | **0 / 0** |
+| `ESC-Sliding` (`w=4`, Li et al., ICLR'24 variant) | `Adapted` | `AIME-Frontier-80` (`32, 8`) | 70.0% (+2.86) | 9.638 | — | **3.438** | **-1037.1s** (`-6.200` rds) | **0 / 0** |
+| `ReASC-Monotone` (`LTT`, `B=4`, `PRM-7B`) | `Adapted` | `AIME-Frontier-80` (`32, 4`) | **67.5% (+1.30)** | 11.300 | 7.525 | **4.538** | **-746.7s** (`-2.988` via `W_tot, n_valid`) | **0 / 0** |
+| `ReASC-Monotone` (`LTT`, `B=8`, `PRM-7B`) | `Adapted` | `AIME-Frontier-80` (`32, 8`) | 70.0% (+3.70) | 11.300 | 7.250 | **3.938** | **-925.7s** (`-3.313` via `W_tot, n_valid`) | **0 / 0** |
+| `Causal-CISC` (`τ=0.75, D=2..32`, pad-free) | `Adapted` | `AIME-Frontier-80` (`32, 8`) | **96.3% (+5.43)** | 2.475 | — | **1.763** | **-29.3s** (`-0.713` rds) | **0 / 0** |
 
 ### 3. White-Box Orthogonal Composition (`Qwen3-8B-FP8 × DeepConf`, Unified `H=32, B=8`)
 

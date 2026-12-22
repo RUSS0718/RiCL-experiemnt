@@ -191,6 +191,72 @@ def _run_baselines_section(
                     }
                 )
 
+            # 1b. Native published ASC Beta(1,1) with per-sample dense checkpoints D=1..H
+            dense_cps = tuple(range(1, h + 1))
+            asc_nat_runs: list[dict[str, Any]] = []
+            nat_acc_f: list[bool] = []
+            nat_corr_f: list[bool] = []
+            for i in range(n):
+                res = simulate_asc_dirichlet_path(
+                    paths[i],
+                    h,
+                    conf_thresh=0.95,
+                    alpha=1.0,
+                    checkable_depths=dense_cps,
+                    max_batch_size=b_cap,
+                    cluster_mode=cm,
+                    latency_fn=lfn,
+                )
+                asc_nat_runs.append(res)
+                ser = res["serial"]
+                accepted = ser["leader"] is not None and ser["decision_key"].startswith("accept:")
+                nat_acc_f.append(accepted)
+                ref_i = refs[i] if refs is not None else None
+                nat_corr_f.append(_grade_submission(paths[i], ser["k_used"], accepted, ser["leader"], ref=ref_i, cluster_mode=cm))
+            dom_nat = verify_pathwise_round_dominance(asc_nat_runs)
+            if not dom_nat["pathwise_dominant_all"]:
+                raise AssertionError(f"ASC_Dirichlet_Native_Beta1 dominance violation on {pname}: {dom_nat}")
+            dominance_audits.append({"pool": pname, "algo": "ASC_Native_Beta1_p0.95", **dom_nat})
+            r_ser_n = np.asarray([float(r["serial"]["n_rounds"]) for r in asc_nat_runs])
+            r_stat_n = np.asarray([float(r["protocol_safe_static"]["n_rounds"]) for r in asc_nat_runs])
+            r_l1b_n = np.asarray([float(r["level1b_leader_only"]["n_rounds"]) for r in asc_nat_runs])
+            r_b_n = np.asarray([float(r["bstar"]["n_rounds"]) for r in asc_nat_runs])
+            w_stat_n = np.asarray([float(r["protocol_safe_static"]["batch_wait_s"]) for r in asc_nat_runs])
+            w_l1b_n = np.asarray([float(r["level1b_leader_only"]["batch_wait_s"]) for r in asc_nat_runs])
+            w_b_n = np.asarray([float(r["bstar"]["batch_wait_s"]) for r in asc_nat_runs])
+            n_acc_n = sum(1 for a in nat_acc_f if a)
+            n_corr_n = sum(1 for a, c in zip(nat_acc_f, nat_corr_f, strict=True) if a and c)
+            ci_rn = _paired_gid_bootstrap_ci(gids, r_stat_n - r_b_n, n_boot=2000)
+            ci_ln = _paired_gid_bootstrap_ci(gids, r_l1b_n - r_b_n, n_boot=2000)
+            rows.append(
+                {
+                    "pool": pname,
+                    "horizon": h,
+                    "B": b_cap,
+                    "algorithm": "ASC_Dirichlet_Native_Beta1",
+                    "variant": "p=0.95,alpha=1.0,D=1..H",
+                    "cov_pct": round(100.0 * n_acc_n / n, 2),
+                    "c100_pct": round(100.0 * n_corr_n / n, 2),
+                    "selective_risk_pct": round(100.0 * (n_acc_n - n_corr_n) / n_acc_n, 2) if n_acc_n > 0 else None,
+                    "mean_calls": round(float(np.mean([r["bstar"]["calls_dispatched"] for r in asc_nat_runs])), 3),
+                    "rounds_serial": round(float(np.mean(r_ser_n)), 3),
+                    "rounds_static": round(float(np.mean(r_stat_n)), 3),
+                    "rounds_alt": round(float(np.mean(r_l1b_n)), 3),
+                    "rounds_bstar": round(float(np.mean(r_b_n)), 3),
+                    "delta_r_static_minus_bstar": round(float(np.mean(r_stat_n - r_b_n)), 3),
+                    "ci95_dr_lo": ci_rn[0],
+                    "ci95_dr_hi": ci_rn[1],
+                    "wait_static_s": round(float(np.mean(w_stat_n)), 2),
+                    "wait_bstar_s": round(float(np.mean(w_b_n)), 2),
+                    "overshoot_violations": int(dom_nat["bstar_overshoot_count"]),
+                    "decision_mismatches": int(dom_nat["bstar_mismatch_count"]),
+                    "delta_r_leader_minus_bstar": round(float(np.mean(r_l1b_n - r_b_n)), 3),
+                    "ci95_dr_l1b_lo": ci_ln[0],
+                    "ci95_dr_l1b_hi": ci_ln[1],
+                    "wait_leader_s": round(float(np.mean(w_l1b_n)), 2),
+                }
+            )
+
         # 2. CISC_Normalized, RASC_EarlyStop, DSC, DeepConf on PRM / Verif / continuous pools
         if not is_binary or pname in ("Pilot300", "GPQA_Verif", "MMLU_Pro_Verif"):
             for norm_m in ("raw_softmax", "minmax_softmax"):
@@ -1176,7 +1242,8 @@ def main() -> int:
 
     print("[Stage4.5] 1/3 Running 2024-2026 top-venue baselines...", flush=True)
     baseline_rows, baseline_extra = _run_baselines_section(pools_meta)
-    _write_tsv_atomic(OUT_DIR / "wp21_stage4_5_baselines.tsv", baseline_rows, list(baseline_rows[0].keys()))
+    baseline_cols = list(dict.fromkeys(k for row in baseline_rows for k in row))
+    _write_tsv_atomic(OUT_DIR / "wp21_stage4_5_baselines.tsv", baseline_rows, baseline_cols)
 
     print("[Stage4.5] 2/3 Running 5 ablation suites + microbenchmark...", flush=True)
     pools_h32_ab = [

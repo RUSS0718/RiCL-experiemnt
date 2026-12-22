@@ -528,6 +528,15 @@ def _resolve_locked_repo_path(raw: str | Path) -> Path:
     return cand
 
 
+def _matches_frozen_sha256(path: Path, expected_sha: str) -> bool:
+    """Match frozen SHA-256 across Windows (CRLF) and Linux (LF) git checkouts."""
+    raw = path.read_bytes()
+    if hashlib.sha256(raw).hexdigest() == expected_sha:
+        return True
+    crlf = raw.replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")
+    return hashlib.sha256(crlf).hexdigest() == expected_sha
+
+
 def load_split_problems(split_name: str, *, limit: int | None = None) -> list[CareProblem]:
     """Load stratified problem rows and reference answers for ``smoke10``, ``main100``, or ``main100_hard``."""
     if split_name == "main100_hard":
@@ -539,9 +548,9 @@ def load_split_problems(split_name: str, *, limit: int | None = None) -> list[Ca
     ds = lock["dataset"]
     p_path = _resolve_locked_repo_path(ds["paths"][f"{split_name}_problems"])
     k_path = _resolve_locked_repo_path(ds["paths"][f"{split_name}_answer_key"])
-    if sha256_file(p_path) != ds["sha256"][f"{split_name}_problems"]:
+    if not _matches_frozen_sha256(p_path, ds["sha256"][f"{split_name}_problems"]):
         raise AssertionError(f"SHA-256 mismatch on {p_path}")
-    if sha256_file(k_path) != ds["sha256"][f"{split_name}_answer_key"]:
+    if not _matches_frozen_sha256(k_path, ds["sha256"][f"{split_name}_answer_key"]):
         raise AssertionError(f"SHA-256 mismatch on {k_path}")
     kmap = {str(r["problem_id"]): str(r["reference_answer"]) for r in load_jsonl(k_path)}
     out: list[CareProblem] = []

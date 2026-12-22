@@ -225,8 +225,24 @@ def _load_stage2_queue_strict(
     """Load WP17 Stage 2 queue via P0 strict integrity loader & assembler (zero 0.5 backfill)."""
     manifest = json.loads((STAGE2_DATA_DIR / "stage2_datasets_manifest.json").read_text(encoding="utf-8"))
     d_info = manifest["datasets"][ds_name]
-    p_rows = load_jsonl(Path(d_info["problems_path"]))
-    k_rows = {str(r["problem_id"]): str(r.get("reference_answer") or r.get("answer") or "") for r in load_jsonl(Path(d_info["answer_key_path"]))}
+
+    def _resolve(raw: str | Path) -> Path:
+        cand = Path(raw)
+        if cand.exists():
+            return cand
+        norm = str(raw).replace("\\", "/")
+        marker = "/results/"
+        if marker in norm:
+            relocated = REPO_ROOT / ("results/" + norm.split(marker, 1)[1])
+            if relocated.exists():
+                return relocated
+        return cand
+
+    p_rows = load_jsonl(_resolve(d_info["problems_path"]))
+    k_rows = {
+        str(r["problem_id"]): str(r.get("reference_answer") or r.get("answer") or "")
+        for r in load_jsonl(_resolve(d_info["answer_key_path"]))
+    }
     trs = load_jsonl(STAGE2_TRACES_DIR / ds_name / "traces_k8.jsonl")
     sc_rows = load_jsonl(STAGE2_TRACES_DIR / ds_name / score_fname)
 

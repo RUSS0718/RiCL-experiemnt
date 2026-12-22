@@ -926,6 +926,20 @@ def _run_step1(cohorts: Mapping[str, Any], frozen: Mapping[str, Any]) -> dict[st
     }
 
 
+def _resolve_repo_relocated_path(raw: str | Path) -> Path:
+    """Resolve locked manifest paths relocated across repo renames without mutating JSON."""
+    cand = Path(raw)
+    if cand.exists():
+        return cand
+    norm = str(raw).replace("\\", "/")
+    marker = "/results/"
+    if marker in norm:
+        relocated = REPO_ROOT / ("results/" + norm.split(marker, 1)[1])
+        if relocated.exists():
+            return relocated
+    return cand
+
+
 def _load_stage2_with_official_splits(
     ds_name: str,
     score_fname: str,
@@ -936,10 +950,10 @@ def _load_stage2_with_official_splits(
     """Load Stage 2 queue via P0 strict assembly preserving ``stage2_split`` (cal_pos, eval_pos)."""
     manifest = json.loads((STAGE2_DATA_DIR / "stage2_datasets_manifest.json").read_text(encoding="utf-8"))
     d_info = manifest["datasets"][ds_name]
-    p_rows = load_jsonl(Path(d_info["problems_path"]))
+    p_rows = load_jsonl(_resolve_repo_relocated_path(d_info["problems_path"]))
     k_rows = {
         str(r["problem_id"]): str(r.get("reference_answer") or r.get("answer") or "")
-        for r in load_jsonl(Path(d_info["answer_key_path"]))
+        for r in load_jsonl(_resolve_repo_relocated_path(d_info["answer_key_path"]))
     }
     trs = load_jsonl(STAGE2_TRACES_DIR / ds_name / "traces_k8.jsonl")
     sc_rows = load_jsonl(STAGE2_TRACES_DIR / ds_name / score_fname)

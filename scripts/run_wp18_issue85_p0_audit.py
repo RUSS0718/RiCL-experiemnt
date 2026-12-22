@@ -198,10 +198,27 @@ def _audit_prototype_hashes() -> dict[str, Any]:
     return {"present": True, "all_matched": all_match, "prototype_dir_name": PROTOTYPE_DIR.name, "files": files_out}
 
 
+def _resolve_repo_relocated_path(raw: str | Path) -> Path:
+    """Resolve locked manifest paths relocated across repo renames without mutating JSON."""
+    cand = Path(raw)
+    if cand.exists():
+        return cand
+    norm = str(raw).replace("\\", "/")
+    marker = "/results/"
+    if marker in norm:
+        relocated = REPO_ROOT / ("results/" + norm.split(marker, 1)[1])
+        if relocated.exists():
+            return relocated
+    return cand
+
+
 def _load_pilot300_bundle() -> tuple[dict[str, Any], Any, dict[str, str], dict[str, str], dict[str, dict[str, Any]]]:
     lock = json.loads(PILOT_LOCK_PATH.read_text(encoding="utf-8"))
-    probs = load_jsonl(Path(lock["dataset"]["problems_path"]))
-    keys = {str(r["problem_id"]): str(r["reference_answer"]) for r in load_jsonl(Path(lock["dataset"]["answer_key_path"]))}
+    probs = load_jsonl(_resolve_repo_relocated_path(lock["dataset"]["problems_path"]))
+    keys = {
+        str(r["problem_id"]): str(r["reference_answer"])
+        for r in load_jsonl(_resolve_repo_relocated_path(lock["dataset"]["answer_key_path"]))
+    }
     texts = {str(r["problem_id"]): str(r["problem"]) for r in probs}
     trs = load_jsonl(PILOT_TRACES_PATH)
     meta_map = {str(r["trace_key"]): r for r in load_jsonl(PILOT_PRM_DIR / "pilot300_meta.jsonl")}

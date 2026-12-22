@@ -545,14 +545,28 @@ def simulate_asc_dirichlet_path(
     }
 
 
-def verify_asc_dirichlet_h_le_6_oracle(*, max_horizon: int = 6) -> dict[str, Any]:
+def verify_asc_dirichlet_h_le_6_oracle(
+    *, max_horizon: int = 6, alpha: float = 0.5, dense_only: bool = False
+) -> dict[str, Any]:
     """Exhaustive H<=6 discrete suffix oracle verification for ASC_Dirichlet b* & Level 1b."""
-    configs = [
-        (4, 2, 0.80, (2, 3, 4)),
-        (5, 2, 0.85, (2, 4, 5)),
-        (6, 2, 0.88, (2, 4, 5, 6)),
-        (6, 2, 0.90, (2, 3, 4, 5, 6)),
-    ]
+    a_val = _require_finite_real(alpha, "alpha")
+    if a_val <= 0.0:
+        raise ValueError(f"alpha must be > 0, got {alpha}")
+    configs = (
+        [
+            (4, 2, 0.80, (1, 2, 3, 4)),
+            (5, 2, 0.85, (1, 2, 3, 4, 5)),
+            (6, 2, 0.90, (1, 2, 3, 4, 5, 6)),
+            (6, 2, 0.95, (1, 2, 3, 4, 5, 6)),
+        ]
+        if dense_only
+        else [
+            (4, 2, 0.80, (2, 3, 4)),
+            (5, 2, 0.85, (2, 4, 5)),
+            (6, 2, 0.88, (2, 4, 5, 6)),
+            (6, 2, 0.90, (2, 3, 4, 5, 6)),
+        ]
+    )
     checked_prefixes = 0
     bstar_mismatches = 0
     l1b_overshoot = 0
@@ -562,7 +576,7 @@ def verify_asc_dirichlet_h_le_6_oracle(*, max_horizon: int = 6) -> dict[str, Any
         if h > max_horizon:
             continue
         static_sched = compute_asc_protocol_safe_static_schedule(
-            h, k_min=k_min, conf_thresh=thresh, alpha=0.5, checkable_depths=d_cps, max_batch_size=h
+            h, k_min=k_min, conf_thresh=thresh, alpha=a_val, checkable_depths=d_cps, max_batch_size=h
         )
         static_step_at: dict[int, int] = {}
         pos = 0
@@ -600,7 +614,7 @@ def verify_asc_dirichlet_h_le_6_oracle(*, max_horizon: int = 6) -> dict[str, Any
                 if nxt_k == _h or (
                     nxt_k in _d_cps
                     and nxt_k >= _k_min
-                    and asc_dirichlet_stop_prob(new_ord[0], new_ord[1] if len(new_ord) > 1 else 0, alpha=0.5) >= _thresh - 1e-12
+                    and asc_dirichlet_stop_prob(new_ord[0], new_ord[1] if len(new_ord) > 1 else 0, alpha=a_val) >= _thresh - 1e-12
                 ):
                     best = min(best, nxt_k)
                 else:
@@ -612,7 +626,7 @@ def verify_asc_dirichlet_h_le_6_oracle(*, max_horizon: int = 6) -> dict[str, Any
                 k_cur + 1 in _d_cps
                 and k_cur + 1 >= _k_min
                 and n1 > 0
-                and asc_dirichlet_stop_prob(n1, n2, alpha=0.5) >= _thresh - 1e-12
+                and asc_dirichlet_stop_prob(n1, n2, alpha=a_val) >= _thresh - 1e-12
             ):
                 best = min(best, _earliest_dfs(k_cur + 1, counts))
             _memo[key] = best
@@ -634,19 +648,19 @@ def verify_asc_dirichlet_h_le_6_oracle(*, max_horizon: int = 6) -> dict[str, Any
             n1 = ord_c[0] if ord_c else 0
             n2 = ord_c[1] if len(ord_c) > 1 else 0
             if k_cur > 0 and k_cur in _d_cps and (
-                k_cur == _h or (k_cur >= _k_min and n1 > 0 and asc_dirichlet_stop_prob(n1, n2, alpha=0.5) >= _thresh - 1e-12)
+                k_cur == _h or (k_cur >= _k_min and n1 > 0 and asc_dirichlet_stop_prob(n1, n2, alpha=a_val) >= _thresh - 1e-12)
             ):
                 return
             earliest = _dfs(k_cur, counts)
             b_ex = compute_asc_dirichlet_max_safe_batch(
-                k_cur, n1, n2, _h, k_min=_k_min, conf_thresh=_thresh, alpha=0.5, checkable_depths=_d_cps, max_batch_size=_h
+                k_cur, n1, n2, _h, k_min=_k_min, conf_thresh=_thresh, alpha=a_val, checkable_depths=_d_cps, max_batch_size=_h
             )
             checked_prefixes += 1
             if int(b_ex["t_min"]) != int(earliest):
                 bstar_mismatches += 1
-            n2_lb = _min_alive_n2_asc(k_cur, n1, _h, _d_cps, k_min=_k_min, conf_thresh=_thresh, alpha=0.5)
+            n2_lb = _min_alive_n2_asc(k_cur, n1, _h, _d_cps, k_min=_k_min, conf_thresh=_thresh, alpha=a_val)
             b_l1b = compute_asc_dirichlet_max_safe_batch(
-                k_cur, n1, n2_lb, _h, k_min=_k_min, conf_thresh=_thresh, alpha=0.5, checkable_depths=_d_cps, max_batch_size=_h
+                k_cur, n1, n2_lb, _h, k_min=_k_min, conf_thresh=_thresh, alpha=a_val, checkable_depths=_d_cps, max_batch_size=_h
             )
             if int(b_l1b["b_star"]) > int(earliest - k_cur):
                 l1b_overshoot += 1

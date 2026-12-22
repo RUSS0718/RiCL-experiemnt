@@ -210,6 +210,40 @@ def test_heterogeneous_free_rider_order_stat_bounds_and_pona_vs_dp() -> None:
     assert dp_check["lb_valid_all"] is True
 
 
+def test_asc_native_beta1_dense_oracle_and_leader_separation() -> None:
+    oracle = verify_asc_dirichlet_h_le_6_oracle(max_horizon=6, alpha=1.0, dense_only=True)
+    assert oracle["checked_prefixes"] > 50
+    assert oracle["bstar_oracle_mismatches"] == 0
+    assert oracle["l1b_overshoot_count"] == 0
+    assert oracle["static_overshoot_count"] == 0
+    assert oracle["all_zero"] is True
+
+    # Competitive H=16 paths under published ASC Beta(1,1), D=1..16, p=0.95
+    dense_cps = tuple(range(1, 17))
+    competitive_paths = [
+        [_trace("A"), _trace("A"), _trace("B"), _trace("B"), _trace("A"), _trace("B")] + [_trace("A")] * 10,
+        [_trace("A"), _trace("B"), _trace("A"), _trace("B"), _trace("A"), _trace("B")] + [_trace("A")] * 10,
+        [_trace("A"), _trace("A"), _trace("B"), _trace("B"), _trace("B"), _trace("A")] + [_trace("B")] * 10,
+    ]
+    runs = [
+        simulate_asc_dirichlet_path(
+            seq,
+            16,
+            conf_thresh=0.95,
+            alpha=1.0,
+            checkable_depths=dense_cps,
+            max_batch_size=8,
+            cluster_mode="v2_online",
+        )
+        for seq in competitive_paths
+    ]
+    dom = verify_pathwise_round_dominance(runs)
+    assert dom["bstar_overshoot_count"] == 0
+    assert dom["bstar_mismatch_count"] == 0
+    assert dom["pathwise_dominant_all"] is True
+    assert any(r["level1b_leader_only"]["n_rounds"] > r["bstar"]["n_rounds"] for r in runs)
+
+
 def test_alpha_risk_spectrum_zero_anchor_and_ood_drift() -> None:
     d_cps = (2, 4, 6, 12, 16)
     pol = PolicySpec("S", d_cps, 16, het_tier1_agree=True, shrink_m=1.0)

@@ -1,5 +1,5 @@
-from ricl_experiment.evaluation.answer import AnswerStatus, classify_answer
-from ricl_experiment.track1 import evaluate_output, format_boxed_answer
+from sharppar.evaluation.answer import AnswerStatus, classify_answer
+from sharppar.track1 import evaluate_output, format_boxed_answer
 
 
 def test_conflicting_explicit_answer_markers_are_sent_to_blinded_review():

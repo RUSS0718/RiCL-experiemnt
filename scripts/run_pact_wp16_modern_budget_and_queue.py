@@ -22,7 +22,6 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from ricl_experiment.pact import compute_tpcs_support, ensure_canonical_answers
 from scripts.run_pact_p0_frontier import LTT_DELTA, MAX_GRID_POINTS, _data_independent_fixed_grid
 from scripts.run_pact_stage0_redteam import _split_group_ids_50_50
 from scripts.run_pact_upgrade_suite import _load_jsonl
@@ -35,6 +34,7 @@ from scripts.wp16_evaluators import (
     prefix_decisions_safe,
 )
 from scripts.wp16_experiments import _build_pooled_math, _clipped_sfn, _extract_paths_and_gids
+from sharppar.parallel import compute_tpcs_support, ensure_canonical_answers
 
 OUT_DIR = REPO_ROOT / "results" / "pact_wp16"
 LIVE_B3V3_DIR = REPO_ROOT / "results" / "pact_b3_v3_randomized_live"

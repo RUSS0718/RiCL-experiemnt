@@ -34,8 +34,6 @@ if str(REPO_ROOT) not in sys.path:
 
 import numpy as np
 
-from ricl_experiment.pact import compute_tpcs_support, ensure_canonical_answers
-from ricl_experiment.pact.evaluation import _summarize_bootstrap_diff
 from scripts.run_pact_stage0_redteam import (
     _clopper_pearson_upper_cached,
     _eval_risc_fixed_k,
@@ -46,6 +44,8 @@ from scripts.run_pact_stage0_redteam import (
     _split_group_ids_50_50,
 )
 from scripts.run_pact_upgrade_suite import _score_fn_from_map
+from sharppar.parallel import compute_tpcs_support, ensure_canonical_answers
+from sharppar.parallel.evaluation import _summarize_bootstrap_diff
 
 OUT_DIR = REPO_ROOT / "results" / "pact_p0_frontier"
 CKPT_DIR = REPO_ROOT / "results" / "wodag_v2_checkpoints" / "lora_full310_ep1"

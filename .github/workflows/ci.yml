@@ -1,4 +1,4 @@
-name: PACT Offline CI & Guardrails
+name: SharpPar Offline CI & Guardrails
 
 on:
   pull_request:
@@ -33,19 +33,62 @@ jobs:
       - name: Install Python 3.12 and dependencies
         run: uv sync --locked --dev
 
-      - name: Run ruff on PACT core, WP-17, and guardrail modules
+      - name: Run ruff on SharpPar core, WP-17, and guardrail modules
         run: |
           uv run python -m ruff check \
-            src/ricl_experiment/pact/__init__.py \
-            src/ricl_experiment/pact/certification.py \
-            src/ricl_experiment/pact/support.py \
-            src/ricl_experiment/care_study/client_pool.py \
+            src/sharppar/parallel/__init__.py \
+            src/sharppar/parallel/adaptive_parallel_laws.py \
+            src/sharppar/parallel/baselines_p1.py \
+            src/sharppar/parallel/billing.py \
+            src/sharppar/parallel/certification.py \
+            src/sharppar/parallel/cost_aware.py \
+            src/sharppar/parallel/external_baselines.py \
+            src/sharppar/parallel/external_parallel.py \
+            src/sharppar/parallel/feasibility_model.py \
+            src/sharppar/parallel/fixed_resource.py \
+            src/sharppar/parallel/formal_theory_wp21.py \
+            src/sharppar/parallel/information_lattice.py \
+            src/sharppar/parallel/integrity.py \
+            src/sharppar/parallel/phase_diagram.py \
+            src/sharppar/parallel/policy_engine.py \
+            src/sharppar/parallel/power_gate.py \
+            src/sharppar/parallel/router.py \
+            src/sharppar/parallel/sharp_parallel.py \
+            src/sharppar/parallel/stopping_theory.py \
+            src/sharppar/parallel/support.py \
+            src/sharppar/parallel/wp19_learn.py \
+            src/sharppar/parallel/wp21_external_taxonomy.py \
+            src/sharppar/parallel/wp21_p0_theory_hardening.py \
+            src/sharppar/parallel/wp21_p1_rigor_analysis.py \
+            src/sharppar/parallel/wp21_theory_unification.py \
+            src/sharppar/care_study/client_pool.py \
             scripts/wp17_common.py \
             scripts/run_wp17_*.py \
             scripts/build_wp17_*.py \
             scripts/colab_l4_prm_service.py \
             scripts/run_pact_b3_v3_randomized_live.py \
+            scripts/run_wp18_issue85_p0_audit.py \
+            scripts/apply_wp18_issue85_p03_adjudication.py \
+            scripts/run_wp18_issue85_p1_dev.py \
+            scripts/run_wp18_issue85_mechanisms.py \
+            scripts/run_wp18_issue85_b2_b3.py \
+            scripts/run_wp18_issue85_g1_suite.py \
+            scripts/run_wp18_issue85_layer4_power_and_ortho.py \
+            scripts/run_wp19_*.py \
+            scripts/diagnose_wp20_gate_a.py \
+            scripts/run_wp20_*.py \
+            scripts/colab_run_wp21_*.py \
+            scripts/run_wp21_*.py \
+            scripts/plot_wp19_figures.py \
+            scripts/plot_wp19_followup_figures.py \
             tests/test_pact_certification.py \
+            tests/test_pact_issue85_p0.py \
+            tests/test_pact_issue85_stability.py \
+            tests/test_pact_issue85_baselines.py \
+            tests/test_pact_issue85_power_and_ortho.py \
+            tests/test_pact_wp19_*.py \
+            tests/test_pact_wp20_*.py \
+            tests/test_pact_wp21_*.py \
             tests/test_wp17_*.py \
             tests/test_repo_guardrails.py
 

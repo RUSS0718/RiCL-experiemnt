@@ -887,7 +887,7 @@ def main() -> None:
         # Raw unweighted K8 majority accuracy
         valid_c = [(tr.get("extracted_answer"), bool(tr.get("correct"))) for tr in seq8 if (not is_truncated_trace(tr)) and tr.get("extracted_answer")]
         if valid_c:
-            from ricl_experiment.pact import ensure_canonical_answers
+            from sharppar.parallel import ensure_canonical_answers
 
             cans = ensure_canonical_answers([{"extracted_answer": a, "is_length_truncated": False} for a, _ in valid_c])
             cnt = collections.Counter(c for c in cans if c is not None)

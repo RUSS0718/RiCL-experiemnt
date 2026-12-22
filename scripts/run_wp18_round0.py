@@ -40,7 +40,6 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from ricl_experiment.datasets.manifest import normalize_problem, problem_fingerprint
 from scripts.run_pact_stage0_redteam import _split_group_ids_50_50
 from scripts.run_pact_wp16_suite import (
     MATH_SOURCE_COHORTS,
@@ -72,6 +71,7 @@ from scripts.wp18_core import (
     stratified_paired_interaction_bootstrap,
     summarize_sfg_records,
 )
+from sharppar.datasets.manifest import normalize_problem, problem_fingerprint
 
 ROUND0_DIR = WP18_OUT_ROOT / "round0"
 LEGACY_DATA_DIR = Path(r"D:\project\RiCL_experiment\data")

@@ -504,7 +504,7 @@ def main() -> None:
     fig_path = _make_figure(dev_sum, r1_clean_sum, reach_dev, sched_dev)
 
     hashes = {
-        "math_equivalence.py": sha256_file(REPO_ROOT / "src" / "ricl_experiment" / "pact" / "math_equivalence.py"),
+        "math_equivalence.py": sha256_file(REPO_ROOT / "src" / "sharppar" / "parallel" / "math_equivalence.py"),
         "wp18_core.py": sha256_file(REPO_ROOT / "scripts" / "wp18_core.py"),
         "wp16_evaluators.py": sha256_file(REPO_ROOT / "scripts" / "wp16_evaluators.py"),
         "run_wp18_18_2_sfpg_offline.py": sha256_file(Path(__file__).resolve()),
@@ -710,7 +710,7 @@ def main() -> None:
         "## 6. 一键离线复现命令",
         "",
         "```powershell",
-        r"Set-Location D:\project\RiCL-woDAG-v2",
+        r"Set-Location D:\project\SharpPar",
         r".\.venv\Scripts\python.exe -B scripts\run_wp18_18_2_sfpg_offline.py",
         "```",
     ])

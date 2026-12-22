@@ -35,7 +35,7 @@ def test_frozen200_readonly_guardrail() -> None:
 
 
 def test_wp17_provider_pool_uses_only_sophnet_and_aigcpro() -> None:
-    from ricl_experiment.care_study.client_pool import CARE_MODELS
+    from sharppar.care_study.client_pool import CARE_MODELS
 
     configure_wp17_providers()
     assert CARE_MODELS["qwen3.8-flash"]["host"] == "api.sophnet.com"

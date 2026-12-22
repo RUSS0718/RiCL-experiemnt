@@ -34,10 +34,6 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from ricl_experiment.care_study.client_pool import CARE_MODELS
-from ricl_experiment.care_study.datasets import CareProblem
-from ricl_experiment.care_study.pool_builder import collect_traces
-from ricl_experiment.motivation_v4.client import AllKeysExhaustedError
 from scripts.run_pact_p1_online_router import (
     MODEL_DS,
     MODEL_Q38,
@@ -46,6 +42,10 @@ from scripts.run_pact_p1_online_router import (
     _sanitize_pool_file,
 )
 from scripts.run_pact_upgrade_suite import _load_jsonl
+from sharppar.care_study.client_pool import CARE_MODELS
+from sharppar.care_study.datasets import CareProblem
+from sharppar.care_study.pool_builder import collect_traces
+from sharppar.motivation_v4.client import AllKeysExhaustedError
 
 CARE_MODELS["qwen3.8-flash"] = {
     "family": "Qwen3.8",
@@ -193,7 +193,7 @@ def _run_score(prm_client: _HttpPrmClient, out_dir: Path, *, batch_size: int = 8
 
 
 def _run_dry_run_mock() -> None:
-    from scripts.colab_l4_prm_service import _ThreadingHTTPServer, _make_handler
+    from scripts.colab_l4_prm_service import _make_handler, _ThreadingHTTPServer
 
     def _mock_score(problem: str, steps: list[str], trace_key: str, skip_prm: bool) -> dict[str, Any]:
         return {"trace_key": trace_key, "ep1_prob": 0.85, "ep1_margin": 1.7, "prm_last": 0.85, "n_steps": len(steps), "n_tokens": 50, "skipped": False, "latency_ms": 0.5}

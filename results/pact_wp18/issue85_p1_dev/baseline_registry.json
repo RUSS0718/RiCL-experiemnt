@@ -1,0 +1,421 @@
+{
+  "git_head": "20e93c51355bfeecf48f65a5686bae4c41adc6d7",
+  "generated_utc": "2026-12-15T06:18:50.338379+00:00",
+  "case_logprobs_audit": {
+    "method": "CASE",
+    "citation": "EMNLP 2026 Findings 1983",
+    "n_cohorts_audited": 14,
+    "has_logprobs": false,
+    "missing_fields": [
+      "logprobs",
+      "token_logprobs",
+      "top_logprobs"
+    ],
+    "per_cohort_has_logprobs": {
+      "Hard-201": {
+        "n_problems": 201,
+        "in_devmath711": true,
+        "has_logprobs": false
+      },
+      "BeyondAIME-100": {
+        "n_problems": 100,
+        "in_devmath711": false,
+        "has_logprobs": false
+      },
+      "frozen200": {
+        "n_problems": 200,
+        "in_devmath711": false,
+        "has_logprobs": false
+      },
+      "DS_GLM_frozen200": {
+        "n_problems": 200,
+        "in_devmath711": false,
+        "has_logprobs": false
+      },
+      "fresh2025": {
+        "n_problems": 60,
+        "in_devmath711": true,
+        "has_logprobs": false
+      },
+      "GPQA-Diamond": {
+        "n_problems": 198,
+        "in_devmath711": false,
+        "has_logprobs": false
+      },
+      "Llama_frozen200": {
+        "n_problems": 200,
+        "in_devmath711": false,
+        "has_logprobs": false
+      },
+      "BlindDeepMath-100": {
+        "n_problems": 100,
+        "in_devmath711": true,
+        "has_logprobs": false
+      },
+      "Blind2026-90": {
+        "n_problems": 90,
+        "in_devmath711": true,
+        "has_logprobs": false
+      },
+      "P1_Blind120": {
+        "n_problems": 120,
+        "in_devmath711": true,
+        "has_logprobs": false
+      },
+      "B1_New140": {
+        "n_problems": 140,
+        "in_devmath711": true,
+        "has_logprobs": false
+      },
+      "Pooled-Math-911": {
+        "n_problems": 911,
+        "in_devmath711": false,
+        "has_logprobs": false
+      },
+      "BlindOmniCert-260": {
+        "n_problems": 260,
+        "in_devmath711": false,
+        "has_logprobs": false
+      },
+      "BlindMath-220": {
+        "n_problems": 220,
+        "in_devmath711": false,
+        "has_logprobs": false
+      }
+    },
+    "comparable_scope": "unrunnable_on_cached_reasoning_traces",
+    "open_weight_repro_plan": "Probe provider API logprobs field first; for external CASE reproduction without disturbing reserved confirmation pools, pair an open-weight model exposing token logprobs via vLLM/OpenAI client."
+  },
+  "arms": [
+    {
+      "arm_id": "Stable",
+      "category": "ours_main",
+      "native_or_adapted": "adapted_unified",
+      "paper_ref": "WP-18 P0 unified 1-step stable policy (S)",
+      "risk_denominator": "n_accepted",
+      "eligible_for_B_selection": false,
+      "natural_n_hypotheses": 80,
+      "notes": "Primary candidate A when H2 does not replace S"
+    },
+    {
+      "arm_id": "S_Odd8",
+      "category": "ours_lossless",
+      "native_or_adapted": "exact_lossless",
+      "paper_ref": "PACT odd-checkpoint lossless certificate for S (k=3,5,7)",
+      "risk_denominator": "n_accepted",
+      "eligible_for_B_selection": false,
+      "natural_n_hypotheses": 80,
+      "notes": "Decision/answer/correctness identical to Stable; reduces runtime tokens"
+    },
+    {
+      "arm_id": "S+C",
+      "category": "ours_b2_sc",
+      "native_or_adapted": "cross_fitted",
+      "paper_ref": "Causal K4 cost-aware early-reject on S (5-fold GID CV inside cal)",
+      "risk_denominator": "n_accepted",
+      "eligible_for_B_selection": false,
+      "natural_n_hypotheses": 80,
+      "notes": "Evaluated by H2 LOSO gate"
+    },
+    {
+      "arm_id": "P",
+      "category": "ours_legacy",
+      "native_or_adapted": "adapted_unified",
+      "paper_ref": "WP-16 baseline sequential policy P",
+      "risk_denominator": "n_accepted",
+      "eligible_for_B_selection": true,
+      "natural_n_hypotheses": 80,
+      "notes": "Historical baseline"
+    },
+    {
+      "arm_id": "Odd8",
+      "category": "ours_lossless",
+      "native_or_adapted": "exact_lossless",
+      "paper_ref": "Lossless odd-checkpoint certificate for P",
+      "risk_denominator": "n_accepted",
+      "eligible_for_B_selection": true,
+      "natural_n_hypotheses": 80,
+      "notes": "Identical output to P"
+    },
+    {
+      "arm_id": "K2_then_Exact8",
+      "category": "simple_exact",
+      "native_or_adapted": "adapted_unified",
+      "paper_ref": "K=2 heterogeneous accept then Exact-Stop up to H=8",
+      "risk_denominator": "n_accepted",
+      "eligible_for_B_selection": true,
+      "natural_n_hypotheses": 80,
+      "notes": "Permanent main comparator"
+    },
+    {
+      "arm_id": "K6",
+      "category": "simple_exact",
+      "native_or_adapted": "adapted_unified",
+      "paper_ref": "Fixed horizon H=6 Exact-Stop",
+      "risk_denominator": "n_accepted",
+      "eligible_for_B_selection": true,
+      "natural_n_hypotheses": 80,
+      "notes": "Permanent main comparator"
+    },
+    {
+      "arm_id": "K2_then_Exact6",
+      "category": "simple_exact",
+      "native_or_adapted": "adapted_unified",
+      "paper_ref": "K=2 heterogeneous accept then Exact-Stop up to H=6",
+      "risk_denominator": "n_accepted",
+      "eligible_for_B_selection": true,
+      "natural_n_hypotheses": 80,
+      "notes": "Compact-horizon comparator"
+    },
+    {
+      "arm_id": "K4",
+      "category": "simple_exact",
+      "native_or_adapted": "adapted_unified",
+      "paper_ref": "Fixed horizon H=4 Exact-Stop",
+      "risk_denominator": "n_accepted",
+      "eligible_for_B_selection": true,
+      "natural_n_hypotheses": 80,
+      "notes": "Fixed small-budget comparator"
+    },
+    {
+      "arm_id": "K8",
+      "category": "simple_exact",
+      "native_or_adapted": "adapted_unified",
+      "paper_ref": "Fixed horizon H=8 Exact-Stop",
+      "risk_denominator": "n_accepted",
+      "eligible_for_B_selection": true,
+      "natural_n_hypotheses": 80,
+      "notes": "High-cost exact baseline"
+    },
+    {
+      "arm_id": "ASC_LTT",
+      "category": "external_adapted",
+      "native_or_adapted": "adapted_ltt",
+      "paper_ref": "Aggarwal et al. 2023 Dirichlet stopping + Fixed40 LTT",
+      "risk_denominator": "n_accepted",
+      "eligible_for_B_selection": true,
+      "natural_n_hypotheses": 80,
+      "notes": "Often 0 feasible at 0.65x cap"
+    },
+    {
+      "arm_id": "ESC_LTT",
+      "category": "external_adapted",
+      "native_or_adapted": "adapted_ltt",
+      "paper_ref": "Li et al. 2024 window agreement stopping + Fixed40 LTT",
+      "risk_denominator": "n_accepted",
+      "eligible_for_B_selection": true,
+      "natural_n_hypotheses": 80,
+      "notes": "Equal-protocol LTT adaptation"
+    },
+    {
+      "arm_id": "ReASC_LTT",
+      "category": "external_adapted",
+      "native_or_adapted": "adapted_ltt",
+      "paper_ref": "Kim et al. ACL 2026 Findings (unified K=2..8 start) + Fixed40 LTT",
+      "risk_denominator": "n_accepted",
+      "eligible_for_B_selection": true,
+      "natural_n_hypotheses": 80,
+      "notes": "Permanent main comparator"
+    },
+    {
+      "arm_id": "ReASC_native_k1_LTT",
+      "category": "external_native_ltt",
+      "native_or_adapted": "native_k1_ltt",
+      "paper_ref": "Native two-stage ReASC (allows k=1 exit) + Fixed40 LTT",
+      "risk_denominator": "n_accepted",
+      "eligible_for_B_selection": true,
+      "natural_n_hypotheses": 80,
+      "notes": "Includes trace-1 PRM/scoring tokens"
+    },
+    {
+      "arm_id": "ReASC_native_k1",
+      "category": "external_native_unfiltered",
+      "native_or_adapted": "native_k1",
+      "paper_ref": "Unfiltered native two-stage ReASC (no LTT risk certification)",
+      "risk_denominator": "unfiltered_no_ltt",
+      "eligible_for_B_selection": false,
+      "natural_n_hypotheses": 0,
+      "notes": "Not LTT-certified; excluded from B selection"
+    },
+    {
+      "arm_id": "DualThr_LTT_matchedM",
+      "category": "external_adapted",
+      "native_or_adapted": "adapted_ltt",
+      "paper_ref": "Project dual-threshold heuristic alias identical to matched-M CT_SelectiveRisk_LTT",
+      "risk_denominator": "n_accepted",
+      "eligible_for_B_selection": false,
+      "natural_n_hypotheses": 80,
+      "notes": "Audit alias of matched-M CT_SelectiveRisk_LTT"
+    },
+    {
+      "arm_id": "CT_SelectiveRisk_LTT",
+      "category": "external_conformal",
+      "native_or_adapted": "adapted_selective",
+      "paper_ref": "ConformalThinking (ICML 2026) dual-threshold under conditional selective risk (matched M)",
+      "risk_denominator": "n_accepted",
+      "eligible_for_B_selection": true,
+      "natural_n_hypotheses": 80,
+      "notes": "Calibrated at matched M (80/320) on identical 40-grid tensor"
+    },
+    {
+      "arm_id": "CT_SelectiveRisk_nativeM40",
+      "category": "external_audit_ref",
+      "native_or_adapted": "native_m40_ref",
+      "paper_ref": "ConformalThinking single-arm native M=40 Bonferroni reference",
+      "risk_denominator": "n_accepted",
+      "eligible_for_B_selection": false,
+      "natural_n_hypotheses": 40,
+      "notes": "Audit-only single-arm M=40 reference"
+    },
+    {
+      "arm_id": "CT_MarginalError_LTT",
+      "category": "external_quarantined",
+      "native_or_adapted": "marginal_risk_only",
+      "paper_ref": "ConformalThinking under marginal error P(Accept & Wrong)<=alpha",
+      "risk_denominator": "N_total",
+      "eligible_for_B_selection": false,
+      "natural_n_hypotheses": 40,
+      "notes": "Quarantined: marginal denominator incomparable to selective risk"
+    },
+    {
+      "arm_id": "F2R2_LTT",
+      "category": "external_adapted",
+      "native_or_adapted": "adapted_ltt",
+      "paper_ref": "F2R (arXiv:2612.08857) m=2 stopping + Fixed40 PRM/LTT overlay",
+      "risk_denominator": "n_accepted",
+      "eligible_for_B_selection": true,
+      "natural_n_hypotheses": 80,
+      "notes": "Stream batch_size=2 billing"
+    },
+    {
+      "arm_id": "F2R3_LTT",
+      "category": "external_adapted",
+      "native_or_adapted": "adapted_ltt",
+      "paper_ref": "F2R (arXiv:2612.08857) m=3 stopping + Fixed40 PRM/LTT overlay",
+      "risk_denominator": "n_accepted",
+      "eligible_for_B_selection": true,
+      "natural_n_hypotheses": 80,
+      "notes": "Stream batch_size=2 billing"
+    },
+    {
+      "arm_id": "F2R2_native",
+      "category": "external_native_unfiltered",
+      "native_or_adapted": "native",
+      "paper_ref": "Native unfiltered F2R m=2 (no PRM threshold filter)",
+      "risk_denominator": "unfiltered_no_ltt",
+      "eligible_for_B_selection": false,
+      "natural_n_hypotheses": 0,
+      "notes": "No LTT risk certification"
+    },
+    {
+      "arm_id": "F2R3_native",
+      "category": "external_native_unfiltered",
+      "native_or_adapted": "native",
+      "paper_ref": "Native unfiltered F2R m=3 (no PRM threshold filter)",
+      "risk_denominator": "unfiltered_no_ltt",
+      "eligible_for_B_selection": false,
+      "natural_n_hypotheses": 0,
+      "notes": "No LTT risk certification"
+    },
+    {
+      "arm_id": "NextSample_StreamMarginal_LTT",
+      "category": "external_adapted",
+      "native_or_adapted": "adapted_streaming",
+      "paper_ref": "NextSample (arXiv:2612.10487) streaming marginal-gain stopping (matched M)",
+      "risk_denominator": "n_accepted",
+      "eligible_for_B_selection": true,
+      "natural_n_hypotheses": 80,
+      "notes": "Causal single-problem stream rule calibrated at matched M (80/320)"
+    },
+    {
+      "arm_id": "NextSample_StreamMarginal_nativeM40",
+      "category": "external_audit_ref",
+      "native_or_adapted": "native_m40_ref",
+      "paper_ref": "NextSample streaming single-arm native M=40 Bonferroni reference",
+      "risk_denominator": "n_accepted",
+      "eligible_for_B_selection": false,
+      "natural_n_hypotheses": 40,
+      "notes": "Audit-only single-arm M=40 reference"
+    },
+    {
+      "arm_id": "NextSample_BatchAlloc",
+      "category": "external_quarantined",
+      "native_or_adapted": "native_batch_budget",
+      "paper_ref": "NextSample native batch shared-budget greedy pair allocator",
+      "risk_denominator": "n_accepted",
+      "eligible_for_B_selection": false,
+      "natural_n_hypotheses": 40,
+      "notes": "Quarantined: couples batch problems under shared budget"
+    },
+    {
+      "arm_id": "Random_K_preset",
+      "category": "simple_random",
+      "native_or_adapted": "preset_weights",
+      "paper_ref": "Random-K mixture with preset budget weights",
+      "risk_denominator": "n_accepted",
+      "eligible_for_B_selection": true,
+      "natural_n_hypotheses": 80,
+      "notes": "Preset weight control"
+    },
+    {
+      "arm_id": "Random_K_indep_weights",
+      "category": "simple_random",
+      "native_or_adapted": "disjoint_weight_sel",
+      "paper_ref": "Random-K mixture with 40%/60% GID-disjoint weight selection & LTT cert",
+      "risk_denominator": "n_accepted",
+      "eligible_for_B_selection": true,
+      "natural_n_hypotheses": 80,
+      "notes": "Zero GID leakage random control"
+    },
+    {
+      "arm_id": "B2_DifficultyOnly",
+      "category": "b2_supervised",
+      "native_or_adapted": "cross_fitted",
+      "paper_ref": "B2 pre-inference difficulty-tag metadata K4 early-reject controller",
+      "risk_denominator": "n_accepted",
+      "eligible_for_B_selection": true,
+      "natural_n_hypotheses": 80,
+      "notes": "Same 5-fold GID CV & LTT protocol"
+    },
+    {
+      "arm_id": "B2_PredContinueCorrect",
+      "category": "b2_supervised",
+      "native_or_adapted": "cross_fitted",
+      "paper_ref": "B2 K4 P(Y_cont=1|h4) predictor K4 early-reject controller",
+      "risk_denominator": "n_accepted",
+      "eligible_for_B_selection": true,
+      "natural_n_hypotheses": 80,
+      "notes": "Same 5-fold GID CV & LTT protocol"
+    },
+    {
+      "arm_id": "B2_DirectNetUtility",
+      "category": "b2_supervised",
+      "native_or_adapted": "cross_fitted",
+      "paper_ref": "B2 K4 direct Huber utility regression early-reject controller",
+      "risk_denominator": "n_accepted",
+      "eligible_for_B_selection": true,
+      "natural_n_hypotheses": 80,
+      "notes": "Same 5-fold GID CV & LTT protocol"
+    },
+    {
+      "arm_id": "S_TruncOnly_K4",
+      "category": "b2_control",
+      "native_or_adapted": "heuristic",
+      "paper_ref": "Simple truncation-only rule (reject active K4 if n_trunc >= 1)",
+      "risk_denominator": "n_accepted",
+      "eligible_for_B_selection": false,
+      "natural_n_hypotheses": 80,
+      "notes": "Control for S+C"
+    },
+    {
+      "arm_id": "CASE",
+      "category": "external_unrunnable",
+      "native_or_adapted": "unrunnable_cached",
+      "paper_ref": "CASE (EMNLP 2026 Findings 1983) requiring token logprobs",
+      "risk_denominator": "n_accepted",
+      "eligible_for_B_selection": false,
+      "natural_n_hypotheses": 0,
+      "notes": "has_logprobs=False; requires open-weight API/logprobs"
+    }
+  ]
+}

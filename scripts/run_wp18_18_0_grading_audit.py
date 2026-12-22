@@ -34,10 +34,6 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from ricl_experiment.pact.math_equivalence import (
-    offline_grade_math_answer,
-    online_prefix_cluster_answers,
-)
 from scripts.build_wp18_round1_dataset import FROZEN_COST_RATES_USD, ROUND1_DIR
 from scripts.run_pact_wp16_suite import MATH_SOURCE_COHORTS, _git_head, _load_problem_texts_and_fps
 from scripts.run_wp17_math_grading_audit import ANSWER_KEY_PATHS
@@ -66,11 +62,15 @@ from scripts.wp17_common import (
     write_jsonl,
 )
 from scripts.wp18_core import WP18_OUT_ROOT, clip01, evaluate_sfpg_for_path, fixed40_taus
+from sharppar.parallel.math_equivalence import (
+    offline_grade_math_answer,
+    online_prefix_cluster_answers,
+)
 
 OUT_DIR = WP18_OUT_ROOT / "stage18_0_audit"
 OLD_AUDIT_JSON = REPO_ROOT / "results" / "pact_wp17_grading_audit" / "wp17_math_grading_audit.json"
 OLD_STAGE2_AUDIT_JSON = REPO_ROOT / "results" / "pact_wp17_grading_audit" / "wp17_stage2_math_audit.json"
-MATH_EQ_PATH = REPO_ROOT / "src" / "ricl_experiment" / "pact" / "math_equivalence.py"
+MATH_EQ_PATH = REPO_ROOT / "src" / "sharppar" / "parallel" / "math_equivalence.py"
 HARD310_KEY_PATH = Path(r"D:\project\RiCL_experiment\data\track3-hard310\answer_key.jsonl")
 
 STAGE2_DATA_DIR = WP17_OUT_ROOT / "stage2_datasets"
@@ -300,7 +300,7 @@ def _audit_cohort_versions(
             permissive_flip_pids.append(pid)
 
         # Build permissive cluster representatives if any bare-degree matches occurred
-        from ricl_experiment.pact.math_equivalence import compare_math_answers
+        from sharppar.parallel.math_equivalence import compare_math_answers
 
         cl_perm: list[str | None] = []
         reps_p: list[str] = []
@@ -1014,7 +1014,7 @@ def main() -> None:
         "## 6. 一键离线复现命令",
         "",
         "```powershell",
-        r"Set-Location D:\project\RiCL-woDAG-v2",
+        r"Set-Location D:\project\SharpPar",
         r".\.venv\Scripts\python.exe -B scripts\run_wp18_18_0_grading_audit.py",
         "```",
     ])

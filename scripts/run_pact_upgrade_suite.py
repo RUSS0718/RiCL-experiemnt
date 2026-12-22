@@ -33,9 +33,9 @@ from typing import Any, Callable
 
 import numpy as np
 
-from ricl_experiment.evaluation.trustworthy import TrustworthyItem
-from ricl_experiment.motivation_v5.ms1_censored import compute_auroc
-from ricl_experiment.pact import (
+from sharppar.evaluation.trustworthy import TrustworthyItem
+from sharppar.motivation_v5.ms1_censored import compute_auroc
+from sharppar.parallel import (
     STEP_FEATURE_NAMES,
     STEP_FEATURE_NAMES_NO_LENGTH,
     PactRoutingConfig,

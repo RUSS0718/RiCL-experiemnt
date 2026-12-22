@@ -10,8 +10,8 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from ricl_experiment.care_study.datasets import CareProblem
 from scripts.run_wp17_live_dir_e import run_live_scheduler_chunk, select_unused_new140_problems
+from sharppar.care_study.datasets import CareProblem
 
 
 class _MockPrm:

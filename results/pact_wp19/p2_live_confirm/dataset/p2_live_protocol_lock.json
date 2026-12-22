@@ -1,0 +1,163 @@
+{
+  "schema_version": "wp19_p2_live_protocol_lock_v1",
+  "generated_utc": "2026-12-15T15:16:30.570412+00:00",
+  "git_head": "a6543ab4d4f8cc869f78c24c5c0afc4207c98432",
+  "policy": {
+    "name": "Exact_Stop",
+    "horizon": 32,
+    "checkpoints": [
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      14,
+      16,
+      18,
+      20,
+      22,
+      24,
+      26,
+      28,
+      30,
+      32
+    ],
+    "checkable_depths": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32
+    ],
+    "max_batch_size": 8,
+    "tau": 0.35,
+    "shrink_m": 1.0,
+    "het_tier1_agree": true,
+    "slot2_distinct_family": true,
+    "cluster_mode": "v2_online",
+    "angle_mode": "strict",
+    "scoring_mode": "PRM_FREE"
+  },
+  "arms": [
+    "p2_safe_b8",
+    "protocol_safe_static_b8",
+    "full_batch_8x4"
+  ],
+  "protocol_safe_static_schedule": [
+    8,
+    8,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "full_batch_schedule": [
+    8,
+    8,
+    8,
+    8
+  ],
+  "generation": {
+    "even_slot_model": "deepseek-v4.1-flash",
+    "even_slot_host": "eo.aigcpro.org",
+    "odd_slot_model": "glm-5.3-flash",
+    "odd_slot_host": "tokenrhythm.studio",
+    "max_output_tokens": 28672,
+    "max_reasoning_chars": 114688,
+    "reasoning_effort": "high",
+    "temperature": 0.7,
+    "top_p": 0.95,
+    "timeout_s": 720.0,
+    "socket_timeout_s": 240.0,
+    "max_drop_retries": 1
+  },
+  "conservative_usd_rates": {
+    "deepseek-v4.1-flash": {
+      "input_per_1m": 0.8,
+      "output_per_1m": 3.2,
+      "host": "eo.aigcpro.org",
+      "family": "DeepSeek-v4.1"
+    },
+    "glm-5.3-flash": {
+      "input_per_1m": 0.12,
+      "output_per_1m": 0.42,
+      "host": "tokenrhythm.studio",
+      "family": "GLM-5.3"
+    }
+  },
+  "dataset": {
+    "reserve_verified_n": 1996,
+    "main100_n": 100,
+    "smoke10_n": 10,
+    "main100_source_counts": {
+      "math500": 14,
+      "olympiadbench": 17,
+      "omni_short": 69
+    },
+    "smoke10_source_counts": {
+      "math500": 1,
+      "olympiadbench": 2,
+      "omni_short": 7
+    },
+    "overlap_checks": {
+      "pilot300_vs_main100_gid": 0,
+      "pilot300_vs_smoke10_gid": 0,
+      "main100_vs_smoke10_gid": 0,
+      "pilot300_vs_main100_fp": 0,
+      "pilot300_vs_smoke10_fp": 0,
+      "main100_vs_smoke10_fp": 0
+    },
+    "paths": {
+      "main100_problems": "D:\\project\\RiCL-woDAG-v2\\results\\pact_wp19\\p2_live_confirm\\dataset\\p2_main100_problems.jsonl",
+      "main100_answer_key": "D:\\project\\RiCL-woDAG-v2\\results\\pact_wp19\\p2_live_confirm\\dataset\\p2_main100_answer_key.jsonl",
+      "smoke10_problems": "D:\\project\\RiCL-woDAG-v2\\results\\pact_wp19\\p2_live_confirm\\dataset\\p2_smoke10_problems.jsonl",
+      "smoke10_answer_key": "D:\\project\\RiCL-woDAG-v2\\results\\pact_wp19\\p2_live_confirm\\dataset\\p2_smoke10_answer_key.jsonl"
+    },
+    "sha256": {
+      "pilot300_reserve_1996": "e27107a5f33b48cc1db28bd3af5092551bcd6e3df6a9c4ab7c66d5496729e4fe",
+      "main100_problems": "6fff68525dbb99bead0e150c92808874c3f2f6c39535cccdc2dbd460433f8e01",
+      "main100_answer_key": "0b88a0f672e60ddc8960bc3821316d09a2161ddb4288eb76450d568ffc4c7eb1",
+      "smoke10_problems": "c0054c21364a469580f6cf6256e08cca899afffcd50bda98fb46f9867e8326d1",
+      "smoke10_answer_key": "38dc667616b6fcd2410c8ddc51190e251ba530681ff26386d0d69ed7547c11cf"
+    }
+  }
+}

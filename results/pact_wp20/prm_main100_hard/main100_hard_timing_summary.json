@@ -1,0 +1,11 @@
+{
+  "gpu": "NVIDIA L4",
+  "attn_impl": "sdpa",
+  "vram_peak_gb": 13.69,
+  "stage0_p_zs": {
+    "n": 2350,
+    "mean_ms": 209.64
+  },
+  "stage2b_skipped_reason": "local_uplink_too_slow_for_187mb_lora",
+  "complete": true
+}

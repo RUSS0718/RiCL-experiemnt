@@ -14,9 +14,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-import ricl_experiment.care_study.client_pool as _client_pool_mod
-from ricl_experiment.care_study.datasets import CareProblem
-from ricl_experiment.motivation_v4.client import AllKeysExhaustedError, CallRecord
+import sharppar.care_study.client_pool as _client_pool_mod
 from scripts.run_pact_p1_online_router import _build_trace_dict, _is_valid_trace_record
 from scripts.run_wp17_stage2_collect import (
     _apply_parallel_tr_glm_split,
@@ -26,6 +24,8 @@ from scripts.run_wp17_stage2_collect import (
     evaluate_pilot_preflight,
     parse_general_verifier_score,
 )
+from sharppar.care_study.datasets import CareProblem
+from sharppar.motivation_v4.client import AllKeysExhaustedError, CallRecord
 
 
 def test_parse_general_verifier_score() -> None:

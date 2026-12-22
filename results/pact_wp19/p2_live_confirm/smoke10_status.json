@@ -1,0 +1,27 @@
+{
+  "split": "smoke10",
+  "updated_utc": "2026-12-15T16:39:57.040166+00:00",
+  "completed_pairs": 30,
+  "target_pairs": 30,
+  "probe": {
+    "mode": "live",
+    "aigcpro_active": [
+      "API_KEY_GUO"
+    ],
+    "aigcpro_details": [
+      "API_KEY_GUO:http_200"
+    ],
+    "jiyuan_active": [
+      "JIYUAN_1",
+      "JIYUAN_2"
+    ],
+    "jiyuan_details": [
+      "JIYUAN_1:http_200",
+      "JIYUAN_2:http_200",
+      "JIYUAN_3:http_402",
+      "JIYUAN_4:http_402",
+      "JIYUAN_8:http_402",
+      "JIYUAN_9:http_402"
+    ]
+  }
+}

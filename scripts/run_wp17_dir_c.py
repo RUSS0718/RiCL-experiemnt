@@ -102,7 +102,7 @@ def run_three_factor_isolation(cohorts: dict[str, dict[str, Any]]) -> dict[str, 
         eval_pos = np.asarray([i for i, g in enumerate(gids) if g not in cal_set], dtype=np.int64)
 
         # Precompute 3-tier arrays (2, 4, 8)
-        from ricl_experiment.pact import compute_tpcs_support, ensure_canonical_answers
+        from sharppar.parallel import compute_tpcs_support, ensure_canonical_answers
 
         n_p = len(paths)
         ext = {f"{k}_{f}": np.zeros(n_p, dtype=(bool if f in ("can", "y") else np.float64)) for k in (2, 4, 8) for f in ("can", "s", "y", "tok")}

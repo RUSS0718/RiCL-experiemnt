@@ -1,0 +1,4463 @@
+{
+  "fixed_tau_summary": {
+    "tau_nearest_0.40 (idx=17, tau=0.410598)": {
+      "P": {
+        "c100": 76.512,
+        "w100": 5.204,
+        "risk_pct": 6.368,
+        "coverage_pct": 81.716,
+        "mean_tok": 61564.7
+      },
+      "S": {
+        "c100": 75.949,
+        "w100": 4.36,
+        "risk_pct": 5.429,
+        "coverage_pct": 80.309,
+        "mean_tok": 69519.5
+      },
+      "S_lead_gap_only": {
+        "c100": 76.512,
+        "w100": 5.204,
+        "risk_pct": 6.368,
+        "coverage_pct": 81.716,
+        "mean_tok": 61564.7
+      },
+      "S_denom_only": {
+        "c100": 75.949,
+        "w100": 4.36,
+        "risk_pct": 5.429,
+        "coverage_pct": 80.309,
+        "mean_tok": 69519.5
+      },
+      "S_het_k2_off": {
+        "c100": 75.949,
+        "w100": 4.36,
+        "risk_pct": 5.429,
+        "coverage_pct": 80.309,
+        "mean_tok": 69519.5
+      },
+      "P_het_k2_off": {
+        "c100": 76.512,
+        "w100": 5.204,
+        "risk_pct": 6.368,
+        "coverage_pct": 81.716,
+        "mean_tok": 61564.7
+      },
+      "P_no_early_reject": {
+        "c100": 76.512,
+        "w100": 5.204,
+        "risk_pct": 6.368,
+        "coverage_pct": 81.716,
+        "mean_tok": 67714.0
+      },
+      "Reject_Only": {
+        "c100": 75.809,
+        "w100": 4.36,
+        "risk_pct": 5.439,
+        "coverage_pct": 80.169,
+        "mean_tok": 117135.4
+      },
+      "Exact_Stop_H8": {
+        "c100": 75.809,
+        "w100": 4.36,
+        "risk_pct": 5.439,
+        "coverage_pct": 80.169,
+        "mean_tok": 100937.4
+      },
+      "Full_H8": {
+        "c100": 75.809,
+        "w100": 4.36,
+        "risk_pct": 5.439,
+        "coverage_pct": 80.169,
+        "mean_tok": 123284.7
+      },
+      "Odd8": {
+        "c100": 76.512,
+        "w100": 5.204,
+        "risk_pct": 6.368,
+        "coverage_pct": 81.716,
+        "mean_tok": 56487.1
+      },
+      "WithinStratumShuffle_S": {
+        "c100": 75.949,
+        "w100": 4.36,
+        "risk_pct": 5.429,
+        "coverage_pct": 80.309,
+        "mean_tok": 69519.5
+      }
+    },
+    "tau_nearest_0.50 (idx=21, tau=0.496752)": {
+      "P": {
+        "c100": 72.996,
+        "w100": 4.501,
+        "risk_pct": 5.808,
+        "coverage_pct": 77.496,
+        "mean_tok": 62769.2
+      },
+      "S": {
+        "c100": 71.589,
+        "w100": 3.938,
+        "risk_pct": 5.214,
+        "coverage_pct": 75.527,
+        "mean_tok": 83526.5
+      },
+      "S_lead_gap_only": {
+        "c100": 72.996,
+        "w100": 4.501,
+        "risk_pct": 5.808,
+        "coverage_pct": 77.496,
+        "mean_tok": 62769.2
+      },
+      "S_denom_only": {
+        "c100": 71.589,
+        "w100": 3.938,
+        "risk_pct": 5.214,
+        "coverage_pct": 75.527,
+        "mean_tok": 83526.5
+      },
+      "S_het_k2_off": {
+        "c100": 71.589,
+        "w100": 3.938,
+        "risk_pct": 5.214,
+        "coverage_pct": 75.527,
+        "mean_tok": 83526.5
+      },
+      "P_het_k2_off": {
+        "c100": 72.996,
+        "w100": 4.501,
+        "risk_pct": 5.808,
+        "coverage_pct": 77.496,
+        "mean_tok": 62769.2
+      },
+      "P_no_early_reject": {
+        "c100": 72.996,
+        "w100": 4.501,
+        "risk_pct": 5.808,
+        "coverage_pct": 77.496,
+        "mean_tok": 73912.3
+      },
+      "Reject_Only": {
+        "c100": 71.589,
+        "w100": 3.797,
+        "risk_pct": 5.037,
+        "coverage_pct": 75.387,
+        "mean_tok": 112056.6
+      },
+      "Exact_Stop_H8": {
+        "c100": 71.589,
+        "w100": 3.797,
+        "risk_pct": 5.037,
+        "coverage_pct": 75.387,
+        "mean_tok": 98506.2
+      },
+      "Full_H8": {
+        "c100": 71.589,
+        "w100": 3.797,
+        "risk_pct": 5.037,
+        "coverage_pct": 75.387,
+        "mean_tok": 123284.7
+      },
+      "Odd8": {
+        "c100": 72.996,
+        "w100": 4.501,
+        "risk_pct": 5.808,
+        "coverage_pct": 77.496,
+        "mean_tok": 57608.9
+      },
+      "WithinStratumShuffle_S": {
+        "c100": 71.589,
+        "w100": 3.938,
+        "risk_pct": 5.214,
+        "coverage_pct": 75.527,
+        "mean_tok": 83526.5
+      }
+    },
+    "tau_nearest_0.60 (idx=26, tau=0.604444)": {
+      "P": {
+        "c100": 65.12,
+        "w100": 3.797,
+        "risk_pct": 5.51,
+        "coverage_pct": 68.917,
+        "mean_tok": 64607.8
+      },
+      "S": {
+        "c100": 64.135,
+        "w100": 3.376,
+        "risk_pct": 5.0,
+        "coverage_pct": 67.511,
+        "mean_tok": 83550.6
+      },
+      "S_lead_gap_only": {
+        "c100": 65.12,
+        "w100": 3.797,
+        "risk_pct": 5.51,
+        "coverage_pct": 68.917,
+        "mean_tok": 64607.8
+      },
+      "S_denom_only": {
+        "c100": 64.135,
+        "w100": 3.376,
+        "risk_pct": 5.0,
+        "coverage_pct": 67.511,
+        "mean_tok": 83550.6
+      },
+      "S_het_k2_off": {
+        "c100": 64.135,
+        "w100": 3.376,
+        "risk_pct": 5.0,
+        "coverage_pct": 67.511,
+        "mean_tok": 83550.6
+      },
+      "P_het_k2_off": {
+        "c100": 65.12,
+        "w100": 3.797,
+        "risk_pct": 5.51,
+        "coverage_pct": 68.917,
+        "mean_tok": 64607.8
+      },
+      "P_no_early_reject": {
+        "c100": 65.12,
+        "w100": 3.797,
+        "risk_pct": 5.51,
+        "coverage_pct": 68.917,
+        "mean_tok": 85483.3
+      },
+      "Reject_Only": {
+        "c100": 64.135,
+        "w100": 3.376,
+        "risk_pct": 5.0,
+        "coverage_pct": 67.511,
+        "mean_tok": 102187.8
+      },
+      "Exact_Stop_H8": {
+        "c100": 64.135,
+        "w100": 3.376,
+        "risk_pct": 5.0,
+        "coverage_pct": 67.511,
+        "mean_tok": 94562.5
+      },
+      "Full_H8": {
+        "c100": 64.135,
+        "w100": 3.376,
+        "risk_pct": 5.0,
+        "coverage_pct": 67.511,
+        "mean_tok": 123284.7
+      },
+      "Odd8": {
+        "c100": 65.12,
+        "w100": 3.797,
+        "risk_pct": 5.51,
+        "coverage_pct": 68.917,
+        "mean_tok": 59788.8
+      },
+      "WithinStratumShuffle_S": {
+        "c100": 64.135,
+        "w100": 3.376,
+        "risk_pct": 5.0,
+        "coverage_pct": 67.511,
+        "mean_tok": 83550.6
+      }
+    }
+  },
+  "fixed_tp_ablation_20splits": {
+    "a0.15_cap0.65_m80": {
+      "P": {
+        "c100": 79.8174,
+        "w100": 7.2472,
+        "risk_pct": 8.2582,
+        "mean_tok": 60034.2013
+      },
+      "S": {
+        "c100": 79.1994,
+        "w100": 6.3483,
+        "risk_pct": 7.3638,
+        "mean_tok": 65753.627
+      },
+      "S_lead_gap_only": {
+        "c100": 79.986,
+        "w100": 6.8118,
+        "risk_pct": 7.7961,
+        "mean_tok": 60863.7154
+      },
+      "S_denom_only": {
+        "c100": 79.1292,
+        "w100": 6.4747,
+        "risk_pct": 7.4958,
+        "mean_tok": 65498.2125
+      },
+      "S_het_k2_off": {
+        "c100": 79.1994,
+        "w100": 6.3483,
+        "risk_pct": 7.3638,
+        "mean_tok": 65753.627
+      },
+      "Odd8": {
+        "c100": 79.8174,
+        "w100": 7.2472,
+        "risk_pct": 8.2582,
+        "mean_tok": 56598.0796
+      }
+    },
+    "a0.15_cap0.65_m320": {
+      "P": {
+        "c100": 79.2556,
+        "w100": 6.8258,
+        "risk_pct": 7.87,
+        "mean_tok": 61080.9531
+      },
+      "S": {
+        "c100": 78.6096,
+        "w100": 6.0393,
+        "risk_pct": 7.0871,
+        "mean_tok": 66608.9938
+      },
+      "S_lead_gap_only": {
+        "c100": 79.4101,
+        "w100": 6.4747,
+        "risk_pct": 7.4942,
+        "mean_tok": 61507.0225
+      },
+      "S_denom_only": {
+        "c100": 78.5815,
+        "w100": 6.1096,
+        "risk_pct": 7.1586,
+        "mean_tok": 66483.6077
+      },
+      "S_het_k2_off": {
+        "c100": 78.6096,
+        "w100": 6.0393,
+        "risk_pct": 7.0871,
+        "mean_tok": 66608.9938
+      },
+      "Odd8": {
+        "c100": 79.2556,
+        "w100": 6.8258,
+        "risk_pct": 7.87,
+        "mean_tok": 57451.9546
+      }
+    }
+  },
+  "ltt_ablation_grid": {
+    "a0.15_0.55x_m12": {
+      "S": {
+        "n_feasible": 20,
+        "mean_c100": 83.008,
+        "mean_risk_pct": 9.179,
+        "mean_tok": 59266.8,
+        "failures": {}
+      },
+      "P": {
+        "n_feasible": 20,
+        "mean_c100": 81.602,
+        "mean_risk_pct": 9.498,
+        "mean_tok": 56078.7,
+        "failures": {}
+      },
+      "S_lead_gap_only": {
+        "n_feasible": 20,
+        "mean_c100": 82.768,
+        "mean_risk_pct": 9.33,
+        "mean_tok": 57567.0,
+        "failures": {}
+      },
+      "S_denom_only": {
+        "n_feasible": 20,
+        "mean_c100": 81.994,
+        "mean_risk_pct": 9.397,
+        "mean_tok": 58835.2,
+        "failures": {}
+      },
+      "S_het_k2_off": {
+        "n_feasible": 20,
+        "mean_c100": 83.008,
+        "mean_risk_pct": 9.179,
+        "mean_tok": 59266.8,
+        "failures": {}
+      },
+      "Odd8": {
+        "n_feasible": 20,
+        "mean_c100": 81.602,
+        "mean_risk_pct": 9.498,
+        "mean_tok": 53065.2,
+        "failures": {}
+      },
+      "WithinStratumShuffle_S": {
+        "n_feasible": 20,
+        "mean_c100": 83.008,
+        "mean_risk_pct": 9.179,
+        "mean_tok": 59266.8,
+        "failures": {}
+      },
+      "S_H6": {
+        "n_feasible": 20,
+        "mean_c100": 81.968,
+        "mean_risk_pct": 9.309,
+        "mean_tok": 53720.2,
+        "failures": {}
+      },
+      "P_H6": {
+        "n_feasible": 20,
+        "mean_c100": 81.096,
+        "mean_risk_pct": 9.443,
+        "mean_tok": 50845.7,
+        "failures": {}
+      },
+      "K2_then_Exact_H6": {
+        "n_feasible": 20,
+        "mean_c100": 82.192,
+        "mean_risk_pct": 9.362,
+        "mean_tok": 54774.1,
+        "failures": {}
+      },
+      "Exact_Stop_H6": {
+        "n_feasible": 19,
+        "mean_c100": 48.329,
+        "mean_risk_pct": 3.792,
+        "mean_tok": 64909.4,
+        "failures": {
+          "EVAL_OVER_BUDGET": 1
+        }
+      }
+    },
+    "a0.15_0.55x_m40": {
+      "S": {
+        "n_feasible": 19,
+        "mean_c100": 82.111,
+        "mean_risk_pct": 8.742,
+        "mean_tok": 60619.5,
+        "failures": {
+          "EVAL_OVER_BUDGET": 1
+        }
+      },
+      "P": {
+        "n_feasible": 20,
+        "mean_c100": 80.309,
+        "mean_risk_pct": 8.566,
+        "mean_tok": 59111.1,
+        "failures": {}
+      },
+      "S_lead_gap_only": {
+        "n_feasible": 20,
+        "mean_c100": 81.461,
+        "mean_risk_pct": 8.653,
+        "mean_tok": 58950.5,
+        "failures": {}
+      },
+      "S_denom_only": {
+        "n_feasible": 19,
+        "mean_c100": 81.49,
+        "mean_risk_pct": 9.056,
+        "mean_tok": 60652.5,
+        "failures": {
+          "EVAL_OVER_BUDGET": 1
+        }
+      },
+      "S_het_k2_off": {
+        "n_feasible": 19,
+        "mean_c100": 82.111,
+        "mean_risk_pct": 8.742,
+        "mean_tok": 60619.5,
+        "failures": {
+          "EVAL_OVER_BUDGET": 1
+        }
+      },
+      "Odd8": {
+        "n_feasible": 20,
+        "mean_c100": 80.309,
+        "mean_risk_pct": 8.566,
+        "mean_tok": 55805.7,
+        "failures": {}
+      },
+      "WithinStratumShuffle_S": {
+        "n_feasible": 19,
+        "mean_c100": 82.111,
+        "mean_risk_pct": 8.742,
+        "mean_tok": 60619.5,
+        "failures": {
+          "EVAL_OVER_BUDGET": 1
+        }
+      },
+      "S_H6": {
+        "n_feasible": 20,
+        "mean_c100": 80.758,
+        "mean_risk_pct": 8.388,
+        "mean_tok": 55322.7,
+        "failures": {}
+      },
+      "P_H6": {
+        "n_feasible": 20,
+        "mean_c100": 79.733,
+        "mean_risk_pct": 8.725,
+        "mean_tok": 52587.1,
+        "failures": {}
+      },
+      "K2_then_Exact_H6": {
+        "n_feasible": 20,
+        "mean_c100": 80.828,
+        "mean_risk_pct": 8.508,
+        "mean_tok": 55363.5,
+        "failures": {}
+      },
+      "Exact_Stop_H6": {
+        "n_feasible": 19,
+        "mean_c100": 48.329,
+        "mean_risk_pct": 3.792,
+        "mean_tok": 64909.4,
+        "failures": {
+          "EVAL_OVER_BUDGET": 1
+        }
+      }
+    },
+    "a0.15_0.55x_m80": {
+      "S": {
+        "n_feasible": 19,
+        "mean_c100": 81.594,
+        "mean_risk_pct": 8.542,
+        "mean_tok": 61631.9,
+        "failures": {
+          "EVAL_OVER_BUDGET": 1
+        }
+      },
+      "P": {
+        "n_feasible": 20,
+        "mean_c100": 79.817,
+        "mean_risk_pct": 8.258,
+        "mean_tok": 60034.2,
+        "failures": {}
+      },
+      "S_lead_gap_only": {
+        "n_feasible": 20,
+        "mean_c100": 80.617,
+        "mean_risk_pct": 8.169,
+        "mean_tok": 60070.5,
+        "failures": {}
+      },
+      "S_denom_only": {
+        "n_feasible": 19,
+        "mean_c100": 80.707,
+        "mean_risk_pct": 8.641,
+        "mean_tok": 62337.7,
+        "failures": {
+          "EVAL_OVER_BUDGET": 1
+        }
+      },
+      "S_het_k2_off": {
+        "n_feasible": 19,
+        "mean_c100": 81.594,
+        "mean_risk_pct": 8.542,
+        "mean_tok": 61631.9,
+        "failures": {
+          "EVAL_OVER_BUDGET": 1
+        }
+      },
+      "Odd8": {
+        "n_feasible": 20,
+        "mean_c100": 79.817,
+        "mean_risk_pct": 8.258,
+        "mean_tok": 56598.1,
+        "failures": {}
+      },
+      "WithinStratumShuffle_S": {
+        "n_feasible": 19,
+        "mean_c100": 81.594,
+        "mean_risk_pct": 8.542,
+        "mean_tok": 61631.9,
+        "failures": {
+          "EVAL_OVER_BUDGET": 1
+        }
+      },
+      "S_H6": {
+        "n_feasible": 20,
+        "mean_c100": 80.268,
+        "mean_risk_pct": 8.104,
+        "mean_tok": 55901.8,
+        "failures": {}
+      },
+      "P_H6": {
+        "n_feasible": 20,
+        "mean_c100": 79.326,
+        "mean_risk_pct": 8.496,
+        "mean_tok": 53158.8,
+        "failures": {}
+      },
+      "K2_then_Exact_H6": {
+        "n_feasible": 20,
+        "mean_c100": 80.281,
+        "mean_risk_pct": 8.311,
+        "mean_tok": 55595.7,
+        "failures": {}
+      },
+      "Exact_Stop_H6": {
+        "n_feasible": 19,
+        "mean_c100": 48.329,
+        "mean_risk_pct": 3.792,
+        "mean_tok": 64909.4,
+        "failures": {
+          "EVAL_OVER_BUDGET": 1
+        }
+      }
+    },
+    "a0.15_0.55x_m320": {
+      "S": {
+        "n_feasible": 20,
+        "mean_c100": 76.981,
+        "mean_risk_pct": 7.702,
+        "mean_tok": 62823.5,
+        "failures": {}
+      },
+      "P": {
+        "n_feasible": 20,
+        "mean_c100": 79.255,
+        "mean_risk_pct": 7.869,
+        "mean_tok": 61081.0,
+        "failures": {}
+      },
+      "S_lead_gap_only": {
+        "n_feasible": 20,
+        "mean_c100": 79.719,
+        "mean_risk_pct": 7.678,
+        "mean_tok": 61234.9,
+        "failures": {}
+      },
+      "S_denom_only": {
+        "n_feasible": 20,
+        "mean_c100": 76.377,
+        "mean_risk_pct": 7.626,
+        "mean_tok": 63618.5,
+        "failures": {}
+      },
+      "S_het_k2_off": {
+        "n_feasible": 20,
+        "mean_c100": 76.981,
+        "mean_risk_pct": 7.702,
+        "mean_tok": 62823.5,
+        "failures": {}
+      },
+      "Odd8": {
+        "n_feasible": 20,
+        "mean_c100": 79.255,
+        "mean_risk_pct": 7.869,
+        "mean_tok": 57452.0,
+        "failures": {}
+      },
+      "WithinStratumShuffle_S": {
+        "n_feasible": 20,
+        "mean_c100": 76.981,
+        "mean_risk_pct": 7.702,
+        "mean_tok": 62823.5,
+        "failures": {}
+      },
+      "S_H6": {
+        "n_feasible": 20,
+        "mean_c100": 79.158,
+        "mean_risk_pct": 7.66,
+        "mean_tok": 56851.9,
+        "failures": {}
+      },
+      "P_H6": {
+        "n_feasible": 20,
+        "mean_c100": 78.23,
+        "mean_risk_pct": 7.697,
+        "mean_tok": 53741.8,
+        "failures": {}
+      },
+      "K2_then_Exact_H6": {
+        "n_feasible": 20,
+        "mean_c100": 79.003,
+        "mean_risk_pct": 7.616,
+        "mean_tok": 55823.2,
+        "failures": {}
+      },
+      "Exact_Stop_H6": {
+        "n_feasible": 19,
+        "mean_c100": 48.329,
+        "mean_risk_pct": 3.792,
+        "mean_tok": 64909.4,
+        "failures": {
+          "EVAL_OVER_BUDGET": 1
+        }
+      }
+    },
+    "a0.15_0.65x_m12": {
+      "S": {
+        "n_feasible": 20,
+        "mean_c100": 83.008,
+        "mean_risk_pct": 9.179,
+        "mean_tok": 59266.8,
+        "failures": {}
+      },
+      "P": {
+        "n_feasible": 20,
+        "mean_c100": 81.602,
+        "mean_risk_pct": 9.498,
+        "mean_tok": 56078.7,
+        "failures": {}
+      },
+      "S_lead_gap_only": {
+        "n_feasible": 20,
+        "mean_c100": 82.768,
+        "mean_risk_pct": 9.33,
+        "mean_tok": 57567.0,
+        "failures": {}
+      },
+      "S_denom_only": {
+        "n_feasible": 20,
+        "mean_c100": 81.994,
+        "mean_risk_pct": 9.397,
+        "mean_tok": 58835.2,
+        "failures": {}
+      },
+      "S_het_k2_off": {
+        "n_feasible": 20,
+        "mean_c100": 83.008,
+        "mean_risk_pct": 9.179,
+        "mean_tok": 59266.8,
+        "failures": {}
+      },
+      "Odd8": {
+        "n_feasible": 20,
+        "mean_c100": 81.602,
+        "mean_risk_pct": 9.498,
+        "mean_tok": 53065.2,
+        "failures": {}
+      },
+      "WithinStratumShuffle_S": {
+        "n_feasible": 20,
+        "mean_c100": 83.008,
+        "mean_risk_pct": 9.179,
+        "mean_tok": 59266.8,
+        "failures": {}
+      },
+      "S_H6": {
+        "n_feasible": 20,
+        "mean_c100": 81.968,
+        "mean_risk_pct": 9.309,
+        "mean_tok": 53720.2,
+        "failures": {}
+      },
+      "P_H6": {
+        "n_feasible": 20,
+        "mean_c100": 81.096,
+        "mean_risk_pct": 9.443,
+        "mean_tok": 50845.7,
+        "failures": {}
+      },
+      "K2_then_Exact_H6": {
+        "n_feasible": 20,
+        "mean_c100": 82.192,
+        "mean_risk_pct": 9.362,
+        "mean_tok": 54774.1,
+        "failures": {}
+      },
+      "Exact_Stop_H6": {
+        "n_feasible": 20,
+        "mean_c100": 82.445,
+        "mean_risk_pct": 9.323,
+        "mean_tok": 75533.6,
+        "failures": {}
+      }
+    },
+    "a0.15_0.65x_m40": {
+      "S": {
+        "n_feasible": 20,
+        "mean_c100": 81.938,
+        "mean_risk_pct": 8.543,
+        "mean_tok": 60942.7,
+        "failures": {}
+      },
+      "P": {
+        "n_feasible": 20,
+        "mean_c100": 80.309,
+        "mean_risk_pct": 8.566,
+        "mean_tok": 59111.1,
+        "failures": {}
+      },
+      "S_lead_gap_only": {
+        "n_feasible": 20,
+        "mean_c100": 81.461,
+        "mean_risk_pct": 8.653,
+        "mean_tok": 58950.5,
+        "failures": {}
+      },
+      "S_denom_only": {
+        "n_feasible": 20,
+        "mean_c100": 81.348,
+        "mean_risk_pct": 8.841,
+        "mean_tok": 60974.1,
+        "failures": {}
+      },
+      "S_het_k2_off": {
+        "n_feasible": 20,
+        "mean_c100": 81.938,
+        "mean_risk_pct": 8.543,
+        "mean_tok": 60942.7,
+        "failures": {}
+      },
+      "Odd8": {
+        "n_feasible": 20,
+        "mean_c100": 80.309,
+        "mean_risk_pct": 8.566,
+        "mean_tok": 55805.7,
+        "failures": {}
+      },
+      "WithinStratumShuffle_S": {
+        "n_feasible": 20,
+        "mean_c100": 81.938,
+        "mean_risk_pct": 8.543,
+        "mean_tok": 60942.7,
+        "failures": {}
+      },
+      "S_H6": {
+        "n_feasible": 20,
+        "mean_c100": 80.758,
+        "mean_risk_pct": 8.388,
+        "mean_tok": 55322.7,
+        "failures": {}
+      },
+      "P_H6": {
+        "n_feasible": 20,
+        "mean_c100": 79.733,
+        "mean_risk_pct": 8.725,
+        "mean_tok": 52587.1,
+        "failures": {}
+      },
+      "K2_then_Exact_H6": {
+        "n_feasible": 20,
+        "mean_c100": 80.828,
+        "mean_risk_pct": 8.508,
+        "mean_tok": 55363.5,
+        "failures": {}
+      },
+      "Exact_Stop_H6": {
+        "n_feasible": 20,
+        "mean_c100": 81.052,
+        "mean_risk_pct": 8.482,
+        "mean_tok": 75576.9,
+        "failures": {}
+      }
+    },
+    "a0.15_0.65x_m80": {
+      "S": {
+        "n_feasible": 20,
+        "mean_c100": 81.446,
+        "mean_risk_pct": 8.352,
+        "mean_tok": 61904.5,
+        "failures": {}
+      },
+      "P": {
+        "n_feasible": 20,
+        "mean_c100": 79.817,
+        "mean_risk_pct": 8.258,
+        "mean_tok": 60034.2,
+        "failures": {}
+      },
+      "S_lead_gap_only": {
+        "n_feasible": 20,
+        "mean_c100": 80.617,
+        "mean_risk_pct": 8.169,
+        "mean_tok": 60070.5,
+        "failures": {}
+      },
+      "S_denom_only": {
+        "n_feasible": 20,
+        "mean_c100": 80.605,
+        "mean_risk_pct": 8.447,
+        "mean_tok": 62575.0,
+        "failures": {}
+      },
+      "S_het_k2_off": {
+        "n_feasible": 20,
+        "mean_c100": 81.446,
+        "mean_risk_pct": 8.352,
+        "mean_tok": 61904.5,
+        "failures": {}
+      },
+      "Odd8": {
+        "n_feasible": 20,
+        "mean_c100": 79.817,
+        "mean_risk_pct": 8.258,
+        "mean_tok": 56598.1,
+        "failures": {}
+      },
+      "WithinStratumShuffle_S": {
+        "n_feasible": 20,
+        "mean_c100": 81.446,
+        "mean_risk_pct": 8.352,
+        "mean_tok": 61904.5,
+        "failures": {}
+      },
+      "S_H6": {
+        "n_feasible": 20,
+        "mean_c100": 80.268,
+        "mean_risk_pct": 8.104,
+        "mean_tok": 55901.8,
+        "failures": {}
+      },
+      "P_H6": {
+        "n_feasible": 20,
+        "mean_c100": 79.326,
+        "mean_risk_pct": 8.496,
+        "mean_tok": 53158.8,
+        "failures": {}
+      },
+      "K2_then_Exact_H6": {
+        "n_feasible": 20,
+        "mean_c100": 80.281,
+        "mean_risk_pct": 8.311,
+        "mean_tok": 55595.7,
+        "failures": {}
+      },
+      "Exact_Stop_H6": {
+        "n_feasible": 20,
+        "mean_c100": 80.506,
+        "mean_risk_pct": 8.112,
+        "mean_tok": 75581.4,
+        "failures": {}
+      }
+    },
+    "a0.15_0.65x_m320": {
+      "S": {
+        "n_feasible": 20,
+        "mean_c100": 80.239,
+        "mean_risk_pct": 7.833,
+        "mean_tok": 63916.9,
+        "failures": {}
+      },
+      "P": {
+        "n_feasible": 20,
+        "mean_c100": 79.255,
+        "mean_risk_pct": 7.869,
+        "mean_tok": 61081.0,
+        "failures": {}
+      },
+      "S_lead_gap_only": {
+        "n_feasible": 20,
+        "mean_c100": 79.719,
+        "mean_risk_pct": 7.678,
+        "mean_tok": 61234.9,
+        "failures": {}
+      },
+      "S_denom_only": {
+        "n_feasible": 20,
+        "mean_c100": 79.636,
+        "mean_risk_pct": 7.757,
+        "mean_tok": 64711.9,
+        "failures": {}
+      },
+      "S_het_k2_off": {
+        "n_feasible": 20,
+        "mean_c100": 80.239,
+        "mean_risk_pct": 7.833,
+        "mean_tok": 63916.9,
+        "failures": {}
+      },
+      "Odd8": {
+        "n_feasible": 20,
+        "mean_c100": 79.255,
+        "mean_risk_pct": 7.869,
+        "mean_tok": 57452.0,
+        "failures": {}
+      },
+      "WithinStratumShuffle_S": {
+        "n_feasible": 20,
+        "mean_c100": 80.239,
+        "mean_risk_pct": 7.833,
+        "mean_tok": 63916.9,
+        "failures": {}
+      },
+      "S_H6": {
+        "n_feasible": 20,
+        "mean_c100": 79.158,
+        "mean_risk_pct": 7.66,
+        "mean_tok": 56851.9,
+        "failures": {}
+      },
+      "P_H6": {
+        "n_feasible": 20,
+        "mean_c100": 78.23,
+        "mean_risk_pct": 7.697,
+        "mean_tok": 53741.8,
+        "failures": {}
+      },
+      "K2_then_Exact_H6": {
+        "n_feasible": 20,
+        "mean_c100": 79.003,
+        "mean_risk_pct": 7.616,
+        "mean_tok": 55823.2,
+        "failures": {}
+      },
+      "Exact_Stop_H6": {
+        "n_feasible": 20,
+        "mean_c100": 79.382,
+        "mean_risk_pct": 7.668,
+        "mean_tok": 75473.0,
+        "failures": {}
+      }
+    },
+    "a0.15_0.75x_m12": {
+      "S": {
+        "n_feasible": 20,
+        "mean_c100": 83.008,
+        "mean_risk_pct": 9.179,
+        "mean_tok": 59266.8,
+        "failures": {}
+      },
+      "P": {
+        "n_feasible": 20,
+        "mean_c100": 81.602,
+        "mean_risk_pct": 9.498,
+        "mean_tok": 56078.7,
+        "failures": {}
+      },
+      "S_lead_gap_only": {
+        "n_feasible": 20,
+        "mean_c100": 82.768,
+        "mean_risk_pct": 9.33,
+        "mean_tok": 57567.0,
+        "failures": {}
+      },
+      "S_denom_only": {
+        "n_feasible": 20,
+        "mean_c100": 81.994,
+        "mean_risk_pct": 9.397,
+        "mean_tok": 58835.2,
+        "failures": {}
+      },
+      "S_het_k2_off": {
+        "n_feasible": 20,
+        "mean_c100": 83.008,
+        "mean_risk_pct": 9.179,
+        "mean_tok": 59266.8,
+        "failures": {}
+      },
+      "Odd8": {
+        "n_feasible": 20,
+        "mean_c100": 81.602,
+        "mean_risk_pct": 9.498,
+        "mean_tok": 53065.2,
+        "failures": {}
+      },
+      "WithinStratumShuffle_S": {
+        "n_feasible": 20,
+        "mean_c100": 83.008,
+        "mean_risk_pct": 9.179,
+        "mean_tok": 59266.8,
+        "failures": {}
+      },
+      "S_H6": {
+        "n_feasible": 20,
+        "mean_c100": 81.968,
+        "mean_risk_pct": 9.309,
+        "mean_tok": 53720.2,
+        "failures": {}
+      },
+      "P_H6": {
+        "n_feasible": 20,
+        "mean_c100": 81.096,
+        "mean_risk_pct": 9.443,
+        "mean_tok": 50845.7,
+        "failures": {}
+      },
+      "K2_then_Exact_H6": {
+        "n_feasible": 20,
+        "mean_c100": 82.192,
+        "mean_risk_pct": 9.362,
+        "mean_tok": 54774.1,
+        "failures": {}
+      },
+      "Exact_Stop_H6": {
+        "n_feasible": 20,
+        "mean_c100": 82.445,
+        "mean_risk_pct": 9.323,
+        "mean_tok": 75533.6,
+        "failures": {}
+      }
+    },
+    "a0.15_0.75x_m40": {
+      "S": {
+        "n_feasible": 20,
+        "mean_c100": 81.938,
+        "mean_risk_pct": 8.543,
+        "mean_tok": 60942.7,
+        "failures": {}
+      },
+      "P": {
+        "n_feasible": 20,
+        "mean_c100": 80.309,
+        "mean_risk_pct": 8.566,
+        "mean_tok": 59111.1,
+        "failures": {}
+      },
+      "S_lead_gap_only": {
+        "n_feasible": 20,
+        "mean_c100": 81.461,
+        "mean_risk_pct": 8.653,
+        "mean_tok": 58950.5,
+        "failures": {}
+      },
+      "S_denom_only": {
+        "n_feasible": 20,
+        "mean_c100": 81.348,
+        "mean_risk_pct": 8.841,
+        "mean_tok": 60974.1,
+        "failures": {}
+      },
+      "S_het_k2_off": {
+        "n_feasible": 20,
+        "mean_c100": 81.938,
+        "mean_risk_pct": 8.543,
+        "mean_tok": 60942.7,
+        "failures": {}
+      },
+      "Odd8": {
+        "n_feasible": 20,
+        "mean_c100": 80.309,
+        "mean_risk_pct": 8.566,
+        "mean_tok": 55805.7,
+        "failures": {}
+      },
+      "WithinStratumShuffle_S": {
+        "n_feasible": 20,
+        "mean_c100": 81.938,
+        "mean_risk_pct": 8.543,
+        "mean_tok": 60942.7,
+        "failures": {}
+      },
+      "S_H6": {
+        "n_feasible": 20,
+        "mean_c100": 80.758,
+        "mean_risk_pct": 8.388,
+        "mean_tok": 55322.7,
+        "failures": {}
+      },
+      "P_H6": {
+        "n_feasible": 20,
+        "mean_c100": 79.733,
+        "mean_risk_pct": 8.725,
+        "mean_tok": 52587.1,
+        "failures": {}
+      },
+      "K2_then_Exact_H6": {
+        "n_feasible": 20,
+        "mean_c100": 80.828,
+        "mean_risk_pct": 8.508,
+        "mean_tok": 55363.5,
+        "failures": {}
+      },
+      "Exact_Stop_H6": {
+        "n_feasible": 20,
+        "mean_c100": 81.052,
+        "mean_risk_pct": 8.482,
+        "mean_tok": 75576.9,
+        "failures": {}
+      }
+    },
+    "a0.15_0.75x_m80": {
+      "S": {
+        "n_feasible": 20,
+        "mean_c100": 81.446,
+        "mean_risk_pct": 8.352,
+        "mean_tok": 61904.5,
+        "failures": {}
+      },
+      "P": {
+        "n_feasible": 20,
+        "mean_c100": 79.817,
+        "mean_risk_pct": 8.258,
+        "mean_tok": 60034.2,
+        "failures": {}
+      },
+      "S_lead_gap_only": {
+        "n_feasible": 20,
+        "mean_c100": 80.617,
+        "mean_risk_pct": 8.169,
+        "mean_tok": 60070.5,
+        "failures": {}
+      },
+      "S_denom_only": {
+        "n_feasible": 20,
+        "mean_c100": 80.605,
+        "mean_risk_pct": 8.447,
+        "mean_tok": 62575.0,
+        "failures": {}
+      },
+      "S_het_k2_off": {
+        "n_feasible": 20,
+        "mean_c100": 81.446,
+        "mean_risk_pct": 8.352,
+        "mean_tok": 61904.5,
+        "failures": {}
+      },
+      "Odd8": {
+        "n_feasible": 20,
+        "mean_c100": 79.817,
+        "mean_risk_pct": 8.258,
+        "mean_tok": 56598.1,
+        "failures": {}
+      },
+      "WithinStratumShuffle_S": {
+        "n_feasible": 20,
+        "mean_c100": 81.446,
+        "mean_risk_pct": 8.352,
+        "mean_tok": 61904.5,
+        "failures": {}
+      },
+      "S_H6": {
+        "n_feasible": 20,
+        "mean_c100": 80.268,
+        "mean_risk_pct": 8.104,
+        "mean_tok": 55901.8,
+        "failures": {}
+      },
+      "P_H6": {
+        "n_feasible": 20,
+        "mean_c100": 79.326,
+        "mean_risk_pct": 8.496,
+        "mean_tok": 53158.8,
+        "failures": {}
+      },
+      "K2_then_Exact_H6": {
+        "n_feasible": 20,
+        "mean_c100": 80.281,
+        "mean_risk_pct": 8.311,
+        "mean_tok": 55595.7,
+        "failures": {}
+      },
+      "Exact_Stop_H6": {
+        "n_feasible": 20,
+        "mean_c100": 80.506,
+        "mean_risk_pct": 8.112,
+        "mean_tok": 75581.4,
+        "failures": {}
+      }
+    },
+    "a0.15_0.75x_m320": {
+      "S": {
+        "n_feasible": 20,
+        "mean_c100": 80.239,
+        "mean_risk_pct": 7.833,
+        "mean_tok": 63916.9,
+        "failures": {}
+      },
+      "P": {
+        "n_feasible": 20,
+        "mean_c100": 79.255,
+        "mean_risk_pct": 7.869,
+        "mean_tok": 61081.0,
+        "failures": {}
+      },
+      "S_lead_gap_only": {
+        "n_feasible": 20,
+        "mean_c100": 79.719,
+        "mean_risk_pct": 7.678,
+        "mean_tok": 61234.9,
+        "failures": {}
+      },
+      "S_denom_only": {
+        "n_feasible": 20,
+        "mean_c100": 79.636,
+        "mean_risk_pct": 7.757,
+        "mean_tok": 64711.9,
+        "failures": {}
+      },
+      "S_het_k2_off": {
+        "n_feasible": 20,
+        "mean_c100": 80.239,
+        "mean_risk_pct": 7.833,
+        "mean_tok": 63916.9,
+        "failures": {}
+      },
+      "Odd8": {
+        "n_feasible": 20,
+        "mean_c100": 79.255,
+        "mean_risk_pct": 7.869,
+        "mean_tok": 57452.0,
+        "failures": {}
+      },
+      "WithinStratumShuffle_S": {
+        "n_feasible": 20,
+        "mean_c100": 80.239,
+        "mean_risk_pct": 7.833,
+        "mean_tok": 63916.9,
+        "failures": {}
+      },
+      "S_H6": {
+        "n_feasible": 20,
+        "mean_c100": 79.158,
+        "mean_risk_pct": 7.66,
+        "mean_tok": 56851.9,
+        "failures": {}
+      },
+      "P_H6": {
+        "n_feasible": 20,
+        "mean_c100": 78.23,
+        "mean_risk_pct": 7.697,
+        "mean_tok": 53741.8,
+        "failures": {}
+      },
+      "K2_then_Exact_H6": {
+        "n_feasible": 20,
+        "mean_c100": 79.003,
+        "mean_risk_pct": 7.616,
+        "mean_tok": 55823.2,
+        "failures": {}
+      },
+      "Exact_Stop_H6": {
+        "n_feasible": 20,
+        "mean_c100": 79.382,
+        "mean_risk_pct": 7.668,
+        "mean_tok": 75473.0,
+        "failures": {}
+      }
+    },
+    "a0.15_0.85x_m12": {
+      "S": {
+        "n_feasible": 20,
+        "mean_c100": 83.008,
+        "mean_risk_pct": 9.179,
+        "mean_tok": 59266.8,
+        "failures": {}
+      },
+      "P": {
+        "n_feasible": 20,
+        "mean_c100": 81.602,
+        "mean_risk_pct": 9.498,
+        "mean_tok": 56078.7,
+        "failures": {}
+      },
+      "S_lead_gap_only": {
+        "n_feasible": 20,
+        "mean_c100": 82.768,
+        "mean_risk_pct": 9.33,
+        "mean_tok": 57567.0,
+        "failures": {}
+      },
+      "S_denom_only": {
+        "n_feasible": 20,
+        "mean_c100": 81.994,
+        "mean_risk_pct": 9.397,
+        "mean_tok": 58835.2,
+        "failures": {}
+      },
+      "S_het_k2_off": {
+        "n_feasible": 20,
+        "mean_c100": 83.008,
+        "mean_risk_pct": 9.179,
+        "mean_tok": 59266.8,
+        "failures": {}
+      },
+      "Odd8": {
+        "n_feasible": 20,
+        "mean_c100": 81.602,
+        "mean_risk_pct": 9.498,
+        "mean_tok": 53065.2,
+        "failures": {}
+      },
+      "WithinStratumShuffle_S": {
+        "n_feasible": 20,
+        "mean_c100": 83.008,
+        "mean_risk_pct": 9.179,
+        "mean_tok": 59266.8,
+        "failures": {}
+      },
+      "S_H6": {
+        "n_feasible": 20,
+        "mean_c100": 81.968,
+        "mean_risk_pct": 9.309,
+        "mean_tok": 53720.2,
+        "failures": {}
+      },
+      "P_H6": {
+        "n_feasible": 20,
+        "mean_c100": 81.096,
+        "mean_risk_pct": 9.443,
+        "mean_tok": 50845.7,
+        "failures": {}
+      },
+      "K2_then_Exact_H6": {
+        "n_feasible": 20,
+        "mean_c100": 82.192,
+        "mean_risk_pct": 9.362,
+        "mean_tok": 54774.1,
+        "failures": {}
+      },
+      "Exact_Stop_H6": {
+        "n_feasible": 20,
+        "mean_c100": 82.445,
+        "mean_risk_pct": 9.323,
+        "mean_tok": 75533.6,
+        "failures": {}
+      }
+    },
+    "a0.15_0.85x_m40": {
+      "S": {
+        "n_feasible": 20,
+        "mean_c100": 81.938,
+        "mean_risk_pct": 8.543,
+        "mean_tok": 60942.7,
+        "failures": {}
+      },
+      "P": {
+        "n_feasible": 20,
+        "mean_c100": 80.309,
+        "mean_risk_pct": 8.566,
+        "mean_tok": 59111.1,
+        "failures": {}
+      },
+      "S_lead_gap_only": {
+        "n_feasible": 20,
+        "mean_c100": 81.461,
+        "mean_risk_pct": 8.653,
+        "mean_tok": 58950.5,
+        "failures": {}
+      },
+      "S_denom_only": {
+        "n_feasible": 20,
+        "mean_c100": 81.348,
+        "mean_risk_pct": 8.841,
+        "mean_tok": 60974.1,
+        "failures": {}
+      },
+      "S_het_k2_off": {
+        "n_feasible": 20,
+        "mean_c100": 81.938,
+        "mean_risk_pct": 8.543,
+        "mean_tok": 60942.7,
+        "failures": {}
+      },
+      "Odd8": {
+        "n_feasible": 20,
+        "mean_c100": 80.309,
+        "mean_risk_pct": 8.566,
+        "mean_tok": 55805.7,
+        "failures": {}
+      },
+      "WithinStratumShuffle_S": {
+        "n_feasible": 20,
+        "mean_c100": 81.938,
+        "mean_risk_pct": 8.543,
+        "mean_tok": 60942.7,
+        "failures": {}
+      },
+      "S_H6": {
+        "n_feasible": 20,
+        "mean_c100": 80.758,
+        "mean_risk_pct": 8.388,
+        "mean_tok": 55322.7,
+        "failures": {}
+      },
+      "P_H6": {
+        "n_feasible": 20,
+        "mean_c100": 79.733,
+        "mean_risk_pct": 8.725,
+        "mean_tok": 52587.1,
+        "failures": {}
+      },
+      "K2_then_Exact_H6": {
+        "n_feasible": 20,
+        "mean_c100": 80.828,
+        "mean_risk_pct": 8.508,
+        "mean_tok": 55363.5,
+        "failures": {}
+      },
+      "Exact_Stop_H6": {
+        "n_feasible": 20,
+        "mean_c100": 81.052,
+        "mean_risk_pct": 8.482,
+        "mean_tok": 75576.9,
+        "failures": {}
+      }
+    },
+    "a0.15_0.85x_m80": {
+      "S": {
+        "n_feasible": 20,
+        "mean_c100": 81.446,
+        "mean_risk_pct": 8.352,
+        "mean_tok": 61904.5,
+        "failures": {}
+      },
+      "P": {
+        "n_feasible": 20,
+        "mean_c100": 79.817,
+        "mean_risk_pct": 8.258,
+        "mean_tok": 60034.2,
+        "failures": {}
+      },
+      "S_lead_gap_only": {
+        "n_feasible": 20,
+        "mean_c100": 80.617,
+        "mean_risk_pct": 8.169,
+        "mean_tok": 60070.5,
+        "failures": {}
+      },
+      "S_denom_only": {
+        "n_feasible": 20,
+        "mean_c100": 80.605,
+        "mean_risk_pct": 8.447,
+        "mean_tok": 62575.0,
+        "failures": {}
+      },
+      "S_het_k2_off": {
+        "n_feasible": 20,
+        "mean_c100": 81.446,
+        "mean_risk_pct": 8.352,
+        "mean_tok": 61904.5,
+        "failures": {}
+      },
+      "Odd8": {
+        "n_feasible": 20,
+        "mean_c100": 79.817,
+        "mean_risk_pct": 8.258,
+        "mean_tok": 56598.1,
+        "failures": {}
+      },
+      "WithinStratumShuffle_S": {
+        "n_feasible": 20,
+        "mean_c100": 81.446,
+        "mean_risk_pct": 8.352,
+        "mean_tok": 61904.5,
+        "failures": {}
+      },
+      "S_H6": {
+        "n_feasible": 20,
+        "mean_c100": 80.268,
+        "mean_risk_pct": 8.104,
+        "mean_tok": 55901.8,
+        "failures": {}
+      },
+      "P_H6": {
+        "n_feasible": 20,
+        "mean_c100": 79.326,
+        "mean_risk_pct": 8.496,
+        "mean_tok": 53158.8,
+        "failures": {}
+      },
+      "K2_then_Exact_H6": {
+        "n_feasible": 20,
+        "mean_c100": 80.281,
+        "mean_risk_pct": 8.311,
+        "mean_tok": 55595.7,
+        "failures": {}
+      },
+      "Exact_Stop_H6": {
+        "n_feasible": 20,
+        "mean_c100": 80.506,
+        "mean_risk_pct": 8.112,
+        "mean_tok": 75581.4,
+        "failures": {}
+      }
+    },
+    "a0.15_0.85x_m320": {
+      "S": {
+        "n_feasible": 20,
+        "mean_c100": 80.239,
+        "mean_risk_pct": 7.833,
+        "mean_tok": 63916.9,
+        "failures": {}
+      },
+      "P": {
+        "n_feasible": 20,
+        "mean_c100": 79.255,
+        "mean_risk_pct": 7.869,
+        "mean_tok": 61081.0,
+        "failures": {}
+      },
+      "S_lead_gap_only": {
+        "n_feasible": 20,
+        "mean_c100": 79.719,
+        "mean_risk_pct": 7.678,
+        "mean_tok": 61234.9,
+        "failures": {}
+      },
+      "S_denom_only": {
+        "n_feasible": 20,
+        "mean_c100": 79.636,
+        "mean_risk_pct": 7.757,
+        "mean_tok": 64711.9,
+        "failures": {}
+      },
+      "S_het_k2_off": {
+        "n_feasible": 20,
+        "mean_c100": 80.239,
+        "mean_risk_pct": 7.833,
+        "mean_tok": 63916.9,
+        "failures": {}
+      },
+      "Odd8": {
+        "n_feasible": 20,
+        "mean_c100": 79.255,
+        "mean_risk_pct": 7.869,
+        "mean_tok": 57452.0,
+        "failures": {}
+      },
+      "WithinStratumShuffle_S": {
+        "n_feasible": 20,
+        "mean_c100": 80.239,
+        "mean_risk_pct": 7.833,
+        "mean_tok": 63916.9,
+        "failures": {}
+      },
+      "S_H6": {
+        "n_feasible": 20,
+        "mean_c100": 79.158,
+        "mean_risk_pct": 7.66,
+        "mean_tok": 56851.9,
+        "failures": {}
+      },
+      "P_H6": {
+        "n_feasible": 20,
+        "mean_c100": 78.23,
+        "mean_risk_pct": 7.697,
+        "mean_tok": 53741.8,
+        "failures": {}
+      },
+      "K2_then_Exact_H6": {
+        "n_feasible": 20,
+        "mean_c100": 79.003,
+        "mean_risk_pct": 7.616,
+        "mean_tok": 55823.2,
+        "failures": {}
+      },
+      "Exact_Stop_H6": {
+        "n_feasible": 20,
+        "mean_c100": 79.382,
+        "mean_risk_pct": 7.668,
+        "mean_tok": 75473.0,
+        "failures": {}
+      }
+    },
+    "a0.15_unconstrained_m12": {
+      "S": {
+        "n_feasible": 20,
+        "mean_c100": 83.008,
+        "mean_risk_pct": 9.179,
+        "mean_tok": 59266.8,
+        "failures": {}
+      },
+      "P": {
+        "n_feasible": 20,
+        "mean_c100": 81.602,
+        "mean_risk_pct": 9.498,
+        "mean_tok": 56078.7,
+        "failures": {}
+      },
+      "S_lead_gap_only": {
+        "n_feasible": 20,
+        "mean_c100": 82.768,
+        "mean_risk_pct": 9.33,
+        "mean_tok": 57567.0,
+        "failures": {}
+      },
+      "S_denom_only": {
+        "n_feasible": 20,
+        "mean_c100": 81.994,
+        "mean_risk_pct": 9.397,
+        "mean_tok": 58835.2,
+        "failures": {}
+      },
+      "S_het_k2_off": {
+        "n_feasible": 20,
+        "mean_c100": 83.008,
+        "mean_risk_pct": 9.179,
+        "mean_tok": 59266.8,
+        "failures": {}
+      },
+      "Odd8": {
+        "n_feasible": 20,
+        "mean_c100": 81.602,
+        "mean_risk_pct": 9.498,
+        "mean_tok": 53065.2,
+        "failures": {}
+      },
+      "WithinStratumShuffle_S": {
+        "n_feasible": 20,
+        "mean_c100": 83.008,
+        "mean_risk_pct": 9.179,
+        "mean_tok": 59266.8,
+        "failures": {}
+      },
+      "S_H6": {
+        "n_feasible": 20,
+        "mean_c100": 81.968,
+        "mean_risk_pct": 9.309,
+        "mean_tok": 53720.2,
+        "failures": {}
+      },
+      "P_H6": {
+        "n_feasible": 20,
+        "mean_c100": 81.096,
+        "mean_risk_pct": 9.443,
+        "mean_tok": 50845.7,
+        "failures": {}
+      },
+      "K2_then_Exact_H6": {
+        "n_feasible": 20,
+        "mean_c100": 82.192,
+        "mean_risk_pct": 9.362,
+        "mean_tok": 54774.1,
+        "failures": {}
+      },
+      "Exact_Stop_H6": {
+        "n_feasible": 20,
+        "mean_c100": 82.445,
+        "mean_risk_pct": 9.323,
+        "mean_tok": 75533.6,
+        "failures": {}
+      }
+    },
+    "a0.15_unconstrained_m40": {
+      "S": {
+        "n_feasible": 20,
+        "mean_c100": 81.938,
+        "mean_risk_pct": 8.543,
+        "mean_tok": 60942.7,
+        "failures": {}
+      },
+      "P": {
+        "n_feasible": 20,
+        "mean_c100": 80.309,
+        "mean_risk_pct": 8.566,
+        "mean_tok": 59111.1,
+        "failures": {}
+      },
+      "S_lead_gap_only": {
+        "n_feasible": 20,
+        "mean_c100": 81.461,
+        "mean_risk_pct": 8.653,
+        "mean_tok": 58950.5,
+        "failures": {}
+      },
+      "S_denom_only": {
+        "n_feasible": 20,
+        "mean_c100": 81.348,
+        "mean_risk_pct": 8.841,
+        "mean_tok": 60974.1,
+        "failures": {}
+      },
+      "S_het_k2_off": {
+        "n_feasible": 20,
+        "mean_c100": 81.938,
+        "mean_risk_pct": 8.543,
+        "mean_tok": 60942.7,
+        "failures": {}
+      },
+      "Odd8": {
+        "n_feasible": 20,
+        "mean_c100": 80.309,
+        "mean_risk_pct": 8.566,
+        "mean_tok": 55805.7,
+        "failures": {}
+      },
+      "WithinStratumShuffle_S": {
+        "n_feasible": 20,
+        "mean_c100": 81.938,
+        "mean_risk_pct": 8.543,
+        "mean_tok": 60942.7,
+        "failures": {}
+      },
+      "S_H6": {
+        "n_feasible": 20,
+        "mean_c100": 80.758,
+        "mean_risk_pct": 8.388,
+        "mean_tok": 55322.7,
+        "failures": {}
+      },
+      "P_H6": {
+        "n_feasible": 20,
+        "mean_c100": 79.733,
+        "mean_risk_pct": 8.725,
+        "mean_tok": 52587.1,
+        "failures": {}
+      },
+      "K2_then_Exact_H6": {
+        "n_feasible": 20,
+        "mean_c100": 80.828,
+        "mean_risk_pct": 8.508,
+        "mean_tok": 55363.5,
+        "failures": {}
+      },
+      "Exact_Stop_H6": {
+        "n_feasible": 20,
+        "mean_c100": 81.052,
+        "mean_risk_pct": 8.482,
+        "mean_tok": 75576.9,
+        "failures": {}
+      }
+    },
+    "a0.15_unconstrained_m80": {
+      "S": {
+        "n_feasible": 20,
+        "mean_c100": 81.446,
+        "mean_risk_pct": 8.352,
+        "mean_tok": 61904.5,
+        "failures": {}
+      },
+      "P": {
+        "n_feasible": 20,
+        "mean_c100": 79.817,
+        "mean_risk_pct": 8.258,
+        "mean_tok": 60034.2,
+        "failures": {}
+      },
+      "S_lead_gap_only": {
+        "n_feasible": 20,
+        "mean_c100": 80.617,
+        "mean_risk_pct": 8.169,
+        "mean_tok": 60070.5,
+        "failures": {}
+      },
+      "S_denom_only": {
+        "n_feasible": 20,
+        "mean_c100": 80.605,
+        "mean_risk_pct": 8.447,
+        "mean_tok": 62575.0,
+        "failures": {}
+      },
+      "S_het_k2_off": {
+        "n_feasible": 20,
+        "mean_c100": 81.446,
+        "mean_risk_pct": 8.352,
+        "mean_tok": 61904.5,
+        "failures": {}
+      },
+      "Odd8": {
+        "n_feasible": 20,
+        "mean_c100": 79.817,
+        "mean_risk_pct": 8.258,
+        "mean_tok": 56598.1,
+        "failures": {}
+      },
+      "WithinStratumShuffle_S": {
+        "n_feasible": 20,
+        "mean_c100": 81.446,
+        "mean_risk_pct": 8.352,
+        "mean_tok": 61904.5,
+        "failures": {}
+      },
+      "S_H6": {
+        "n_feasible": 20,
+        "mean_c100": 80.268,
+        "mean_risk_pct": 8.104,
+        "mean_tok": 55901.8,
+        "failures": {}
+      },
+      "P_H6": {
+        "n_feasible": 20,
+        "mean_c100": 79.326,
+        "mean_risk_pct": 8.496,
+        "mean_tok": 53158.8,
+        "failures": {}
+      },
+      "K2_then_Exact_H6": {
+        "n_feasible": 20,
+        "mean_c100": 80.281,
+        "mean_risk_pct": 8.311,
+        "mean_tok": 55595.7,
+        "failures": {}
+      },
+      "Exact_Stop_H6": {
+        "n_feasible": 20,
+        "mean_c100": 80.506,
+        "mean_risk_pct": 8.112,
+        "mean_tok": 75581.4,
+        "failures": {}
+      }
+    },
+    "a0.15_unconstrained_m320": {
+      "S": {
+        "n_feasible": 20,
+        "mean_c100": 80.239,
+        "mean_risk_pct": 7.833,
+        "mean_tok": 63916.9,
+        "failures": {}
+      },
+      "P": {
+        "n_feasible": 20,
+        "mean_c100": 79.255,
+        "mean_risk_pct": 7.869,
+        "mean_tok": 61081.0,
+        "failures": {}
+      },
+      "S_lead_gap_only": {
+        "n_feasible": 20,
+        "mean_c100": 79.719,
+        "mean_risk_pct": 7.678,
+        "mean_tok": 61234.9,
+        "failures": {}
+      },
+      "S_denom_only": {
+        "n_feasible": 20,
+        "mean_c100": 79.636,
+        "mean_risk_pct": 7.757,
+        "mean_tok": 64711.9,
+        "failures": {}
+      },
+      "S_het_k2_off": {
+        "n_feasible": 20,
+        "mean_c100": 80.239,
+        "mean_risk_pct": 7.833,
+        "mean_tok": 63916.9,
+        "failures": {}
+      },
+      "Odd8": {
+        "n_feasible": 20,
+        "mean_c100": 79.255,
+        "mean_risk_pct": 7.869,
+        "mean_tok": 57452.0,
+        "failures": {}
+      },
+      "WithinStratumShuffle_S": {
+        "n_feasible": 20,
+        "mean_c100": 80.239,
+        "mean_risk_pct": 7.833,
+        "mean_tok": 63916.9,
+        "failures": {}
+      },
+      "S_H6": {
+        "n_feasible": 20,
+        "mean_c100": 79.158,
+        "mean_risk_pct": 7.66,
+        "mean_tok": 56851.9,
+        "failures": {}
+      },
+      "P_H6": {
+        "n_feasible": 20,
+        "mean_c100": 78.23,
+        "mean_risk_pct": 7.697,
+        "mean_tok": 53741.8,
+        "failures": {}
+      },
+      "K2_then_Exact_H6": {
+        "n_feasible": 20,
+        "mean_c100": 79.003,
+        "mean_risk_pct": 7.616,
+        "mean_tok": 55823.2,
+        "failures": {}
+      },
+      "Exact_Stop_H6": {
+        "n_feasible": 20,
+        "mean_c100": 79.382,
+        "mean_risk_pct": 7.668,
+        "mean_tok": 75473.0,
+        "failures": {}
+      }
+    },
+    "a0.1_0.55x_m12": {
+      "S": {
+        "n_feasible": 9,
+        "mean_c100": 31.524,
+        "mean_risk_pct": 5.162,
+        "mean_tok": 54725.4,
+        "failures": {
+          "CAL_BUDGET_INFEASIBLE": 8,
+          "UNCERTIFIED_RISK": 1,
+          "EVAL_OVER_BUDGET": 2
+        }
+      },
+      "P": {
+        "n_feasible": 15,
+        "mean_c100": 56.424,
+        "mean_risk_pct": 5.834,
+        "mean_tok": 59813.8,
+        "failures": {
+          "UNCERTIFIED_RISK": 2,
+          "CAL_BUDGET_INFEASIBLE": 2,
+          "EVAL_OVER_BUDGET": 1
+        }
+      },
+      "S_lead_gap_only": {
+        "n_feasible": 15,
+        "mean_c100": 56.761,
+        "mean_risk_pct": 5.918,
+        "mean_tok": 59696.3,
+        "failures": {
+          "UNCERTIFIED_RISK": 2,
+          "CAL_BUDGET_INFEASIBLE": 2,
+          "EVAL_OVER_BUDGET": 1
+        }
+      },
+      "S_denom_only": {
+        "n_feasible": 9,
+        "mean_c100": 31.181,
+        "mean_risk_pct": 5.143,
+        "mean_tok": 55052.8,
+        "failures": {
+          "CAL_BUDGET_INFEASIBLE": 8,
+          "UNCERTIFIED_RISK": 1,
+          "EVAL_OVER_BUDGET": 2
+        }
+      },
+      "S_het_k2_off": {
+        "n_feasible": 9,
+        "mean_c100": 31.524,
+        "mean_risk_pct": 5.162,
+        "mean_tok": 54725.4,
+        "failures": {
+          "CAL_BUDGET_INFEASIBLE": 8,
+          "UNCERTIFIED_RISK": 1,
+          "EVAL_OVER_BUDGET": 2
+        }
+      },
+      "Odd8": {
+        "n_feasible": 18,
+        "mean_c100": 61.205,
+        "mean_risk_pct": 5.608,
+        "mean_tok": 58922.3,
+        "failures": {
+          "UNCERTIFIED_RISK": 2
+        }
+      },
+      "WithinStratumShuffle_S": {
+        "n_feasible": 9,
+        "mean_c100": 31.524,
+        "mean_risk_pct": 5.162,
+        "mean_tok": 54725.4,
+        "failures": {
+          "CAL_BUDGET_INFEASIBLE": 8,
+          "UNCERTIFIED_RISK": 1,
+          "EVAL_OVER_BUDGET": 2
+        }
+      },
+      "S_H6": {
+        "n_feasible": 16,
+        "mean_c100": 70.243,
+        "mean_risk_pct": 6.269,
+        "mean_tok": 60627.2,
+        "failures": {
+          "UNCERTIFIED_RISK": 1,
+          "EVAL_OVER_BUDGET": 1,
+          "CAL_BUDGET_INFEASIBLE": 2
+        }
+      },
+      "P_H6": {
+        "n_feasible": 13,
+        "mean_c100": 70.636,
+        "mean_risk_pct": 6.518,
+        "mean_tok": 54315.3,
+        "failures": {
+          "UNCERTIFIED_RISK": 7
+        }
+      },
+      "K2_then_Exact_H6": {
+        "n_feasible": 15,
+        "mean_c100": 69.569,
+        "mean_risk_pct": 6.229,
+        "mean_tok": 58163.7,
+        "failures": {
+          "UNCERTIFIED_RISK": 2,
+          "EVAL_OVER_BUDGET": 1,
+          "CAL_BUDGET_INFEASIBLE": 2
+        }
+      },
+      "Exact_Stop_H6": {
+        "n_feasible": 11,
+        "mean_c100": 48.213,
+        "mean_risk_pct": 4.355,
+        "mean_tok": 66089.2,
+        "failures": {
+          "UNCERTIFIED_RISK": 1,
+          "CAL_BUDGET_INFEASIBLE": 7,
+          "EVAL_OVER_BUDGET": 1
+        }
+      }
+    },
+    "a0.1_0.55x_m40": {
+      "S": {
+        "n_feasible": 3,
+        "mean_c100": 38.767,
+        "mean_risk_pct": 6.953,
+        "mean_tok": 56952.4,
+        "failures": {
+          "UNCERTIFIED_RISK": 8,
+          "CAL_BUDGET_INFEASIBLE": 7,
+          "EVAL_OVER_BUDGET": 2
+        }
+      },
+      "P": {
+        "n_feasible": 7,
+        "mean_c100": 58.469,
+        "mean_risk_pct": 6.73,
+        "mean_tok": 61756.9,
+        "failures": {
+          "UNCERTIFIED_RISK": 10,
+          "CAL_BUDGET_INFEASIBLE": 3
+        }
+      },
+      "S_lead_gap_only": {
+        "n_feasible": 8,
+        "mean_c100": 60.957,
+        "mean_risk_pct": 6.835,
+        "mean_tok": 61390.2,
+        "failures": {
+          "UNCERTIFIED_RISK": 9,
+          "CAL_BUDGET_INFEASIBLE": 3
+        }
+      },
+      "S_denom_only": {
+        "n_feasible": 3,
+        "mean_c100": 38.673,
+        "mean_risk_pct": 7.063,
+        "mean_tok": 56943.1,
+        "failures": {
+          "UNCERTIFIED_RISK": 8,
+          "CAL_BUDGET_INFEASIBLE": 7,
+          "EVAL_OVER_BUDGET": 2
+        }
+      },
+      "S_het_k2_off": {
+        "n_feasible": 3,
+        "mean_c100": 38.767,
+        "mean_risk_pct": 6.953,
+        "mean_tok": 56952.4,
+        "failures": {
+          "UNCERTIFIED_RISK": 8,
+          "CAL_BUDGET_INFEASIBLE": 7,
+          "EVAL_OVER_BUDGET": 2
+        }
+      },
+      "Odd8": {
+        "n_feasible": 10,
+        "mean_c100": 59.185,
+        "mean_risk_pct": 5.736,
+        "mean_tok": 59932.8,
+        "failures": {
+          "UNCERTIFIED_RISK": 10
+        }
+      },
+      "WithinStratumShuffle_S": {
+        "n_feasible": 3,
+        "mean_c100": 38.767,
+        "mean_risk_pct": 6.953,
+        "mean_tok": 56952.4,
+        "failures": {
+          "UNCERTIFIED_RISK": 8,
+          "CAL_BUDGET_INFEASIBLE": 7,
+          "EVAL_OVER_BUDGET": 2
+        }
+      },
+      "S_H6": {
+        "n_feasible": 9,
+        "mean_c100": 66.887,
+        "mean_risk_pct": 6.491,
+        "mean_tok": 62976.0,
+        "failures": {
+          "UNCERTIFIED_RISK": 8,
+          "CAL_BUDGET_INFEASIBLE": 3
+        }
+      },
+      "P_H6": {
+        "n_feasible": 6,
+        "mean_c100": 61.89,
+        "mean_risk_pct": 7.245,
+        "mean_tok": 54013.1,
+        "failures": {
+          "UNCERTIFIED_RISK": 14
+        }
+      },
+      "K2_then_Exact_H6": {
+        "n_feasible": 8,
+        "mean_c100": 67.627,
+        "mean_risk_pct": 6.456,
+        "mean_tok": 58974.1,
+        "failures": {
+          "UNCERTIFIED_RISK": 8,
+          "CAL_BUDGET_INFEASIBLE": 4
+        }
+      },
+      "Exact_Stop_H6": {
+        "n_feasible": 6,
+        "mean_c100": 48.688,
+        "mean_risk_pct": 4.87,
+        "mean_tok": 67000.6,
+        "failures": {
+          "UNCERTIFIED_RISK": 8,
+          "CAL_BUDGET_INFEASIBLE": 6
+        }
+      }
+    },
+    "a0.1_0.55x_m80": {
+      "S": {
+        "n_feasible": 2,
+        "mean_c100": 50.985,
+        "mean_risk_pct": 8.4,
+        "mean_tok": 62416.4,
+        "failures": {
+          "UNCERTIFIED_RISK": 12,
+          "CAL_BUDGET_INFEASIBLE": 5,
+          "EVAL_OVER_BUDGET": 1
+        }
+      },
+      "P": {
+        "n_feasible": 5,
+        "mean_c100": 62.92,
+        "mean_risk_pct": 7.364,
+        "mean_tok": 63321.8,
+        "failures": {
+          "UNCERTIFIED_RISK": 13,
+          "CAL_BUDGET_INFEASIBLE": 2
+        }
+      },
+      "S_lead_gap_only": {
+        "n_feasible": 5,
+        "mean_c100": 62.976,
+        "mean_risk_pct": 7.298,
+        "mean_tok": 63327.4,
+        "failures": {
+          "UNCERTIFIED_RISK": 13,
+          "CAL_BUDGET_INFEASIBLE": 2
+        }
+      },
+      "S_denom_only": {
+        "n_feasible": 2,
+        "mean_c100": 50.845,
+        "mean_risk_pct": 8.565,
+        "mean_tok": 62402.4,
+        "failures": {
+          "UNCERTIFIED_RISK": 12,
+          "CAL_BUDGET_INFEASIBLE": 5,
+          "EVAL_OVER_BUDGET": 1
+        }
+      },
+      "S_het_k2_off": {
+        "n_feasible": 2,
+        "mean_c100": 50.985,
+        "mean_risk_pct": 8.4,
+        "mean_tok": 62416.4,
+        "failures": {
+          "UNCERTIFIED_RISK": 12,
+          "CAL_BUDGET_INFEASIBLE": 5,
+          "EVAL_OVER_BUDGET": 1
+        }
+      },
+      "Odd8": {
+        "n_feasible": 7,
+        "mean_c100": 63.32,
+        "mean_risk_pct": 6.153,
+        "mean_tok": 61369.5,
+        "failures": {
+          "UNCERTIFIED_RISK": 13
+        }
+      },
+      "WithinStratumShuffle_S": {
+        "n_feasible": 2,
+        "mean_c100": 50.985,
+        "mean_risk_pct": 8.4,
+        "mean_tok": 62416.4,
+        "failures": {
+          "UNCERTIFIED_RISK": 12,
+          "CAL_BUDGET_INFEASIBLE": 5,
+          "EVAL_OVER_BUDGET": 1
+        }
+      },
+      "S_H6": {
+        "n_feasible": 6,
+        "mean_c100": 64.467,
+        "mean_risk_pct": 6.405,
+        "mean_tok": 63136.6,
+        "failures": {
+          "UNCERTIFIED_RISK": 11,
+          "CAL_BUDGET_INFEASIBLE": 3
+        }
+      },
+      "P_H6": {
+        "n_feasible": 5,
+        "mean_c100": 65.112,
+        "mean_risk_pct": 6.816,
+        "mean_tok": 56536.1,
+        "failures": {
+          "UNCERTIFIED_RISK": 15
+        }
+      },
+      "K2_then_Exact_H6": {
+        "n_feasible": 6,
+        "mean_c100": 61.422,
+        "mean_risk_pct": 6.278,
+        "mean_tok": 59429.9,
+        "failures": {
+          "UNCERTIFIED_RISK": 11,
+          "CAL_BUDGET_INFEASIBLE": 3
+        }
+      },
+      "Exact_Stop_H6": {
+        "n_feasible": 5,
+        "mean_c100": 47.302,
+        "mean_risk_pct": 5.084,
+        "mean_tok": 64544.8,
+        "failures": {
+          "UNCERTIFIED_RISK": 10,
+          "CAL_BUDGET_INFEASIBLE": 5
+        }
+      }
+    },
+    "a0.1_0.55x_m320": {
+      "S": {
+        "n_feasible": 1,
+        "mean_c100": 76.12,
+        "mean_risk_pct": 9.97,
+        "mean_tok": 68193.5,
+        "failures": {
+          "UNCERTIFIED_RISK": 17,
+          "CAL_BUDGET_INFEASIBLE": 2
+        }
+      },
+      "P": {
+        "n_feasible": 2,
+        "mean_c100": 60.39,
+        "mean_risk_pct": 8.365,
+        "mean_tok": 66575.6,
+        "failures": {
+          "UNCERTIFIED_RISK": 17,
+          "CAL_BUDGET_INFEASIBLE": 1
+        }
+      },
+      "S_lead_gap_only": {
+        "n_feasible": 2,
+        "mean_c100": 60.53,
+        "mean_risk_pct": 8.2,
+        "mean_tok": 66589.6,
+        "failures": {
+          "UNCERTIFIED_RISK": 17,
+          "CAL_BUDGET_INFEASIBLE": 1
+        }
+      },
+      "S_denom_only": {
+        "n_feasible": 1,
+        "mean_c100": 76.12,
+        "mean_risk_pct": 9.97,
+        "mean_tok": 68193.5,
+        "failures": {
+          "UNCERTIFIED_RISK": 17,
+          "CAL_BUDGET_INFEASIBLE": 2
+        }
+      },
+      "S_het_k2_off": {
+        "n_feasible": 1,
+        "mean_c100": 76.12,
+        "mean_risk_pct": 9.97,
+        "mean_tok": 68193.5,
+        "failures": {
+          "UNCERTIFIED_RISK": 17,
+          "CAL_BUDGET_INFEASIBLE": 2
+        }
+      },
+      "Odd8": {
+        "n_feasible": 3,
+        "mean_c100": 64.047,
+        "mean_risk_pct": 7.513,
+        "mean_tok": 63403.8,
+        "failures": {
+          "UNCERTIFIED_RISK": 17
+        }
+      },
+      "WithinStratumShuffle_S": {
+        "n_feasible": 1,
+        "mean_c100": 76.12,
+        "mean_risk_pct": 9.97,
+        "mean_tok": 68193.5,
+        "failures": {
+          "UNCERTIFIED_RISK": 17,
+          "CAL_BUDGET_INFEASIBLE": 2
+        }
+      },
+      "S_H6": {
+        "n_feasible": 2,
+        "mean_c100": 62.075,
+        "mean_risk_pct": 7.595,
+        "mean_tok": 62842.2,
+        "failures": {
+          "UNCERTIFIED_RISK": 17,
+          "CAL_BUDGET_INFEASIBLE": 1
+        }
+      },
+      "P_H6": {
+        "n_feasible": 3,
+        "mean_c100": 61.987,
+        "mean_risk_pct": 7.13,
+        "mean_tok": 60350.4,
+        "failures": {
+          "UNCERTIFIED_RISK": 17
+        }
+      },
+      "K2_then_Exact_H6": {
+        "n_feasible": 2,
+        "mean_c100": 68.12,
+        "mean_risk_pct": 7.25,
+        "mean_tok": 60289.3,
+        "failures": {
+          "UNCERTIFIED_RISK": 17,
+          "CAL_BUDGET_INFEASIBLE": 1
+        }
+      },
+      "Exact_Stop_H6": {
+        "n_feasible": 2,
+        "mean_c100": 46.065,
+        "mean_risk_pct": 5.755,
+        "mean_tok": 65449.3,
+        "failures": {
+          "UNCERTIFIED_RISK": 17,
+          "CAL_BUDGET_INFEASIBLE": 1
+        }
+      }
+    },
+    "a0.1_0.65x_m12": {
+      "S": {
+        "n_feasible": 18,
+        "mean_c100": 69.336,
+        "mean_risk_pct": 5.923,
+        "mean_tok": 67917.1,
+        "failures": {
+          "UNCERTIFIED_RISK": 1,
+          "CAL_BUDGET_INFEASIBLE": 1
+        }
+      },
+      "P": {
+        "n_feasible": 18,
+        "mean_c100": 61.205,
+        "mean_risk_pct": 5.608,
+        "mean_tok": 64627.0,
+        "failures": {
+          "UNCERTIFIED_RISK": 2
+        }
+      },
+      "S_lead_gap_only": {
+        "n_feasible": 18,
+        "mean_c100": 61.486,
+        "mean_risk_pct": 5.678,
+        "mean_tok": 64529.1,
+        "failures": {
+          "UNCERTIFIED_RISK": 2
+        }
+      },
+      "S_denom_only": {
+        "n_feasible": 18,
+        "mean_c100": 69.164,
+        "mean_risk_pct": 5.913,
+        "mean_tok": 68080.8,
+        "failures": {
+          "UNCERTIFIED_RISK": 1,
+          "CAL_BUDGET_INFEASIBLE": 1
+        }
+      },
+      "S_het_k2_off": {
+        "n_feasible": 18,
+        "mean_c100": 69.336,
+        "mean_risk_pct": 5.923,
+        "mean_tok": 67917.1,
+        "failures": {
+          "UNCERTIFIED_RISK": 1,
+          "CAL_BUDGET_INFEASIBLE": 1
+        }
+      },
+      "Odd8": {
+        "n_feasible": 18,
+        "mean_c100": 61.205,
+        "mean_risk_pct": 5.608,
+        "mean_tok": 58922.3,
+        "failures": {
+          "UNCERTIFIED_RISK": 2
+        }
+      },
+      "WithinStratumShuffle_S": {
+        "n_feasible": 18,
+        "mean_c100": 69.336,
+        "mean_risk_pct": 5.923,
+        "mean_tok": 67917.1,
+        "failures": {
+          "UNCERTIFIED_RISK": 1,
+          "CAL_BUDGET_INFEASIBLE": 1
+        }
+      },
+      "S_H6": {
+        "n_feasible": 19,
+        "mean_c100": 70.92,
+        "mean_risk_pct": 5.925,
+        "mean_tok": 63018.1,
+        "failures": {
+          "UNCERTIFIED_RISK": 1
+        }
+      },
+      "P_H6": {
+        "n_feasible": 13,
+        "mean_c100": 70.636,
+        "mean_risk_pct": 6.518,
+        "mean_tok": 54315.3,
+        "failures": {
+          "UNCERTIFIED_RISK": 7
+        }
+      },
+      "K2_then_Exact_H6": {
+        "n_feasible": 18,
+        "mean_c100": 67.073,
+        "mean_risk_pct": 5.689,
+        "mean_tok": 60037.9,
+        "failures": {
+          "UNCERTIFIED_RISK": 2
+        }
+      },
+      "Exact_Stop_H6": {
+        "n_feasible": 19,
+        "mean_c100": 71.497,
+        "mean_risk_pct": 5.847,
+        "mean_tok": 74475.2,
+        "failures": {
+          "UNCERTIFIED_RISK": 1
+        }
+      }
+    },
+    "a0.1_0.65x_m40": {
+      "S": {
+        "n_feasible": 9,
+        "mean_c100": 63.547,
+        "mean_risk_pct": 6.548,
+        "mean_tok": 66678.0,
+        "failures": {
+          "UNCERTIFIED_RISK": 8,
+          "CAL_BUDGET_INFEASIBLE": 3
+        }
+      },
+      "P": {
+        "n_feasible": 10,
+        "mean_c100": 59.185,
+        "mean_risk_pct": 5.736,
+        "mean_tok": 66156.9,
+        "failures": {
+          "UNCERTIFIED_RISK": 10
+        }
+      },
+      "S_lead_gap_only": {
+        "n_feasible": 11,
+        "mean_c100": 60.93,
+        "mean_risk_pct": 5.903,
+        "mean_tok": 65490.3,
+        "failures": {
+          "UNCERTIFIED_RISK": 9
+        }
+      },
+      "S_denom_only": {
+        "n_feasible": 9,
+        "mean_c100": 63.516,
+        "mean_risk_pct": 6.584,
+        "mean_tok": 66674.9,
+        "failures": {
+          "UNCERTIFIED_RISK": 8,
+          "CAL_BUDGET_INFEASIBLE": 3
+        }
+      },
+      "S_het_k2_off": {
+        "n_feasible": 9,
+        "mean_c100": 63.547,
+        "mean_risk_pct": 6.548,
+        "mean_tok": 66678.0,
+        "failures": {
+          "UNCERTIFIED_RISK": 8,
+          "CAL_BUDGET_INFEASIBLE": 3
+        }
+      },
+      "Odd8": {
+        "n_feasible": 10,
+        "mean_c100": 59.185,
+        "mean_risk_pct": 5.736,
+        "mean_tok": 59932.8,
+        "failures": {
+          "UNCERTIFIED_RISK": 10
+        }
+      },
+      "WithinStratumShuffle_S": {
+        "n_feasible": 9,
+        "mean_c100": 63.547,
+        "mean_risk_pct": 6.548,
+        "mean_tok": 66678.0,
+        "failures": {
+          "UNCERTIFIED_RISK": 8,
+          "CAL_BUDGET_INFEASIBLE": 3
+        }
+      },
+      "S_H6": {
+        "n_feasible": 12,
+        "mean_c100": 68.376,
+        "mean_risk_pct": 6.059,
+        "mean_tok": 66016.0,
+        "failures": {
+          "UNCERTIFIED_RISK": 8
+        }
+      },
+      "P_H6": {
+        "n_feasible": 6,
+        "mean_c100": 61.89,
+        "mean_risk_pct": 7.245,
+        "mean_tok": 54013.1,
+        "failures": {
+          "UNCERTIFIED_RISK": 14
+        }
+      },
+      "K2_then_Exact_H6": {
+        "n_feasible": 12,
+        "mean_c100": 63.718,
+        "mean_risk_pct": 5.427,
+        "mean_tok": 63844.0,
+        "failures": {
+          "UNCERTIFIED_RISK": 8
+        }
+      },
+      "Exact_Stop_H6": {
+        "n_feasible": 12,
+        "mean_c100": 68.61,
+        "mean_risk_pct": 6.023,
+        "mean_tok": 75642.7,
+        "failures": {
+          "UNCERTIFIED_RISK": 8
+        }
+      }
+    },
+    "a0.1_0.65x_m80": {
+      "S": {
+        "n_feasible": 5,
+        "mean_c100": 65.452,
+        "mean_risk_pct": 7.014,
+        "mean_tok": 68612.6,
+        "failures": {
+          "UNCERTIFIED_RISK": 12,
+          "CAL_BUDGET_INFEASIBLE": 3
+        }
+      },
+      "P": {
+        "n_feasible": 7,
+        "mean_c100": 63.32,
+        "mean_risk_pct": 6.153,
+        "mean_tok": 67915.2,
+        "failures": {
+          "UNCERTIFIED_RISK": 13
+        }
+      },
+      "S_lead_gap_only": {
+        "n_feasible": 7,
+        "mean_c100": 63.36,
+        "mean_risk_pct": 6.106,
+        "mean_tok": 67919.2,
+        "failures": {
+          "UNCERTIFIED_RISK": 13
+        }
+      },
+      "S_denom_only": {
+        "n_feasible": 5,
+        "mean_c100": 65.396,
+        "mean_risk_pct": 7.08,
+        "mean_tok": 68607.0,
+        "failures": {
+          "UNCERTIFIED_RISK": 12,
+          "CAL_BUDGET_INFEASIBLE": 3
+        }
+      },
+      "S_het_k2_off": {
+        "n_feasible": 5,
+        "mean_c100": 65.452,
+        "mean_risk_pct": 7.014,
+        "mean_tok": 68612.6,
+        "failures": {
+          "UNCERTIFIED_RISK": 12,
+          "CAL_BUDGET_INFEASIBLE": 3
+        }
+      },
+      "Odd8": {
+        "n_feasible": 7,
+        "mean_c100": 63.32,
+        "mean_risk_pct": 6.153,
+        "mean_tok": 61369.5,
+        "failures": {
+          "UNCERTIFIED_RISK": 13
+        }
+      },
+      "WithinStratumShuffle_S": {
+        "n_feasible": 5,
+        "mean_c100": 65.452,
+        "mean_risk_pct": 7.014,
+        "mean_tok": 68612.6,
+        "failures": {
+          "UNCERTIFIED_RISK": 12,
+          "CAL_BUDGET_INFEASIBLE": 3
+        }
+      },
+      "S_H6": {
+        "n_feasible": 9,
+        "mean_c100": 64.327,
+        "mean_risk_pct": 5.587,
+        "mean_tok": 67713.6,
+        "failures": {
+          "UNCERTIFIED_RISK": 11
+        }
+      },
+      "P_H6": {
+        "n_feasible": 5,
+        "mean_c100": 65.112,
+        "mean_risk_pct": 6.816,
+        "mean_tok": 56536.1,
+        "failures": {
+          "UNCERTIFIED_RISK": 15
+        }
+      },
+      "K2_then_Exact_H6": {
+        "n_feasible": 9,
+        "mean_c100": 60.954,
+        "mean_risk_pct": 5.303,
+        "mean_tok": 65531.5,
+        "failures": {
+          "UNCERTIFIED_RISK": 11
+        }
+      },
+      "Exact_Stop_H6": {
+        "n_feasible": 10,
+        "mean_c100": 65.338,
+        "mean_risk_pct": 5.598,
+        "mean_tok": 75287.4,
+        "failures": {
+          "UNCERTIFIED_RISK": 10
+        }
+      }
+    },
+    "a0.1_0.65x_m320": {
+      "S": {
+        "n_feasible": 1,
+        "mean_c100": 76.12,
+        "mean_risk_pct": 9.97,
+        "mean_tok": 68193.5,
+        "failures": {
+          "UNCERTIFIED_RISK": 17,
+          "CAL_BUDGET_INFEASIBLE": 2
+        }
+      },
+      "P": {
+        "n_feasible": 3,
+        "mean_c100": 64.047,
+        "mean_risk_pct": 7.513,
+        "mean_tok": 70938.8,
+        "failures": {
+          "UNCERTIFIED_RISK": 17
+        }
+      },
+      "S_lead_gap_only": {
+        "n_feasible": 3,
+        "mean_c100": 64.14,
+        "mean_risk_pct": 7.403,
+        "mean_tok": 70948.2,
+        "failures": {
+          "UNCERTIFIED_RISK": 17
+        }
+      },
+      "S_denom_only": {
+        "n_feasible": 1,
+        "mean_c100": 76.12,
+        "mean_risk_pct": 9.97,
+        "mean_tok": 68193.5,
+        "failures": {
+          "UNCERTIFIED_RISK": 17,
+          "CAL_BUDGET_INFEASIBLE": 2
+        }
+      },
+      "S_het_k2_off": {
+        "n_feasible": 1,
+        "mean_c100": 76.12,
+        "mean_risk_pct": 9.97,
+        "mean_tok": 68193.5,
+        "failures": {
+          "UNCERTIFIED_RISK": 17,
+          "CAL_BUDGET_INFEASIBLE": 2
+        }
+      },
+      "Odd8": {
+        "n_feasible": 3,
+        "mean_c100": 64.047,
+        "mean_risk_pct": 7.513,
+        "mean_tok": 63403.8,
+        "failures": {
+          "UNCERTIFIED_RISK": 17
+        }
+      },
+      "WithinStratumShuffle_S": {
+        "n_feasible": 1,
+        "mean_c100": 76.12,
+        "mean_risk_pct": 9.97,
+        "mean_tok": 68193.5,
+        "failures": {
+          "UNCERTIFIED_RISK": 17,
+          "CAL_BUDGET_INFEASIBLE": 2
+        }
+      },
+      "S_H6": {
+        "n_feasible": 3,
+        "mean_c100": 71.347,
+        "mean_risk_pct": 7.66,
+        "mean_tok": 68194.4,
+        "failures": {
+          "UNCERTIFIED_RISK": 17
+        }
+      },
+      "P_H6": {
+        "n_feasible": 3,
+        "mean_c100": 61.987,
+        "mean_risk_pct": 7.13,
+        "mean_tok": 60350.4,
+        "failures": {
+          "UNCERTIFIED_RISK": 17
+        }
+      },
+      "K2_then_Exact_H6": {
+        "n_feasible": 3,
+        "mean_c100": 63.767,
+        "mean_risk_pct": 6.297,
+        "mean_tok": 64795.6,
+        "failures": {
+          "UNCERTIFIED_RISK": 17
+        }
+      },
+      "Exact_Stop_H6": {
+        "n_feasible": 3,
+        "mean_c100": 71.44,
+        "mean_risk_pct": 7.547,
+        "mean_tok": 77462.4,
+        "failures": {
+          "UNCERTIFIED_RISK": 17
+        }
+      }
+    },
+    "a0.1_0.75x_m12": {
+      "S": {
+        "n_feasible": 19,
+        "mean_c100": 71.186,
+        "mean_risk_pct": 5.866,
+        "mean_tok": 70568.9,
+        "failures": {
+          "UNCERTIFIED_RISK": 1
+        }
+      },
+      "P": {
+        "n_feasible": 18,
+        "mean_c100": 61.205,
+        "mean_risk_pct": 5.608,
+        "mean_tok": 64627.0,
+        "failures": {
+          "UNCERTIFIED_RISK": 2
+        }
+      },
+      "S_lead_gap_only": {
+        "n_feasible": 18,
+        "mean_c100": 61.486,
+        "mean_risk_pct": 5.678,
+        "mean_tok": 64529.1,
+        "failures": {
+          "UNCERTIFIED_RISK": 2
+        }
+      },
+      "S_denom_only": {
+        "n_feasible": 19,
+        "mean_c100": 71.024,
+        "mean_risk_pct": 5.857,
+        "mean_tok": 70724.0,
+        "failures": {
+          "UNCERTIFIED_RISK": 1
+        }
+      },
+      "S_het_k2_off": {
+        "n_feasible": 19,
+        "mean_c100": 71.186,
+        "mean_risk_pct": 5.866,
+        "mean_tok": 70568.9,
+        "failures": {
+          "UNCERTIFIED_RISK": 1
+        }
+      },
+      "Odd8": {
+        "n_feasible": 18,
+        "mean_c100": 61.205,
+        "mean_risk_pct": 5.608,
+        "mean_tok": 58922.3,
+        "failures": {
+          "UNCERTIFIED_RISK": 2
+        }
+      },
+      "WithinStratumShuffle_S": {
+        "n_feasible": 19,
+        "mean_c100": 71.186,
+        "mean_risk_pct": 5.866,
+        "mean_tok": 70568.9,
+        "failures": {
+          "UNCERTIFIED_RISK": 1
+        }
+      },
+      "S_H6": {
+        "n_feasible": 19,
+        "mean_c100": 70.92,
+        "mean_risk_pct": 5.925,
+        "mean_tok": 63018.1,
+        "failures": {
+          "UNCERTIFIED_RISK": 1
+        }
+      },
+      "P_H6": {
+        "n_feasible": 13,
+        "mean_c100": 70.636,
+        "mean_risk_pct": 6.518,
+        "mean_tok": 54315.3,
+        "failures": {
+          "UNCERTIFIED_RISK": 7
+        }
+      },
+      "K2_then_Exact_H6": {
+        "n_feasible": 18,
+        "mean_c100": 67.073,
+        "mean_risk_pct": 5.689,
+        "mean_tok": 60037.9,
+        "failures": {
+          "UNCERTIFIED_RISK": 2
+        }
+      },
+      "Exact_Stop_H6": {
+        "n_feasible": 19,
+        "mean_c100": 71.497,
+        "mean_risk_pct": 5.847,
+        "mean_tok": 74475.2,
+        "failures": {
+          "UNCERTIFIED_RISK": 1
+        }
+      }
+    },
+    "a0.1_0.75x_m40": {
+      "S": {
+        "n_feasible": 12,
+        "mean_c100": 65.872,
+        "mean_risk_pct": 5.969,
+        "mean_tok": 73898.7,
+        "failures": {
+          "UNCERTIFIED_RISK": 8
+        }
+      },
+      "P": {
+        "n_feasible": 10,
+        "mean_c100": 59.185,
+        "mean_risk_pct": 5.736,
+        "mean_tok": 66156.9,
+        "failures": {
+          "UNCERTIFIED_RISK": 10
+        }
+      },
+      "S_lead_gap_only": {
+        "n_feasible": 11,
+        "mean_c100": 60.93,
+        "mean_risk_pct": 5.903,
+        "mean_tok": 65490.3,
+        "failures": {
+          "UNCERTIFIED_RISK": 9
+        }
+      },
+      "S_denom_only": {
+        "n_feasible": 12,
+        "mean_c100": 65.848,
+        "mean_risk_pct": 5.997,
+        "mean_tok": 73896.4,
+        "failures": {
+          "UNCERTIFIED_RISK": 8
+        }
+      },
+      "S_het_k2_off": {
+        "n_feasible": 12,
+        "mean_c100": 65.872,
+        "mean_risk_pct": 5.969,
+        "mean_tok": 73898.7,
+        "failures": {
+          "UNCERTIFIED_RISK": 8
+        }
+      },
+      "Odd8": {
+        "n_feasible": 10,
+        "mean_c100": 59.185,
+        "mean_risk_pct": 5.736,
+        "mean_tok": 59932.8,
+        "failures": {
+          "UNCERTIFIED_RISK": 10
+        }
+      },
+      "WithinStratumShuffle_S": {
+        "n_feasible": 12,
+        "mean_c100": 65.872,
+        "mean_risk_pct": 5.969,
+        "mean_tok": 73898.7,
+        "failures": {
+          "UNCERTIFIED_RISK": 8
+        }
+      },
+      "S_H6": {
+        "n_feasible": 12,
+        "mean_c100": 68.376,
+        "mean_risk_pct": 6.059,
+        "mean_tok": 66016.0,
+        "failures": {
+          "UNCERTIFIED_RISK": 8
+        }
+      },
+      "P_H6": {
+        "n_feasible": 6,
+        "mean_c100": 61.89,
+        "mean_risk_pct": 7.245,
+        "mean_tok": 54013.1,
+        "failures": {
+          "UNCERTIFIED_RISK": 14
+        }
+      },
+      "K2_then_Exact_H6": {
+        "n_feasible": 12,
+        "mean_c100": 63.718,
+        "mean_risk_pct": 5.427,
+        "mean_tok": 63844.0,
+        "failures": {
+          "UNCERTIFIED_RISK": 8
+        }
+      },
+      "Exact_Stop_H6": {
+        "n_feasible": 12,
+        "mean_c100": 68.61,
+        "mean_risk_pct": 6.023,
+        "mean_tok": 75642.7,
+        "failures": {
+          "UNCERTIFIED_RISK": 8
+        }
+      }
+    },
+    "a0.1_0.75x_m80": {
+      "S": {
+        "n_feasible": 8,
+        "mean_c100": 65.696,
+        "mean_risk_pct": 6.346,
+        "mean_tok": 73984.6,
+        "failures": {
+          "UNCERTIFIED_RISK": 12
+        }
+      },
+      "P": {
+        "n_feasible": 7,
+        "mean_c100": 63.32,
+        "mean_risk_pct": 6.153,
+        "mean_tok": 67915.2,
+        "failures": {
+          "UNCERTIFIED_RISK": 13
+        }
+      },
+      "S_lead_gap_only": {
+        "n_feasible": 7,
+        "mean_c100": 63.36,
+        "mean_risk_pct": 6.106,
+        "mean_tok": 67919.2,
+        "failures": {
+          "UNCERTIFIED_RISK": 13
+        }
+      },
+      "S_denom_only": {
+        "n_feasible": 8,
+        "mean_c100": 65.661,
+        "mean_risk_pct": 6.387,
+        "mean_tok": 73981.1,
+        "failures": {
+          "UNCERTIFIED_RISK": 12
+        }
+      },
+      "S_het_k2_off": {
+        "n_feasible": 8,
+        "mean_c100": 65.696,
+        "mean_risk_pct": 6.346,
+        "mean_tok": 73984.6,
+        "failures": {
+          "UNCERTIFIED_RISK": 12
+        }
+      },
+      "Odd8": {
+        "n_feasible": 7,
+        "mean_c100": 63.32,
+        "mean_risk_pct": 6.153,
+        "mean_tok": 61369.5,
+        "failures": {
+          "UNCERTIFIED_RISK": 13
+        }
+      },
+      "WithinStratumShuffle_S": {
+        "n_feasible": 8,
+        "mean_c100": 65.696,
+        "mean_risk_pct": 6.346,
+        "mean_tok": 73984.6,
+        "failures": {
+          "UNCERTIFIED_RISK": 12
+        }
+      },
+      "S_H6": {
+        "n_feasible": 9,
+        "mean_c100": 64.327,
+        "mean_risk_pct": 5.587,
+        "mean_tok": 67713.6,
+        "failures": {
+          "UNCERTIFIED_RISK": 11
+        }
+      },
+      "P_H6": {
+        "n_feasible": 5,
+        "mean_c100": 65.112,
+        "mean_risk_pct": 6.816,
+        "mean_tok": 56536.1,
+        "failures": {
+          "UNCERTIFIED_RISK": 15
+        }
+      },
+      "K2_then_Exact_H6": {
+        "n_feasible": 9,
+        "mean_c100": 60.954,
+        "mean_risk_pct": 5.303,
+        "mean_tok": 65531.5,
+        "failures": {
+          "UNCERTIFIED_RISK": 11
+        }
+      },
+      "Exact_Stop_H6": {
+        "n_feasible": 10,
+        "mean_c100": 65.338,
+        "mean_risk_pct": 5.598,
+        "mean_tok": 75287.4,
+        "failures": {
+          "UNCERTIFIED_RISK": 10
+        }
+      }
+    },
+    "a0.1_0.75x_m320": {
+      "S": {
+        "n_feasible": 3,
+        "mean_c100": 72.473,
+        "mean_risk_pct": 7.543,
+        "mean_tok": 79508.5,
+        "failures": {
+          "UNCERTIFIED_RISK": 17
+        }
+      },
+      "P": {
+        "n_feasible": 3,
+        "mean_c100": 64.047,
+        "mean_risk_pct": 7.513,
+        "mean_tok": 70938.8,
+        "failures": {
+          "UNCERTIFIED_RISK": 17
+        }
+      },
+      "S_lead_gap_only": {
+        "n_feasible": 3,
+        "mean_c100": 64.14,
+        "mean_risk_pct": 7.403,
+        "mean_tok": 70948.2,
+        "failures": {
+          "UNCERTIFIED_RISK": 17
+        }
+      },
+      "S_denom_only": {
+        "n_feasible": 3,
+        "mean_c100": 72.473,
+        "mean_risk_pct": 7.543,
+        "mean_tok": 79508.5,
+        "failures": {
+          "UNCERTIFIED_RISK": 17
+        }
+      },
+      "S_het_k2_off": {
+        "n_feasible": 3,
+        "mean_c100": 72.473,
+        "mean_risk_pct": 7.543,
+        "mean_tok": 79508.5,
+        "failures": {
+          "UNCERTIFIED_RISK": 17
+        }
+      },
+      "Odd8": {
+        "n_feasible": 3,
+        "mean_c100": 64.047,
+        "mean_risk_pct": 7.513,
+        "mean_tok": 63403.8,
+        "failures": {
+          "UNCERTIFIED_RISK": 17
+        }
+      },
+      "WithinStratumShuffle_S": {
+        "n_feasible": 3,
+        "mean_c100": 72.473,
+        "mean_risk_pct": 7.543,
+        "mean_tok": 79508.5,
+        "failures": {
+          "UNCERTIFIED_RISK": 17
+        }
+      },
+      "S_H6": {
+        "n_feasible": 3,
+        "mean_c100": 71.347,
+        "mean_risk_pct": 7.66,
+        "mean_tok": 68194.4,
+        "failures": {
+          "UNCERTIFIED_RISK": 17
+        }
+      },
+      "P_H6": {
+        "n_feasible": 3,
+        "mean_c100": 61.987,
+        "mean_risk_pct": 7.13,
+        "mean_tok": 60350.4,
+        "failures": {
+          "UNCERTIFIED_RISK": 17
+        }
+      },
+      "K2_then_Exact_H6": {
+        "n_feasible": 3,
+        "mean_c100": 63.767,
+        "mean_risk_pct": 6.297,
+        "mean_tok": 64795.6,
+        "failures": {
+          "UNCERTIFIED_RISK": 17
+        }
+      },
+      "Exact_Stop_H6": {
+        "n_feasible": 3,
+        "mean_c100": 71.44,
+        "mean_risk_pct": 7.547,
+        "mean_tok": 77462.4,
+        "failures": {
+          "UNCERTIFIED_RISK": 17
+        }
+      }
+    },
+    "a0.1_0.85x_m12": {
+      "S": {
+        "n_feasible": 19,
+        "mean_c100": 71.186,
+        "mean_risk_pct": 5.866,
+        "mean_tok": 70568.9,
+        "failures": {
+          "UNCERTIFIED_RISK": 1
+        }
+      },
+      "P": {
+        "n_feasible": 18,
+        "mean_c100": 61.205,
+        "mean_risk_pct": 5.608,
+        "mean_tok": 64627.0,
+        "failures": {
+          "UNCERTIFIED_RISK": 2
+        }
+      },
+      "S_lead_gap_only": {
+        "n_feasible": 18,
+        "mean_c100": 61.486,
+        "mean_risk_pct": 5.678,
+        "mean_tok": 64529.1,
+        "failures": {
+          "UNCERTIFIED_RISK": 2
+        }
+      },
+      "S_denom_only": {
+        "n_feasible": 19,
+        "mean_c100": 71.024,
+        "mean_risk_pct": 5.857,
+        "mean_tok": 70724.0,
+        "failures": {
+          "UNCERTIFIED_RISK": 1
+        }
+      },
+      "S_het_k2_off": {
+        "n_feasible": 19,
+        "mean_c100": 71.186,
+        "mean_risk_pct": 5.866,
+        "mean_tok": 70568.9,
+        "failures": {
+          "UNCERTIFIED_RISK": 1
+        }
+      },
+      "Odd8": {
+        "n_feasible": 18,
+        "mean_c100": 61.205,
+        "mean_risk_pct": 5.608,
+        "mean_tok": 58922.3,
+        "failures": {
+          "UNCERTIFIED_RISK": 2
+        }
+      },
+      "WithinStratumShuffle_S": {
+        "n_feasible": 19,
+        "mean_c100": 71.186,
+        "mean_risk_pct": 5.866,
+        "mean_tok": 70568.9,
+        "failures": {
+          "UNCERTIFIED_RISK": 1
+        }
+      },
+      "S_H6": {
+        "n_feasible": 19,
+        "mean_c100": 70.92,
+        "mean_risk_pct": 5.925,
+        "mean_tok": 63018.1,
+        "failures": {
+          "UNCERTIFIED_RISK": 1
+        }
+      },
+      "P_H6": {
+        "n_feasible": 13,
+        "mean_c100": 70.636,
+        "mean_risk_pct": 6.518,
+        "mean_tok": 54315.3,
+        "failures": {
+          "UNCERTIFIED_RISK": 7
+        }
+      },
+      "K2_then_Exact_H6": {
+        "n_feasible": 18,
+        "mean_c100": 67.073,
+        "mean_risk_pct": 5.689,
+        "mean_tok": 60037.9,
+        "failures": {
+          "UNCERTIFIED_RISK": 2
+        }
+      },
+      "Exact_Stop_H6": {
+        "n_feasible": 19,
+        "mean_c100": 71.497,
+        "mean_risk_pct": 5.847,
+        "mean_tok": 74475.2,
+        "failures": {
+          "UNCERTIFIED_RISK": 1
+        }
+      }
+    },
+    "a0.1_0.85x_m40": {
+      "S": {
+        "n_feasible": 12,
+        "mean_c100": 65.872,
+        "mean_risk_pct": 5.969,
+        "mean_tok": 73898.7,
+        "failures": {
+          "UNCERTIFIED_RISK": 8
+        }
+      },
+      "P": {
+        "n_feasible": 10,
+        "mean_c100": 59.185,
+        "mean_risk_pct": 5.736,
+        "mean_tok": 66156.9,
+        "failures": {
+          "UNCERTIFIED_RISK": 10
+        }
+      },
+      "S_lead_gap_only": {
+        "n_feasible": 11,
+        "mean_c100": 60.93,
+        "mean_risk_pct": 5.903,
+        "mean_tok": 65490.3,
+        "failures": {
+          "UNCERTIFIED_RISK": 9
+        }
+      },
+      "S_denom_only": {
+        "n_feasible": 12,
+        "mean_c100": 65.848,
+        "mean_risk_pct": 5.997,
+        "mean_tok": 73896.4,
+        "failures": {
+          "UNCERTIFIED_RISK": 8
+        }
+      },
+      "S_het_k2_off": {
+        "n_feasible": 12,
+        "mean_c100": 65.872,
+        "mean_risk_pct": 5.969,
+        "mean_tok": 73898.7,
+        "failures": {
+          "UNCERTIFIED_RISK": 8
+        }
+      },
+      "Odd8": {
+        "n_feasible": 10,
+        "mean_c100": 59.185,
+        "mean_risk_pct": 5.736,
+        "mean_tok": 59932.8,
+        "failures": {
+          "UNCERTIFIED_RISK": 10
+        }
+      },
+      "WithinStratumShuffle_S": {
+        "n_feasible": 12,
+        "mean_c100": 65.872,
+        "mean_risk_pct": 5.969,
+        "mean_tok": 73898.7,
+        "failures": {
+          "UNCERTIFIED_RISK": 8
+        }
+      },
+      "S_H6": {
+        "n_feasible": 12,
+        "mean_c100": 68.376,
+        "mean_risk_pct": 6.059,
+        "mean_tok": 66016.0,
+        "failures": {
+          "UNCERTIFIED_RISK": 8
+        }
+      },
+      "P_H6": {
+        "n_feasible": 6,
+        "mean_c100": 61.89,
+        "mean_risk_pct": 7.245,
+        "mean_tok": 54013.1,
+        "failures": {
+          "UNCERTIFIED_RISK": 14
+        }
+      },
+      "K2_then_Exact_H6": {
+        "n_feasible": 12,
+        "mean_c100": 63.718,
+        "mean_risk_pct": 5.427,
+        "mean_tok": 63844.0,
+        "failures": {
+          "UNCERTIFIED_RISK": 8
+        }
+      },
+      "Exact_Stop_H6": {
+        "n_feasible": 12,
+        "mean_c100": 68.61,
+        "mean_risk_pct": 6.023,
+        "mean_tok": 75642.7,
+        "failures": {
+          "UNCERTIFIED_RISK": 8
+        }
+      }
+    },
+    "a0.1_0.85x_m80": {
+      "S": {
+        "n_feasible": 8,
+        "mean_c100": 65.696,
+        "mean_risk_pct": 6.346,
+        "mean_tok": 73984.6,
+        "failures": {
+          "UNCERTIFIED_RISK": 12
+        }
+      },
+      "P": {
+        "n_feasible": 7,
+        "mean_c100": 63.32,
+        "mean_risk_pct": 6.153,
+        "mean_tok": 67915.2,
+        "failures": {
+          "UNCERTIFIED_RISK": 13
+        }
+      },
+      "S_lead_gap_only": {
+        "n_feasible": 7,
+        "mean_c100": 63.36,
+        "mean_risk_pct": 6.106,
+        "mean_tok": 67919.2,
+        "failures": {
+          "UNCERTIFIED_RISK": 13
+        }
+      },
+      "S_denom_only": {
+        "n_feasible": 8,
+        "mean_c100": 65.661,
+        "mean_risk_pct": 6.387,
+        "mean_tok": 73981.1,
+        "failures": {
+          "UNCERTIFIED_RISK": 12
+        }
+      },
+      "S_het_k2_off": {
+        "n_feasible": 8,
+        "mean_c100": 65.696,
+        "mean_risk_pct": 6.346,
+        "mean_tok": 73984.6,
+        "failures": {
+          "UNCERTIFIED_RISK": 12
+        }
+      },
+      "Odd8": {
+        "n_feasible": 7,
+        "mean_c100": 63.32,
+        "mean_risk_pct": 6.153,
+        "mean_tok": 61369.5,
+        "failures": {
+          "UNCERTIFIED_RISK": 13
+        }
+      },
+      "WithinStratumShuffle_S": {
+        "n_feasible": 8,
+        "mean_c100": 65.696,
+        "mean_risk_pct": 6.346,
+        "mean_tok": 73984.6,
+        "failures": {
+          "UNCERTIFIED_RISK": 12
+        }
+      },
+      "S_H6": {
+        "n_feasible": 9,
+        "mean_c100": 64.327,
+        "mean_risk_pct": 5.587,
+        "mean_tok": 67713.6,
+        "failures": {
+          "UNCERTIFIED_RISK": 11
+        }
+      },
+      "P_H6": {
+        "n_feasible": 5,
+        "mean_c100": 65.112,
+        "mean_risk_pct": 6.816,
+        "mean_tok": 56536.1,
+        "failures": {
+          "UNCERTIFIED_RISK": 15
+        }
+      },
+      "K2_then_Exact_H6": {
+        "n_feasible": 9,
+        "mean_c100": 60.954,
+        "mean_risk_pct": 5.303,
+        "mean_tok": 65531.5,
+        "failures": {
+          "UNCERTIFIED_RISK": 11
+        }
+      },
+      "Exact_Stop_H6": {
+        "n_feasible": 10,
+        "mean_c100": 65.338,
+        "mean_risk_pct": 5.598,
+        "mean_tok": 75287.4,
+        "failures": {
+          "UNCERTIFIED_RISK": 10
+        }
+      }
+    },
+    "a0.1_0.85x_m320": {
+      "S": {
+        "n_feasible": 3,
+        "mean_c100": 72.473,
+        "mean_risk_pct": 7.543,
+        "mean_tok": 79508.5,
+        "failures": {
+          "UNCERTIFIED_RISK": 17
+        }
+      },
+      "P": {
+        "n_feasible": 3,
+        "mean_c100": 64.047,
+        "mean_risk_pct": 7.513,
+        "mean_tok": 70938.8,
+        "failures": {
+          "UNCERTIFIED_RISK": 17
+        }
+      },
+      "S_lead_gap_only": {
+        "n_feasible": 3,
+        "mean_c100": 64.14,
+        "mean_risk_pct": 7.403,
+        "mean_tok": 70948.2,
+        "failures": {
+          "UNCERTIFIED_RISK": 17
+        }
+      },
+      "S_denom_only": {
+        "n_feasible": 3,
+        "mean_c100": 72.473,
+        "mean_risk_pct": 7.543,
+        "mean_tok": 79508.5,
+        "failures": {
+          "UNCERTIFIED_RISK": 17
+        }
+      },
+      "S_het_k2_off": {
+        "n_feasible": 3,
+        "mean_c100": 72.473,
+        "mean_risk_pct": 7.543,
+        "mean_tok": 79508.5,
+        "failures": {
+          "UNCERTIFIED_RISK": 17
+        }
+      },
+      "Odd8": {
+        "n_feasible": 3,
+        "mean_c100": 64.047,
+        "mean_risk_pct": 7.513,
+        "mean_tok": 63403.8,
+        "failures": {
+          "UNCERTIFIED_RISK": 17
+        }
+      },
+      "WithinStratumShuffle_S": {
+        "n_feasible": 3,
+        "mean_c100": 72.473,
+        "mean_risk_pct": 7.543,
+        "mean_tok": 79508.5,
+        "failures": {
+          "UNCERTIFIED_RISK": 17
+        }
+      },
+      "S_H6": {
+        "n_feasible": 3,
+        "mean_c100": 71.347,
+        "mean_risk_pct": 7.66,
+        "mean_tok": 68194.4,
+        "failures": {
+          "UNCERTIFIED_RISK": 17
+        }
+      },
+      "P_H6": {
+        "n_feasible": 3,
+        "mean_c100": 61.987,
+        "mean_risk_pct": 7.13,
+        "mean_tok": 60350.4,
+        "failures": {
+          "UNCERTIFIED_RISK": 17
+        }
+      },
+      "K2_then_Exact_H6": {
+        "n_feasible": 3,
+        "mean_c100": 63.767,
+        "mean_risk_pct": 6.297,
+        "mean_tok": 64795.6,
+        "failures": {
+          "UNCERTIFIED_RISK": 17
+        }
+      },
+      "Exact_Stop_H6": {
+        "n_feasible": 3,
+        "mean_c100": 71.44,
+        "mean_risk_pct": 7.547,
+        "mean_tok": 77462.4,
+        "failures": {
+          "UNCERTIFIED_RISK": 17
+        }
+      }
+    },
+    "a0.1_unconstrained_m12": {
+      "S": {
+        "n_feasible": 19,
+        "mean_c100": 71.186,
+        "mean_risk_pct": 5.866,
+        "mean_tok": 70568.9,
+        "failures": {
+          "UNCERTIFIED_RISK": 1
+        }
+      },
+      "P": {
+        "n_feasible": 18,
+        "mean_c100": 61.205,
+        "mean_risk_pct": 5.608,
+        "mean_tok": 64627.0,
+        "failures": {
+          "UNCERTIFIED_RISK": 2
+        }
+      },
+      "S_lead_gap_only": {
+        "n_feasible": 18,
+        "mean_c100": 61.486,
+        "mean_risk_pct": 5.678,
+        "mean_tok": 64529.1,
+        "failures": {
+          "UNCERTIFIED_RISK": 2
+        }
+      },
+      "S_denom_only": {
+        "n_feasible": 19,
+        "mean_c100": 71.024,
+        "mean_risk_pct": 5.857,
+        "mean_tok": 70724.0,
+        "failures": {
+          "UNCERTIFIED_RISK": 1
+        }
+      },
+      "S_het_k2_off": {
+        "n_feasible": 19,
+        "mean_c100": 71.186,
+        "mean_risk_pct": 5.866,
+        "mean_tok": 70568.9,
+        "failures": {
+          "UNCERTIFIED_RISK": 1
+        }
+      },
+      "Odd8": {
+        "n_feasible": 18,
+        "mean_c100": 61.205,
+        "mean_risk_pct": 5.608,
+        "mean_tok": 58922.3,
+        "failures": {
+          "UNCERTIFIED_RISK": 2
+        }
+      },
+      "WithinStratumShuffle_S": {
+        "n_feasible": 19,
+        "mean_c100": 71.186,
+        "mean_risk_pct": 5.866,
+        "mean_tok": 70568.9,
+        "failures": {
+          "UNCERTIFIED_RISK": 1
+        }
+      },
+      "S_H6": {
+        "n_feasible": 19,
+        "mean_c100": 70.92,
+        "mean_risk_pct": 5.925,
+        "mean_tok": 63018.1,
+        "failures": {
+          "UNCERTIFIED_RISK": 1
+        }
+      },
+      "P_H6": {
+        "n_feasible": 13,
+        "mean_c100": 70.636,
+        "mean_risk_pct": 6.518,
+        "mean_tok": 54315.3,
+        "failures": {
+          "UNCERTIFIED_RISK": 7
+        }
+      },
+      "K2_then_Exact_H6": {
+        "n_feasible": 18,
+        "mean_c100": 67.073,
+        "mean_risk_pct": 5.689,
+        "mean_tok": 60037.9,
+        "failures": {
+          "UNCERTIFIED_RISK": 2
+        }
+      },
+      "Exact_Stop_H6": {
+        "n_feasible": 19,
+        "mean_c100": 71.497,
+        "mean_risk_pct": 5.847,
+        "mean_tok": 74475.2,
+        "failures": {
+          "UNCERTIFIED_RISK": 1
+        }
+      }
+    },
+    "a0.1_unconstrained_m40": {
+      "S": {
+        "n_feasible": 12,
+        "mean_c100": 65.872,
+        "mean_risk_pct": 5.969,
+        "mean_tok": 73898.7,
+        "failures": {
+          "UNCERTIFIED_RISK": 8
+        }
+      },
+      "P": {
+        "n_feasible": 10,
+        "mean_c100": 59.185,
+        "mean_risk_pct": 5.736,
+        "mean_tok": 66156.9,
+        "failures": {
+          "UNCERTIFIED_RISK": 10
+        }
+      },
+      "S_lead_gap_only": {
+        "n_feasible": 11,
+        "mean_c100": 60.93,
+        "mean_risk_pct": 5.903,
+        "mean_tok": 65490.3,
+        "failures": {
+          "UNCERTIFIED_RISK": 9
+        }
+      },
+      "S_denom_only": {
+        "n_feasible": 12,
+        "mean_c100": 65.848,
+        "mean_risk_pct": 5.997,
+        "mean_tok": 73896.4,
+        "failures": {
+          "UNCERTIFIED_RISK": 8
+        }
+      },
+      "S_het_k2_off": {
+        "n_feasible": 12,
+        "mean_c100": 65.872,
+        "mean_risk_pct": 5.969,
+        "mean_tok": 73898.7,
+        "failures": {
+          "UNCERTIFIED_RISK": 8
+        }
+      },
+      "Odd8": {
+        "n_feasible": 10,
+        "mean_c100": 59.185,
+        "mean_risk_pct": 5.736,
+        "mean_tok": 59932.8,
+        "failures": {
+          "UNCERTIFIED_RISK": 10
+        }
+      },
+      "WithinStratumShuffle_S": {
+        "n_feasible": 12,
+        "mean_c100": 65.872,
+        "mean_risk_pct": 5.969,
+        "mean_tok": 73898.7,
+        "failures": {
+          "UNCERTIFIED_RISK": 8
+        }
+      },
+      "S_H6": {
+        "n_feasible": 12,
+        "mean_c100": 68.376,
+        "mean_risk_pct": 6.059,
+        "mean_tok": 66016.0,
+        "failures": {
+          "UNCERTIFIED_RISK": 8
+        }
+      },
+      "P_H6": {
+        "n_feasible": 6,
+        "mean_c100": 61.89,
+        "mean_risk_pct": 7.245,
+        "mean_tok": 54013.1,
+        "failures": {
+          "UNCERTIFIED_RISK": 14
+        }
+      },
+      "K2_then_Exact_H6": {
+        "n_feasible": 12,
+        "mean_c100": 63.718,
+        "mean_risk_pct": 5.427,
+        "mean_tok": 63844.0,
+        "failures": {
+          "UNCERTIFIED_RISK": 8
+        }
+      },
+      "Exact_Stop_H6": {
+        "n_feasible": 12,
+        "mean_c100": 68.61,
+        "mean_risk_pct": 6.023,
+        "mean_tok": 75642.7,
+        "failures": {
+          "UNCERTIFIED_RISK": 8
+        }
+      }
+    },
+    "a0.1_unconstrained_m80": {
+      "S": {
+        "n_feasible": 8,
+        "mean_c100": 65.696,
+        "mean_risk_pct": 6.346,
+        "mean_tok": 73984.6,
+        "failures": {
+          "UNCERTIFIED_RISK": 12
+        }
+      },
+      "P": {
+        "n_feasible": 7,
+        "mean_c100": 63.32,
+        "mean_risk_pct": 6.153,
+        "mean_tok": 67915.2,
+        "failures": {
+          "UNCERTIFIED_RISK": 13
+        }
+      },
+      "S_lead_gap_only": {
+        "n_feasible": 7,
+        "mean_c100": 63.36,
+        "mean_risk_pct": 6.106,
+        "mean_tok": 67919.2,
+        "failures": {
+          "UNCERTIFIED_RISK": 13
+        }
+      },
+      "S_denom_only": {
+        "n_feasible": 8,
+        "mean_c100": 65.661,
+        "mean_risk_pct": 6.387,
+        "mean_tok": 73981.1,
+        "failures": {
+          "UNCERTIFIED_RISK": 12
+        }
+      },
+      "S_het_k2_off": {
+        "n_feasible": 8,
+        "mean_c100": 65.696,
+        "mean_risk_pct": 6.346,
+        "mean_tok": 73984.6,
+        "failures": {
+          "UNCERTIFIED_RISK": 12
+        }
+      },
+      "Odd8": {
+        "n_feasible": 7,
+        "mean_c100": 63.32,
+        "mean_risk_pct": 6.153,
+        "mean_tok": 61369.5,
+        "failures": {
+          "UNCERTIFIED_RISK": 13
+        }
+      },
+      "WithinStratumShuffle_S": {
+        "n_feasible": 8,
+        "mean_c100": 65.696,
+        "mean_risk_pct": 6.346,
+        "mean_tok": 73984.6,
+        "failures": {
+          "UNCERTIFIED_RISK": 12
+        }
+      },
+      "S_H6": {
+        "n_feasible": 9,
+        "mean_c100": 64.327,
+        "mean_risk_pct": 5.587,
+        "mean_tok": 67713.6,
+        "failures": {
+          "UNCERTIFIED_RISK": 11
+        }
+      },
+      "P_H6": {
+        "n_feasible": 5,
+        "mean_c100": 65.112,
+        "mean_risk_pct": 6.816,
+        "mean_tok": 56536.1,
+        "failures": {
+          "UNCERTIFIED_RISK": 15
+        }
+      },
+      "K2_then_Exact_H6": {
+        "n_feasible": 9,
+        "mean_c100": 60.954,
+        "mean_risk_pct": 5.303,
+        "mean_tok": 65531.5,
+        "failures": {
+          "UNCERTIFIED_RISK": 11
+        }
+      },
+      "Exact_Stop_H6": {
+        "n_feasible": 10,
+        "mean_c100": 65.338,
+        "mean_risk_pct": 5.598,
+        "mean_tok": 75287.4,
+        "failures": {
+          "UNCERTIFIED_RISK": 10
+        }
+      }
+    },
+    "a0.1_unconstrained_m320": {
+      "S": {
+        "n_feasible": 3,
+        "mean_c100": 72.473,
+        "mean_risk_pct": 7.543,
+        "mean_tok": 79508.5,
+        "failures": {
+          "UNCERTIFIED_RISK": 17
+        }
+      },
+      "P": {
+        "n_feasible": 3,
+        "mean_c100": 64.047,
+        "mean_risk_pct": 7.513,
+        "mean_tok": 70938.8,
+        "failures": {
+          "UNCERTIFIED_RISK": 17
+        }
+      },
+      "S_lead_gap_only": {
+        "n_feasible": 3,
+        "mean_c100": 64.14,
+        "mean_risk_pct": 7.403,
+        "mean_tok": 70948.2,
+        "failures": {
+          "UNCERTIFIED_RISK": 17
+        }
+      },
+      "S_denom_only": {
+        "n_feasible": 3,
+        "mean_c100": 72.473,
+        "mean_risk_pct": 7.543,
+        "mean_tok": 79508.5,
+        "failures": {
+          "UNCERTIFIED_RISK": 17
+        }
+      },
+      "S_het_k2_off": {
+        "n_feasible": 3,
+        "mean_c100": 72.473,
+        "mean_risk_pct": 7.543,
+        "mean_tok": 79508.5,
+        "failures": {
+          "UNCERTIFIED_RISK": 17
+        }
+      },
+      "Odd8": {
+        "n_feasible": 3,
+        "mean_c100": 64.047,
+        "mean_risk_pct": 7.513,
+        "mean_tok": 63403.8,
+        "failures": {
+          "UNCERTIFIED_RISK": 17
+        }
+      },
+      "WithinStratumShuffle_S": {
+        "n_feasible": 3,
+        "mean_c100": 72.473,
+        "mean_risk_pct": 7.543,
+        "mean_tok": 79508.5,
+        "failures": {
+          "UNCERTIFIED_RISK": 17
+        }
+      },
+      "S_H6": {
+        "n_feasible": 3,
+        "mean_c100": 71.347,
+        "mean_risk_pct": 7.66,
+        "mean_tok": 68194.4,
+        "failures": {
+          "UNCERTIFIED_RISK": 17
+        }
+      },
+      "P_H6": {
+        "n_feasible": 3,
+        "mean_c100": 61.987,
+        "mean_risk_pct": 7.13,
+        "mean_tok": 60350.4,
+        "failures": {
+          "UNCERTIFIED_RISK": 17
+        }
+      },
+      "K2_then_Exact_H6": {
+        "n_feasible": 3,
+        "mean_c100": 63.767,
+        "mean_risk_pct": 6.297,
+        "mean_tok": 64795.6,
+        "failures": {
+          "UNCERTIFIED_RISK": 17
+        }
+      },
+      "Exact_Stop_H6": {
+        "n_feasible": 3,
+        "mean_c100": 71.44,
+        "mean_risk_pct": 7.547,
+        "mean_tok": 77462.4,
+        "failures": {
+          "UNCERTIFIED_RISK": 17
+        }
+      }
+    }
+  },
+  "ten_pct_failure_diagnosis": {
+    "a0.1_cap0.65_m80": {
+      "failure_counts_by_arm": {
+        "Stable": {
+          "UNCERTIFIED_RISK": 12,
+          "CAL_BUDGET_INFEASIBLE": 3
+        },
+        "P": {
+          "UNCERTIFIED_RISK": 13
+        },
+        "K2_then_Exact8": {
+          "UNCERTIFIED_RISK": 15
+        },
+        "K6": {
+          "UNCERTIFIED_RISK": 10
+        },
+        "ReASC_LTT": {
+          "UNCERTIFIED_RISK": 16,
+          "EVAL_OVER_BUDGET": 1
+        },
+        "F2R3_LTT": {
+          "UNCERTIFIED_RISK": 17
+        },
+        "DualThr_LTT": {
+          "UNCERTIFIED_RISK": 17
+        }
+      },
+      "per_split_statuses": {
+        "Stable": [
+          "UNCERTIFIED_RISK",
+          "CAL_BUDGET_INFEASIBLE",
+          "UNCERTIFIED_RISK",
+          "FEASIBLE",
+          "UNCERTIFIED_RISK",
+          "FEASIBLE",
+          "FEASIBLE",
+          "FEASIBLE",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "CAL_BUDGET_INFEASIBLE",
+          "CAL_BUDGET_INFEASIBLE",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "FEASIBLE",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK"
+        ],
+        "P": [
+          "UNCERTIFIED_RISK",
+          "FEASIBLE",
+          "UNCERTIFIED_RISK",
+          "FEASIBLE",
+          "UNCERTIFIED_RISK",
+          "FEASIBLE",
+          "FEASIBLE",
+          "FEASIBLE",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "FEASIBLE",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "FEASIBLE",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK"
+        ],
+        "K2_then_Exact8": [
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "FEASIBLE",
+          "UNCERTIFIED_RISK",
+          "FEASIBLE",
+          "FEASIBLE",
+          "FEASIBLE",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "FEASIBLE",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK"
+        ],
+        "K6": [
+          "UNCERTIFIED_RISK",
+          "FEASIBLE",
+          "UNCERTIFIED_RISK",
+          "FEASIBLE",
+          "FEASIBLE",
+          "FEASIBLE",
+          "FEASIBLE",
+          "FEASIBLE",
+          "UNCERTIFIED_RISK",
+          "FEASIBLE",
+          "UNCERTIFIED_RISK",
+          "FEASIBLE",
+          "FEASIBLE",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "FEASIBLE",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK"
+        ],
+        "ReASC_LTT": [
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "FEASIBLE",
+          "UNCERTIFIED_RISK",
+          "FEASIBLE",
+          "UNCERTIFIED_RISK",
+          "FEASIBLE",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "EVAL_OVER_BUDGET",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK"
+        ],
+        "F2R3_LTT": [
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "FEASIBLE",
+          "UNCERTIFIED_RISK",
+          "FEASIBLE",
+          "UNCERTIFIED_RISK",
+          "FEASIBLE",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK"
+        ],
+        "DualThr_LTT": [
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "FEASIBLE",
+          "UNCERTIFIED_RISK",
+          "FEASIBLE",
+          "UNCERTIFIED_RISK",
+          "FEASIBLE",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK"
+        ]
+      }
+    },
+    "a0.1_cap0.65_m320": {
+      "failure_counts_by_arm": {
+        "Stable": {
+          "UNCERTIFIED_RISK": 17,
+          "CAL_BUDGET_INFEASIBLE": 2
+        },
+        "P": {
+          "UNCERTIFIED_RISK": 17
+        },
+        "K2_then_Exact8": {
+          "UNCERTIFIED_RISK": 17,
+          "CAL_BUDGET_INFEASIBLE": 1
+        },
+        "K6": {
+          "UNCERTIFIED_RISK": 17
+        },
+        "ReASC_LTT": {
+          "UNCERTIFIED_RISK": 18
+        },
+        "F2R3_LTT": {
+          "UNCERTIFIED_RISK": 19
+        },
+        "DualThr_LTT": {
+          "UNCERTIFIED_RISK": 17
+        }
+      },
+      "per_split_statuses": {
+        "Stable": [
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "FEASIBLE",
+          "UNCERTIFIED_RISK",
+          "CAL_BUDGET_INFEASIBLE",
+          "UNCERTIFIED_RISK",
+          "CAL_BUDGET_INFEASIBLE",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK"
+        ],
+        "P": [
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "FEASIBLE",
+          "UNCERTIFIED_RISK",
+          "FEASIBLE",
+          "UNCERTIFIED_RISK",
+          "FEASIBLE",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK"
+        ],
+        "K2_then_Exact8": [
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "FEASIBLE",
+          "UNCERTIFIED_RISK",
+          "FEASIBLE",
+          "UNCERTIFIED_RISK",
+          "CAL_BUDGET_INFEASIBLE",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK"
+        ],
+        "K6": [
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "FEASIBLE",
+          "UNCERTIFIED_RISK",
+          "FEASIBLE",
+          "UNCERTIFIED_RISK",
+          "FEASIBLE",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK"
+        ],
+        "ReASC_LTT": [
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "FEASIBLE",
+          "UNCERTIFIED_RISK",
+          "FEASIBLE",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK"
+        ],
+        "F2R3_LTT": [
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "FEASIBLE",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK"
+        ],
+        "DualThr_LTT": [
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "FEASIBLE",
+          "UNCERTIFIED_RISK",
+          "FEASIBLE",
+          "UNCERTIFIED_RISK",
+          "FEASIBLE",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK",
+          "UNCERTIFIED_RISK"
+        ]
+      }
+    }
+  },
+  "p15_odd8": {
+    "global_integrity": {
+      "arm_threshold_pairs": 28440,
+      "certified_exits": 3646,
+      "odd_accept_exits": 354,
+      "odd_reject_exits": 3292,
+      "saved_calls": 3646,
+      "output_mismatches": 0
+    },
+    "savings_at_p_working_points": {
+      "a0.15_cap0.65_m80": {
+        "n_feasible_p": 20,
+        "min_savings_pct": 4.3982,
+        "mean_savings_pct": 5.7044,
+        "max_savings_pct": 7.8002
+      },
+      "a0.15_cap0.65_m320": {
+        "n_feasible_p": 20,
+        "min_savings_pct": 4.4195,
+        "mean_savings_pct": 5.9122,
+        "max_savings_pct": 7.8002
+      },
+      "a0.15_cap0.55_m80": {
+        "n_feasible_p": 20,
+        "min_savings_pct": 4.3982,
+        "mean_savings_pct": 5.7044,
+        "max_savings_pct": 7.8002
+      },
+      "a0.15_cap0.55_m320": {
+        "n_feasible_p": 20,
+        "min_savings_pct": 4.4195,
+        "mean_savings_pct": 5.9122,
+        "max_savings_pct": 7.8002
+      },
+      "a0.1_cap0.65_m80": {
+        "n_feasible_p": 7,
+        "min_savings_pct": 6.6301,
+        "mean_savings_pct": 9.5526,
+        "max_savings_pct": 12.6107
+      },
+      "a0.1_cap0.65_m320": {
+        "n_feasible_p": 3,
+        "min_savings_pct": 6.6838,
+        "mean_savings_pct": 10.4523,
+        "max_savings_pct": 12.5168
+      },
+      "a0.1_cap0.55_m80": {
+        "n_feasible_p": 5,
+        "min_savings_pct": 5.2791,
+        "mean_savings_pct": 7.4333,
+        "max_savings_pct": 9.9504
+      },
+      "a0.1_cap0.55_m320": {
+        "n_feasible_p": 2,
+        "min_savings_pct": 6.6838,
+        "mean_savings_pct": 7.3595,
+        "max_savings_pct": 8.0352
+      }
+    }
+  }
+}

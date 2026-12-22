@@ -1,0 +1,35 @@
+{
+  "split": "pilot_gate_a_4",
+  "updated_utc": "2026-12-17T16:01:17.493309+00:00",
+  "completed_pairs": 12,
+  "target_pairs": 12,
+  "probe": {
+    "mode": "live",
+    "deepseek_host": "eo.aigcpro.org",
+    "glm53_host": "tokenrhythm.studio",
+    "deepseek_probe": {
+      "active": [
+        "API_KEY_GUO"
+      ],
+      "details": [
+        "API_KEY_GUO:http_200"
+      ]
+    },
+    "glm53_probe": {
+      "active": [
+        "JIYUAN_1"
+      ],
+      "details": [
+        "JIYUAN_1:http_200",
+        "JIYUAN_2:http_402",
+        "JIYUAN_3:http_402",
+        "JIYUAN_4:http_402",
+        "JIYUAN_5:http_402",
+        "JIYUAN_6:http_402",
+        "JIYUAN_7:http_402",
+        "JIYUAN_8:http_402",
+        "JIYUAN_9:http_402"
+      ]
+    }
+  }
+}

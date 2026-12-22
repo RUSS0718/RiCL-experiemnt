@@ -1,0 +1,472 @@
+{
+  "schema_version": "wp19_e1_theory_v1",
+  "generated_utc": "2026-12-15T11:01:05.557390+00:00",
+  "git_head": "ed97dbd1f5147314ca88ced692b84b23955e6991",
+  "elapsed_s": 117.26,
+  "provenance": {
+    "code_sha256": {
+      "D:/project/RiCL-woDAG-v2/scripts/run_wp19_e1_theory.py": "6760c9adec5e6ae98d1c338d702fca520c48cbb509d3d2c2202ce5229e8a038f",
+      "D:/project/RiCL-woDAG-v2/src/ricl_experiment/pact/stopping_theory.py": "a318da5154a5575a1a6d85a9d394810059893074c82f549e8ffbcd9496ce83da",
+      "D:/project/RiCL-woDAG-v2/src/ricl_experiment/pact/policy_engine.py": "93ae0a8dee6ef5faacdaee79b3eb9b90679aac6dea333bf14de851aae0a9e067"
+    },
+    "input_sha256": {},
+    "config": {
+      "n_random_trials": 2000
+    },
+    "config_sha256": "f3195b302a92b695111942daf83f96dc155018181ffb8738cedd3390bab5da82",
+    "seeds": {
+      "suite_seed": 20261215,
+      "large_horizon_seed": 20261234
+    },
+    "seeds_sha256": "c2b8418ea695fba093290d23717d64300743cc4afcb05231e4a6f898b53aafe1"
+  },
+  "theorems": {
+    "P1_one_step_stability": {
+      "grid_checks": 24,
+      "unrealizable_grid_skipped": 13,
+      "mismatches": 0,
+      "p1_holds_while_s_does_not_refire_next_step": {
+        "k": 4,
+        "horizon": 8,
+        "m": 1.0,
+        "tau": 0.4,
+        "prefix": [
+          [
+            "A",
+            0.9
+          ],
+          [
+            "B",
+            1.0
+          ],
+          [
+            "A",
+            0.9
+          ],
+          [
+            "A",
+            0.8
+          ]
+        ],
+        "prefix_masses": {
+          "A": 2.6,
+          "B": 1.0
+        },
+        "gap_at_k4": 1.6,
+        "support_k4_plus1": 0.43333333333333335,
+        "trace_k5": [
+          "B",
+          1.0
+        ],
+        "masses_after_k5": {
+          "A": 2.6,
+          "B": 2.0
+        },
+        "gap_at_k5": 0.6,
+        "support_k5": 0.43333333333333335,
+        "support_k5_plus1": 0.37142857142857144,
+        "winner_preserved": true,
+        "support_k5_ge_tau": true,
+        "s_denom_k5_plus1_ge_tau": false,
+        "s_gap_still_gt_1": false,
+        "s_decision_at_k5": "continue"
+      },
+      "p1_s_support_ok_gap_fails_witness": {
+        "k": 4,
+        "horizon": 8,
+        "m": 1.0,
+        "tau": 0.35,
+        "prefix": [
+          [
+            "A",
+            0.9
+          ],
+          [
+            "B",
+            1.0
+          ],
+          [
+            "A",
+            0.9
+          ],
+          [
+            "A",
+            0.8
+          ]
+        ],
+        "prefix_masses": {
+          "A": 2.6,
+          "B": 1.0
+        },
+        "gap_at_k4": 1.6,
+        "support_k4_plus1": 0.43333333333333335,
+        "trace_k5": [
+          "B",
+          1.0
+        ],
+        "masses_after_k5": {
+          "A": 2.6,
+          "B": 2.0
+        },
+        "gap_at_k5": 0.6,
+        "support_k5": 0.43333333333333335,
+        "support_k5_plus1": 0.37142857142857144,
+        "winner_preserved": true,
+        "support_k5_ge_tau": true,
+        "support_still_ge_tau": true,
+        "s_gap_at_k5_gt_1": false,
+        "s_decision_at_k5": "continue"
+      },
+      "minimal_two_step_flip_counterexample": {
+        "k": 2,
+        "m": 1.0,
+        "tau": 0.45,
+        "prefix": [
+          [
+            "A",
+            0.9
+          ],
+          [
+            "A",
+            0.9
+          ]
+        ],
+        "w1_k2": 1.8,
+        "p1_holds_at_k2": true,
+        "adversary_two_steps": [
+          [
+            "B",
+            1.0
+          ],
+          [
+            "B",
+            1.0
+          ]
+        ],
+        "final_masses": {
+          "A": 1.8,
+          "B": 2.0
+        },
+        "winner_flipped_to": "B"
+      }
+    },
+    "T1_T2_decision_equivalence_and_earliest_stop": {
+      "exhaustive_discrete_cases": 24,
+      "exhaustive_total_suffixes": 2509,
+      "exhaustive_oracle_mismatches": 0,
+      "random_and_boundary_cases": 1528,
+      "unreachable_parent_halted_skipped": 489,
+      "t2_diverging_suffix_witnesses_verified": 1107,
+      "soundness_or_t2_mismatches": 0,
+      "exhaustive_h_le_6_suite": {
+        "configs_checked": 77,
+        "unreachable_skipped": 23,
+        "total_suffixes_enumerated": 5012,
+        "oracle_mismatches": 0,
+        "t2_pairs_verified": 58,
+        "t2_mismatches": 0
+      },
+      "large_horizon_and_conservative_audit": {
+        "horizons_audited": [
+          8,
+          16,
+          32
+        ],
+        "exact_cases_checked": 126,
+        "exact_t2_witnesses_checked": 70,
+        "exact_mismatches": 0,
+        "conservative_cases_checked": 126,
+        "conservative_false_early_stops": 0,
+        "conservative_missed_stops": 0,
+        "conservative_missed_stop_rate": 0.0,
+        "conservative_extra_calls_paid": 0
+      }
+    },
+    "T3_feasible_region_inclusion": {
+      "verified": true,
+      "parent_certified": true,
+      "opt_certified": true,
+      "opt_breaks_under_excess_verification_overhead": true
+    },
+    "T4_lossless_saving_bounds": {
+      "verified": true,
+      "sample_bounds_248": {
+        "policy": "S",
+        "horizon": 8,
+        "tau": 0.4,
+        "shrink_m": 1.0,
+        "parent_checkpoints": [
+          2,
+          4,
+          8
+        ],
+        "extra_checkpoints": [
+          3,
+          5,
+          6,
+          7
+        ],
+        "interval_locality_holds_strictly": true,
+        "k_min_acc_exact_full": 4,
+        "k_min_acc_policy": 3,
+        "k_min_rej": 5,
+        "interval_exit_probs": {
+          "2": 0.25,
+          "4": 0.25,
+          "8": 0.5
+        },
+        "interval_saving_caps": {
+          "2": 0,
+          "4": 1,
+          "8": 3
+        },
+        "interval_acc_caps": {
+          "2": 0,
+          "4": 1,
+          "8": 3
+        },
+        "interval_rej_caps": {
+          "2": 0,
+          "4": 0,
+          "8": 3
+        },
+        "theoretical_upper_bound": 1.75,
+        "realized_saved_calls": 1.0,
+        "realized_total_saved_calls": 4,
+        "bound_utilization": 0.5714285714285714,
+        "cross_interval_violations": 0,
+        "bound_violations": 0
+      }
+    },
+    "P2_strict_expansion_and_counterexamples": {
+      "p2a_cost_saving_zero_c100_gain_witness": {
+        "parent_eval_c100": 48.0,
+        "parent_eval_tok": 6000.0,
+        "opt_eval_c100": 48.0,
+        "opt_eval_tok": 5200.0
+      },
+      "p2b_rethresholding_reverse_harm_counterexample_verified": true,
+      "p2b_parent": {
+        "chosen_idx": 0,
+        "eval_c100": 76.0,
+        "eval_tok": 6400.0
+      },
+      "p2b_opt": {
+        "chosen_idx": 1,
+        "eval_c100": 70.0,
+        "eval_tok": 7100.0
+      }
+    }
+  },
+  "devmath711_lossless_odd_certificates": {
+    "Odd8": {
+      "parent_policy": "P",
+      "horizon": 8,
+      "even_checkpoints": [
+        2,
+        4,
+        6,
+        8
+      ],
+      "odd_checkpoints": [
+        3,
+        5,
+        7
+      ],
+      "integrity": {
+        "arm_threshold_pairs": 28440,
+        "certified_exits": 3646,
+        "odd_accept_exits": 354,
+        "odd_reject_exits": 3292,
+        "extra_accept_exits": 354,
+        "extra_reject_exits": 3292,
+        "saved_calls": 3646,
+        "mean_saved_calls_per_pair": 0.1282,
+        "mean_saved_tok_per_pair": 3845.84,
+        "n_problems": 711,
+        "problem_union_saved_count": 575,
+        "problem_union_saved_frac": 0.80872,
+        "mean_max_saved_calls_per_problem": 0.8087,
+        "output_mismatches": 0
+      }
+    },
+    "S_Odd8": {
+      "parent_policy": "S",
+      "horizon": 8,
+      "even_checkpoints": [
+        2,
+        4,
+        6,
+        8
+      ],
+      "odd_checkpoints": [
+        3,
+        5,
+        7
+      ],
+      "integrity": {
+        "arm_threshold_pairs": 28440,
+        "certified_exits": 4156,
+        "odd_accept_exits": 781,
+        "odd_reject_exits": 3375,
+        "extra_accept_exits": 781,
+        "extra_reject_exits": 3375,
+        "saved_calls": 4156,
+        "mean_saved_calls_per_pair": 0.14613,
+        "mean_saved_tok_per_pair": 4040.08,
+        "n_problems": 711,
+        "problem_union_saved_count": 711,
+        "problem_union_saved_frac": 1.0,
+        "mean_max_saved_calls_per_problem": 1.0,
+        "output_mismatches": 0
+      }
+    },
+    "K8_Odd": {
+      "parent_policy": "Exact_Stop",
+      "horizon": 8,
+      "even_checkpoints": [
+        2,
+        4,
+        6,
+        8
+      ],
+      "odd_checkpoints": [
+        3,
+        5,
+        7
+      ],
+      "integrity": {
+        "arm_threshold_pairs": 28440,
+        "certified_exits": 16646,
+        "odd_accept_exits": 13263,
+        "odd_reject_exits": 3383,
+        "extra_accept_exits": 13263,
+        "extra_reject_exits": 3383,
+        "saved_calls": 16646,
+        "mean_saved_calls_per_pair": 0.5853,
+        "mean_saved_tok_per_pair": 10985.58,
+        "n_problems": 711,
+        "problem_union_saved_count": 711,
+        "problem_union_saved_frac": 1.0,
+        "mean_max_saved_calls_per_problem": 1.0,
+        "output_mismatches": 0
+      }
+    },
+    "K6_Odd": {
+      "parent_policy": "Exact_Stop",
+      "horizon": 6,
+      "even_checkpoints": [
+        2,
+        4,
+        6
+      ],
+      "odd_checkpoints": [
+        3,
+        5
+      ],
+      "integrity": {
+        "arm_threshold_pairs": 28440,
+        "certified_exits": 7279,
+        "odd_accept_exits": 4298,
+        "odd_reject_exits": 2981,
+        "extra_accept_exits": 4298,
+        "extra_reject_exits": 2981,
+        "saved_calls": 7279,
+        "mean_saved_calls_per_pair": 0.25594,
+        "mean_saved_tok_per_pair": 6088.05,
+        "n_problems": 711,
+        "problem_union_saved_count": 711,
+        "problem_union_saved_frac": 1.0,
+        "mean_max_saved_calls_per_problem": 1.0,
+        "output_mismatches": 0
+      }
+    },
+    "K4_Odd": {
+      "parent_policy": "Exact_Stop",
+      "horizon": 4,
+      "even_checkpoints": [
+        2,
+        4
+      ],
+      "odd_checkpoints": [
+        3
+      ],
+      "integrity": {
+        "arm_threshold_pairs": 28440,
+        "certified_exits": 16188,
+        "odd_accept_exits": 13956,
+        "odd_reject_exits": 2232,
+        "extra_accept_exits": 13956,
+        "extra_reject_exits": 2232,
+        "saved_calls": 16188,
+        "mean_saved_calls_per_pair": 0.5692,
+        "mean_saved_tok_per_pair": 10135.98,
+        "n_problems": 711,
+        "problem_union_saved_count": 708,
+        "problem_union_saved_frac": 0.99578,
+        "mean_max_saved_calls_per_problem": 0.9958,
+        "output_mismatches": 0
+      }
+    },
+    "K2_then_Exact8_Odd": {
+      "parent_policy": "K2_then_Exact_Stop",
+      "horizon": 8,
+      "even_checkpoints": [
+        2,
+        4,
+        6,
+        8
+      ],
+      "odd_checkpoints": [
+        3,
+        5,
+        7
+      ],
+      "integrity": {
+        "arm_threshold_pairs": 28440,
+        "certified_exits": 5863,
+        "odd_accept_exits": 2511,
+        "odd_reject_exits": 3352,
+        "extra_accept_exits": 2511,
+        "extra_reject_exits": 3352,
+        "saved_calls": 5863,
+        "mean_saved_calls_per_pair": 0.20615,
+        "mean_saved_tok_per_pair": 5088.82,
+        "n_problems": 711,
+        "problem_union_saved_count": 710,
+        "problem_union_saved_frac": 0.99859,
+        "mean_max_saved_calls_per_problem": 0.9986,
+        "output_mismatches": 0
+      }
+    },
+    "K2_then_Exact6_Odd": {
+      "parent_policy": "K2_then_Exact_Stop",
+      "horizon": 6,
+      "even_checkpoints": [
+        2,
+        4,
+        6
+      ],
+      "odd_checkpoints": [
+        3,
+        5
+      ],
+      "integrity": {
+        "arm_threshold_pairs": 28440,
+        "certified_exits": 4642,
+        "odd_accept_exits": 1689,
+        "odd_reject_exits": 2953,
+        "extra_accept_exits": 1689,
+        "extra_reject_exits": 2953,
+        "saved_calls": 4642,
+        "mean_saved_calls_per_pair": 0.16322,
+        "mean_saved_tok_per_pair": 4508.84,
+        "n_problems": 711,
+        "problem_union_saved_count": 710,
+        "problem_union_saved_frac": 0.99859,
+        "mean_max_saved_calls_per_problem": 0.9986,
+        "output_mismatches": 0
+      }
+    }
+  }
+}

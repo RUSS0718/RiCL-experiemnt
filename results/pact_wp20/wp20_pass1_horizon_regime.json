@@ -1,0 +1,1560 @@
+{
+  "schema_version": "wp20_pass1_horizon_regime_v1",
+  "generated_utc": "2026-12-16T15:30:12.721087+00:00",
+  "rows": [
+    {
+      "wrong_concentration": 0.35,
+      "tau": 0.35,
+      "pass_at_1": 0.3,
+      "regime": "high_scaling_roi",
+      "Exact_H8": {
+        "c100_pct": 19.25,
+        "cov_pct": 29.79,
+        "risk_pct": 35.38,
+        "abstain_pct": 70.21,
+        "expected_k": 7.431
+      },
+      "Exact_H32": {
+        "c100_pct": 22.67,
+        "cov_pct": 29.56,
+        "risk_pct": 23.31,
+        "abstain_pct": 70.44,
+        "expected_k": 29.778
+      },
+      "P_4_8_16_32": {
+        "c100_pct": 45.61,
+        "cov_pct": 74.52,
+        "risk_pct": 38.8,
+        "abstain_pct": 25.48,
+        "expected_k": 13.667
+      },
+      "S_4_8_16_32": {
+        "c100_pct": 34.1,
+        "cov_pct": 50.34,
+        "risk_pct": 32.25,
+        "abstain_pct": 49.66,
+        "expected_k": 22.59
+      },
+      "delta_c100_P32_vs_Exact8_pp": 26.36,
+      "delta_c100_S32_vs_Exact8_pp": 14.85,
+      "delta_k_P32_vs_Exact32": -16.111
+    },
+    {
+      "wrong_concentration": 0.35,
+      "tau": 0.35,
+      "pass_at_1": 0.4,
+      "regime": "high_scaling_roi",
+      "Exact_H8": {
+        "c100_pct": 40.32,
+        "cov_pct": 46.64,
+        "risk_pct": 13.55,
+        "abstain_pct": 53.36,
+        "expected_k": 7.356
+      },
+      "Exact_H32": {
+        "c100_pct": 67.41,
+        "cov_pct": 69.46,
+        "risk_pct": 2.96,
+        "abstain_pct": 30.54,
+        "expected_k": 28.068
+      },
+      "P_4_8_16_32": {
+        "c100_pct": 72.44,
+        "cov_pct": 90.9,
+        "risk_pct": 20.31,
+        "abstain_pct": 9.1,
+        "expected_k": 9.961
+      },
+      "S_4_8_16_32": {
+        "c100_pct": 71.99,
+        "cov_pct": 80.19,
+        "risk_pct": 10.22,
+        "abstain_pct": 19.81,
+        "expected_k": 17.429
+      },
+      "delta_c100_P32_vs_Exact8_pp": 32.12,
+      "delta_c100_S32_vs_Exact8_pp": 31.67,
+      "delta_k_P32_vs_Exact32": -18.107
+    },
+    {
+      "wrong_concentration": 0.35,
+      "tau": 0.35,
+      "pass_at_1": 0.5,
+      "regime": "high_scaling_roi",
+      "Exact_H8": {
+        "c100_pct": 63.35,
+        "cov_pct": 66.64,
+        "risk_pct": 4.94,
+        "abstain_pct": 33.36,
+        "expected_k": 7.074
+      },
+      "Exact_H32": {
+        "c100_pct": 94.37,
+        "cov_pct": 94.71,
+        "risk_pct": 0.36,
+        "abstain_pct": 5.29,
+        "expected_k": 24.228
+      },
+      "P_4_8_16_32": {
+        "c100_pct": 87.66,
+        "cov_pct": 98.61,
+        "risk_pct": 11.1,
+        "abstain_pct": 1.39,
+        "expected_k": 7.08
+      },
+      "S_4_8_16_32": {
+        "c100_pct": 93.03,
+        "cov_pct": 96.75,
+        "risk_pct": 3.84,
+        "abstain_pct": 3.25,
+        "expected_k": 11.958
+      },
+      "delta_c100_P32_vs_Exact8_pp": 24.31,
+      "delta_c100_S32_vs_Exact8_pp": 29.68,
+      "delta_k_P32_vs_Exact32": -17.148
+    },
+    {
+      "wrong_concentration": 0.35,
+      "tau": 0.35,
+      "pass_at_1": 0.6,
+      "regime": "high_scaling_roi",
+      "Exact_H8": {
+        "c100_pct": 82.36,
+        "cov_pct": 83.76,
+        "risk_pct": 1.68,
+        "abstain_pct": 16.24,
+        "expected_k": 6.608
+      },
+      "Exact_H32": {
+        "c100_pct": 99.68,
+        "cov_pct": 99.71,
+        "risk_pct": 0.03,
+        "abstain_pct": 0.29,
+        "expected_k": 20.489
+      },
+      "P_4_8_16_32": {
+        "c100_pct": 94.1,
+        "cov_pct": 99.93,
+        "risk_pct": 5.84,
+        "abstain_pct": 0.07,
+        "expected_k": 5.413
+      },
+      "S_4_8_16_32": {
+        "c100_pct": 98.3,
+        "cov_pct": 99.83,
+        "risk_pct": 1.53,
+        "abstain_pct": 0.17,
+        "expected_k": 8.1
+      },
+      "delta_c100_P32_vs_Exact8_pp": 11.74,
+      "delta_c100_S32_vs_Exact8_pp": 15.94,
+      "delta_k_P32_vs_Exact32": -15.076
+    },
+    {
+      "wrong_concentration": 0.35,
+      "tau": 0.35,
+      "pass_at_1": 0.7,
+      "regime": "saturated",
+      "Exact_H8": {
+        "c100_pct": 94.04,
+        "cov_pct": 94.48,
+        "risk_pct": 0.47,
+        "abstain_pct": 5.52,
+        "expected_k": 6.019
+      },
+      "Exact_H32": {
+        "c100_pct": 100.0,
+        "cov_pct": 100.0,
+        "risk_pct": 0.0,
+        "abstain_pct": 0.0,
+        "expected_k": 17.642
+      },
+      "P_4_8_16_32": {
+        "c100_pct": 97.41,
+        "cov_pct": 100.0,
+        "risk_pct": 2.59,
+        "abstain_pct": 0.0,
+        "expected_k": 4.578
+      },
+      "S_4_8_16_32": {
+        "c100_pct": 99.46,
+        "cov_pct": 100.0,
+        "risk_pct": 0.54,
+        "abstain_pct": 0.0,
+        "expected_k": 5.963
+      },
+      "delta_c100_P32_vs_Exact8_pp": 3.37,
+      "delta_c100_S32_vs_Exact8_pp": 5.42,
+      "delta_k_P32_vs_Exact32": -13.064
+    },
+    {
+      "wrong_concentration": 0.35,
+      "tau": 0.35,
+      "pass_at_1": 0.8,
+      "regime": "saturated",
+      "Exact_H8": {
+        "c100_pct": 98.91,
+        "cov_pct": 98.98,
+        "risk_pct": 0.08,
+        "abstain_pct": 1.02,
+        "expected_k": 5.377
+      },
+      "Exact_H32": {
+        "c100_pct": 100.0,
+        "cov_pct": 100.0,
+        "risk_pct": 0.0,
+        "abstain_pct": 0.0,
+        "expected_k": 15.496
+      },
+      "P_4_8_16_32": {
+        "c100_pct": 99.19,
+        "cov_pct": 100.0,
+        "risk_pct": 0.81,
+        "abstain_pct": 0.0,
+        "expected_k": 4.189
+      },
+      "S_4_8_16_32": {
+        "c100_pct": 99.86,
+        "cov_pct": 100.0,
+        "risk_pct": 0.14,
+        "abstain_pct": 0.0,
+        "expected_k": 4.826
+      },
+      "delta_c100_P32_vs_Exact8_pp": 0.28,
+      "delta_c100_S32_vs_Exact8_pp": 0.95,
+      "delta_k_P32_vs_Exact32": -11.307
+    },
+    {
+      "wrong_concentration": 0.35,
+      "tau": 0.35,
+      "pass_at_1": 0.9,
+      "regime": "saturated",
+      "Exact_H8": {
+        "c100_pct": 99.95,
+        "cov_pct": 99.96,
+        "risk_pct": 0.0,
+        "abstain_pct": 0.04,
+        "expected_k": 4.719
+      },
+      "Exact_H32": {
+        "c100_pct": 100.0,
+        "cov_pct": 100.0,
+        "risk_pct": 0.0,
+        "abstain_pct": 0.0,
+        "expected_k": 13.788
+      },
+      "P_4_8_16_32": {
+        "c100_pct": 99.89,
+        "cov_pct": 100.0,
+        "risk_pct": 0.11,
+        "abstain_pct": 0.0,
+        "expected_k": 4.036
+      },
+      "S_4_8_16_32": {
+        "c100_pct": 99.98,
+        "cov_pct": 100.0,
+        "risk_pct": 0.02,
+        "abstain_pct": 0.0,
+        "expected_k": 4.215
+      },
+      "delta_c100_P32_vs_Exact8_pp": -0.06,
+      "delta_c100_S32_vs_Exact8_pp": 0.03,
+      "delta_k_P32_vs_Exact32": -9.752
+    },
+    {
+      "wrong_concentration": 0.35,
+      "tau": 0.45,
+      "pass_at_1": 0.3,
+      "regime": "high_scaling_roi",
+      "Exact_H8": {
+        "c100_pct": 5.8,
+        "cov_pct": 8.3,
+        "risk_pct": 30.18,
+        "abstain_pct": 91.7,
+        "expected_k": 6.788
+      },
+      "Exact_H32": {
+        "c100_pct": 3.27,
+        "cov_pct": 3.76,
+        "risk_pct": 12.95,
+        "abstain_pct": 96.24,
+        "expected_k": 27.233
+      },
+      "P_4_8_16_32": {
+        "c100_pct": 15.58,
+        "cov_pct": 22.88,
+        "risk_pct": 31.92,
+        "abstain_pct": 77.12,
+        "expected_k": 26.658
+      },
+      "S_4_8_16_32": {
+        "c100_pct": 13.31,
+        "cov_pct": 19.7,
+        "risk_pct": 32.44,
+        "abstain_pct": 80.3,
+        "expected_k": 27.255
+      },
+      "delta_c100_P32_vs_Exact8_pp": 9.78,
+      "delta_c100_S32_vs_Exact8_pp": 7.51,
+      "delta_k_P32_vs_Exact32": -0.575
+    },
+    {
+      "wrong_concentration": 0.35,
+      "tau": 0.45,
+      "pass_at_1": 0.4,
+      "regime": "high_scaling_roi",
+      "Exact_H8": {
+        "c100_pct": 17.37,
+        "cov_pct": 18.66,
+        "risk_pct": 6.91,
+        "abstain_pct": 81.34,
+        "expected_k": 7.025
+      },
+      "Exact_H32": {
+        "c100_pct": 26.76,
+        "cov_pct": 26.86,
+        "risk_pct": 0.36,
+        "abstain_pct": 73.14,
+        "expected_k": 28.895
+      },
+      "P_4_8_16_32": {
+        "c100_pct": 44.51,
+        "cov_pct": 48.71,
+        "risk_pct": 8.63,
+        "abstain_pct": 51.29,
+        "expected_k": 22.216
+      },
+      "S_4_8_16_32": {
+        "c100_pct": 40.31,
+        "cov_pct": 44.13,
+        "risk_pct": 8.66,
+        "abstain_pct": 55.87,
+        "expected_k": 23.558
+      },
+      "delta_c100_P32_vs_Exact8_pp": 27.14,
+      "delta_c100_S32_vs_Exact8_pp": 22.94,
+      "delta_k_P32_vs_Exact32": -6.679
+    },
+    {
+      "wrong_concentration": 0.35,
+      "tau": 0.45,
+      "pass_at_1": 0.5,
+      "regime": "high_scaling_roi",
+      "Exact_H8": {
+        "c100_pct": 36.33,
+        "cov_pct": 36.9,
+        "risk_pct": 1.56,
+        "abstain_pct": 63.1,
+        "expected_k": 7.206
+      },
+      "Exact_H32": {
+        "c100_pct": 70.17,
+        "cov_pct": 70.18,
+        "risk_pct": 0.02,
+        "abstain_pct": 29.82,
+        "expected_k": 28.342
+      },
+      "P_4_8_16_32": {
+        "c100_pct": 79.19,
+        "cov_pct": 81.46,
+        "risk_pct": 2.78,
+        "abstain_pct": 18.54,
+        "expected_k": 16.0
+      },
+      "S_4_8_16_32": {
+        "c100_pct": 76.7,
+        "cov_pct": 78.85,
+        "risk_pct": 2.72,
+        "abstain_pct": 21.15,
+        "expected_k": 17.792
+      },
+      "delta_c100_P32_vs_Exact8_pp": 42.86,
+      "delta_c100_S32_vs_Exact8_pp": 40.37,
+      "delta_k_P32_vs_Exact32": -12.342
+    },
+    {
+      "wrong_concentration": 0.35,
+      "tau": 0.45,
+      "pass_at_1": 0.6,
+      "regime": "high_scaling_roi",
+      "Exact_H8": {
+        "c100_pct": 59.41,
+        "cov_pct": 59.62,
+        "risk_pct": 0.35,
+        "abstain_pct": 40.38,
+        "expected_k": 7.23
+      },
+      "Exact_H32": {
+        "c100_pct": 95.37,
+        "cov_pct": 95.37,
+        "risk_pct": 0.0,
+        "abstain_pct": 4.63,
+        "expected_k": 25.276
+      },
+      "P_4_8_16_32": {
+        "c100_pct": 96.25,
+        "cov_pct": 97.35,
+        "risk_pct": 1.13,
+        "abstain_pct": 2.65,
+        "expected_k": 10.439
+      },
+      "S_4_8_16_32": {
+        "c100_pct": 95.79,
+        "cov_pct": 96.87,
+        "risk_pct": 1.11,
+        "abstain_pct": 3.13,
+        "expected_k": 11.722
+      },
+      "delta_c100_P32_vs_Exact8_pp": 36.84,
+      "delta_c100_S32_vs_Exact8_pp": 36.38,
+      "delta_k_P32_vs_Exact32": -14.837
+    },
+    {
+      "wrong_concentration": 0.35,
+      "tau": 0.45,
+      "pass_at_1": 0.7,
+      "regime": "high_scaling_roi",
+      "Exact_H8": {
+        "c100_pct": 80.59,
+        "cov_pct": 80.64,
+        "risk_pct": 0.07,
+        "abstain_pct": 19.36,
+        "expected_k": 7.039
+      },
+      "Exact_H32": {
+        "c100_pct": 99.82,
+        "cov_pct": 99.82,
+        "risk_pct": 0.0,
+        "abstain_pct": 0.18,
+        "expected_k": 21.922
+      },
+      "P_4_8_16_32": {
+        "c100_pct": 99.45,
+        "cov_pct": 99.9,
+        "risk_pct": 0.45,
+        "abstain_pct": 0.1,
+        "expected_k": 6.913
+      },
+      "S_4_8_16_32": {
+        "c100_pct": 99.43,
+        "cov_pct": 99.88,
+        "risk_pct": 0.45,
+        "abstain_pct": 0.12,
+        "expected_k": 7.353
+      },
+      "delta_c100_P32_vs_Exact8_pp": 18.86,
+      "delta_c100_S32_vs_Exact8_pp": 18.84,
+      "delta_k_P32_vs_Exact32": -15.009
+    },
+    {
+      "wrong_concentration": 0.35,
+      "tau": 0.45,
+      "pass_at_1": 0.8,
+      "regime": "saturated",
+      "Exact_H8": {
+        "c100_pct": 94.37,
+        "cov_pct": 94.38,
+        "risk_pct": 0.01,
+        "abstain_pct": 5.62,
+        "expected_k": 6.66
+      },
+      "Exact_H32": {
+        "c100_pct": 100.0,
+        "cov_pct": 100.0,
+        "risk_pct": 0.0,
+        "abstain_pct": 0.0,
+        "expected_k": 19.251
+      },
+      "P_4_8_16_32": {
+        "c100_pct": 99.87,
+        "cov_pct": 100.0,
+        "risk_pct": 0.13,
+        "abstain_pct": 0.0,
+        "expected_k": 5.084
+      },
+      "S_4_8_16_32": {
+        "c100_pct": 99.87,
+        "cov_pct": 100.0,
+        "risk_pct": 0.13,
+        "abstain_pct": 0.0,
+        "expected_k": 5.134
+      },
+      "delta_c100_P32_vs_Exact8_pp": 5.5,
+      "delta_c100_S32_vs_Exact8_pp": 5.5,
+      "delta_k_P32_vs_Exact32": -14.167
+    },
+    {
+      "wrong_concentration": 0.35,
+      "tau": 0.45,
+      "pass_at_1": 0.9,
+      "regime": "saturated",
+      "Exact_H8": {
+        "c100_pct": 99.5,
+        "cov_pct": 99.5,
+        "risk_pct": 0.0,
+        "abstain_pct": 0.5,
+        "expected_k": 6.226
+      },
+      "Exact_H32": {
+        "c100_pct": 100.0,
+        "cov_pct": 100.0,
+        "risk_pct": 0.0,
+        "abstain_pct": 0.0,
+        "expected_k": 17.191
+      },
+      "P_4_8_16_32": {
+        "c100_pct": 99.98,
+        "cov_pct": 100.0,
+        "risk_pct": 0.02,
+        "abstain_pct": 0.0,
+        "expected_k": 4.239
+      },
+      "S_4_8_16_32": {
+        "c100_pct": 99.98,
+        "cov_pct": 100.0,
+        "risk_pct": 0.02,
+        "abstain_pct": 0.0,
+        "expected_k": 4.24
+      },
+      "delta_c100_P32_vs_Exact8_pp": 0.48,
+      "delta_c100_S32_vs_Exact8_pp": 0.48,
+      "delta_k_P32_vs_Exact32": -12.952
+    },
+    {
+      "wrong_concentration": 0.35,
+      "tau": 0.55,
+      "pass_at_1": 0.3,
+      "regime": "sub_threshold",
+      "Exact_H8": {
+        "c100_pct": 5.8,
+        "cov_pct": 8.3,
+        "risk_pct": 30.18,
+        "abstain_pct": 91.7,
+        "expected_k": 6.788
+      },
+      "Exact_H32": {
+        "c100_pct": 0.05,
+        "cov_pct": 0.06,
+        "risk_pct": 4.99,
+        "abstain_pct": 99.94,
+        "expected_k": 21.617
+      },
+      "P_4_8_16_32": {
+        "c100_pct": 11.06,
+        "cov_pct": 17.02,
+        "risk_pct": 35.01,
+        "abstain_pct": 82.98,
+        "expected_k": 27.282
+      },
+      "S_4_8_16_32": {
+        "c100_pct": 2.12,
+        "cov_pct": 2.85,
+        "risk_pct": 25.81,
+        "abstain_pct": 97.15,
+        "expected_k": 31.193
+      },
+      "delta_c100_P32_vs_Exact8_pp": 5.26,
+      "delta_c100_S32_vs_Exact8_pp": -3.68,
+      "delta_k_P32_vs_Exact32": 5.665
+    },
+    {
+      "wrong_concentration": 0.35,
+      "tau": 0.55,
+      "pass_at_1": 0.4,
+      "regime": "sub_threshold",
+      "Exact_H8": {
+        "c100_pct": 17.37,
+        "cov_pct": 18.66,
+        "risk_pct": 6.91,
+        "abstain_pct": 81.34,
+        "expected_k": 7.025
+      },
+      "Exact_H32": {
+        "c100_pct": 2.09,
+        "cov_pct": 2.09,
+        "risk_pct": 0.01,
+        "abstain_pct": 97.91,
+        "expected_k": 24.069
+      },
+      "P_4_8_16_32": {
+        "c100_pct": 26.48,
+        "cov_pct": 30.19,
+        "risk_pct": 12.3,
+        "abstain_pct": 69.81,
+        "expected_k": 24.08
+      },
+      "S_4_8_16_32": {
+        "c100_pct": 10.34,
+        "cov_pct": 10.68,
+        "risk_pct": 3.2,
+        "abstain_pct": 89.32,
+        "expected_k": 29.757
+      },
+      "delta_c100_P32_vs_Exact8_pp": 9.11,
+      "delta_c100_S32_vs_Exact8_pp": -7.03,
+      "delta_k_P32_vs_Exact32": 0.011
+    },
+    {
+      "wrong_concentration": 0.35,
+      "tau": 0.55,
+      "pass_at_1": 0.5,
+      "regime": "sub_threshold",
+      "Exact_H8": {
+        "c100_pct": 36.33,
+        "cov_pct": 36.9,
+        "risk_pct": 1.56,
+        "abstain_pct": 63.1,
+        "expected_k": 7.206
+      },
+      "Exact_H32": {
+        "c100_pct": 18.85,
+        "cov_pct": 18.85,
+        "risk_pct": 0.0,
+        "abstain_pct": 81.15,
+        "expected_k": 27.349
+      },
+      "P_4_8_16_32": {
+        "c100_pct": 51.48,
+        "cov_pct": 53.6,
+        "risk_pct": 3.97,
+        "abstain_pct": 46.4,
+        "expected_k": 18.903
+      },
+      "S_4_8_16_32": {
+        "c100_pct": 34.38,
+        "cov_pct": 34.53,
+        "risk_pct": 0.42,
+        "abstain_pct": 65.47,
+        "expected_k": 25.838
+      },
+      "delta_c100_P32_vs_Exact8_pp": 15.15,
+      "delta_c100_S32_vs_Exact8_pp": -1.95,
+      "delta_k_P32_vs_Exact32": -8.446
+    },
+    {
+      "wrong_concentration": 0.35,
+      "tau": 0.55,
+      "pass_at_1": 0.6,
+      "regime": "high_scaling_roi",
+      "Exact_H8": {
+        "c100_pct": 59.41,
+        "cov_pct": 59.62,
+        "risk_pct": 0.35,
+        "abstain_pct": 40.38,
+        "expected_k": 7.23
+      },
+      "Exact_H32": {
+        "c100_pct": 60.39,
+        "cov_pct": 60.39,
+        "risk_pct": 0.0,
+        "abstain_pct": 39.61,
+        "expected_k": 28.96
+      },
+      "P_4_8_16_32": {
+        "c100_pct": 80.37,
+        "cov_pct": 81.45,
+        "risk_pct": 1.32,
+        "abstain_pct": 18.55,
+        "expected_k": 12.924
+      },
+      "S_4_8_16_32": {
+        "c100_pct": 71.8,
+        "cov_pct": 71.85,
+        "risk_pct": 0.07,
+        "abstain_pct": 28.15,
+        "expected_k": 19.504
+      },
+      "delta_c100_P32_vs_Exact8_pp": 20.96,
+      "delta_c100_S32_vs_Exact8_pp": 12.39,
+      "delta_k_P32_vs_Exact32": -16.036
+    },
+    {
+      "wrong_concentration": 0.35,
+      "tau": 0.55,
+      "pass_at_1": 0.7,
+      "regime": "high_scaling_roi",
+      "Exact_H8": {
+        "c100_pct": 80.59,
+        "cov_pct": 80.64,
+        "risk_pct": 0.07,
+        "abstain_pct": 19.36,
+        "expected_k": 7.039
+      },
+      "Exact_H32": {
+        "c100_pct": 93.06,
+        "cov_pct": 93.06,
+        "risk_pct": 0.0,
+        "abstain_pct": 6.94,
+        "expected_k": 27.273
+      },
+      "P_4_8_16_32": {
+        "c100_pct": 96.72,
+        "cov_pct": 97.17,
+        "risk_pct": 0.46,
+        "abstain_pct": 2.83,
+        "expected_k": 7.995
+      },
+      "S_4_8_16_32": {
+        "c100_pct": 95.5,
+        "cov_pct": 95.51,
+        "risk_pct": 0.02,
+        "abstain_pct": 4.49,
+        "expected_k": 12.884
+      },
+      "delta_c100_P32_vs_Exact8_pp": 16.13,
+      "delta_c100_S32_vs_Exact8_pp": 14.91,
+      "delta_k_P32_vs_Exact32": -19.278
+    },
+    {
+      "wrong_concentration": 0.35,
+      "tau": 0.55,
+      "pass_at_1": 0.8,
+      "regime": "saturated",
+      "Exact_H8": {
+        "c100_pct": 94.37,
+        "cov_pct": 94.38,
+        "risk_pct": 0.01,
+        "abstain_pct": 5.62,
+        "expected_k": 6.66
+      },
+      "Exact_H32": {
+        "c100_pct": 99.8,
+        "cov_pct": 99.8,
+        "risk_pct": 0.0,
+        "abstain_pct": 0.2,
+        "expected_k": 24.243
+      },
+      "P_4_8_16_32": {
+        "c100_pct": 99.79,
+        "cov_pct": 99.93,
+        "risk_pct": 0.13,
+        "abstain_pct": 0.07,
+        "expected_k": 5.259
+      },
+      "S_4_8_16_32": {
+        "c100_pct": 99.88,
+        "cov_pct": 99.88,
+        "risk_pct": 0.0,
+        "abstain_pct": 0.12,
+        "expected_k": 8.256
+      },
+      "delta_c100_P32_vs_Exact8_pp": 5.42,
+      "delta_c100_S32_vs_Exact8_pp": 5.51,
+      "delta_k_P32_vs_Exact32": -18.984
+    },
+    {
+      "wrong_concentration": 0.35,
+      "tau": 0.55,
+      "pass_at_1": 0.9,
+      "regime": "saturated",
+      "Exact_H8": {
+        "c100_pct": 99.5,
+        "cov_pct": 99.5,
+        "risk_pct": 0.0,
+        "abstain_pct": 0.5,
+        "expected_k": 6.226
+      },
+      "Exact_H32": {
+        "c100_pct": 100.0,
+        "cov_pct": 100.0,
+        "risk_pct": 0.0,
+        "abstain_pct": 0.0,
+        "expected_k": 21.622
+      },
+      "P_4_8_16_32": {
+        "c100_pct": 99.98,
+        "cov_pct": 100.0,
+        "risk_pct": 0.02,
+        "abstain_pct": 0.0,
+        "expected_k": 4.242
+      },
+      "S_4_8_16_32": {
+        "c100_pct": 100.0,
+        "cov_pct": 100.0,
+        "risk_pct": 0.0,
+        "abstain_pct": 0.0,
+        "expected_k": 5.668
+      },
+      "delta_c100_P32_vs_Exact8_pp": 0.48,
+      "delta_c100_S32_vs_Exact8_pp": 0.5,
+      "delta_k_P32_vs_Exact32": -17.38
+    },
+    {
+      "wrong_concentration": 1.0,
+      "tau": 0.35,
+      "pass_at_1": 0.3,
+      "regime": "adversarial_dominance",
+      "Exact_H8": {
+        "c100_pct": 8.71,
+        "cov_pct": 92.22,
+        "risk_pct": 90.55,
+        "abstain_pct": 7.78,
+        "expected_k": 5.874
+      },
+      "Exact_H32": {
+        "c100_pct": 1.78,
+        "cov_pct": 99.97,
+        "risk_pct": 98.22,
+        "abstain_pct": 0.03,
+        "expected_k": 17.604
+      },
+      "P_4_8_16_32": {
+        "c100_pct": 11.02,
+        "cov_pct": 99.95,
+        "risk_pct": 88.98,
+        "abstain_pct": 0.05,
+        "expected_k": 5.771
+      },
+      "S_4_8_16_32": {
+        "c100_pct": 11.02,
+        "cov_pct": 99.95,
+        "risk_pct": 88.98,
+        "abstain_pct": 0.05,
+        "expected_k": 5.771
+      },
+      "delta_c100_P32_vs_Exact8_pp": 2.31,
+      "delta_c100_S32_vs_Exact8_pp": 2.31,
+      "delta_k_P32_vs_Exact32": -11.833
+    },
+    {
+      "wrong_concentration": 1.0,
+      "tau": 0.35,
+      "pass_at_1": 0.4,
+      "regime": "adversarial_dominance",
+      "Exact_H8": {
+        "c100_pct": 22.34,
+        "cov_pct": 86.73,
+        "risk_pct": 74.24,
+        "abstain_pct": 13.27,
+        "expected_k": 6.243
+      },
+      "Exact_H32": {
+        "c100_pct": 15.29,
+        "cov_pct": 99.73,
+        "risk_pct": 84.67,
+        "abstain_pct": 0.27,
+        "expected_k": 19.881
+      },
+      "P_4_8_16_32": {
+        "c100_pct": 26.58,
+        "cov_pct": 99.61,
+        "risk_pct": 73.31,
+        "abstain_pct": 0.39,
+        "expected_k": 6.782
+      },
+      "S_4_8_16_32": {
+        "c100_pct": 26.58,
+        "cov_pct": 99.61,
+        "risk_pct": 73.31,
+        "abstain_pct": 0.39,
+        "expected_k": 6.782
+      },
+      "delta_c100_P32_vs_Exact8_pp": 4.24,
+      "delta_c100_S32_vs_Exact8_pp": 4.24,
+      "delta_k_P32_vs_Exact32": -13.099
+    },
+    {
+      "wrong_concentration": 1.0,
+      "tau": 0.35,
+      "pass_at_1": 0.5,
+      "regime": "adversarial_dominance",
+      "Exact_H8": {
+        "c100_pct": 42.19,
+        "cov_pct": 84.38,
+        "risk_pct": 50.0,
+        "abstain_pct": 15.62,
+        "expected_k": 6.375
+      },
+      "Exact_H32": {
+        "c100_pct": 49.74,
+        "cov_pct": 99.47,
+        "risk_pct": 50.0,
+        "abstain_pct": 0.53,
+        "expected_k": 20.989
+      },
+      "P_4_8_16_32": {
+        "c100_pct": 49.62,
+        "cov_pct": 99.24,
+        "risk_pct": 50.0,
+        "abstain_pct": 0.76,
+        "expected_k": 7.24
+      },
+      "S_4_8_16_32": {
+        "c100_pct": 49.62,
+        "cov_pct": 99.24,
+        "risk_pct": 50.0,
+        "abstain_pct": 0.76,
+        "expected_k": 7.24
+      },
+      "delta_c100_P32_vs_Exact8_pp": 7.43,
+      "delta_c100_S32_vs_Exact8_pp": 7.43,
+      "delta_k_P32_vs_Exact32": -13.749
+    },
+    {
+      "wrong_concentration": 1.0,
+      "tau": 0.35,
+      "pass_at_1": 0.6,
+      "regime": "high_scaling_roi",
+      "Exact_H8": {
+        "c100_pct": 64.39,
+        "cov_pct": 86.73,
+        "risk_pct": 25.76,
+        "abstain_pct": 13.27,
+        "expected_k": 6.243
+      },
+      "Exact_H32": {
+        "c100_pct": 84.44,
+        "cov_pct": 99.73,
+        "risk_pct": 15.33,
+        "abstain_pct": 0.27,
+        "expected_k": 19.881
+      },
+      "P_4_8_16_32": {
+        "c100_pct": 73.02,
+        "cov_pct": 99.61,
+        "risk_pct": 26.69,
+        "abstain_pct": 0.39,
+        "expected_k": 6.782
+      },
+      "S_4_8_16_32": {
+        "c100_pct": 73.02,
+        "cov_pct": 99.61,
+        "risk_pct": 26.69,
+        "abstain_pct": 0.39,
+        "expected_k": 6.782
+      },
+      "delta_c100_P32_vs_Exact8_pp": 8.63,
+      "delta_c100_S32_vs_Exact8_pp": 8.63,
+      "delta_k_P32_vs_Exact32": -13.099
+    },
+    {
+      "wrong_concentration": 1.0,
+      "tau": 0.35,
+      "pass_at_1": 0.7,
+      "regime": "high_scaling_roi",
+      "Exact_H8": {
+        "c100_pct": 83.51,
+        "cov_pct": 92.22,
+        "risk_pct": 9.45,
+        "abstain_pct": 7.78,
+        "expected_k": 5.874
+      },
+      "Exact_H32": {
+        "c100_pct": 98.19,
+        "cov_pct": 99.97,
+        "risk_pct": 1.78,
+        "abstain_pct": 0.03,
+        "expected_k": 17.604
+      },
+      "P_4_8_16_32": {
+        "c100_pct": 88.94,
+        "cov_pct": 99.95,
+        "risk_pct": 11.02,
+        "abstain_pct": 0.05,
+        "expected_k": 5.771
+      },
+      "S_4_8_16_32": {
+        "c100_pct": 88.94,
+        "cov_pct": 99.95,
+        "risk_pct": 11.02,
+        "abstain_pct": 0.05,
+        "expected_k": 5.771
+      },
+      "delta_c100_P32_vs_Exact8_pp": 5.43,
+      "delta_c100_S32_vs_Exact8_pp": 5.43,
+      "delta_k_P32_vs_Exact32": -11.833
+    },
+    {
+      "wrong_concentration": 1.0,
+      "tau": 0.35,
+      "pass_at_1": 0.8,
+      "regime": "saturated",
+      "Exact_H8": {
+        "c100_pct": 95.35,
+        "cov_pct": 97.38,
+        "risk_pct": 2.08,
+        "abstain_pct": 2.62,
+        "expected_k": 5.341
+      },
+      "Exact_H32": {
+        "c100_pct": 99.96,
+        "cov_pct": 100.0,
+        "risk_pct": 0.04,
+        "abstain_pct": 0.0,
+        "expected_k": 15.496
+      },
+      "P_4_8_16_32": {
+        "c100_pct": 96.84,
+        "cov_pct": 100.0,
+        "risk_pct": 3.16,
+        "abstain_pct": 0.0,
+        "expected_k": 4.82
+      },
+      "S_4_8_16_32": {
+        "c100_pct": 96.84,
+        "cov_pct": 100.0,
+        "risk_pct": 3.16,
+        "abstain_pct": 0.0,
+        "expected_k": 4.82
+      },
+      "delta_c100_P32_vs_Exact8_pp": 1.49,
+      "delta_c100_S32_vs_Exact8_pp": 1.49,
+      "delta_k_P32_vs_Exact32": -10.676
+    },
+    {
+      "wrong_concentration": 1.0,
+      "tau": 0.35,
+      "pass_at_1": 0.9,
+      "regime": "saturated",
+      "Exact_H8": {
+        "c100_pct": 99.6,
+        "cov_pct": 99.74,
+        "risk_pct": 0.14,
+        "abstain_pct": 0.26,
+        "expected_k": 4.717
+      },
+      "Exact_H32": {
+        "c100_pct": 100.0,
+        "cov_pct": 100.0,
+        "risk_pct": 0.0,
+        "abstain_pct": 0.0,
+        "expected_k": 13.788
+      },
+      "P_4_8_16_32": {
+        "c100_pct": 99.61,
+        "cov_pct": 100.0,
+        "risk_pct": 0.39,
+        "abstain_pct": 0.0,
+        "expected_k": 4.213
+      },
+      "S_4_8_16_32": {
+        "c100_pct": 99.61,
+        "cov_pct": 100.0,
+        "risk_pct": 0.39,
+        "abstain_pct": 0.0,
+        "expected_k": 4.213
+      },
+      "delta_c100_P32_vs_Exact8_pp": 0.01,
+      "delta_c100_S32_vs_Exact8_pp": 0.01,
+      "delta_k_P32_vs_Exact32": -9.575
+    },
+    {
+      "wrong_concentration": 1.0,
+      "tau": 0.45,
+      "pass_at_1": 0.3,
+      "regime": "adversarial_dominance",
+      "Exact_H8": {
+        "c100_pct": 5.8,
+        "cov_pct": 86.39,
+        "risk_pct": 93.29,
+        "abstain_pct": 13.61,
+        "expected_k": 7.138
+      },
+      "Exact_H32": {
+        "c100_pct": 0.94,
+        "cov_pct": 99.77,
+        "risk_pct": 99.06,
+        "abstain_pct": 0.23,
+        "expected_k": 21.898
+      },
+      "P_4_8_16_32": {
+        "c100_pct": 11.02,
+        "cov_pct": 99.95,
+        "risk_pct": 88.98,
+        "abstain_pct": 0.05,
+        "expected_k": 5.771
+      },
+      "S_4_8_16_32": {
+        "c100_pct": 11.02,
+        "cov_pct": 99.95,
+        "risk_pct": 88.98,
+        "abstain_pct": 0.05,
+        "expected_k": 5.771
+      },
+      "delta_c100_P32_vs_Exact8_pp": 5.22,
+      "delta_c100_S32_vs_Exact8_pp": 5.22,
+      "delta_k_P32_vs_Exact32": -16.127
+    },
+    {
+      "wrong_concentration": 1.0,
+      "tau": 0.45,
+      "pass_at_1": 0.4,
+      "regime": "adversarial_dominance",
+      "Exact_H8": {
+        "c100_pct": 17.37,
+        "cov_pct": 76.78,
+        "risk_pct": 77.38,
+        "abstain_pct": 23.22,
+        "expected_k": 7.452
+      },
+      "Exact_H32": {
+        "c100_pct": 12.24,
+        "cov_pct": 98.06,
+        "risk_pct": 87.51,
+        "abstain_pct": 1.94,
+        "expected_k": 24.857
+      },
+      "P_4_8_16_32": {
+        "c100_pct": 26.58,
+        "cov_pct": 99.61,
+        "risk_pct": 73.31,
+        "abstain_pct": 0.39,
+        "expected_k": 6.782
+      },
+      "S_4_8_16_32": {
+        "c100_pct": 26.58,
+        "cov_pct": 99.61,
+        "risk_pct": 73.31,
+        "abstain_pct": 0.39,
+        "expected_k": 6.782
+      },
+      "delta_c100_P32_vs_Exact8_pp": 9.21,
+      "delta_c100_S32_vs_Exact8_pp": 9.21,
+      "delta_k_P32_vs_Exact32": -18.075
+    },
+    {
+      "wrong_concentration": 1.0,
+      "tau": 0.45,
+      "pass_at_1": 0.5,
+      "regime": "adversarial_dominance",
+      "Exact_H8": {
+        "c100_pct": 36.33,
+        "cov_pct": 72.66,
+        "risk_pct": 50.0,
+        "abstain_pct": 27.34,
+        "expected_k": 7.562
+      },
+      "Exact_H32": {
+        "c100_pct": 48.13,
+        "cov_pct": 96.26,
+        "risk_pct": 50.0,
+        "abstain_pct": 3.74,
+        "expected_k": 26.353
+      },
+      "P_4_8_16_32": {
+        "c100_pct": 49.62,
+        "cov_pct": 99.24,
+        "risk_pct": 50.0,
+        "abstain_pct": 0.76,
+        "expected_k": 7.24
+      },
+      "S_4_8_16_32": {
+        "c100_pct": 49.62,
+        "cov_pct": 99.24,
+        "risk_pct": 50.0,
+        "abstain_pct": 0.76,
+        "expected_k": 7.24
+      },
+      "delta_c100_P32_vs_Exact8_pp": 13.29,
+      "delta_c100_S32_vs_Exact8_pp": 13.29,
+      "delta_k_P32_vs_Exact32": -19.113
+    },
+    {
+      "wrong_concentration": 1.0,
+      "tau": 0.45,
+      "pass_at_1": 0.6,
+      "regime": "high_scaling_roi",
+      "Exact_H8": {
+        "c100_pct": 59.41,
+        "cov_pct": 76.78,
+        "risk_pct": 22.62,
+        "abstain_pct": 23.22,
+        "expected_k": 7.452
+      },
+      "Exact_H32": {
+        "c100_pct": 85.81,
+        "cov_pct": 98.06,
+        "risk_pct": 12.49,
+        "abstain_pct": 1.94,
+        "expected_k": 24.857
+      },
+      "P_4_8_16_32": {
+        "c100_pct": 73.02,
+        "cov_pct": 99.61,
+        "risk_pct": 26.69,
+        "abstain_pct": 0.39,
+        "expected_k": 6.782
+      },
+      "S_4_8_16_32": {
+        "c100_pct": 73.02,
+        "cov_pct": 99.61,
+        "risk_pct": 26.69,
+        "abstain_pct": 0.39,
+        "expected_k": 6.782
+      },
+      "delta_c100_P32_vs_Exact8_pp": 13.61,
+      "delta_c100_S32_vs_Exact8_pp": 13.61,
+      "delta_k_P32_vs_Exact32": -18.075
+    },
+    {
+      "wrong_concentration": 1.0,
+      "tau": 0.45,
+      "pass_at_1": 0.7,
+      "regime": "high_scaling_roi",
+      "Exact_H8": {
+        "c100_pct": 80.59,
+        "cov_pct": 86.39,
+        "risk_pct": 6.71,
+        "abstain_pct": 13.61,
+        "expected_k": 7.138
+      },
+      "Exact_H32": {
+        "c100_pct": 98.83,
+        "cov_pct": 99.77,
+        "risk_pct": 0.94,
+        "abstain_pct": 0.23,
+        "expected_k": 21.898
+      },
+      "P_4_8_16_32": {
+        "c100_pct": 88.94,
+        "cov_pct": 99.95,
+        "risk_pct": 11.02,
+        "abstain_pct": 0.05,
+        "expected_k": 5.771
+      },
+      "S_4_8_16_32": {
+        "c100_pct": 88.94,
+        "cov_pct": 99.95,
+        "risk_pct": 11.02,
+        "abstain_pct": 0.05,
+        "expected_k": 5.771
+      },
+      "delta_c100_P32_vs_Exact8_pp": 8.35,
+      "delta_c100_S32_vs_Exact8_pp": 8.35,
+      "delta_k_P32_vs_Exact32": -16.127
+    },
+    {
+      "wrong_concentration": 1.0,
+      "tau": 0.45,
+      "pass_at_1": 0.8,
+      "regime": "saturated",
+      "Exact_H8": {
+        "c100_pct": 94.37,
+        "cov_pct": 95.41,
+        "risk_pct": 1.09,
+        "abstain_pct": 4.59,
+        "expected_k": 6.686
+      },
+      "Exact_H32": {
+        "c100_pct": 99.99,
+        "cov_pct": 100.0,
+        "risk_pct": 0.01,
+        "abstain_pct": 0.0,
+        "expected_k": 19.251
+      },
+      "P_4_8_16_32": {
+        "c100_pct": 96.84,
+        "cov_pct": 100.0,
+        "risk_pct": 3.16,
+        "abstain_pct": 0.0,
+        "expected_k": 4.82
+      },
+      "S_4_8_16_32": {
+        "c100_pct": 96.84,
+        "cov_pct": 100.0,
+        "risk_pct": 3.16,
+        "abstain_pct": 0.0,
+        "expected_k": 4.82
+      },
+      "delta_c100_P32_vs_Exact8_pp": 2.47,
+      "delta_c100_S32_vs_Exact8_pp": 2.47,
+      "delta_k_P32_vs_Exact32": -14.431
+    },
+    {
+      "wrong_concentration": 1.0,
+      "tau": 0.45,
+      "pass_at_1": 0.9,
+      "regime": "saturated",
+      "Exact_H8": {
+        "c100_pct": 99.5,
+        "cov_pct": 99.54,
+        "risk_pct": 0.04,
+        "abstain_pct": 0.46,
+        "expected_k": 6.228
+      },
+      "Exact_H32": {
+        "c100_pct": 100.0,
+        "cov_pct": 100.0,
+        "risk_pct": 0.0,
+        "abstain_pct": 0.0,
+        "expected_k": 17.191
+      },
+      "P_4_8_16_32": {
+        "c100_pct": 99.61,
+        "cov_pct": 100.0,
+        "risk_pct": 0.39,
+        "abstain_pct": 0.0,
+        "expected_k": 4.213
+      },
+      "S_4_8_16_32": {
+        "c100_pct": 99.61,
+        "cov_pct": 100.0,
+        "risk_pct": 0.39,
+        "abstain_pct": 0.0,
+        "expected_k": 4.213
+      },
+      "delta_c100_P32_vs_Exact8_pp": 0.11,
+      "delta_c100_S32_vs_Exact8_pp": 0.11,
+      "delta_k_P32_vs_Exact32": -12.978
+    },
+    {
+      "wrong_concentration": 1.0,
+      "tau": 0.55,
+      "pass_at_1": 0.3,
+      "regime": "adversarial_dominance",
+      "Exact_H8": {
+        "c100_pct": 5.8,
+        "cov_pct": 86.39,
+        "risk_pct": 93.29,
+        "abstain_pct": 13.61,
+        "expected_k": 7.138
+      },
+      "Exact_H32": {
+        "c100_pct": 0.05,
+        "cov_pct": 93.11,
+        "risk_pct": 99.94,
+        "abstain_pct": 6.89,
+        "expected_k": 27.321
+      },
+      "P_4_8_16_32": {
+        "c100_pct": 10.67,
+        "cov_pct": 99.19,
+        "risk_pct": 89.24,
+        "abstain_pct": 0.81,
+        "expected_k": 6.108
+      },
+      "S_4_8_16_32": {
+        "c100_pct": 2.11,
+        "cov_pct": 96.49,
+        "risk_pct": 97.82,
+        "abstain_pct": 3.51,
+        "expected_k": 12.428
+      },
+      "delta_c100_P32_vs_Exact8_pp": 4.87,
+      "delta_c100_S32_vs_Exact8_pp": -3.69,
+      "delta_k_P32_vs_Exact32": -21.213
+    },
+    {
+      "wrong_concentration": 1.0,
+      "tau": 0.55,
+      "pass_at_1": 0.4,
+      "regime": "adversarial_dominance",
+      "Exact_H8": {
+        "c100_pct": 17.37,
+        "cov_pct": 76.78,
+        "risk_pct": 77.38,
+        "abstain_pct": 23.22,
+        "expected_k": 7.452
+      },
+      "Exact_H32": {
+        "c100_pct": 2.09,
+        "cov_pct": 62.47,
+        "risk_pct": 96.66,
+        "abstain_pct": 37.53,
+        "expected_k": 29.614
+      },
+      "P_4_8_16_32": {
+        "c100_pct": 24.86,
+        "cov_pct": 95.49,
+        "risk_pct": 73.96,
+        "abstain_pct": 4.51,
+        "expected_k": 7.551
+      },
+      "S_4_8_16_32": {
+        "c100_pct": 10.21,
+        "cov_pct": 80.46,
+        "risk_pct": 87.3,
+        "abstain_pct": 19.54,
+        "expected_k": 17.436
+      },
+      "delta_c100_P32_vs_Exact8_pp": 7.49,
+      "delta_c100_S32_vs_Exact8_pp": -7.16,
+      "delta_k_P32_vs_Exact32": -22.063
+    },
+    {
+      "wrong_concentration": 1.0,
+      "tau": 0.55,
+      "pass_at_1": 0.5,
+      "regime": "adversarial_dominance",
+      "Exact_H8": {
+        "c100_pct": 36.33,
+        "cov_pct": 72.66,
+        "risk_pct": 50.0,
+        "abstain_pct": 27.34,
+        "expected_k": 7.562
+      },
+      "Exact_H32": {
+        "c100_pct": 18.85,
+        "cov_pct": 37.71,
+        "risk_pct": 50.0,
+        "abstain_pct": 62.29,
+        "expected_k": 30.222
+      },
+      "P_4_8_16_32": {
+        "c100_pct": 46.22,
+        "cov_pct": 92.44,
+        "risk_pct": 50.0,
+        "abstain_pct": 7.56,
+        "expected_k": 8.225
+      },
+      "S_4_8_16_32": {
+        "c100_pct": 33.64,
+        "cov_pct": 67.29,
+        "risk_pct": 50.0,
+        "abstain_pct": 32.71,
+        "expected_k": 19.807
+      },
+      "delta_c100_P32_vs_Exact8_pp": 9.89,
+      "delta_c100_S32_vs_Exact8_pp": -2.69,
+      "delta_k_P32_vs_Exact32": -21.997
+    },
+    {
+      "wrong_concentration": 1.0,
+      "tau": 0.55,
+      "pass_at_1": 0.6,
+      "regime": "high_scaling_roi",
+      "Exact_H8": {
+        "c100_pct": 59.41,
+        "cov_pct": 76.78,
+        "risk_pct": 22.62,
+        "abstain_pct": 23.22,
+        "expected_k": 7.452
+      },
+      "Exact_H32": {
+        "c100_pct": 60.39,
+        "cov_pct": 62.47,
+        "risk_pct": 3.34,
+        "abstain_pct": 37.53,
+        "expected_k": 29.614
+      },
+      "P_4_8_16_32": {
+        "c100_pct": 70.62,
+        "cov_pct": 95.49,
+        "risk_pct": 26.04,
+        "abstain_pct": 4.51,
+        "expected_k": 7.551
+      },
+      "S_4_8_16_32": {
+        "c100_pct": 70.24,
+        "cov_pct": 80.46,
+        "risk_pct": 12.7,
+        "abstain_pct": 19.54,
+        "expected_k": 17.436
+      },
+      "delta_c100_P32_vs_Exact8_pp": 11.21,
+      "delta_c100_S32_vs_Exact8_pp": 10.83,
+      "delta_k_P32_vs_Exact32": -22.063
+    },
+    {
+      "wrong_concentration": 1.0,
+      "tau": 0.55,
+      "pass_at_1": 0.7,
+      "regime": "high_scaling_roi",
+      "Exact_H8": {
+        "c100_pct": 80.59,
+        "cov_pct": 86.39,
+        "risk_pct": 6.71,
+        "abstain_pct": 13.61,
+        "expected_k": 7.138
+      },
+      "Exact_H32": {
+        "c100_pct": 93.06,
+        "cov_pct": 93.11,
+        "risk_pct": 0.06,
+        "abstain_pct": 6.89,
+        "expected_k": 27.321
+      },
+      "P_4_8_16_32": {
+        "c100_pct": 88.52,
+        "cov_pct": 99.19,
+        "risk_pct": 10.76,
+        "abstain_pct": 0.81,
+        "expected_k": 6.108
+      },
+      "S_4_8_16_32": {
+        "c100_pct": 94.38,
+        "cov_pct": 96.49,
+        "risk_pct": 2.18,
+        "abstain_pct": 3.51,
+        "expected_k": 12.428
+      },
+      "delta_c100_P32_vs_Exact8_pp": 7.93,
+      "delta_c100_S32_vs_Exact8_pp": 13.79,
+      "delta_k_P32_vs_Exact32": -21.213
+    },
+    {
+      "wrong_concentration": 1.0,
+      "tau": 0.55,
+      "pass_at_1": 0.8,
+      "regime": "saturated",
+      "Exact_H8": {
+        "c100_pct": 94.37,
+        "cov_pct": 95.41,
+        "risk_pct": 1.09,
+        "abstain_pct": 4.59,
+        "expected_k": 6.686
+      },
+      "Exact_H32": {
+        "c100_pct": 99.8,
+        "cov_pct": 99.8,
+        "risk_pct": 0.0,
+        "abstain_pct": 0.2,
+        "expected_k": 24.243
+      },
+      "P_4_8_16_32": {
+        "c100_pct": 96.84,
+        "cov_pct": 99.98,
+        "risk_pct": 3.14,
+        "abstain_pct": 0.02,
+        "expected_k": 4.879
+      },
+      "S_4_8_16_32": {
+        "c100_pct": 99.63,
+        "cov_pct": 99.9,
+        "risk_pct": 0.27,
+        "abstain_pct": 0.1,
+        "expected_k": 8.203
+      },
+      "delta_c100_P32_vs_Exact8_pp": 2.47,
+      "delta_c100_S32_vs_Exact8_pp": 5.26,
+      "delta_k_P32_vs_Exact32": -19.364
+    },
+    {
+      "wrong_concentration": 1.0,
+      "tau": 0.55,
+      "pass_at_1": 0.9,
+      "regime": "saturated",
+      "Exact_H8": {
+        "c100_pct": 99.5,
+        "cov_pct": 99.54,
+        "risk_pct": 0.04,
+        "abstain_pct": 0.46,
+        "expected_k": 6.228
+      },
+      "Exact_H32": {
+        "c100_pct": 100.0,
+        "cov_pct": 100.0,
+        "risk_pct": 0.0,
+        "abstain_pct": 0.0,
+        "expected_k": 21.622
+      },
+      "P_4_8_16_32": {
+        "c100_pct": 99.61,
+        "cov_pct": 100.0,
+        "risk_pct": 0.39,
+        "abstain_pct": 0.0,
+        "expected_k": 4.215
+      },
+      "S_4_8_16_32": {
+        "c100_pct": 99.99,
+        "cov_pct": 100.0,
+        "risk_pct": 0.01,
+        "abstain_pct": 0.0,
+        "expected_k": 5.666
+      },
+      "delta_c100_P32_vs_Exact8_pp": 0.11,
+      "delta_c100_S32_vs_Exact8_pp": 0.49,
+      "delta_k_P32_vs_Exact32": -17.407
+    }
+  ]
+}

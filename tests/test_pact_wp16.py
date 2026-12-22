@@ -9,7 +9,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from ricl_experiment.pact import ensure_canonical_answers
+from sharppar.parallel import ensure_canonical_answers
 from scripts.run_pact_b3_v3_modern_arms import _run_dry_run_mock as _run_modern_dry_run_mock
 from scripts.run_pact_b3_v3_randomized_live import (
     _run_dry_run_mock,

@@ -6,8 +6,8 @@ import json
 from pathlib import Path
 from unittest.mock import patch
 
-from ricl_experiment.track1 import CandidateProblem
-from ricl_experiment.track1_phase_c import _resolve_api_key, run_b1_sc_runtime, run_phase_c
+from sharppar.track1 import CandidateProblem
+from sharppar.track1_phase_c import _resolve_api_key, run_b1_sc_runtime, run_phase_c
 
 
 def _write_ds(ds_dir: Path, probs: list[CandidateProblem]) -> None:
@@ -70,8 +70,8 @@ def test_phase_c_retries_only_provider_errors_symmetrically_with_backup(tmp_path
     out_dir = tmp_path / "phase_c_out"
     with (
         patch.dict("os.environ", {"BASE_URL": "https://api.siliconflow.cn/v1", "MODEL": "deepseek-ai/DeepSeek-V4.1-Flash", "API_KEY": "sk-test", "RICL_RUNTIME_REV": "a" * 40}),
-        patch("ricl_experiment.track1_phase_c.load_problem_split", return_value=probs),
-        patch("ricl_experiment.track1_phase_c.subprocess.run", side_effect=_fake_sub),
+        patch("sharppar.track1_phase_c.load_problem_split", return_value=probs),
+        patch("sharppar.track1_phase_c.subprocess.run", side_effect=_fake_sub),
     ):
         summary = run_phase_c(
             tmp_path,
@@ -116,8 +116,8 @@ def test_b1_sc_retries_provider_error_rollout_after_batch(tmp_path: Path) -> Non
     out_dir = tmp_path / "b1sc_out"
     with (
         patch.dict("os.environ", {"BASE_URL": "https://api.siliconflow.cn/v1", "MODEL": "deepseek-ai/DeepSeek-V4.1-Flash", "API_KEY": "sk-test", "RICL_RUNTIME_REV": "a" * 40}),
-        patch("ricl_experiment.track1_phase_c.load_problem_split", return_value=probs),
-        patch("ricl_experiment.track1_phase_c.subprocess.run", side_effect=_fake_sub),
+        patch("sharppar.track1_phase_c.load_problem_split", return_value=probs),
+        patch("sharppar.track1_phase_c.subprocess.run", side_effect=_fake_sub),
     ):
         summary = run_b1_sc_runtime(
             tmp_path,

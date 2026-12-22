@@ -1,0 +1,2645 @@
+{
+  "schema_version": "wp19_g3_dev_power_gate_v1",
+  "generated_utc": "2026-12-15T11:00:53.229226+00:00",
+  "git_head": "ed97dbd1f5147314ca88ced692b84b23955e6991",
+  "elapsed_s": 162.77,
+  "provenance": {
+    "code_sha256": {
+      "D:/project/RiCL-woDAG-v2/scripts/run_wp19_g3_dev_power_gate.py": "79d1cb443eb6f08c6beb18355f9bb41cea1a35829281a3068e2dfaa8d6b4ffca",
+      "D:/project/RiCL-woDAG-v2/src/ricl_experiment/pact/power_gate.py": "b6a4438d166be40d4b52ad0ca2e57bb711facb2d09a52fecf58978a28db9bc3b",
+      "D:/project/RiCL-woDAG-v2/src/ricl_experiment/pact/certification.py": "25131b9bcd8450da9fb9dae776a364e19ede54fcbe8d148abf54c530bcefa6a1"
+    },
+    "input_sha256": {
+      "e3_summary": "e9cd311a02314556fb74cc29c0f56bc5d6e77c32fdbae10b437c1610710c3fd9",
+      "e3_oof": "97f15ff7bfb7bfcc1a28e447bccec1663573bbff01771435816e996b4f965d1a",
+      "pilot300_traces": "282b2391dc702b257c7ad6e42eccb1d1024f2dafe0242d66737922f9ce63db9a"
+    },
+    "config": {
+      "n_cal": 600,
+      "n_eval": 1100,
+      "alpha": 0.15,
+      "budget_frac": 0.65,
+      "sim_reps": 10000,
+      "n_boot": 2000,
+      "locked_primary_pair": "S_Odd8_Q_lin_OOF_vs_K2_Exact8_Odd_Joint_lin_OOF"
+    },
+    "config_sha256": "2a16f33af9b8f3c873fd9707b020d58af8103572ef54b955d7f1e7fc21354a69",
+    "seeds": {
+      "g3_base_seed": 20261215,
+      "bootstrap_seed": 20261214,
+      "report_run_seed": 20261221
+    },
+    "seeds_sha256": "83f13b9739297f2f39888a0776c66ad6e9d0f3a73aa5ffb60316bcfb6f9487e8"
+  },
+  "design": {
+    "n_cal": 600,
+    "n_eval": 1100,
+    "n_total": 1700,
+    "alpha": 0.15,
+    "budget_frac": 0.65,
+    "sim_reps": 10000,
+    "n_boot": 2000,
+    "vectorized_ltt_parity_verified": true
+  },
+  "locked_arms": {
+    "A_free_anchor": "S_Odd8",
+    "A_rule_selected": "S_Odd8_Q_lin_OOF",
+    "A_learn_lowest_cost": "S_Odd8_Joint_lin_OOF",
+    "B_primary_free": "K2_then_Exact8_Odd",
+    "B_primary_with_learn": "K2_Exact8_Odd_Joint_lin_OOF",
+    "locked_primary_pair": {
+      "A": "S_Odd8_Q_lin_OOF",
+      "B": "K2_Exact8_Odd_Joint_lin_OOF",
+      "pair_key": "S_Odd8_Q_lin_OOF_vs_K2_Exact8_Odd_Joint_lin_OOF",
+      "equal_information_adjudication": true
+    },
+    "auxiliary_reference_controls": [
+      "K2_then_Exact8_Odd",
+      "K6_Odd",
+      "F2R3_LTT_per_trace",
+      "NextSample_StreamMarginal_LTT",
+      "K2_Exact8_Odd_Joint_lin_OOF"
+    ]
+  },
+  "stress_calibration": {
+    "pilot300_k8_usd_lower_log_sd": 1.374,
+    "devmath711_k8_tok_log_sd": 1.0959,
+    "s1_sigma_used": 0.8288
+  },
+  "regimes": {
+    "S0_nominal_padapt_m320": {
+      "S_Odd8_vs_K2_then_Exact8_Odd": {
+        "n_cal": 600,
+        "n_eval": 1100,
+        "n_total": 1700,
+        "sim_reps": 10000,
+        "n_boot": 2000,
+        "cost_key": "tok",
+        "cost_tail_sigma": 0.0,
+        "cost_attenuation_frac": 0.0,
+        "c100_win_attenuation_frac": 0.0,
+        "p_a_feasible": 1.0,
+        "p_b_feasible": 1.0,
+        "p_joint_feasible": 1.0,
+        "p_joint_all_conditions_pass": 0.9985,
+        "p_a_only_feasible_b_infeas": 0.0,
+        "stage_pass_rates": {
+          "arm_a": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9989,
+            "all_conditions_pass": 0.9989
+          },
+          "arm_b": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9988,
+            "all_conditions_pass": 0.9988
+          },
+          "joint": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9985,
+            "all_conditions_pass": 0.9985
+          }
+        },
+        "failure_breakdown": {
+          "p_a_cal_infeas": 0.0,
+          "p_b_cal_infeas": 0.0,
+          "p_a_zero_cov": 0.0,
+          "p_b_zero_cov": 0.0,
+          "p_a_eval_over_budget": 0.0,
+          "p_b_eval_over_budget": 0.0,
+          "p_a_eval_risk_gt_alpha": 0.0011,
+          "p_b_eval_risk_gt_alpha": 0.0012
+        },
+        "p_tango_noninf_gt_m2": 0.9727,
+        "p_ratio_ci95_lt_090": 0.0001,
+        "p_h_pareto_90": 0.0001,
+        "p_wp19_primary_uncond": 0.0001,
+        "p_wp19_secondary_sup": 0.065,
+        "jf_delta_c100_mean_pp": -0.137,
+        "jf_rho_mean": 0.94077,
+        "full_service_delta_c100_mean_pp": -0.137,
+        "g3_feas_gate_pass_90": true,
+        "g3_primary_power_gate_pass": false,
+        "g3_secondary_sup_pass": false
+      },
+      "S_Odd8_vs_K6_Odd": {
+        "n_cal": 600,
+        "n_eval": 1100,
+        "n_total": 1700,
+        "sim_reps": 10000,
+        "n_boot": 2000,
+        "cost_key": "tok",
+        "cost_tail_sigma": 0.0,
+        "cost_attenuation_frac": 0.0,
+        "c100_win_attenuation_frac": 0.0,
+        "p_a_feasible": 1.0,
+        "p_b_feasible": 1.0,
+        "p_joint_feasible": 1.0,
+        "p_joint_all_conditions_pass": 0.9984,
+        "p_a_only_feasible_b_infeas": 0.0,
+        "stage_pass_rates": {
+          "arm_a": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9988,
+            "all_conditions_pass": 0.9988
+          },
+          "arm_b": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9989,
+            "all_conditions_pass": 0.9989
+          },
+          "joint": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9984,
+            "all_conditions_pass": 0.9984
+          }
+        },
+        "failure_breakdown": {
+          "p_a_cal_infeas": 0.0,
+          "p_b_cal_infeas": 0.0,
+          "p_a_zero_cov": 0.0,
+          "p_b_zero_cov": 0.0,
+          "p_a_eval_over_budget": 0.0,
+          "p_b_eval_over_budget": 0.0,
+          "p_a_eval_risk_gt_alpha": 0.0012,
+          "p_b_eval_risk_gt_alpha": 0.0011
+        },
+        "p_tango_noninf_gt_m2": 0.9949,
+        "p_ratio_ci95_lt_090": 0.9128,
+        "p_h_pareto_90": 0.9108,
+        "p_wp19_primary_uncond": 0.9092,
+        "p_wp19_secondary_sup": 0.2953,
+        "jf_delta_c100_mean_pp": 0.645,
+        "jf_rho_mean": 0.80073,
+        "full_service_delta_c100_mean_pp": 0.645,
+        "g3_feas_gate_pass_90": true,
+        "g3_primary_power_gate_pass": true,
+        "g3_secondary_sup_pass": false
+      },
+      "S_Odd8_vs_F2R3_LTT_per_trace": {
+        "n_cal": 600,
+        "n_eval": 1100,
+        "n_total": 1700,
+        "sim_reps": 10000,
+        "n_boot": 2000,
+        "cost_key": "tok",
+        "cost_tail_sigma": 0.0,
+        "cost_attenuation_frac": 0.0,
+        "c100_win_attenuation_frac": 0.0,
+        "p_a_feasible": 1.0,
+        "p_b_feasible": 0.9998,
+        "p_joint_feasible": 0.9998,
+        "p_joint_all_conditions_pass": 0.9988,
+        "p_a_only_feasible_b_infeas": 0.0002,
+        "stage_pass_rates": {
+          "arm_a": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9993,
+            "all_conditions_pass": 0.9993
+          },
+          "arm_b": {
+            "cal_certified": 0.9998,
+            "positive_coverage": 0.9998,
+            "eval_budget_ok": 0.9998,
+            "eval_risk_ok": 0.9989,
+            "all_conditions_pass": 0.9989
+          },
+          "joint": {
+            "cal_certified": 0.9998,
+            "positive_coverage": 0.9998,
+            "eval_budget_ok": 0.9998,
+            "eval_risk_ok": 0.9988,
+            "all_conditions_pass": 0.9988
+          }
+        },
+        "failure_breakdown": {
+          "p_a_cal_infeas": 0.0,
+          "p_b_cal_infeas": 0.0002,
+          "p_a_zero_cov": 0.0,
+          "p_b_zero_cov": 0.0,
+          "p_a_eval_over_budget": 0.0,
+          "p_b_eval_over_budget": 0.0,
+          "p_a_eval_risk_gt_alpha": 0.0007,
+          "p_b_eval_risk_gt_alpha": 0.0009
+        },
+        "p_tango_noninf_gt_m2": 0.9861,
+        "p_ratio_ci95_lt_090": 0.05,
+        "p_h_pareto_90": 0.0497,
+        "p_wp19_primary_uncond": 0.0497,
+        "p_wp19_secondary_sup": 0.3558,
+        "jf_delta_c100_mean_pp": 0.829,
+        "jf_rho_mean": 0.91349,
+        "full_service_delta_c100_mean_pp": 0.844,
+        "g3_feas_gate_pass_90": true,
+        "g3_primary_power_gate_pass": false,
+        "g3_secondary_sup_pass": false
+      },
+      "S_Odd8_vs_NextSample_StreamMarginal_LTT": {
+        "n_cal": 600,
+        "n_eval": 1100,
+        "n_total": 1700,
+        "sim_reps": 10000,
+        "n_boot": 2000,
+        "cost_key": "tok",
+        "cost_tail_sigma": 0.0,
+        "cost_attenuation_frac": 0.0,
+        "c100_win_attenuation_frac": 0.0,
+        "p_a_feasible": 1.0,
+        "p_b_feasible": 0.9995,
+        "p_joint_feasible": 0.9995,
+        "p_joint_all_conditions_pass": 0.9983,
+        "p_a_only_feasible_b_infeas": 0.0005,
+        "stage_pass_rates": {
+          "arm_a": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9988,
+            "all_conditions_pass": 0.9988
+          },
+          "arm_b": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 0.9995,
+            "eval_risk_ok": 0.9998,
+            "all_conditions_pass": 0.9993
+          },
+          "joint": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 0.9995,
+            "eval_risk_ok": 0.9988,
+            "all_conditions_pass": 0.9983
+          }
+        },
+        "failure_breakdown": {
+          "p_a_cal_infeas": 0.0,
+          "p_b_cal_infeas": 0.0,
+          "p_a_zero_cov": 0.0,
+          "p_b_zero_cov": 0.0,
+          "p_a_eval_over_budget": 0.0,
+          "p_b_eval_over_budget": 0.0005,
+          "p_a_eval_risk_gt_alpha": 0.0012,
+          "p_b_eval_risk_gt_alpha": 0.0002
+        },
+        "p_tango_noninf_gt_m2": 0.9969,
+        "p_ratio_ci95_lt_090": 0.0228,
+        "p_h_pareto_90": 0.0228,
+        "p_wp19_primary_uncond": 0.0228,
+        "p_wp19_secondary_sup": 0.4832,
+        "jf_delta_c100_mean_pp": 1.082,
+        "jf_rho_mean": 0.99578,
+        "full_service_delta_c100_mean_pp": 1.121,
+        "g3_feas_gate_pass_90": true,
+        "g3_primary_power_gate_pass": false,
+        "g3_secondary_sup_pass": false
+      },
+      "S_Odd8_Q_lin_OOF_vs_K2_then_Exact8_Odd": {
+        "n_cal": 600,
+        "n_eval": 1100,
+        "n_total": 1700,
+        "sim_reps": 10000,
+        "n_boot": 2000,
+        "cost_key": "tok",
+        "cost_tail_sigma": 0.0,
+        "cost_attenuation_frac": 0.0,
+        "c100_win_attenuation_frac": 0.0,
+        "p_a_feasible": 1.0,
+        "p_b_feasible": 1.0,
+        "p_joint_feasible": 1.0,
+        "p_joint_all_conditions_pass": 0.9992,
+        "p_a_only_feasible_b_infeas": 0.0,
+        "stage_pass_rates": {
+          "arm_a": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9998,
+            "all_conditions_pass": 0.9998
+          },
+          "arm_b": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9994,
+            "all_conditions_pass": 0.9994
+          },
+          "joint": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9992,
+            "all_conditions_pass": 0.9992
+          }
+        },
+        "failure_breakdown": {
+          "p_a_cal_infeas": 0.0,
+          "p_b_cal_infeas": 0.0,
+          "p_a_zero_cov": 0.0,
+          "p_b_zero_cov": 0.0,
+          "p_a_eval_over_budget": 0.0,
+          "p_b_eval_over_budget": 0.0,
+          "p_a_eval_risk_gt_alpha": 0.0002,
+          "p_b_eval_risk_gt_alpha": 0.0006
+        },
+        "p_tango_noninf_gt_m2": 0.6946,
+        "p_ratio_ci95_lt_090": 0.2624,
+        "p_h_pareto_90": 0.1156,
+        "p_wp19_primary_uncond": 0.1155,
+        "p_wp19_secondary_sup": 0.0803,
+        "jf_delta_c100_mean_pp": -0.602,
+        "jf_rho_mean": 0.88914,
+        "full_service_delta_c100_mean_pp": -0.602,
+        "g3_feas_gate_pass_90": true,
+        "g3_primary_power_gate_pass": false,
+        "g3_secondary_sup_pass": false
+      },
+      "S_Odd8_Q_lin_OOF_vs_K2_Exact8_Odd_Joint_lin_OOF": {
+        "n_cal": 600,
+        "n_eval": 1100,
+        "n_total": 1700,
+        "sim_reps": 10000,
+        "n_boot": 2000,
+        "cost_key": "tok",
+        "cost_tail_sigma": 0.0,
+        "cost_attenuation_frac": 0.0,
+        "c100_win_attenuation_frac": 0.0,
+        "p_a_feasible": 1.0,
+        "p_b_feasible": 1.0,
+        "p_joint_feasible": 1.0,
+        "p_joint_all_conditions_pass": 0.9998,
+        "p_a_only_feasible_b_infeas": 0.0,
+        "stage_pass_rates": {
+          "arm_a": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9998,
+            "all_conditions_pass": 0.9998
+          },
+          "arm_b": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9999,
+            "all_conditions_pass": 0.9999
+          },
+          "joint": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9998,
+            "all_conditions_pass": 0.9998
+          }
+        },
+        "failure_breakdown": {
+          "p_a_cal_infeas": 0.0,
+          "p_b_cal_infeas": 0.0,
+          "p_a_zero_cov": 0.0,
+          "p_b_zero_cov": 0.0,
+          "p_a_eval_over_budget": 0.0,
+          "p_b_eval_over_budget": 0.0,
+          "p_a_eval_risk_gt_alpha": 0.0002,
+          "p_b_eval_risk_gt_alpha": 0.0001
+        },
+        "p_tango_noninf_gt_m2": 0.8535,
+        "p_ratio_ci95_lt_090": 0.0005,
+        "p_h_pareto_90": 0.0004,
+        "p_wp19_primary_uncond": 0.0004,
+        "p_wp19_secondary_sup": 0.0663,
+        "jf_delta_c100_mean_pp": -0.313,
+        "jf_rho_mean": 0.95072,
+        "full_service_delta_c100_mean_pp": -0.313,
+        "g3_feas_gate_pass_90": true,
+        "g3_primary_power_gate_pass": false,
+        "g3_secondary_sup_pass": false
+      },
+      "S_Odd8_Q_lin_OOF_vs_K6_Odd": {
+        "n_cal": 600,
+        "n_eval": 1100,
+        "n_total": 1700,
+        "sim_reps": 10000,
+        "n_boot": 2000,
+        "cost_key": "tok",
+        "cost_tail_sigma": 0.0,
+        "cost_attenuation_frac": 0.0,
+        "c100_win_attenuation_frac": 0.0,
+        "p_a_feasible": 1.0,
+        "p_b_feasible": 1.0,
+        "p_joint_feasible": 1.0,
+        "p_joint_all_conditions_pass": 0.9987,
+        "p_a_only_feasible_b_infeas": 0.0,
+        "stage_pass_rates": {
+          "arm_a": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9996,
+            "all_conditions_pass": 0.9996
+          },
+          "arm_b": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.999,
+            "all_conditions_pass": 0.999
+          },
+          "joint": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9987,
+            "all_conditions_pass": 0.9987
+          }
+        },
+        "failure_breakdown": {
+          "p_a_cal_infeas": 0.0,
+          "p_b_cal_infeas": 0.0,
+          "p_a_zero_cov": 0.0,
+          "p_b_zero_cov": 0.0,
+          "p_a_eval_over_budget": 0.0,
+          "p_b_eval_over_budget": 0.0,
+          "p_a_eval_risk_gt_alpha": 0.0004,
+          "p_b_eval_risk_gt_alpha": 0.001
+        },
+        "p_tango_noninf_gt_m2": 0.855,
+        "p_ratio_ci95_lt_090": 0.9731,
+        "p_h_pareto_90": 0.8314,
+        "p_wp19_primary_uncond": 0.8314,
+        "p_wp19_secondary_sup": 0.2428,
+        "jf_delta_c100_mean_pp": 0.152,
+        "jf_rho_mean": 0.75648,
+        "full_service_delta_c100_mean_pp": 0.152,
+        "g3_feas_gate_pass_90": true,
+        "g3_primary_power_gate_pass": true,
+        "g3_secondary_sup_pass": false
+      },
+      "S_Odd8_Joint_lin_OOF_vs_K2_then_Exact8_Odd": {
+        "n_cal": 600,
+        "n_eval": 1100,
+        "n_total": 1700,
+        "sim_reps": 10000,
+        "n_boot": 2000,
+        "cost_key": "tok",
+        "cost_tail_sigma": 0.0,
+        "cost_attenuation_frac": 0.0,
+        "c100_win_attenuation_frac": 0.0,
+        "p_a_feasible": 0.9999,
+        "p_b_feasible": 1.0,
+        "p_joint_feasible": 0.9999,
+        "p_joint_all_conditions_pass": 0.9992,
+        "p_a_only_feasible_b_infeas": 0.0,
+        "stage_pass_rates": {
+          "arm_a": {
+            "cal_certified": 0.9999,
+            "positive_coverage": 0.9999,
+            "eval_budget_ok": 0.9999,
+            "eval_risk_ok": 0.9999,
+            "all_conditions_pass": 0.9999
+          },
+          "arm_b": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9993,
+            "all_conditions_pass": 0.9993
+          },
+          "joint": {
+            "cal_certified": 0.9999,
+            "positive_coverage": 0.9999,
+            "eval_budget_ok": 0.9999,
+            "eval_risk_ok": 0.9992,
+            "all_conditions_pass": 0.9992
+          }
+        },
+        "failure_breakdown": {
+          "p_a_cal_infeas": 0.0001,
+          "p_b_cal_infeas": 0.0,
+          "p_a_zero_cov": 0.0,
+          "p_b_zero_cov": 0.0,
+          "p_a_eval_over_budget": 0.0,
+          "p_b_eval_over_budget": 0.0,
+          "p_a_eval_risk_gt_alpha": 0.0,
+          "p_b_eval_risk_gt_alpha": 0.0007
+        },
+        "p_tango_noninf_gt_m2": 0.7852,
+        "p_ratio_ci95_lt_090": 0.4656,
+        "p_h_pareto_90": 0.3286,
+        "p_wp19_primary_uncond": 0.3285,
+        "p_wp19_secondary_sup": 0.0615,
+        "jf_delta_c100_mean_pp": -0.503,
+        "jf_rho_mean": 0.87013,
+        "full_service_delta_c100_mean_pp": -0.51,
+        "g3_feas_gate_pass_90": true,
+        "g3_primary_power_gate_pass": false,
+        "g3_secondary_sup_pass": false
+      },
+      "S_Odd8_Joint_lin_OOF_vs_K2_Exact8_Odd_Joint_lin_OOF": {
+        "n_cal": 600,
+        "n_eval": 1100,
+        "n_total": 1700,
+        "sim_reps": 10000,
+        "n_boot": 2000,
+        "cost_key": "tok",
+        "cost_tail_sigma": 0.0,
+        "cost_attenuation_frac": 0.0,
+        "c100_win_attenuation_frac": 0.0,
+        "p_a_feasible": 1.0,
+        "p_b_feasible": 1.0,
+        "p_joint_feasible": 1.0,
+        "p_joint_all_conditions_pass": 1.0,
+        "p_a_only_feasible_b_infeas": 0.0,
+        "stage_pass_rates": {
+          "arm_a": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 1.0,
+            "all_conditions_pass": 1.0
+          },
+          "arm_b": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 1.0,
+            "all_conditions_pass": 1.0
+          },
+          "joint": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 1.0,
+            "all_conditions_pass": 1.0
+          }
+        },
+        "failure_breakdown": {
+          "p_a_cal_infeas": 0.0,
+          "p_b_cal_infeas": 0.0,
+          "p_a_zero_cov": 0.0,
+          "p_b_zero_cov": 0.0,
+          "p_a_eval_over_budget": 0.0,
+          "p_b_eval_over_budget": 0.0,
+          "p_a_eval_risk_gt_alpha": 0.0,
+          "p_b_eval_risk_gt_alpha": 0.0
+        },
+        "p_tango_noninf_gt_m2": 0.9446,
+        "p_ratio_ci95_lt_090": 0.0037,
+        "p_h_pareto_90": 0.0036,
+        "p_wp19_primary_uncond": 0.0036,
+        "p_wp19_secondary_sup": 0.0583,
+        "jf_delta_c100_mean_pp": -0.201,
+        "jf_rho_mean": 0.93064,
+        "full_service_delta_c100_mean_pp": -0.201,
+        "g3_feas_gate_pass_90": true,
+        "g3_primary_power_gate_pass": false,
+        "g3_secondary_sup_pass": false
+      },
+      "S_Odd8_Joint_lin_OOF_vs_K6_Odd": {
+        "n_cal": 600,
+        "n_eval": 1100,
+        "n_total": 1700,
+        "sim_reps": 10000,
+        "n_boot": 2000,
+        "cost_key": "tok",
+        "cost_tail_sigma": 0.0,
+        "cost_attenuation_frac": 0.0,
+        "c100_win_attenuation_frac": 0.0,
+        "p_a_feasible": 1.0,
+        "p_b_feasible": 1.0,
+        "p_joint_feasible": 1.0,
+        "p_joint_all_conditions_pass": 0.9992,
+        "p_a_only_feasible_b_infeas": 0.0,
+        "stage_pass_rates": {
+          "arm_a": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9999,
+            "all_conditions_pass": 0.9999
+          },
+          "arm_b": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9993,
+            "all_conditions_pass": 0.9993
+          },
+          "joint": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9992,
+            "all_conditions_pass": 0.9992
+          }
+        },
+        "failure_breakdown": {
+          "p_a_cal_infeas": 0.0,
+          "p_b_cal_infeas": 0.0,
+          "p_a_zero_cov": 0.0,
+          "p_b_zero_cov": 0.0,
+          "p_a_eval_over_budget": 0.0,
+          "p_b_eval_over_budget": 0.0,
+          "p_a_eval_risk_gt_alpha": 0.0001,
+          "p_b_eval_risk_gt_alpha": 0.0007
+        },
+        "p_tango_noninf_gt_m2": 0.9369,
+        "p_ratio_ci95_lt_090": 0.9948,
+        "p_h_pareto_90": 0.9321,
+        "p_wp19_primary_uncond": 0.9317,
+        "p_wp19_secondary_sup": 0.2381,
+        "jf_delta_c100_mean_pp": 0.243,
+        "jf_rho_mean": 0.74049,
+        "full_service_delta_c100_mean_pp": 0.243,
+        "g3_feas_gate_pass_90": true,
+        "g3_primary_power_gate_pass": true,
+        "g3_secondary_sup_pass": false
+      }
+    },
+    "S0_nominal_padapt_m80": {
+      "S_Odd8_Q_lin_OOF_vs_K2_Exact8_Odd_Joint_lin_OOF": {
+        "n_cal": 600,
+        "n_eval": 1100,
+        "n_total": 1700,
+        "sim_reps": 10000,
+        "n_boot": 2000,
+        "cost_key": "tok",
+        "cost_tail_sigma": 0.0,
+        "cost_attenuation_frac": 0.0,
+        "c100_win_attenuation_frac": 0.0,
+        "p_a_feasible": 1.0,
+        "p_b_feasible": 1.0,
+        "p_joint_feasible": 1.0,
+        "p_joint_all_conditions_pass": 0.9992,
+        "p_a_only_feasible_b_infeas": 0.0,
+        "stage_pass_rates": {
+          "arm_a": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9995,
+            "all_conditions_pass": 0.9995
+          },
+          "arm_b": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9997,
+            "all_conditions_pass": 0.9997
+          },
+          "joint": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9992,
+            "all_conditions_pass": 0.9992
+          }
+        },
+        "failure_breakdown": {
+          "p_a_cal_infeas": 0.0,
+          "p_b_cal_infeas": 0.0,
+          "p_a_zero_cov": 0.0,
+          "p_b_zero_cov": 0.0,
+          "p_a_eval_over_budget": 0.0,
+          "p_b_eval_over_budget": 0.0,
+          "p_a_eval_risk_gt_alpha": 0.0005,
+          "p_b_eval_risk_gt_alpha": 0.0003
+        },
+        "p_tango_noninf_gt_m2": 0.7971,
+        "p_ratio_ci95_lt_090": 0.0006,
+        "p_h_pareto_90": 0.0003,
+        "p_wp19_primary_uncond": 0.0003,
+        "p_wp19_secondary_sup": 0.0308,
+        "jf_delta_c100_mean_pp": -0.509,
+        "jf_rho_mean": 0.94293,
+        "full_service_delta_c100_mean_pp": -0.509,
+        "g3_feas_gate_pass_90": true,
+        "g3_primary_power_gate_pass": false,
+        "g3_secondary_sup_pass": false
+      },
+      "S_Odd8_vs_K2_then_Exact8_Odd": {
+        "n_cal": 600,
+        "n_eval": 1100,
+        "n_total": 1700,
+        "sim_reps": 10000,
+        "n_boot": 2000,
+        "cost_key": "tok",
+        "cost_tail_sigma": 0.0,
+        "cost_attenuation_frac": 0.0,
+        "c100_win_attenuation_frac": 0.0,
+        "p_a_feasible": 1.0,
+        "p_b_feasible": 1.0,
+        "p_joint_feasible": 1.0,
+        "p_joint_all_conditions_pass": 0.9966,
+        "p_a_only_feasible_b_infeas": 0.0,
+        "stage_pass_rates": {
+          "arm_a": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9972,
+            "all_conditions_pass": 0.9972
+          },
+          "arm_b": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9973,
+            "all_conditions_pass": 0.9973
+          },
+          "joint": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9966,
+            "all_conditions_pass": 0.9966
+          }
+        },
+        "failure_breakdown": {
+          "p_a_cal_infeas": 0.0,
+          "p_b_cal_infeas": 0.0,
+          "p_a_zero_cov": 0.0,
+          "p_b_zero_cov": 0.0,
+          "p_a_eval_over_budget": 0.0,
+          "p_b_eval_over_budget": 0.0,
+          "p_a_eval_risk_gt_alpha": 0.0028,
+          "p_b_eval_risk_gt_alpha": 0.0027
+        },
+        "p_tango_noninf_gt_m2": 0.9773,
+        "p_ratio_ci95_lt_090": 0.0001,
+        "p_h_pareto_90": 0.0001,
+        "p_wp19_primary_uncond": 0.0001,
+        "p_wp19_secondary_sup": 0.035,
+        "jf_delta_c100_mean_pp": -0.204,
+        "jf_rho_mean": 0.93554,
+        "full_service_delta_c100_mean_pp": -0.204,
+        "g3_feas_gate_pass_90": true,
+        "g3_primary_power_gate_pass": false,
+        "g3_secondary_sup_pass": false
+      },
+      "S_Odd8_vs_K6_Odd": {
+        "n_cal": 600,
+        "n_eval": 1100,
+        "n_total": 1700,
+        "sim_reps": 10000,
+        "n_boot": 2000,
+        "cost_key": "tok",
+        "cost_tail_sigma": 0.0,
+        "cost_attenuation_frac": 0.0,
+        "c100_win_attenuation_frac": 0.0,
+        "p_a_feasible": 1.0,
+        "p_b_feasible": 1.0,
+        "p_joint_feasible": 1.0,
+        "p_joint_all_conditions_pass": 0.9961,
+        "p_a_only_feasible_b_infeas": 0.0,
+        "stage_pass_rates": {
+          "arm_a": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9966,
+            "all_conditions_pass": 0.9966
+          },
+          "arm_b": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9972,
+            "all_conditions_pass": 0.9972
+          },
+          "joint": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9961,
+            "all_conditions_pass": 0.9961
+          }
+        },
+        "failure_breakdown": {
+          "p_a_cal_infeas": 0.0,
+          "p_b_cal_infeas": 0.0,
+          "p_a_zero_cov": 0.0,
+          "p_b_zero_cov": 0.0,
+          "p_a_eval_over_budget": 0.0,
+          "p_b_eval_over_budget": 0.0,
+          "p_a_eval_risk_gt_alpha": 0.0034,
+          "p_b_eval_risk_gt_alpha": 0.0028
+        },
+        "p_tango_noninf_gt_m2": 0.9965,
+        "p_ratio_ci95_lt_090": 0.9574,
+        "p_h_pareto_90": 0.9553,
+        "p_wp19_primary_uncond": 0.9514,
+        "p_wp19_secondary_sup": 0.2218,
+        "jf_delta_c100_mean_pp": 0.528,
+        "jf_rho_mean": 0.79117,
+        "full_service_delta_c100_mean_pp": 0.528,
+        "g3_feas_gate_pass_90": true,
+        "g3_primary_power_gate_pass": true,
+        "g3_secondary_sup_pass": false
+      },
+      "S_Odd8_Q_lin_OOF_vs_K2_then_Exact8_Odd": {
+        "n_cal": 600,
+        "n_eval": 1100,
+        "n_total": 1700,
+        "sim_reps": 10000,
+        "n_boot": 2000,
+        "cost_key": "tok",
+        "cost_tail_sigma": 0.0,
+        "cost_attenuation_frac": 0.0,
+        "c100_win_attenuation_frac": 0.0,
+        "p_a_feasible": 1.0,
+        "p_b_feasible": 1.0,
+        "p_joint_feasible": 1.0,
+        "p_joint_all_conditions_pass": 0.9975,
+        "p_a_only_feasible_b_infeas": 0.0,
+        "stage_pass_rates": {
+          "arm_a": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 1.0,
+            "all_conditions_pass": 1.0
+          },
+          "arm_b": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9975,
+            "all_conditions_pass": 0.9975
+          },
+          "joint": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9975,
+            "all_conditions_pass": 0.9975
+          }
+        },
+        "failure_breakdown": {
+          "p_a_cal_infeas": 0.0,
+          "p_b_cal_infeas": 0.0,
+          "p_a_zero_cov": 0.0,
+          "p_b_zero_cov": 0.0,
+          "p_a_eval_over_budget": 0.0,
+          "p_b_eval_over_budget": 0.0,
+          "p_a_eval_risk_gt_alpha": 0.0,
+          "p_b_eval_risk_gt_alpha": 0.0025
+        },
+        "p_tango_noninf_gt_m2": 0.5651,
+        "p_ratio_ci95_lt_090": 0.3576,
+        "p_h_pareto_90": 0.1299,
+        "p_wp19_primary_uncond": 0.1299,
+        "p_wp19_secondary_sup": 0.0374,
+        "jf_delta_c100_mean_pp": -0.935,
+        "jf_rho_mean": 0.879,
+        "full_service_delta_c100_mean_pp": -0.935,
+        "g3_feas_gate_pass_90": true,
+        "g3_primary_power_gate_pass": false,
+        "g3_secondary_sup_pass": false
+      },
+      "S_Odd8_Joint_lin_OOF_vs_K2_Exact8_Odd_Joint_lin_OOF": {
+        "n_cal": 600,
+        "n_eval": 1100,
+        "n_total": 1700,
+        "sim_reps": 10000,
+        "n_boot": 2000,
+        "cost_key": "tok",
+        "cost_tail_sigma": 0.0,
+        "cost_attenuation_frac": 0.0,
+        "c100_win_attenuation_frac": 0.0,
+        "p_a_feasible": 1.0,
+        "p_b_feasible": 1.0,
+        "p_joint_feasible": 1.0,
+        "p_joint_all_conditions_pass": 0.9998,
+        "p_a_only_feasible_b_infeas": 0.0,
+        "stage_pass_rates": {
+          "arm_a": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 1.0,
+            "all_conditions_pass": 1.0
+          },
+          "arm_b": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9998,
+            "all_conditions_pass": 0.9998
+          },
+          "joint": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9998,
+            "all_conditions_pass": 0.9998
+          }
+        },
+        "failure_breakdown": {
+          "p_a_cal_infeas": 0.0,
+          "p_b_cal_infeas": 0.0,
+          "p_a_zero_cov": 0.0,
+          "p_b_zero_cov": 0.0,
+          "p_a_eval_over_budget": 0.0,
+          "p_b_eval_over_budget": 0.0,
+          "p_a_eval_risk_gt_alpha": 0.0,
+          "p_b_eval_risk_gt_alpha": 0.0002
+        },
+        "p_tango_noninf_gt_m2": 0.9473,
+        "p_ratio_ci95_lt_090": 0.0046,
+        "p_h_pareto_90": 0.0045,
+        "p_wp19_primary_uncond": 0.0045,
+        "p_wp19_secondary_sup": 0.0289,
+        "jf_delta_c100_mean_pp": -0.281,
+        "jf_rho_mean": 0.9248,
+        "full_service_delta_c100_mean_pp": -0.281,
+        "g3_feas_gate_pass_90": true,
+        "g3_primary_power_gate_pass": false,
+        "g3_secondary_sup_pass": false
+      },
+      "S_Odd8_Joint_lin_OOF_vs_K2_then_Exact8_Odd": {
+        "n_cal": 600,
+        "n_eval": 1100,
+        "n_total": 1700,
+        "sim_reps": 10000,
+        "n_boot": 2000,
+        "cost_key": "tok",
+        "cost_tail_sigma": 0.0,
+        "cost_attenuation_frac": 0.0,
+        "c100_win_attenuation_frac": 0.0,
+        "p_a_feasible": 1.0,
+        "p_b_feasible": 1.0,
+        "p_joint_feasible": 1.0,
+        "p_joint_all_conditions_pass": 0.9971,
+        "p_a_only_feasible_b_infeas": 0.0,
+        "stage_pass_rates": {
+          "arm_a": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 1.0,
+            "all_conditions_pass": 1.0
+          },
+          "arm_b": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9971,
+            "all_conditions_pass": 0.9971
+          },
+          "joint": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9971,
+            "all_conditions_pass": 0.9971
+          }
+        },
+        "failure_breakdown": {
+          "p_a_cal_infeas": 0.0,
+          "p_b_cal_infeas": 0.0,
+          "p_a_zero_cov": 0.0,
+          "p_b_zero_cov": 0.0,
+          "p_a_eval_over_budget": 0.0,
+          "p_b_eval_over_budget": 0.0,
+          "p_a_eval_risk_gt_alpha": 0.0,
+          "p_b_eval_risk_gt_alpha": 0.0029
+        },
+        "p_tango_noninf_gt_m2": 0.7106,
+        "p_ratio_ci95_lt_090": 0.58,
+        "p_h_pareto_90": 0.3666,
+        "p_wp19_primary_uncond": 0.3664,
+        "p_wp19_secondary_sup": 0.0304,
+        "jf_delta_c100_mean_pp": -0.702,
+        "jf_rho_mean": 0.86201,
+        "full_service_delta_c100_mean_pp": -0.702,
+        "g3_feas_gate_pass_90": true,
+        "g3_primary_power_gate_pass": false,
+        "g3_secondary_sup_pass": false
+      }
+    },
+    "S1_cost_long_tail_m320": {
+      "S_Odd8_Q_lin_OOF_vs_K2_Exact8_Odd_Joint_lin_OOF": {
+        "n_cal": 600,
+        "n_eval": 1100,
+        "n_total": 1700,
+        "sim_reps": 10000,
+        "n_boot": 2000,
+        "cost_key": "tok",
+        "cost_tail_sigma": 0.8287501772500357,
+        "cost_attenuation_frac": 0.0,
+        "c100_win_attenuation_frac": 0.0,
+        "p_a_feasible": 1.0,
+        "p_b_feasible": 1.0,
+        "p_joint_feasible": 1.0,
+        "p_joint_all_conditions_pass": 0.9996,
+        "p_a_only_feasible_b_infeas": 0.0,
+        "stage_pass_rates": {
+          "arm_a": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9998,
+            "all_conditions_pass": 0.9998
+          },
+          "arm_b": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9998,
+            "all_conditions_pass": 0.9998
+          },
+          "joint": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9996,
+            "all_conditions_pass": 0.9996
+          }
+        },
+        "failure_breakdown": {
+          "p_a_cal_infeas": 0.0,
+          "p_b_cal_infeas": 0.0,
+          "p_a_zero_cov": 0.0,
+          "p_b_zero_cov": 0.0,
+          "p_a_eval_over_budget": 0.0,
+          "p_b_eval_over_budget": 0.0,
+          "p_a_eval_risk_gt_alpha": 0.0002,
+          "p_b_eval_risk_gt_alpha": 0.0002
+        },
+        "p_tango_noninf_gt_m2": 0.8554,
+        "p_ratio_ci95_lt_090": 0.0002,
+        "p_h_pareto_90": 0.0002,
+        "p_wp19_primary_uncond": 0.0002,
+        "p_wp19_secondary_sup": 0.0702,
+        "jf_delta_c100_mean_pp": -0.309,
+        "jf_rho_mean": 0.96598,
+        "full_service_delta_c100_mean_pp": -0.309,
+        "g3_feas_gate_pass_90": true,
+        "g3_primary_power_gate_pass": false,
+        "g3_secondary_sup_pass": false
+      },
+      "S_Odd8_vs_K2_then_Exact8_Odd": {
+        "n_cal": 600,
+        "n_eval": 1100,
+        "n_total": 1700,
+        "sim_reps": 10000,
+        "n_boot": 2000,
+        "cost_key": "tok",
+        "cost_tail_sigma": 0.8287501772500357,
+        "cost_attenuation_frac": 0.0,
+        "c100_win_attenuation_frac": 0.0,
+        "p_a_feasible": 1.0,
+        "p_b_feasible": 1.0,
+        "p_joint_feasible": 1.0,
+        "p_joint_all_conditions_pass": 0.9991,
+        "p_a_only_feasible_b_infeas": 0.0,
+        "stage_pass_rates": {
+          "arm_a": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9992,
+            "all_conditions_pass": 0.9992
+          },
+          "arm_b": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9992,
+            "all_conditions_pass": 0.9992
+          },
+          "joint": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9991,
+            "all_conditions_pass": 0.9991
+          }
+        },
+        "failure_breakdown": {
+          "p_a_cal_infeas": 0.0,
+          "p_b_cal_infeas": 0.0,
+          "p_a_zero_cov": 0.0,
+          "p_b_zero_cov": 0.0,
+          "p_a_eval_over_budget": 0.0,
+          "p_b_eval_over_budget": 0.0,
+          "p_a_eval_risk_gt_alpha": 0.0008,
+          "p_b_eval_risk_gt_alpha": 0.0008
+        },
+        "p_tango_noninf_gt_m2": 0.9716,
+        "p_ratio_ci95_lt_090": 0.0072,
+        "p_h_pareto_90": 0.0072,
+        "p_wp19_primary_uncond": 0.0072,
+        "p_wp19_secondary_sup": 0.0672,
+        "jf_delta_c100_mean_pp": -0.135,
+        "jf_rho_mean": 0.921,
+        "full_service_delta_c100_mean_pp": -0.135,
+        "g3_feas_gate_pass_90": true,
+        "g3_primary_power_gate_pass": false,
+        "g3_secondary_sup_pass": false
+      },
+      "S_Odd8_Q_lin_OOF_vs_K2_then_Exact8_Odd": {
+        "n_cal": 600,
+        "n_eval": 1100,
+        "n_total": 1700,
+        "sim_reps": 10000,
+        "n_boot": 2000,
+        "cost_key": "tok",
+        "cost_tail_sigma": 0.8287501772500357,
+        "cost_attenuation_frac": 0.0,
+        "c100_win_attenuation_frac": 0.0,
+        "p_a_feasible": 1.0,
+        "p_b_feasible": 1.0,
+        "p_joint_feasible": 1.0,
+        "p_joint_all_conditions_pass": 0.9992,
+        "p_a_only_feasible_b_infeas": 0.0,
+        "stage_pass_rates": {
+          "arm_a": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9996,
+            "all_conditions_pass": 0.9996
+          },
+          "arm_b": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9992,
+            "all_conditions_pass": 0.9992
+          },
+          "joint": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9992,
+            "all_conditions_pass": 0.9992
+          }
+        },
+        "failure_breakdown": {
+          "p_a_cal_infeas": 0.0,
+          "p_b_cal_infeas": 0.0,
+          "p_a_zero_cov": 0.0,
+          "p_b_zero_cov": 0.0,
+          "p_a_eval_over_budget": 0.0,
+          "p_b_eval_over_budget": 0.0,
+          "p_a_eval_risk_gt_alpha": 0.0004,
+          "p_b_eval_risk_gt_alpha": 0.0008
+        },
+        "p_tango_noninf_gt_m2": 0.6928,
+        "p_ratio_ci95_lt_090": 0.0192,
+        "p_h_pareto_90": 0.0142,
+        "p_wp19_primary_uncond": 0.0142,
+        "p_wp19_secondary_sup": 0.0803,
+        "jf_delta_c100_mean_pp": -0.594,
+        "jf_rho_mean": 0.91825,
+        "full_service_delta_c100_mean_pp": -0.594,
+        "g3_feas_gate_pass_90": true,
+        "g3_primary_power_gate_pass": false,
+        "g3_secondary_sup_pass": false
+      },
+      "S_Odd8_Joint_lin_OOF_vs_K2_Exact8_Odd_Joint_lin_OOF": {
+        "n_cal": 600,
+        "n_eval": 1100,
+        "n_total": 1700,
+        "sim_reps": 10000,
+        "n_boot": 2000,
+        "cost_key": "tok",
+        "cost_tail_sigma": 0.8287501772500357,
+        "cost_attenuation_frac": 0.0,
+        "c100_win_attenuation_frac": 0.0,
+        "p_a_feasible": 0.9999,
+        "p_b_feasible": 0.9999,
+        "p_joint_feasible": 0.9999,
+        "p_joint_all_conditions_pass": 0.9996,
+        "p_a_only_feasible_b_infeas": 0.0,
+        "stage_pass_rates": {
+          "arm_a": {
+            "cal_certified": 0.9999,
+            "positive_coverage": 0.9999,
+            "eval_budget_ok": 0.9999,
+            "eval_risk_ok": 0.9998,
+            "all_conditions_pass": 0.9998
+          },
+          "arm_b": {
+            "cal_certified": 0.9999,
+            "positive_coverage": 0.9999,
+            "eval_budget_ok": 0.9999,
+            "eval_risk_ok": 0.9996,
+            "all_conditions_pass": 0.9996
+          },
+          "joint": {
+            "cal_certified": 0.9999,
+            "positive_coverage": 0.9999,
+            "eval_budget_ok": 0.9999,
+            "eval_risk_ok": 0.9996,
+            "all_conditions_pass": 0.9996
+          }
+        },
+        "failure_breakdown": {
+          "p_a_cal_infeas": 0.0001,
+          "p_b_cal_infeas": 0.0001,
+          "p_a_zero_cov": 0.0,
+          "p_b_zero_cov": 0.0,
+          "p_a_eval_over_budget": 0.0,
+          "p_b_eval_over_budget": 0.0,
+          "p_a_eval_risk_gt_alpha": 0.0001,
+          "p_b_eval_risk_gt_alpha": 0.0003
+        },
+        "p_tango_noninf_gt_m2": 0.9451,
+        "p_ratio_ci95_lt_090": 0.0044,
+        "p_h_pareto_90": 0.0043,
+        "p_wp19_primary_uncond": 0.0043,
+        "p_wp19_secondary_sup": 0.0531,
+        "jf_delta_c100_mean_pp": -0.22,
+        "jf_rho_mean": 0.9327,
+        "full_service_delta_c100_mean_pp": -0.22,
+        "g3_feas_gate_pass_90": true,
+        "g3_primary_power_gate_pass": false,
+        "g3_secondary_sup_pass": false
+      },
+      "S_Odd8_Joint_lin_OOF_vs_K2_then_Exact8_Odd": {
+        "n_cal": 600,
+        "n_eval": 1100,
+        "n_total": 1700,
+        "sim_reps": 10000,
+        "n_boot": 2000,
+        "cost_key": "tok",
+        "cost_tail_sigma": 0.8287501772500357,
+        "cost_attenuation_frac": 0.0,
+        "c100_win_attenuation_frac": 0.0,
+        "p_a_feasible": 1.0,
+        "p_b_feasible": 1.0,
+        "p_joint_feasible": 1.0,
+        "p_joint_all_conditions_pass": 0.999,
+        "p_a_only_feasible_b_infeas": 0.0,
+        "stage_pass_rates": {
+          "arm_a": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9999,
+            "all_conditions_pass": 0.9999
+          },
+          "arm_b": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9991,
+            "all_conditions_pass": 0.9991
+          },
+          "joint": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.999,
+            "all_conditions_pass": 0.999
+          }
+        },
+        "failure_breakdown": {
+          "p_a_cal_infeas": 0.0,
+          "p_b_cal_infeas": 0.0,
+          "p_a_zero_cov": 0.0,
+          "p_b_zero_cov": 0.0,
+          "p_a_eval_over_budget": 0.0,
+          "p_b_eval_over_budget": 0.0,
+          "p_a_eval_risk_gt_alpha": 0.0001,
+          "p_b_eval_risk_gt_alpha": 0.0009
+        },
+        "p_tango_noninf_gt_m2": 0.7817,
+        "p_ratio_ci95_lt_090": 0.4486,
+        "p_h_pareto_90": 0.31,
+        "p_wp19_primary_uncond": 0.3099,
+        "p_wp19_secondary_sup": 0.0597,
+        "jf_delta_c100_mean_pp": -0.515,
+        "jf_rho_mean": 0.86658,
+        "full_service_delta_c100_mean_pp": -0.515,
+        "g3_feas_gate_pass_90": true,
+        "g3_primary_power_gate_pass": false,
+        "g3_secondary_sup_pass": false
+      },
+      "S_Odd8_vs_K6_Odd": {
+        "n_cal": 600,
+        "n_eval": 1100,
+        "n_total": 1700,
+        "sim_reps": 10000,
+        "n_boot": 2000,
+        "cost_key": "tok",
+        "cost_tail_sigma": 0.8287501772500357,
+        "cost_attenuation_frac": 0.0,
+        "c100_win_attenuation_frac": 0.0,
+        "p_a_feasible": 1.0,
+        "p_b_feasible": 1.0,
+        "p_joint_feasible": 1.0,
+        "p_joint_all_conditions_pass": 0.9979,
+        "p_a_only_feasible_b_infeas": 0.0,
+        "stage_pass_rates": {
+          "arm_a": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9988,
+            "all_conditions_pass": 0.9988
+          },
+          "arm_b": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9985,
+            "all_conditions_pass": 0.9985
+          },
+          "joint": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9979,
+            "all_conditions_pass": 0.9979
+          }
+        },
+        "failure_breakdown": {
+          "p_a_cal_infeas": 0.0,
+          "p_b_cal_infeas": 0.0,
+          "p_a_zero_cov": 0.0,
+          "p_b_zero_cov": 0.0,
+          "p_a_eval_over_budget": 0.0,
+          "p_b_eval_over_budget": 0.0,
+          "p_a_eval_risk_gt_alpha": 0.0012,
+          "p_b_eval_risk_gt_alpha": 0.0015
+        },
+        "p_tango_noninf_gt_m2": 0.9941,
+        "p_ratio_ci95_lt_090": 0.9238,
+        "p_h_pareto_90": 0.9207,
+        "p_wp19_primary_uncond": 0.9186,
+        "p_wp19_secondary_sup": 0.2974,
+        "jf_delta_c100_mean_pp": 0.651,
+        "jf_rho_mean": 0.76391,
+        "full_service_delta_c100_mean_pp": 0.651,
+        "g3_feas_gate_pass_90": true,
+        "g3_primary_power_gate_pass": true,
+        "g3_secondary_sup_pass": false
+      }
+    },
+    "S2a_attenuation_20pct_m320": {
+      "S_Odd8_Q_lin_OOF_vs_K2_Exact8_Odd_Joint_lin_OOF": {
+        "n_cal": 600,
+        "n_eval": 1100,
+        "n_total": 1700,
+        "sim_reps": 10000,
+        "n_boot": 2000,
+        "cost_key": "tok",
+        "cost_tail_sigma": 0.0,
+        "cost_attenuation_frac": 0.2,
+        "c100_win_attenuation_frac": 0.2,
+        "p_a_feasible": 1.0,
+        "p_b_feasible": 1.0,
+        "p_joint_feasible": 1.0,
+        "p_joint_all_conditions_pass": 0.9998,
+        "p_a_only_feasible_b_infeas": 0.0,
+        "stage_pass_rates": {
+          "arm_a": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9999,
+            "all_conditions_pass": 0.9999
+          },
+          "arm_b": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9999,
+            "all_conditions_pass": 0.9999
+          },
+          "joint": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9998,
+            "all_conditions_pass": 0.9998
+          }
+        },
+        "failure_breakdown": {
+          "p_a_cal_infeas": 0.0,
+          "p_b_cal_infeas": 0.0,
+          "p_a_zero_cov": 0.0,
+          "p_b_zero_cov": 0.0,
+          "p_a_eval_over_budget": 0.0,
+          "p_b_eval_over_budget": 0.0,
+          "p_a_eval_risk_gt_alpha": 0.0001,
+          "p_b_eval_risk_gt_alpha": 0.0001
+        },
+        "p_tango_noninf_gt_m2": 0.8238,
+        "p_ratio_ci95_lt_090": 0.0,
+        "p_h_pareto_90": 0.0,
+        "p_wp19_primary_uncond": 0.0,
+        "p_wp19_secondary_sup": 0.0664,
+        "jf_delta_c100_mean_pp": -0.413,
+        "jf_rho_mean": 0.97766,
+        "full_service_delta_c100_mean_pp": -0.413,
+        "g3_feas_gate_pass_90": true,
+        "g3_primary_power_gate_pass": false,
+        "g3_secondary_sup_pass": false
+      },
+      "S_Odd8_vs_K2_then_Exact8_Odd": {
+        "n_cal": 600,
+        "n_eval": 1100,
+        "n_total": 1700,
+        "sim_reps": 10000,
+        "n_boot": 2000,
+        "cost_key": "tok",
+        "cost_tail_sigma": 0.0,
+        "cost_attenuation_frac": 0.2,
+        "c100_win_attenuation_frac": 0.2,
+        "p_a_feasible": 1.0,
+        "p_b_feasible": 1.0,
+        "p_joint_feasible": 1.0,
+        "p_joint_all_conditions_pass": 0.9988,
+        "p_a_only_feasible_b_infeas": 0.0,
+        "stage_pass_rates": {
+          "arm_a": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9992,
+            "all_conditions_pass": 0.9992
+          },
+          "arm_b": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9991,
+            "all_conditions_pass": 0.9991
+          },
+          "joint": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9988,
+            "all_conditions_pass": 0.9988
+          }
+        },
+        "failure_breakdown": {
+          "p_a_cal_infeas": 0.0,
+          "p_b_cal_infeas": 0.0,
+          "p_a_zero_cov": 0.0,
+          "p_b_zero_cov": 0.0,
+          "p_a_eval_over_budget": 0.0,
+          "p_b_eval_over_budget": 0.0,
+          "p_a_eval_risk_gt_alpha": 0.0008,
+          "p_b_eval_risk_gt_alpha": 0.0009
+        },
+        "p_tango_noninf_gt_m2": 0.9722,
+        "p_ratio_ci95_lt_090": 0.0,
+        "p_h_pareto_90": 0.0,
+        "p_wp19_primary_uncond": 0.0,
+        "p_wp19_secondary_sup": 0.0669,
+        "jf_delta_c100_mean_pp": -0.129,
+        "jf_rho_mean": 0.96068,
+        "full_service_delta_c100_mean_pp": -0.129,
+        "g3_feas_gate_pass_90": true,
+        "g3_primary_power_gate_pass": false,
+        "g3_secondary_sup_pass": false
+      },
+      "S_Odd8_Q_lin_OOF_vs_K2_then_Exact8_Odd": {
+        "n_cal": 600,
+        "n_eval": 1100,
+        "n_total": 1700,
+        "sim_reps": 10000,
+        "n_boot": 2000,
+        "cost_key": "tok",
+        "cost_tail_sigma": 0.0,
+        "cost_attenuation_frac": 0.2,
+        "c100_win_attenuation_frac": 0.2,
+        "p_a_feasible": 1.0,
+        "p_b_feasible": 1.0,
+        "p_joint_feasible": 1.0,
+        "p_joint_all_conditions_pass": 0.9987,
+        "p_a_only_feasible_b_infeas": 0.0,
+        "stage_pass_rates": {
+          "arm_a": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9998,
+            "all_conditions_pass": 0.9998
+          },
+          "arm_b": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9988,
+            "all_conditions_pass": 0.9988
+          },
+          "joint": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9987,
+            "all_conditions_pass": 0.9987
+          }
+        },
+        "failure_breakdown": {
+          "p_a_cal_infeas": 0.0,
+          "p_b_cal_infeas": 0.0,
+          "p_a_zero_cov": 0.0,
+          "p_b_zero_cov": 0.0,
+          "p_a_eval_over_budget": 0.0,
+          "p_b_eval_over_budget": 0.0,
+          "p_a_eval_risk_gt_alpha": 0.0002,
+          "p_b_eval_risk_gt_alpha": 0.0012
+        },
+        "p_tango_noninf_gt_m2": 0.6816,
+        "p_ratio_ci95_lt_090": 0.0164,
+        "p_h_pareto_90": 0.0044,
+        "p_wp19_primary_uncond": 0.0044,
+        "p_wp19_secondary_sup": 0.0782,
+        "jf_delta_c100_mean_pp": -0.627,
+        "jf_rho_mean": 0.9188,
+        "full_service_delta_c100_mean_pp": -0.627,
+        "g3_feas_gate_pass_90": true,
+        "g3_primary_power_gate_pass": false,
+        "g3_secondary_sup_pass": false
+      },
+      "S_Odd8_Joint_lin_OOF_vs_K2_Exact8_Odd_Joint_lin_OOF": {
+        "n_cal": 600,
+        "n_eval": 1100,
+        "n_total": 1700,
+        "sim_reps": 10000,
+        "n_boot": 2000,
+        "cost_key": "tok",
+        "cost_tail_sigma": 0.0,
+        "cost_attenuation_frac": 0.2,
+        "c100_win_attenuation_frac": 0.2,
+        "p_a_feasible": 1.0,
+        "p_b_feasible": 1.0,
+        "p_joint_feasible": 1.0,
+        "p_joint_all_conditions_pass": 0.9998,
+        "p_a_only_feasible_b_infeas": 0.0,
+        "stage_pass_rates": {
+          "arm_a": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9999,
+            "all_conditions_pass": 0.9999
+          },
+          "arm_b": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9999,
+            "all_conditions_pass": 0.9999
+          },
+          "joint": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9998,
+            "all_conditions_pass": 0.9998
+          }
+        },
+        "failure_breakdown": {
+          "p_a_cal_infeas": 0.0,
+          "p_b_cal_infeas": 0.0,
+          "p_a_zero_cov": 0.0,
+          "p_b_zero_cov": 0.0,
+          "p_a_eval_over_budget": 0.0,
+          "p_b_eval_over_budget": 0.0,
+          "p_a_eval_risk_gt_alpha": 0.0001,
+          "p_b_eval_risk_gt_alpha": 0.0001
+        },
+        "p_tango_noninf_gt_m2": 0.9301,
+        "p_ratio_ci95_lt_090": 0.0,
+        "p_h_pareto_90": 0.0,
+        "p_wp19_primary_uncond": 0.0,
+        "p_wp19_secondary_sup": 0.0492,
+        "jf_delta_c100_mean_pp": -0.301,
+        "jf_rho_mean": 0.95641,
+        "full_service_delta_c100_mean_pp": -0.301,
+        "g3_feas_gate_pass_90": true,
+        "g3_primary_power_gate_pass": false,
+        "g3_secondary_sup_pass": false
+      },
+      "S_Odd8_Joint_lin_OOF_vs_K2_then_Exact8_Odd": {
+        "n_cal": 600,
+        "n_eval": 1100,
+        "n_total": 1700,
+        "sim_reps": 10000,
+        "n_boot": 2000,
+        "cost_key": "tok",
+        "cost_tail_sigma": 0.0,
+        "cost_attenuation_frac": 0.2,
+        "c100_win_attenuation_frac": 0.2,
+        "p_a_feasible": 1.0,
+        "p_b_feasible": 1.0,
+        "p_joint_feasible": 1.0,
+        "p_joint_all_conditions_pass": 0.9986,
+        "p_a_only_feasible_b_infeas": 0.0,
+        "stage_pass_rates": {
+          "arm_a": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9999,
+            "all_conditions_pass": 0.9999
+          },
+          "arm_b": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9986,
+            "all_conditions_pass": 0.9986
+          },
+          "joint": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9986,
+            "all_conditions_pass": 0.9986
+          }
+        },
+        "failure_breakdown": {
+          "p_a_cal_infeas": 0.0,
+          "p_b_cal_infeas": 0.0,
+          "p_a_zero_cov": 0.0,
+          "p_b_zero_cov": 0.0,
+          "p_a_eval_over_budget": 0.0,
+          "p_b_eval_over_budget": 0.0,
+          "p_a_eval_risk_gt_alpha": 0.0001,
+          "p_b_eval_risk_gt_alpha": 0.0014
+        },
+        "p_tango_noninf_gt_m2": 0.7468,
+        "p_ratio_ci95_lt_090": 0.0812,
+        "p_h_pareto_90": 0.047,
+        "p_wp19_primary_uncond": 0.047,
+        "p_wp19_secondary_sup": 0.0456,
+        "jf_delta_c100_mean_pp": -0.613,
+        "jf_rho_mean": 0.90421,
+        "full_service_delta_c100_mean_pp": -0.613,
+        "g3_feas_gate_pass_90": true,
+        "g3_primary_power_gate_pass": false,
+        "g3_secondary_sup_pass": false
+      },
+      "S_Odd8_vs_K6_Odd": {
+        "n_cal": 600,
+        "n_eval": 1100,
+        "n_total": 1700,
+        "sim_reps": 10000,
+        "n_boot": 2000,
+        "cost_key": "tok",
+        "cost_tail_sigma": 0.0,
+        "cost_attenuation_frac": 0.2,
+        "c100_win_attenuation_frac": 0.2,
+        "p_a_feasible": 1.0,
+        "p_b_feasible": 1.0,
+        "p_joint_feasible": 1.0,
+        "p_joint_all_conditions_pass": 0.9987,
+        "p_a_only_feasible_b_infeas": 0.0,
+        "stage_pass_rates": {
+          "arm_a": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9988,
+            "all_conditions_pass": 0.9988
+          },
+          "arm_b": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.999,
+            "all_conditions_pass": 0.999
+          },
+          "joint": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9987,
+            "all_conditions_pass": 0.9987
+          }
+        },
+        "failure_breakdown": {
+          "p_a_cal_infeas": 0.0,
+          "p_b_cal_infeas": 0.0,
+          "p_a_zero_cov": 0.0,
+          "p_b_zero_cov": 0.0,
+          "p_a_eval_over_budget": 0.0,
+          "p_b_eval_over_budget": 0.0,
+          "p_a_eval_risk_gt_alpha": 0.0012,
+          "p_b_eval_risk_gt_alpha": 0.001
+        },
+        "p_tango_noninf_gt_m2": 0.9799,
+        "p_ratio_ci95_lt_090": 0.7194,
+        "p_h_pareto_90": 0.713,
+        "p_wp19_primary_uncond": 0.7117,
+        "p_wp19_secondary_sup": 0.2106,
+        "jf_delta_c100_mean_pp": 0.438,
+        "jf_rho_mean": 0.85825,
+        "full_service_delta_c100_mean_pp": 0.438,
+        "g3_feas_gate_pass_90": true,
+        "g3_primary_power_gate_pass": false,
+        "g3_secondary_sup_pass": false
+      }
+    },
+    "S2b_attenuation_35pct_m320": {
+      "S_Odd8_Q_lin_OOF_vs_K2_Exact8_Odd_Joint_lin_OOF": {
+        "n_cal": 600,
+        "n_eval": 1100,
+        "n_total": 1700,
+        "sim_reps": 10000,
+        "n_boot": 2000,
+        "cost_key": "tok",
+        "cost_tail_sigma": 0.0,
+        "cost_attenuation_frac": 0.35,
+        "c100_win_attenuation_frac": 0.35,
+        "p_a_feasible": 1.0,
+        "p_b_feasible": 1.0,
+        "p_joint_feasible": 1.0,
+        "p_joint_all_conditions_pass": 0.9996,
+        "p_a_only_feasible_b_infeas": 0.0,
+        "stage_pass_rates": {
+          "arm_a": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9996,
+            "all_conditions_pass": 0.9996
+          },
+          "arm_b": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 1.0,
+            "all_conditions_pass": 1.0
+          },
+          "joint": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9996,
+            "all_conditions_pass": 0.9996
+          }
+        },
+        "failure_breakdown": {
+          "p_a_cal_infeas": 0.0,
+          "p_b_cal_infeas": 0.0,
+          "p_a_zero_cov": 0.0,
+          "p_b_zero_cov": 0.0,
+          "p_a_eval_over_budget": 0.0,
+          "p_b_eval_over_budget": 0.0,
+          "p_a_eval_risk_gt_alpha": 0.0004,
+          "p_b_eval_risk_gt_alpha": 0.0
+        },
+        "p_tango_noninf_gt_m2": 0.8127,
+        "p_ratio_ci95_lt_090": 0.0,
+        "p_h_pareto_90": 0.0,
+        "p_wp19_primary_uncond": 0.0,
+        "p_wp19_secondary_sup": 0.0552,
+        "jf_delta_c100_mean_pp": -0.469,
+        "jf_rho_mean": 0.99719,
+        "full_service_delta_c100_mean_pp": -0.469,
+        "g3_feas_gate_pass_90": true,
+        "g3_primary_power_gate_pass": false,
+        "g3_secondary_sup_pass": false
+      },
+      "S_Odd8_vs_K2_then_Exact8_Odd": {
+        "n_cal": 600,
+        "n_eval": 1100,
+        "n_total": 1700,
+        "sim_reps": 10000,
+        "n_boot": 2000,
+        "cost_key": "tok",
+        "cost_tail_sigma": 0.0,
+        "cost_attenuation_frac": 0.35,
+        "c100_win_attenuation_frac": 0.35,
+        "p_a_feasible": 1.0,
+        "p_b_feasible": 1.0,
+        "p_joint_feasible": 1.0,
+        "p_joint_all_conditions_pass": 0.9987,
+        "p_a_only_feasible_b_infeas": 0.0,
+        "stage_pass_rates": {
+          "arm_a": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.999,
+            "all_conditions_pass": 0.999
+          },
+          "arm_b": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9989,
+            "all_conditions_pass": 0.9989
+          },
+          "joint": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9987,
+            "all_conditions_pass": 0.9987
+          }
+        },
+        "failure_breakdown": {
+          "p_a_cal_infeas": 0.0,
+          "p_b_cal_infeas": 0.0,
+          "p_a_zero_cov": 0.0,
+          "p_b_zero_cov": 0.0,
+          "p_a_eval_over_budget": 0.0,
+          "p_b_eval_over_budget": 0.0,
+          "p_a_eval_risk_gt_alpha": 0.001,
+          "p_b_eval_risk_gt_alpha": 0.0011
+        },
+        "p_tango_noninf_gt_m2": 0.9574,
+        "p_ratio_ci95_lt_090": 0.0,
+        "p_h_pareto_90": 0.0,
+        "p_wp19_primary_uncond": 0.0,
+        "p_wp19_secondary_sup": 0.054,
+        "jf_delta_c100_mean_pp": -0.243,
+        "jf_rho_mean": 0.97552,
+        "full_service_delta_c100_mean_pp": -0.243,
+        "g3_feas_gate_pass_90": true,
+        "g3_primary_power_gate_pass": false,
+        "g3_secondary_sup_pass": false
+      },
+      "S_Odd8_Q_lin_OOF_vs_K2_then_Exact8_Odd": {
+        "n_cal": 600,
+        "n_eval": 1100,
+        "n_total": 1700,
+        "sim_reps": 10000,
+        "n_boot": 2000,
+        "cost_key": "tok",
+        "cost_tail_sigma": 0.0,
+        "cost_attenuation_frac": 0.35,
+        "c100_win_attenuation_frac": 0.35,
+        "p_a_feasible": 1.0,
+        "p_b_feasible": 1.0,
+        "p_joint_feasible": 1.0,
+        "p_joint_all_conditions_pass": 0.999,
+        "p_a_only_feasible_b_infeas": 0.0,
+        "stage_pass_rates": {
+          "arm_a": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9999,
+            "all_conditions_pass": 0.9999
+          },
+          "arm_b": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9991,
+            "all_conditions_pass": 0.9991
+          },
+          "joint": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.999,
+            "all_conditions_pass": 0.999
+          }
+        },
+        "failure_breakdown": {
+          "p_a_cal_infeas": 0.0,
+          "p_b_cal_infeas": 0.0,
+          "p_a_zero_cov": 0.0,
+          "p_b_zero_cov": 0.0,
+          "p_a_eval_over_budget": 0.0,
+          "p_b_eval_over_budget": 0.0,
+          "p_a_eval_risk_gt_alpha": 0.0001,
+          "p_b_eval_risk_gt_alpha": 0.0009
+        },
+        "p_tango_noninf_gt_m2": 0.6837,
+        "p_ratio_ci95_lt_090": 0.0,
+        "p_h_pareto_90": 0.0,
+        "p_wp19_primary_uncond": 0.0,
+        "p_wp19_secondary_sup": 0.0737,
+        "jf_delta_c100_mean_pp": -0.635,
+        "jf_rho_mean": 0.94131,
+        "full_service_delta_c100_mean_pp": -0.635,
+        "g3_feas_gate_pass_90": true,
+        "g3_primary_power_gate_pass": false,
+        "g3_secondary_sup_pass": false
+      },
+      "S_Odd8_Joint_lin_OOF_vs_K2_Exact8_Odd_Joint_lin_OOF": {
+        "n_cal": 600,
+        "n_eval": 1100,
+        "n_total": 1700,
+        "sim_reps": 10000,
+        "n_boot": 2000,
+        "cost_key": "tok",
+        "cost_tail_sigma": 0.0,
+        "cost_attenuation_frac": 0.35,
+        "c100_win_attenuation_frac": 0.35,
+        "p_a_feasible": 1.0,
+        "p_b_feasible": 1.0,
+        "p_joint_feasible": 1.0,
+        "p_joint_all_conditions_pass": 0.9999,
+        "p_a_only_feasible_b_infeas": 0.0,
+        "stage_pass_rates": {
+          "arm_a": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9999,
+            "all_conditions_pass": 0.9999
+          },
+          "arm_b": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 1.0,
+            "all_conditions_pass": 1.0
+          },
+          "joint": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9999,
+            "all_conditions_pass": 0.9999
+          }
+        },
+        "failure_breakdown": {
+          "p_a_cal_infeas": 0.0,
+          "p_b_cal_infeas": 0.0,
+          "p_a_zero_cov": 0.0,
+          "p_b_zero_cov": 0.0,
+          "p_a_eval_over_budget": 0.0,
+          "p_b_eval_over_budget": 0.0,
+          "p_a_eval_risk_gt_alpha": 0.0001,
+          "p_b_eval_risk_gt_alpha": 0.0
+        },
+        "p_tango_noninf_gt_m2": 0.9143,
+        "p_ratio_ci95_lt_090": 0.0001,
+        "p_h_pareto_90": 0.0001,
+        "p_wp19_primary_uncond": 0.0001,
+        "p_wp19_secondary_sup": 0.041,
+        "jf_delta_c100_mean_pp": -0.369,
+        "jf_rho_mean": 0.97616,
+        "full_service_delta_c100_mean_pp": -0.369,
+        "g3_feas_gate_pass_90": true,
+        "g3_primary_power_gate_pass": false,
+        "g3_secondary_sup_pass": false
+      },
+      "S_Odd8_Joint_lin_OOF_vs_K2_then_Exact8_Odd": {
+        "n_cal": 600,
+        "n_eval": 1100,
+        "n_total": 1700,
+        "sim_reps": 10000,
+        "n_boot": 2000,
+        "cost_key": "tok",
+        "cost_tail_sigma": 0.0,
+        "cost_attenuation_frac": 0.35,
+        "c100_win_attenuation_frac": 0.35,
+        "p_a_feasible": 1.0,
+        "p_b_feasible": 1.0,
+        "p_joint_feasible": 1.0,
+        "p_joint_all_conditions_pass": 0.9984,
+        "p_a_only_feasible_b_infeas": 0.0,
+        "stage_pass_rates": {
+          "arm_a": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 1.0,
+            "all_conditions_pass": 1.0
+          },
+          "arm_b": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9984,
+            "all_conditions_pass": 0.9984
+          },
+          "joint": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9984,
+            "all_conditions_pass": 0.9984
+          }
+        },
+        "failure_breakdown": {
+          "p_a_cal_infeas": 0.0,
+          "p_b_cal_infeas": 0.0,
+          "p_a_zero_cov": 0.0,
+          "p_b_zero_cov": 0.0,
+          "p_a_eval_over_budget": 0.0,
+          "p_b_eval_over_budget": 0.0,
+          "p_a_eval_risk_gt_alpha": 0.0,
+          "p_b_eval_risk_gt_alpha": 0.0016
+        },
+        "p_tango_noninf_gt_m2": 0.7714,
+        "p_ratio_ci95_lt_090": 0.0015,
+        "p_h_pareto_90": 0.0009,
+        "p_wp19_primary_uncond": 0.0009,
+        "p_wp19_secondary_sup": 0.0533,
+        "jf_delta_c100_mean_pp": -0.537,
+        "jf_rho_mean": 0.92904,
+        "full_service_delta_c100_mean_pp": -0.537,
+        "g3_feas_gate_pass_90": true,
+        "g3_primary_power_gate_pass": false,
+        "g3_secondary_sup_pass": false
+      },
+      "S_Odd8_vs_K6_Odd": {
+        "n_cal": 600,
+        "n_eval": 1100,
+        "n_total": 1700,
+        "sim_reps": 10000,
+        "n_boot": 2000,
+        "cost_key": "tok",
+        "cost_tail_sigma": 0.0,
+        "cost_attenuation_frac": 0.35,
+        "c100_win_attenuation_frac": 0.35,
+        "p_a_feasible": 1.0,
+        "p_b_feasible": 1.0,
+        "p_joint_feasible": 1.0,
+        "p_joint_all_conditions_pass": 0.9986,
+        "p_a_only_feasible_b_infeas": 0.0,
+        "stage_pass_rates": {
+          "arm_a": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9988,
+            "all_conditions_pass": 0.9988
+          },
+          "arm_b": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9991,
+            "all_conditions_pass": 0.9991
+          },
+          "joint": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 0.9986,
+            "all_conditions_pass": 0.9986
+          }
+        },
+        "failure_breakdown": {
+          "p_a_cal_infeas": 0.0,
+          "p_b_cal_infeas": 0.0,
+          "p_a_zero_cov": 0.0,
+          "p_b_zero_cov": 0.0,
+          "p_a_eval_over_budget": 0.0,
+          "p_b_eval_over_budget": 0.0,
+          "p_a_eval_risk_gt_alpha": 0.0012,
+          "p_b_eval_risk_gt_alpha": 0.0009
+        },
+        "p_tango_noninf_gt_m2": 0.9866,
+        "p_ratio_ci95_lt_090": 0.1776,
+        "p_h_pareto_90": 0.1766,
+        "p_wp19_primary_uncond": 0.1762,
+        "p_wp19_secondary_sup": 0.2289,
+        "jf_delta_c100_mean_pp": 0.454,
+        "jf_rho_mean": 0.90036,
+        "full_service_delta_c100_mean_pp": 0.454,
+        "g3_feas_gate_pass_90": true,
+        "g3_primary_power_gate_pass": false,
+        "g3_secondary_sup_pass": false
+      }
+    },
+    "S3_pzs_571_m320": {
+      "S_Odd8_vs_K2_then_Exact8_Odd": {
+        "n_cal": 600,
+        "n_eval": 1100,
+        "n_total": 1700,
+        "sim_reps": 10000,
+        "n_boot": 2000,
+        "cost_key": "tok",
+        "cost_tail_sigma": 0.0,
+        "cost_attenuation_frac": 0.0,
+        "c100_win_attenuation_frac": 0.0,
+        "p_a_feasible": 0.9963,
+        "p_b_feasible": 0.9968,
+        "p_joint_feasible": 0.994,
+        "p_joint_all_conditions_pass": 0.9929,
+        "p_a_only_feasible_b_infeas": 0.0023,
+        "stage_pass_rates": {
+          "arm_a": {
+            "cal_certified": 0.9999,
+            "positive_coverage": 0.9999,
+            "eval_budget_ok": 0.9963,
+            "eval_risk_ok": 0.9989,
+            "all_conditions_pass": 0.9953
+          },
+          "arm_b": {
+            "cal_certified": 0.9999,
+            "positive_coverage": 0.9999,
+            "eval_budget_ok": 0.9968,
+            "eval_risk_ok": 0.9989,
+            "all_conditions_pass": 0.9958
+          },
+          "joint": {
+            "cal_certified": 0.9999,
+            "positive_coverage": 0.9999,
+            "eval_budget_ok": 0.994,
+            "eval_risk_ok": 0.9988,
+            "all_conditions_pass": 0.9929
+          }
+        },
+        "failure_breakdown": {
+          "p_a_cal_infeas": 0.0001,
+          "p_b_cal_infeas": 0.0001,
+          "p_a_zero_cov": 0.0,
+          "p_b_zero_cov": 0.0,
+          "p_a_eval_over_budget": 0.0036,
+          "p_b_eval_over_budget": 0.0031,
+          "p_a_eval_risk_gt_alpha": 0.001,
+          "p_b_eval_risk_gt_alpha": 0.001
+        },
+        "p_tango_noninf_gt_m2": 0.8777,
+        "p_ratio_ci95_lt_090": 0.0009,
+        "p_h_pareto_90": 0.0008,
+        "p_wp19_primary_uncond": 0.0008,
+        "p_wp19_secondary_sup": 0.0964,
+        "jf_delta_c100_mean_pp": 0.096,
+        "jf_rho_mean": 0.97966,
+        "full_service_delta_c100_mean_pp": 0.059,
+        "g3_feas_gate_pass_90": true,
+        "g3_primary_power_gate_pass": false,
+        "g3_secondary_sup_pass": false
+      },
+      "S_Odd8_vs_K6_Odd": {
+        "n_cal": 600,
+        "n_eval": 1100,
+        "n_total": 1700,
+        "sim_reps": 10000,
+        "n_boot": 2000,
+        "cost_key": "tok",
+        "cost_tail_sigma": 0.0,
+        "cost_attenuation_frac": 0.0,
+        "c100_win_attenuation_frac": 0.0,
+        "p_a_feasible": 0.9962,
+        "p_b_feasible": 0.9981,
+        "p_joint_feasible": 0.9948,
+        "p_joint_all_conditions_pass": 0.9925,
+        "p_a_only_feasible_b_infeas": 0.0014,
+        "stage_pass_rates": {
+          "arm_a": {
+            "cal_certified": 0.9994,
+            "positive_coverage": 0.9994,
+            "eval_budget_ok": 0.9962,
+            "eval_risk_ok": 0.998,
+            "all_conditions_pass": 0.9948
+          },
+          "arm_b": {
+            "cal_certified": 0.9981,
+            "positive_coverage": 0.9981,
+            "eval_budget_ok": 0.9981,
+            "eval_risk_ok": 0.9966,
+            "all_conditions_pass": 0.9966
+          },
+          "joint": {
+            "cal_certified": 0.998,
+            "positive_coverage": 0.998,
+            "eval_budget_ok": 0.9948,
+            "eval_risk_ok": 0.9957,
+            "all_conditions_pass": 0.9925
+          }
+        },
+        "failure_breakdown": {
+          "p_a_cal_infeas": 0.0006,
+          "p_b_cal_infeas": 0.0019,
+          "p_a_zero_cov": 0.0,
+          "p_b_zero_cov": 0.0,
+          "p_a_eval_over_budget": 0.0032,
+          "p_b_eval_over_budget": 0.0,
+          "p_a_eval_risk_gt_alpha": 0.0014,
+          "p_b_eval_risk_gt_alpha": 0.0015
+        },
+        "p_tango_noninf_gt_m2": 0.8866,
+        "p_ratio_ci95_lt_090": 0.6015,
+        "p_h_pareto_90": 0.5705,
+        "p_wp19_primary_uncond": 0.5682,
+        "p_wp19_secondary_sup": 0.3516,
+        "jf_delta_c100_mean_pp": 0.728,
+        "jf_rho_mean": 0.85297,
+        "full_service_delta_c100_mean_pp": 0.585,
+        "g3_feas_gate_pass_90": true,
+        "g3_primary_power_gate_pass": false,
+        "g3_secondary_sup_pass": false
+      },
+      "S_Odd8_vs_Stable": {
+        "n_cal": 600,
+        "n_eval": 1100,
+        "n_total": 1700,
+        "sim_reps": 10000,
+        "n_boot": 2000,
+        "cost_key": "tok",
+        "cost_tail_sigma": 0.0,
+        "cost_attenuation_frac": 0.0,
+        "c100_win_attenuation_frac": 0.0,
+        "p_a_feasible": 0.9947,
+        "p_b_feasible": 0.9942,
+        "p_joint_feasible": 0.9898,
+        "p_joint_all_conditions_pass": 0.989,
+        "p_a_only_feasible_b_infeas": 0.0049,
+        "stage_pass_rates": {
+          "arm_a": {
+            "cal_certified": 0.9994,
+            "positive_coverage": 0.9994,
+            "eval_budget_ok": 0.9947,
+            "eval_risk_ok": 0.9986,
+            "all_conditions_pass": 0.9939
+          },
+          "arm_b": {
+            "cal_certified": 0.9963,
+            "positive_coverage": 0.9963,
+            "eval_budget_ok": 0.9942,
+            "eval_risk_ok": 0.9955,
+            "all_conditions_pass": 0.9934
+          },
+          "joint": {
+            "cal_certified": 0.9963,
+            "positive_coverage": 0.9963,
+            "eval_budget_ok": 0.9898,
+            "eval_risk_ok": 0.9955,
+            "all_conditions_pass": 0.989
+          }
+        },
+        "failure_breakdown": {
+          "p_a_cal_infeas": 0.0006,
+          "p_b_cal_infeas": 0.0037,
+          "p_a_zero_cov": 0.0,
+          "p_b_zero_cov": 0.0,
+          "p_a_eval_over_budget": 0.0047,
+          "p_b_eval_over_budget": 0.0021,
+          "p_a_eval_risk_gt_alpha": 0.0008,
+          "p_b_eval_risk_gt_alpha": 0.0008
+        },
+        "p_tango_noninf_gt_m2": 0.9898,
+        "p_ratio_ci95_lt_090": 0.0,
+        "p_h_pareto_90": 0.0,
+        "p_wp19_primary_uncond": 0.0,
+        "p_wp19_secondary_sup": 0.044,
+        "jf_delta_c100_mean_pp": 1.341,
+        "jf_rho_mean": 0.96634,
+        "full_service_delta_c100_mean_pp": 1.492,
+        "g3_feas_gate_pass_90": true,
+        "g3_primary_power_gate_pass": false,
+        "g3_secondary_sup_pass": false
+      },
+      "S_Odd8_Joint_lin_OOF_vs_K2_then_Exact8_Odd": {
+        "n_cal": 600,
+        "n_eval": 1100,
+        "n_total": 1700,
+        "sim_reps": 10000,
+        "n_boot": 2000,
+        "cost_key": "tok",
+        "cost_tail_sigma": 0.0,
+        "cost_attenuation_frac": 0.0,
+        "c100_win_attenuation_frac": 0.0,
+        "p_a_feasible": 0.9995,
+        "p_b_feasible": 0.9972,
+        "p_joint_feasible": 0.9971,
+        "p_joint_all_conditions_pass": 0.9961,
+        "p_a_only_feasible_b_infeas": 0.0024,
+        "stage_pass_rates": {
+          "arm_a": {
+            "cal_certified": 0.9996,
+            "positive_coverage": 0.9996,
+            "eval_budget_ok": 0.9995,
+            "eval_risk_ok": 0.9996,
+            "all_conditions_pass": 0.9995
+          },
+          "arm_b": {
+            "cal_certified": 0.9994,
+            "positive_coverage": 0.9994,
+            "eval_budget_ok": 0.9972,
+            "eval_risk_ok": 0.9984,
+            "all_conditions_pass": 0.9962
+          },
+          "joint": {
+            "cal_certified": 0.9993,
+            "positive_coverage": 0.9993,
+            "eval_budget_ok": 0.9971,
+            "eval_risk_ok": 0.9983,
+            "all_conditions_pass": 0.9961
+          }
+        },
+        "failure_breakdown": {
+          "p_a_cal_infeas": 0.0004,
+          "p_b_cal_infeas": 0.0006,
+          "p_a_zero_cov": 0.0,
+          "p_b_zero_cov": 0.0,
+          "p_a_eval_over_budget": 0.0001,
+          "p_b_eval_over_budget": 0.0022,
+          "p_a_eval_risk_gt_alpha": 0.0,
+          "p_b_eval_risk_gt_alpha": 0.001
+        },
+        "p_tango_noninf_gt_m2": 0.9544,
+        "p_ratio_ci95_lt_090": 0.5844,
+        "p_h_pareto_90": 0.5704,
+        "p_wp19_primary_uncond": 0.5697,
+        "p_wp19_secondary_sup": 0.3662,
+        "jf_delta_c100_mean_pp": 0.867,
+        "jf_rho_mean": 0.87031,
+        "full_service_delta_c100_mean_pp": 1.022,
+        "g3_feas_gate_pass_90": true,
+        "g3_primary_power_gate_pass": false,
+        "g3_secondary_sup_pass": false
+      }
+    },
+    "S4_pilot300_actual_usd_lower_m320": {
+      "S_Odd8_vs_K2_then_Exact8_Odd": {
+        "n_cal": 600,
+        "n_eval": 1100,
+        "n_total": 1700,
+        "sim_reps": 10000,
+        "n_boot": 2000,
+        "cost_key": "cost",
+        "cost_tail_sigma": 0.0,
+        "cost_attenuation_frac": 0.0,
+        "c100_win_attenuation_frac": 0.0,
+        "p_a_feasible": 1.0,
+        "p_b_feasible": 0.9294,
+        "p_joint_feasible": 0.9294,
+        "p_joint_all_conditions_pass": 0.9294,
+        "p_a_only_feasible_b_infeas": 0.0706,
+        "stage_pass_rates": {
+          "arm_a": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 1.0,
+            "all_conditions_pass": 1.0
+          },
+          "arm_b": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 0.9294,
+            "eval_risk_ok": 1.0,
+            "all_conditions_pass": 0.9294
+          },
+          "joint": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 0.9294,
+            "eval_risk_ok": 1.0,
+            "all_conditions_pass": 0.9294
+          }
+        },
+        "failure_breakdown": {
+          "p_a_cal_infeas": 0.0,
+          "p_b_cal_infeas": 0.0,
+          "p_a_zero_cov": 0.0,
+          "p_b_zero_cov": 0.0,
+          "p_a_eval_over_budget": 0.0,
+          "p_b_eval_over_budget": 0.0706,
+          "p_a_eval_risk_gt_alpha": 0.0,
+          "p_b_eval_risk_gt_alpha": 0.0
+        },
+        "p_tango_noninf_gt_m2": 0.9294,
+        "p_ratio_ci95_lt_090": 0.0,
+        "p_h_pareto_90": 0.0,
+        "p_wp19_primary_uncond": 0.0,
+        "p_wp19_secondary_sup": 0.0858,
+        "jf_delta_c100_mean_pp": 0.169,
+        "jf_rho_mean": 0.92335,
+        "full_service_delta_c100_mean_pp": 6.563,
+        "g3_feas_gate_pass_90": true,
+        "g3_primary_power_gate_pass": false,
+        "g3_secondary_sup_pass": false
+      },
+      "S_Odd8_vs_K6_Odd": {
+        "n_cal": 600,
+        "n_eval": 1100,
+        "n_total": 1700,
+        "sim_reps": 10000,
+        "n_boot": 2000,
+        "cost_key": "cost",
+        "cost_tail_sigma": 0.0,
+        "cost_attenuation_frac": 0.0,
+        "c100_win_attenuation_frac": 0.0,
+        "p_a_feasible": 1.0,
+        "p_b_feasible": 1.0,
+        "p_joint_feasible": 1.0,
+        "p_joint_all_conditions_pass": 1.0,
+        "p_a_only_feasible_b_infeas": 0.0,
+        "stage_pass_rates": {
+          "arm_a": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 1.0,
+            "all_conditions_pass": 1.0
+          },
+          "arm_b": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 1.0,
+            "all_conditions_pass": 1.0
+          },
+          "joint": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 1.0,
+            "all_conditions_pass": 1.0
+          }
+        },
+        "failure_breakdown": {
+          "p_a_cal_infeas": 0.0,
+          "p_b_cal_infeas": 0.0,
+          "p_a_zero_cov": 0.0,
+          "p_b_zero_cov": 0.0,
+          "p_a_eval_over_budget": 0.0,
+          "p_b_eval_over_budget": 0.0,
+          "p_a_eval_risk_gt_alpha": 0.0,
+          "p_b_eval_risk_gt_alpha": 0.0
+        },
+        "p_tango_noninf_gt_m2": 0.9998,
+        "p_ratio_ci95_lt_090": 0.0,
+        "p_h_pareto_90": 0.0,
+        "p_wp19_primary_uncond": 0.0,
+        "p_wp19_secondary_sup": 0.0241,
+        "jf_delta_c100_mean_pp": 0.333,
+        "jf_rho_mean": 0.93562,
+        "full_service_delta_c100_mean_pp": 0.333,
+        "g3_feas_gate_pass_90": true,
+        "g3_primary_power_gate_pass": false,
+        "g3_secondary_sup_pass": false
+      }
+    },
+    "S4_pilot300_actual_usd_mid_m320": {
+      "S_Odd8_vs_K2_then_Exact8_Odd": {
+        "n_cal": 600,
+        "n_eval": 1100,
+        "n_total": 1700,
+        "sim_reps": 10000,
+        "n_boot": 2000,
+        "cost_key": "cost",
+        "cost_tail_sigma": 0.0,
+        "cost_attenuation_frac": 0.0,
+        "c100_win_attenuation_frac": 0.0,
+        "p_a_feasible": 1.0,
+        "p_b_feasible": 0.9306,
+        "p_joint_feasible": 0.9306,
+        "p_joint_all_conditions_pass": 0.9306,
+        "p_a_only_feasible_b_infeas": 0.0694,
+        "stage_pass_rates": {
+          "arm_a": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 1.0,
+            "all_conditions_pass": 1.0
+          },
+          "arm_b": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 0.9306,
+            "eval_risk_ok": 1.0,
+            "all_conditions_pass": 0.9306
+          },
+          "joint": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 0.9306,
+            "eval_risk_ok": 1.0,
+            "all_conditions_pass": 0.9306
+          }
+        },
+        "failure_breakdown": {
+          "p_a_cal_infeas": 0.0,
+          "p_b_cal_infeas": 0.0,
+          "p_a_zero_cov": 0.0,
+          "p_b_zero_cov": 0.0,
+          "p_a_eval_over_budget": 0.0,
+          "p_b_eval_over_budget": 0.0694,
+          "p_a_eval_risk_gt_alpha": 0.0,
+          "p_b_eval_risk_gt_alpha": 0.0
+        },
+        "p_tango_noninf_gt_m2": 0.9306,
+        "p_ratio_ci95_lt_090": 0.0002,
+        "p_h_pareto_90": 0.0002,
+        "p_wp19_primary_uncond": 0.0002,
+        "p_wp19_secondary_sup": 0.082,
+        "jf_delta_c100_mean_pp": 0.162,
+        "jf_rho_mean": 0.92322,
+        "full_service_delta_c100_mean_pp": 6.444,
+        "g3_feas_gate_pass_90": true,
+        "g3_primary_power_gate_pass": false,
+        "g3_secondary_sup_pass": false
+      },
+      "S_Odd8_vs_K6_Odd": {
+        "n_cal": 600,
+        "n_eval": 1100,
+        "n_total": 1700,
+        "sim_reps": 10000,
+        "n_boot": 2000,
+        "cost_key": "cost",
+        "cost_tail_sigma": 0.0,
+        "cost_attenuation_frac": 0.0,
+        "c100_win_attenuation_frac": 0.0,
+        "p_a_feasible": 1.0,
+        "p_b_feasible": 1.0,
+        "p_joint_feasible": 1.0,
+        "p_joint_all_conditions_pass": 1.0,
+        "p_a_only_feasible_b_infeas": 0.0,
+        "stage_pass_rates": {
+          "arm_a": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 1.0,
+            "all_conditions_pass": 1.0
+          },
+          "arm_b": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 1.0,
+            "all_conditions_pass": 1.0
+          },
+          "joint": {
+            "cal_certified": 1.0,
+            "positive_coverage": 1.0,
+            "eval_budget_ok": 1.0,
+            "eval_risk_ok": 1.0,
+            "all_conditions_pass": 1.0
+          }
+        },
+        "failure_breakdown": {
+          "p_a_cal_infeas": 0.0,
+          "p_b_cal_infeas": 0.0,
+          "p_a_zero_cov": 0.0,
+          "p_b_zero_cov": 0.0,
+          "p_a_eval_over_budget": 0.0,
+          "p_b_eval_over_budget": 0.0,
+          "p_a_eval_risk_gt_alpha": 0.0,
+          "p_b_eval_risk_gt_alpha": 0.0
+        },
+        "p_tango_noninf_gt_m2": 0.9998,
+        "p_ratio_ci95_lt_090": 0.0001,
+        "p_h_pareto_90": 0.0001,
+        "p_wp19_primary_uncond": 0.0001,
+        "p_wp19_secondary_sup": 0.0203,
+        "jf_delta_c100_mean_pp": 0.329,
+        "jf_rho_mean": 0.9353,
+        "full_service_delta_c100_mean_pp": 0.329,
+        "g3_feas_gate_pass_90": true,
+        "g3_primary_power_gate_pass": false,
+        "g3_secondary_sup_pass": false
+      }
+    }
+  },
+  "e9_reserve_inventory": {
+    "reserve_path": "results/pact_wp18/pilot300/dataset/pilot300_reserve_1996.jsonl",
+    "reserve_sha256": "e27107a5f33b48cc1db28bd3af5092551bcd6e3df6a9c4ab7c66d5496729e4fe",
+    "pilot300_problems_path": "results/pact_wp18/pilot300/dataset/pilot300_problems.jsonl",
+    "pilot300_problems_sha256": "fcaba58b0064d5f2a18baad0243d4056e8892143c04db5dfd2a6c126e5fcd8be",
+    "reserve_total": 1996,
+    "reserve_unique_gids": 1996,
+    "pilot300_total": 300,
+    "gid_overlap_with_pilot300": 0,
+    "fingerprint_overlap_with_pilot300": 0,
+    "source_pool_counts": {
+      "math500": 286,
+      "olympiadbench": 335,
+      "omni_short": 1375
+    },
+    "e9_targets": {
+      "omni_short": 1336,
+      "olympiadbench": 326,
+      "math500": 278
+    },
+    "e9_target_total": 1940,
+    "surplus_by_source": {
+      "omni_short": 39,
+      "olympiadbench": 9,
+      "math500": 8
+    },
+    "inventory_sufficient_for_e9": true
+  },
+  "g3_decision": {
+    "verdict": "STOP_AT_OFFLINE_STAGE",
+    "locked_primary_pair": "S_Odd8_Q_lin_OOF_vs_K2_Exact8_Odd_Joint_lin_OOF",
+    "locked_primary_pass": false,
+    "free_primary_pass": false,
+    "rule_learn_vs_free_diagnostic_pass": false,
+    "joint_learn_equal_info_pass": false,
+    "k6_odd_reference_pass": true,
+    "reason_zh": "依 Issue #87 §4 唯一锁定等息主检验对 `S_Odd8_Q_lin_OOF_vs_K2_Exact8_Odd_Joint_lin_OOF` 在 `S0 M=320` 下：联合可行率=100.0%、无条件主检验功效=0.0%（Tango>-2pp=85.4%，费用比上界<0.90=0.1%，均值 ρ=0.95072）；并行诊断对照：`S_Odd8 vs K2_then_Exact8_Odd` 主功效=0.0%（ρ=0.94077），`S_Odd8_Q_lin_OOF vs K2_then_Exact8_Odd` 主功效=11.6%（ρ=0.88914），`S_Odd8_Joint_lin_OOF vs K2_Exact8_Odd_Joint_lin_OOF` 主功效=0.4%（ρ=0.93064），参照 `S_Odd8 vs K6_Odd` 主功效=90.9%（ρ=0.80073）。唯一锁定主检验未达到≥80%硬门槛，严格依 Issue #87 §5–§6 停在离线阶段，不启动 T5/Cal/T9 新采集。"
+  }
+}

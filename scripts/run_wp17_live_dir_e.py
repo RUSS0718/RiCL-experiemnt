@@ -33,14 +33,14 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from ricl_experiment.care_study.datasets import CareProblem
-from ricl_experiment.care_study.pool_builder import normalize_care_answer
-from ricl_experiment.pact import compute_tpcs_support, ensure_canonical_answers
 from scripts.run_pact_b3_batch_throughput import _clip01, _SafeHttpPrmClient
 from scripts.run_pact_b3_v3_randomized_live import _generate_tracked_trace, _TelemetrySSEClient
 from scripts.run_wp17_dir_e import DIR_E_OUT, PRUNE_EPS
 from scripts.run_wp17_live_b3d3_resample import resolve_prm_endpoint
 from scripts.wp17_common import configure_wp17_providers, load_jsonl, write_jsonl
+from sharppar.care_study.datasets import CareProblem
+from sharppar.care_study.pool_builder import normalize_care_answer
+from sharppar.parallel import compute_tpcs_support, ensure_canonical_answers
 
 OUT_DIR = DIR_E_OUT
 DEFAULT_NEW140_PROBLEMS = REPO_ROOT / "results" / "pact_b1_blind260" / "dataset" / "new140_problems.jsonl"

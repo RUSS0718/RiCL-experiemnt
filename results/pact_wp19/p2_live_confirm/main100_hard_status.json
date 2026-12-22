@@ -1,0 +1,30 @@
+{
+  "split": "main100_hard",
+  "updated_utc": "2026-12-16T13:35:50.307898+00:00",
+  "completed_pairs": 300,
+  "target_pairs": 300,
+  "probe": {
+    "mode": "live",
+    "aigcpro_active": [
+      "API_KEY_GUO"
+    ],
+    "aigcpro_details": [
+      "API_KEY_GUO:http_200"
+    ],
+    "jiyuan_active": [],
+    "jiyuan_details": [
+      "JIYUAN_1:http_402",
+      "JIYUAN_2:http_402",
+      "JIYUAN_3:http_402",
+      "JIYUAN_4:http_402",
+      "JIYUAN_8:http_402",
+      "JIYUAN_9:http_402"
+    ],
+    "glm_aigc_fallback_active": [
+      "API_KEY_GUO"
+    ],
+    "glm_aigc_fallback_details": [
+      "API_KEY_GUO:http_200"
+    ]
+  }
+}

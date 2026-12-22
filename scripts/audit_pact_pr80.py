@@ -16,7 +16,6 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from ricl_experiment.pact import ensure_canonical_answers
 from scripts.eval_pact_b1_blind260 import _load_new140_dataset
 from scripts.eval_pact_p1_blind120 import _load_p1_dataset
 from scripts.pact_terminal_audit import exact_diagnostic
@@ -47,6 +46,7 @@ from scripts.run_pact_upgrade_suite import (
     _group_by_cohort_pid,
     _load_jsonl,
 )
+from sharppar.parallel import ensure_canonical_answers
 
 PACT = "CertPACT_Tri248_m1.0"
 FIXED = {f"RISC_TPCS_K{k}": k for k in K_LEVELS}

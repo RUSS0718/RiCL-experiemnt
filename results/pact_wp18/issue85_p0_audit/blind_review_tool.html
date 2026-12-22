@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>P0.3 数学判分双盲审工作台 (39 题 / 62 候选)</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --border: #dce2ec;
+      --text: #1b2432;
+      --muted: #5b667a;
+      --primary: #2563eb;
+      --primary-soft: #eff6ff;
+      --ok: #15803d;
+      --ok-soft: #dcfce7;
+      --err: #b91c1c;
+      --err-soft: #fee2e2;
+      --warn: #b45309;
+      --warn-soft: #fef3c7;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    }
+    .topbar-row {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .brand h1 { margin: 0; font-size: 18px; font-weight: 700; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+    }
+    .controls {
+      max-width: 1180px;
+      margin: 10px auto 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    select, input[type="text"], button {
+      font-family: inherit;
+      font-size: 13px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      background: #fff;
+      color: var(--text);
+    }
+    button { cursor: pointer; font-weight: 500; transition: all 0.12s ease; }
+    button:hover { background: #f8fafc; border-color: #94a3b8; }
+    button.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    button.primary:hover { background: #1d4ed8; }
+    button.filter-btn.active { background: var(--text); border-color: var(--text); color: #fff; }
+    .progress-wrap {
+      max-width: 1180px;
+      margin: 8px auto 0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .progress-track {
+      flex: 1;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #2563eb, #16a34a);
+      transition: width 0.2s ease;
+    }
+    .container { max-width: 1180px; margin: 16px auto 56px; padding: 0 20px; }
+    details.rules-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 16px;
+      margin-bottom: 16px;
+    }
+    details.rules-box summary { cursor: pointer; font-weight: 600; font-size: 14px; }
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 8px 16px;
+      margin-top: 10px;
+      font-size: 13px;
+    }
+    .rule-chip {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 16px;
+      overflow: hidden;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.03);
+    }
+    .card.done { border-left: 4px solid var(--ok); }
+    .card-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 16px;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border);
+      gap: 8px;
+    }
+    .card-title { font-family: var(--mono); font-size: 15px; font-weight: 700; }
+    .card-body { padding: 14px 16px; }
+    .prob-box {
+      background: #fbfcfe;
+      border: 1px solid #e5ebf3;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      font-size: 15px;
+      white-space: pre-wrap;
+      overflow-x: auto;
+    }
+    .ref-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: stretch;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+    }
+    .ref-col { flex: 1; min-width: 240px; }
+    .lbl {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .math-preview { font-size: 16px; min-height: 24px; overflow-x: auto; }
+    .raw-code {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 5px 8px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      display: block;
+    }
+    .cand-item {
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 12px;
+      margin-top: 10px;
+      background: #fff;
+    }
+    .cand-top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 10px;
+      align-items: flex-start;
+    }
+    .cand-id {
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 3px 8px;
+      background: #f1f5f9;
+      border-radius: 6px;
+    }
+    .cand-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .v-btn { font-size: 12.5px; padding: 5px 10px; font-weight: 600; }
+    .v-btn.sel-CORRECT { background: var(--ok); border-color: var(--ok); color: #fff; }
+    .v-btn.sel-INCORRECT { background: var(--err); border-color: var(--err); color: #fff; }
+    .v-btn.sel-BAD_KEY_OR_UNSOLVABLE { background: var(--warn); border-color: var(--warn); color: #fff; }
+    .rule-pill {
+      font-family: var(--mono);
+      font-size: 12px;
+      padding: 3px 7px;
+      border-radius: 6px;
+      background: #f8fafc;
+    }
+    .rule-pill.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+      font-weight: 700;
+    }
+    .note-input { flex: 1; min-width: 220px; }
+    .other-roles { font-size: 12px; color: var(--muted); margin-top: 6px; }
+    .empty-val { color: var(--muted); font-style: italic; }
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      background: #0f172a;
+      color: #fff;
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 60;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-row">
+      <div class="brand">
+        <h1>P0.3 数学判分双盲审工作台</h1>
+        <span class="badge">39 题 · 62 候选 · 零标识/零泄漏</span>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+        <label style="font-size:13px;color:var(--muted);">当前评审角色
+          <select id="roleSelect">
+            <option value="reviewer_a">Reviewer A（独立复核）</option>
+            <option value="reviewer_b">Reviewer B（独立复核）</option>
+            <option value="adjudicated">Adjudicated（最终仲裁）</option>
+          </select>
+        </label>
+        <button id="nextUnreviewedBtn" type="button">跳转下一未审</button>
+        <button id="copySummaryBtn" type="button">复制签核摘要</button>
+        <button id="exportCsvBtn" class="primary" type="button">导出 CSV</button>
+        <button id="exportJsonBtn" type="button">导出 JSON</button>
+        <label style="display:inline-flex;">
+          <input id="importJsonInput" type="file" accept=".json" style="display:none;" />
+          <button id="importJsonBtn" type="button">导入 JSON</button>
+        </label>
+        <button id="resetBtn" type="button">清空本地缓存</button>
+      </div>
+    </div>
+    <div class="controls">
+      <button class="filter-btn active" data-filter="all" type="button">全部</button>
+      <button class="filter-btn" data-filter="unreviewed" type="button">仅看未审</button>
+      <button class="filter-btn" data-filter="reviewed" type="button">仅看已审</button>
+      <button class="filter-btn" data-filter="badkey" type="button">坏键/不可解</button>
+      <input id="searchInput" type="text" placeholder="搜索 BRV 编号、题面、参考键或候选答案..." style="flex:1;min-width:240px;" />
+      <span id="katexStatus" style="font-size:12px;color:var(--muted);"></span>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
+      <span id="progressText">0 / 62 已审</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <details class="rules-box">
+      <summary>仲裁规则速查表（R1–R6 · 双对照预览说明）</summary>
+      <div class="rules-grid">
+        <div class="rule-chip"><strong>R1 千位逗号与 \approx 尾缀</strong><br/>仅合法千位分组可解析；带 \approx 仅当精确主体与参考键等价且误差在容差内可裁定。</div>
+        <div class="rule-chip"><strong>R2 单位与计数词</strong><br/>题面已明确指定单位时仅允许同义/隐含单位省略或附带；换算或量纲不一致判 INCORRECT。</div>
+        <div class="rule-chip"><strong>R3 角度严格模式</strong><br/>angle_mode='strict'，仅显式 deg / ^\circ 互转；裸数字角度与弧度不等价。</div>
+        <div class="rule-chip"><strong>R4 多解、集合与区间</strong><br/>无序集合与有序元组严格区分；区间端点与数学对象须与参考键同型。</div>
+        <div class="rule-chip"><strong>R5 坏键或缺失插图</strong><br/>参考键明显错误或缺少必需插图导致无法求解，标记 BAD_KEY_OR_UNSOLVABLE。</div>
+        <div class="rule-chip"><strong>R6 规范答案直判 + 双显对照</strong><br/>每条同时展示渲染数学样式与原始 monospace 源码，便于一眼发现漏反斜杠（如 rac{3}{8}）。</div>
+      </div>
+    </details>
+    <div id="cardsRoot"></div>
+  </main>
+  <div id="toast" class="toast"></div>
+
+  <script id="blind-pack-data" type="application/json">[{"review_id": "BRV_0001", "problem": "Each of four doors is randomly either open or closed. What is the probability that exactly two of the four doors are open?", "reference_answer": "rac{3}{8}", "candidate_items": [{"cand_id": "CAND_001", "extracted_answer": "\\frac{3}{8}"}], "reviewer_a_verdict": null, "reviewer_b_verdict": null, "adjudicated_verdict": null, "adjudication_rule_id": null, "notes": null}, {"review_id": "BRV_0002", "problem": "In a town of $n$ people, a governing council is elected as follows: each person casts one vote for some person in the town, and anyone that receives at least five votes is elected to council. Let $c(n)$ denote the average number of people elected to council if everyone votes randomly. Find \\lim _{n \\rightarrow \\infty} c(n) / n.", "reference_answer": "1-65 / 24 e", "candidate_items": [{"cand_id": "CAND_001", "extracted_answer": "1-\\frac{65}{24e}\n\\approx 0.00365985"}], "reviewer_a_verdict": null, "reviewer_b_verdict": null, "adjudicated_verdict": null, "adjudication_rule_id": null, "notes": null}, {"review_id": "BRV_0003", "problem": "Rachel has two indistinguishable tokens, and places them on the first and second square of a $1 \\times 6$ grid of squares. She can move the pieces in two ways: If a token has a free square in front of it, then she can move this token one square to the right. If the square immediately to the right of a token is occupied by the other token, then she can 'leapfrog' the first token; she moves the first token two squares to the right, over the other token, so that it is on the square immediately to the right of the other token. If a token reaches the 6th square, then it cannot move forward any more, and Rachel must move the other one until it reaches the 5th square. How many different sequences of moves for the tokens can Rachel make so that the two tokens end up on the 5th square and the 6th square?", "reference_answer": "42", "candidate_items": [{"cand_id": "CAND_001", "extracted_answer": "42"}], "reviewer_a_verdict": null, "reviewer_b_verdict": null, "adjudicated_verdict": null, "adjudication_rule_id": null, "notes": null}, {"review_id": "BRV_0004", "problem": "Natalie and Harpreet are the same height. Jiayin's height is 161 cm. The average (mean) of the heights of Natalie, Harpreet and Jiayin is 171 cm. What is Natalie's height?", "reference_answer": "176 \\text{ cm}", "candidate_items": [{"cand_id": "CAND_001", "extracted_answer": "176"}], "reviewer_a_verdict": null, "reviewer_b_verdict": null, "adjudicated_verdict": null, "adjudication_rule_id": null, "notes": null}, {"review_id": "BRV_0005", "problem": "Find the maximal value of\n\\[S = \\sqrt[3]{\\frac{a}{b+7}} + \\sqrt[3]{\\frac{b}{c+7}} + \\sqrt[3]{\\frac{c}{d+7}} + \\sqrt[3]{\\frac{d}{a+7}},\\]\nwhere $a$, $b$, $c$, $d$ are nonnegative real numbers which satisfy $a+b+c+d = 100$.\n\n[i]", "reference_answer": "{\\frac{8}{\\sqrt[3]{7}}}", "candidate_items": [{"cand_id": "CAND_001", "extracted_answer": "\\frac{8}{\\sqrt[3]7}"}], "reviewer_a_verdict": null, "reviewer_b_verdict": null, "adjudicated_verdict": null, "adjudication_rule_id": null, "notes": null}, {"review_id": "BRV_0006", "problem": "What is the value of \\( z \\) in the carpet installation cost chart?", "reference_answer": "1261.40", "candidate_items": [{"cand_id": "CAND_001", "extracted_answer": "\\text{Insufficient information; the chart is required.}"}, {"cand_id": "CAND_002", "extracted_answer": "\\text{\\(z\\) cannot be determined without the chart}"}, {"cand_id": "CAND_003", "extracted_answer": "\\text{Insufficient information without the chart}"}, {"cand_id": "CAND_004", "extracted_answer": "\\text{\\(z\\) cannot be determined from the information provided.}"}], "reviewer_a_verdict": null, "reviewer_b_verdict": null, "adjudicated_verdict": null, "adjudication_rule_id": null, "notes": null}, {"review_id": "BRV_0007", "problem": "Four congruent rectangles and a square are assembled without overlapping to form a large square. Each of the rectangles has a perimeter of 40 cm. What is the total area of the large square?", "reference_answer": "400 \\mathrm{~cm}^{2}", "candidate_items": [{"cand_id": "CAND_001", "extracted_answer": "400\\text{ cm}^2"}, {"cand_id": "CAND_002", "extracted_answer": "400 \\text{ cm}^2"}], "reviewer_a_verdict": null, "reviewer_b_verdict": null, "adjudicated_verdict": null, "adjudication_rule_id": null, "notes": null}, {"review_id": "BRV_0008", "problem": "What is the total surface area, in square inches, of a cube with a volume of $1$ cubic foot?", "reference_answer": "864 \\mbox{ inches}^2", "candidate_items": [{"cand_id": "CAND_001", "extracted_answer": "864"}], "reviewer_a_verdict": null, "reviewer_b_verdict": null, "adjudicated_verdict": null, "adjudication_rule_id": null, "notes": null}, {"review_id": "BRV_0009", "problem": "How many times does the letter \"e\" occur in all problem statements in this year's HMMT February competition?", "reference_answer": "1661", "candidate_items": [{"cand_id": "CAND_001", "extracted_answer": "\\text{Cannot be determined from the information given}"}, {"cand_id": "CAND_002", "extracted_answer": "\\text{Not determinable from the given information}"}], "reviewer_a_verdict": null, "reviewer_b_verdict": null, "adjudicated_verdict": null, "adjudication_rule_id": null, "notes": null}, {"review_id": "BRV_0010", "problem": "Yannick is playing a game with 100 rounds, starting with 1 coin. During each round, there is a $n \\%$ chance that he gains an extra coin, where $n$ is the number of coins he has at the beginning of the round. What is the expected number of coins he will have at the end of the game?", "reference_answer": "1.01^{100}", "candidate_items": [{"cand_id": "CAND_001", "extracted_answer": "(1.01)^{100} \\approx 2.7048 \\text{ coins}"}, {"cand_id": "CAND_002", "extracted_answer": "(\\frac{101}{100})^{100} \\approx 2.7048"}, {"cand_id": "CAND_003", "extracted_answer": "(\\frac{101}{100})^{100} \\approx 2.70"}, {"cand_id": "CAND_004", "extracted_answer": "(1.01)^{100} \\approx 2.7048"}, {"cand_id": "CAND_005", "extracted_answer": "1.01^{100} \\approx 2.70"}], "reviewer_a_verdict": null, "reviewer_b_verdict": null, "adjudicated_verdict": null, "adjudication_rule_id": null, "notes": null}, {"review_id": "BRV_0011", "problem": "The square $A R M L$ is contained in the $x y$-plane with $A=(0,0)$ and $M=(1,1)$. Compute the length of the shortest path from the point $(2 / 7,3 / 7)$ to itself that touches three of the four sides of square $A R M L$.", "reference_answer": "$\\frac{2}{7} \\sqrt{53}$", "candidate_items": [{"cand_id": "CAND_001", "extracted_answer": "\\frac{2\\sqrt{53}}7"}], "reviewer_a_verdict": null, "reviewer_b_verdict": null, "adjudicated_verdict": null, "adjudication_rule_id": null, "notes": null}, {"review_id": "BRV_0012", "problem": "Betty has a $3 \\times 4$ grid of dots. She colors each dot either red or maroon. Compute the number of ways Betty can color the grid such that there is no rectangle whose sides are parallel to the grid lines and whose vertices all have the same color.", "reference_answer": "408", "candidate_items": [{"cand_id": "CAND_001", "extracted_answer": "408"}], "reviewer_a_verdict": null, "reviewer_b_verdict": null, "adjudicated_verdict": null, "adjudication_rule_id": null, "notes": null}, {"review_id": "BRV_0013", "problem": "A sequence consists of the digits $122333444455555 \\ldots$ such that each positive integer $n$ is repeated $n$ times, in increasing order. Find the sum of the 4501st and 4052nd digits of this sequence.", "reference_answer": "13", "candidate_items": [{"cand_id": "CAND_001", "extracted_answer": "13"}], "reviewer_a_verdict": null, "reviewer_b_verdict": null, "adjudicated_verdict": null, "adjudication_rule_id": null, "notes": null}, {"review_id": "BRV_0014", "problem": "In the star shown, the sum of the four integers along each straight line is to be the same. Five numbers have been entered. The five missing numbers are 19, 21, 23, 25, and 27. Which number is represented by \\( q \\)?", "reference_answer": "27", "candidate_items": [{"cand_id": "CAND_001", "extracted_answer": "\\text{Insufficient information—the star diagram is required.}"}, {"cand_id": "CAND_002", "extracted_answer": "\\text{The star diagram is required to determine }q"}], "reviewer_a_verdict": null, "reviewer_b_verdict": null, "adjudicated_verdict": null, "adjudication_rule_id": null, "notes": null}, {"review_id": "BRV_0015", "problem": "Luca mixes 50 mL of milk for every 250 mL of flour to make pizza dough. How much milk does he mix with 750 mL of flour?", "reference_answer": "150 \\text{ mL}", "candidate_items": [{"cand_id": "CAND_001", "extracted_answer": "150"}], "reviewer_a_verdict": null, "reviewer_b_verdict": null, "adjudicated_verdict": null, "adjudication_rule_id": null, "notes": null}, {"review_id": "BRV_0016", "problem": "Mark has a cursed six-sided die that never rolls the same number twice in a row, and all other outcomes are equally likely. Compute the expected number of rolls it takes for Mark to roll every number at least once.", "reference_answer": "\\frac{149}{12}", "candidate_items": [{"cand_id": "CAND_001", "extracted_answer": "\\frac{149}{12}\\text{ rolls}"}], "reviewer_a_verdict": null, "reviewer_b_verdict": null, "adjudicated_verdict": null, "adjudication_rule_id": null, "notes": null}, {"review_id": "BRV_0017", "problem": "Jing purchased eight identical items. If the total cost was $\\$ 26$, what is the cost per item, in dollars?", "reference_answer": "\\frac{26}{8}", "candidate_items": [{"cand_id": "CAND_001", "extracted_answer": "\\$3.25"}], "reviewer_a_verdict": null, "reviewer_b_verdict": null, "adjudicated_verdict": null, "adjudication_rule_id": null, "notes": null}, {"review_id": "BRV_0018", "problem": "Consider a $2 \\times n$ grid of points and a path consisting of $2 n-1$ straight line segments connecting all these $2 n$ points, starting from the bottom left corner and ending at the upper right corner. Such a path is called efficient if each point is only passed through once and no two line segments intersect. How many efficient paths are there when $n=2016$ ?", "reference_answer": "\\binom{4030}{2015}", "candidate_items": [{"cand_id": "CAND_001", "extracted_answer": "2^{2015}"}], "reviewer_a_verdict": null, "reviewer_b_verdict": null, "adjudicated_verdict": null, "adjudication_rule_id": null, "notes": null}, {"review_id": "BRV_0019", "problem": "After the Guts round ends, HMMT organizers will collect all answers submitted to all 66 questions (including this one) during the individual rounds and the guts round. Estimate $N$, the smallest positive integer that no one will have submitted at any point during the tournament. An estimate of $E$ will receive $\\max (0,24-4|E-N|)$ points.", "reference_answer": "139", "candidate_items": [{"cand_id": "CAND_001", "extracted_answer": "\\text{\\(N\\) cannot be determined from the given information; it requires the tournament submissions.}"}, {"cand_id": "CAND_002", "extracted_answer": "\\text{\\(N\\) cannot be determined from the information given; it must be found from the submitted answers.}"}, {"cand_id": "CAND_003", "extracted_answer": "\\text{\\(N\\) is data-dependent; the best possible submission is }E=N\\pm1,\\text{ giving }20\\text{ points.}"}], "reviewer_a_verdict": null, "reviewer_b_verdict": null, "adjudicated_verdict": null, "adjudication_rule_id": null, "notes": null}, {"review_id": "BRV_0020", "problem": "For positive integers $a$ and $b$ such that $a$ is coprime to $b$, define $\\operatorname{ord}_{b}(a)$ as the least positive integer $k$ such that $b \\mid a^{k}-1$, and define $\\varphi(a)$ to be the number of positive integers less than or equal to $a$ which are coprime to $a$. Find the least positive integer $n$ such that $$\\operatorname{ord}_{n}(m)\u003c\\frac{\\varphi(n)}{10}$$ for all positive integers $m$ coprime to $n$.", "reference_answer": "240", "candidate_items": [{"cand_id": "CAND_001", "extracted_answer": "273"}, {"cand_id": "CAND_002", "extracted_answer": "240"}], "reviewer_a_verdict": null, "reviewer_b_verdict": null, "adjudicated_verdict": null, "adjudication_rule_id": null, "notes": null}, {"review_id": "BRV_0021", "problem": "The sequence $\\{a_n\\}_{n\\geq 0}$ of real numbers satisfies the relation:\n\\[ a_{m+n} + a_{m-n} - m + n -1 = \\frac12 (a_{2m} + a_{2n})  \\]\nfor all non-negative integers $m$ and $n$, $m \\ge n$. If $a_1 = 3$ find $a_{2004}$.", "reference_answer": "4018021", "candidate_items": [{"cand_id": "CAND_001", "extracted_answer": "a_{2004}=4018021"}], "reviewer_a_verdict": null, "reviewer_b_verdict": null, "adjudicated_verdict": null, "adjudication_rule_id": null, "notes": null}, {"review_id": "BRV_0022", "problem": "Find the area of the region between a circle of radius 100 and a circle of radius 99.", "reference_answer": "199 \\pi", "candidate_items": [{"cand_id": "CAND_001", "extracted_answer": "199\\pi"}], "reviewer_a_verdict": null, "reviewer_b_verdict": null, "adjudicated_verdict": null, "adjudication_rule_id": null, "notes": null}, {"review_id": "BRV_0023", "problem": "Let $A B C$ be a triangle with $A B=A C=\\frac{25}{14} B C$. Let $M$ denote the midpoint of $\\overline{B C}$ and let $X$ and $Y$ denote the projections of $M$ onto $\\overline{A B}$ and $\\overline{A C}$, respectively. If the areas of triangle $A B C$ and quadrilateral $A X M Y$ are both positive integers, find the minimum possible sum of these areas.", "reference_answer": "1201", "candidate_items": [{"cand_id": "CAND_001", "extracted_answer": "1201"}], "reviewer_a_verdict": null, "reviewer_b_verdict": null, "adjudicated_verdict": null, "adjudication_rule_id": null, "notes": null}, {"review_id": "BRV_0024", "problem": "Yannick has a bicycle lock with a 4-digit passcode whose digits are between 0 and 9 inclusive. (Leading zeroes are allowed.) The dials on the lock is currently set at 0000. To unlock the lock, every second he picks a contiguous set of dials, and increases or decreases all of them by one, until the dials are set to the passcode. For example, after the first second the dials could be set to 1100,0010 , or 9999, but not 0909 or 0190 . (The digits on each dial are cyclic, so increasing 9 gives 0 , and decreasing 0 gives 9.) Let the complexity of a passcode be the minimum number of seconds he needs to unlock the lock. What is the maximum possible complexity of a passcode, and how many passcodes have this maximum complexity? Express the two answers as an ordered pair.", "reference_answer": "(12,2)", "candidate_items": [{"cand_id": "CAND_001", "extracted_answer": "(10,210)"}, {"cand_id": "CAND_002", "extracted_answer": "(12, 2)"}], "reviewer_a_verdict": null, "reviewer_b_verdict": null, "adjudicated_verdict": null, "adjudication_rule_id": null, "notes": null}, {"review_id": "BRV_0025", "problem": "Kelvin the Frog likes numbers whose digits strictly decrease, but numbers that violate this condition in at most one place are good enough. In other words, if $d_{i}$ denotes the $i$ th digit, then $d_{i} \\leq d_{i+1}$ for at most one value of $i$. For example, Kelvin likes the numbers 43210, 132, and 3, but not the numbers 1337 and 123. How many 5-digit numbers does Kelvin like?", "reference_answer": "14034", "candidate_items": [{"cand_id": "CAND_001", "extracted_answer": "14034"}, {"cand_id": "CAND_002", "extracted_answer": "13026"}], "reviewer_a_verdict": null, "reviewer_b_verdict": null, "adjudicated_verdict": null, "adjudication_rule_id": null, "notes": null}, {"review_id": "BRV_0026", "problem": "Narsa buys a package of 45 cookies on Monday morning. How many cookies are left in the package after Friday?", "reference_answer": "15", "candidate_items": [{"cand_id": "CAND_001", "extracted_answer": "\\text{There is not enough information to determine the number of cookies left.}"}, {"cand_id": "CAND_002", "extracted_answer": "\\text{Insufficient information}"}], "reviewer_a_verdict": null, "reviewer_b_verdict": null, "adjudicated_verdict": null, "adjudication_rule_id": null, "notes": null}, {"review_id": "BRV_0027", "problem": "For a given integer $n\\ge 2$, let $a_0,a_1,\\ldots ,a_n$ be integers satisfying $0=a_0\u003ca_1\u003c\\ldots \u003ca_n=2n-1$. Find the smallest possible number of elements in the set $\\{ a_i+a_j \\mid 0\\le i \\le j \\le n \\}$.", "reference_answer": "3n", "candidate_items": [{"cand_id": "CAND_001", "extracted_answer": "3n"}], "reviewer_a_verdict": null, "reviewer_b_verdict": null, "adjudicated_verdict": null, "adjudication_rule_id": null, "notes": null}, {"review_id": "BRV_0028", "problem": "Manya has a stack of $85=1+4+16+64$ blocks comprised of 4 layers (the $k$ th layer from the top has $4^{k-1}$ blocks). Each block rests on 4 smaller blocks, each with dimensions half those of the larger block. Laura removes blocks one at a time from this stack, removing only blocks that currently have no blocks on top of them. Find the number of ways Laura can remove precisely 5 blocks from Manya's stack (the order in which they are removed matters).", "reference_answer": "3384", "candidate_items": [{"cand_id": "CAND_001", "extracted_answer": "3384"}], "reviewer_a_verdict": null, "reviewer_b_verdict": null, "adjudicated_verdict": null, "adjudication_rule_id": null, "notes": null}, {"review_id": "BRV_0029", "problem": "Four teams play in a tournament in which each team plays exactly one game against each of the other three teams. At the end of each game, either the two teams tie or one team wins and the other team loses. A team is awarded 3 points for a win, 0 points for a loss, and 1 point for a tie. If $S$ is the sum of the points of the four teams after the tournament is complete, which of the following values can $S$ not equal?", "reference_answer": "11", "candidate_items": [{"cand_id": "CAND_001", "extracted_answer": "S\\in\\{12,13,14,15,16,17,18\\}; \\text{so }S\\text{ cannot equal any value outside this set.}"}, {"cand_id": "CAND_002", "extracted_answer": "S\\in\\{12,13,14,15,16,17,18\\},\\text{ so }S\\text{ cannot equal any value outside this set.}"}], "reviewer_a_verdict": null, "reviewer_b_verdict": null, "adjudicated_verdict": null, "adjudication_rule_id": null, "notes": null}, {"review_id": "BRV_0030", "problem": "A cube has edges of length $n$, where $n$ is an integer. Three faces, meeting at a corner, are painted red. The cube is then cut into $n^{3}$ smaller cubes of unit length. If exactly 125 of these cubes have no faces painted red, determine the value of $n$.", "reference_answer": "6", "candidate_items": [{"cand_id": "CAND_001", "extracted_answer": "6"}], "reviewer_a_verdict": null, "reviewer_b_verdict": null, "adjudicated_verdict": null, "adjudication_rule_id": null, "notes": null}, {"review_id": "BRV_0031", "problem": "A tightrope walker stands in the center of a rope of length 32 meters. Every minute she walks forward one meter with probability $3 / 4$ and backward one meter with probability $1 / 4$. What is the probability that she reaches the end in front of her before the end behind her?", "reference_answer": "3^{16} / (3^{16}+1)", "candidate_items": [{"cand_id": "CAND_001", "extracted_answer": "\\frac{43,046,721}{43,046,722}"}, {"cand_id": "CAND_002", "extracted_answer": "\\frac{43,046,721}{43,046,722}\n\\approx 0.9999999768"}], "reviewer_a_verdict": null, "reviewer_b_verdict": null, "adjudicated_verdict": null, "adjudication_rule_id": null, "notes": null}, {"review_id": "BRV_0032", "problem": "Tessa has a unit cube, on which each vertex is labeled by a distinct integer between 1 and 8 inclusive. She also has a deck of 8 cards, 4 of which are black and 4 of which are white. At each step she draws a card from the deck, and if the card is black, she simultaneously replaces the number on each vertex by the sum of the three numbers on vertices that are distance 1 away from this vertex; if the card is white, she simultaneously replaces the number on each vertex by the sum of the three numbers on vertices that are distance \\sqrt{2} away from this vertex. When Tessa finishes drawing all cards of the deck, what is the maximum possible value of a number that is on the cube?", "reference_answer": "42648", "candidate_items": [{"cand_id": "CAND_001", "extracted_answer": "42648"}], "reviewer_a_verdict": null, "reviewer_b_verdict": null, "adjudicated_verdict": null, "adjudication_rule_id": null, "notes": null}, {"review_id": "BRV_0033", "problem": "There are $2022$ equally spaced points on a circular track $\\gamma$ of circumference $2022$. The points are labeled $A_1, A_2, \\ldots, A_{2022}$ in some order, each label used once. Initially, Bunbun the Bunny begins at $A_1$. She hops along $\\gamma$ from $A_1$ to $A_2$, then from $A_2$ to $A_3$, until she reaches $A_{2022}$, after which she hops back to $A_1$. When hopping from $P$ to $Q$, she always hops along the shorter of the two arcs $\\widehat{PQ}$ of $\\gamma$; if $\\overline{PQ}$ is a diameter of $\\gamma$, she moves along either semicircle.\n\nDetermine the maximal possible sum of the lengths of the $2022$ arcs which Bunbun traveled, over all possible labellings of the $2022$ points.\n\n[i]Kevin Cong[/i]", "reference_answer": "2042222", "candidate_items": [{"cand_id": "CAND_001", "extracted_answer": "2042222"}, {"cand_id": "CAND_002", "extracted_answer": "2043230"}], "reviewer_a_verdict": null, "reviewer_b_verdict": null, "adjudicated_verdict": null, "adjudication_rule_id": null, "notes": null}, {"review_id": "BRV_0034", "problem": "Let $\\mathcal{R}$ denote the circular region bounded by $x^{2}+y^{2}=36$. The lines $x=4$ and $y=3$ partition $\\mathcal{R}$ into four regions $\\mathcal{R}_{1}, \\mathcal{R}_{2}, \\mathcal{R}_{3}$, and $\\mathcal{R}_{4}$. $\\left[\\mathcal{R}_{i}\\right]$ denotes the area of region $\\mathcal{R}_{i}$. If $\\left[\\mathcal{R}_{1}\\right]\u003e\\left[\\mathcal{R}_{2}\\right]\u003e\\left[\\mathcal{R}_{3}\\right]\u003e\\left[\\mathcal{R}_{4}\\right]$, compute $\\left[\\mathcal{R}_{1}\\right]-\\left[\\mathcal{R}_{2}\\right]-\\left[\\mathcal{R}_{3}\\right]+\\left[\\mathcal{R}_{4}\\right]$.", "reference_answer": "48", "candidate_items": [{"cand_id": "CAND_001", "extracted_answer": "72\\arccos(\\frac{2}{3}) - 36\\pi - 16\\sqrt{5}"}, {"cand_id": "CAND_002", "extracted_answer": "24\\pi - 72\\arccos\\frac{2}{3} - 18\\sqrt{3} + 16\\sqrt{5} + 48"}], "reviewer_a_verdict": null, "reviewer_b_verdict": null, "adjudicated_verdict": null, "adjudication_rule_id": null, "notes": null}, {"review_id": "BRV_0035", "problem": "Emma goes to the store to buy apples and peaches. She buys five of each, hands the shopkeeper one $\\$ 5$ bill, but then has to give the shopkeeper another; she gets back some change. Jonah goes to the same store, buys 2 apples and 12 peaches, and tries to pay with a single $\\$ 10$ bill. But that's not enough, so Jonah has to give the shopkeeper another $\\$ 10$ bill, and also gets some change. Finally, Helen goes to the same store to buy 25 peaches. Assuming that the price in cents of each fruit is an integer, compute the least amount of money, in cents, that Helen can expect to pay.", "reference_answer": "1525", "candidate_items": [{"cand_id": "CAND_001", "extracted_answer": "1525"}], "reviewer_a_verdict": null, "reviewer_b_verdict": null, "adjudicated_verdict": null, "adjudication_rule_id": null, "notes": null}, {"review_id": "BRV_0036", "problem": "Ewan writes out a sequence where he counts by 11s starting at 3. Which number will appear in Ewan's sequence?", "reference_answer": "113", "candidate_items": [{"cand_id": "CAND_001", "extracted_answer": "3+11n  (n=0,1,2,\\ldots)"}, {"cand_id": "CAND_002", "extracted_answer": "\\{3,14,25,36,47,58,\\ldots\\}, \\text{where }a_n=3+11(n-1)"}], "reviewer_a_verdict": null, "reviewer_b_verdict": null, "adjudicated_verdict": null, "adjudication_rule_id": null, "notes": null}, {"review_id": "BRV_0037", "problem": "Find all real numbers $k$ such that $r^{4}+k r^{3}+r^{2}+4 k r+16=0$ is true for exactly one real number $r$.", "reference_answer": "\\pm \\frac{9}{4}", "candidate_items": [{"cand_id": "CAND_001", "extracted_answer": "k\\in\\{-\\frac{9}{4},\\frac{9}{4}\\}"}], "reviewer_a_verdict": null, "reviewer_b_verdict": null, "adjudicated_verdict": null, "adjudication_rule_id": null, "notes": null}, {"review_id": "BRV_0038", "problem": "Six friends ate at a restaurant and agreed to share the bill equally. Because Luxmi forgot her money, each of her five friends paid an extra \\$3 to cover her portion of the total bill. What was the total bill?", "reference_answer": "\\$90", "candidate_items": [{"cand_id": "CAND_001", "extracted_answer": "90"}, {"cand_id": "CAND_002", "extracted_answer": "\\$90"}], "reviewer_a_verdict": null, "reviewer_b_verdict": null, "adjudicated_verdict": null, "adjudication_rule_id": null, "notes": null}, {"review_id": "BRV_0039", "problem": "Find the sum of the ages of everyone who wrote a problem for this year's HMMT November contest. If your answer is $X$ and the actual value is $Y$, your score will be $\\max (0,20-|X-Y|)$", "reference_answer": "258", "candidate_items": [{"cand_id": "CAND_001", "extracted_answer": "\\text{Cannot be determined from the given information}"}, {"cand_id": "CAND_002", "extracted_answer": "\\text{Not determinable from the information given}"}], "reviewer_a_verdict": null, "reviewer_b_verdict": null, "adjudicated_verdict": null, "adjudication_rule_id": null, "notes": null}]</script>
+  <script>
+    (function () {
+      const STORAGE_KEY = "issue85_p03_blind_review_v1";
+      const VERDICTS = [
+        ["CORRECT", "CORRECT (C)"],
+        ["INCORRECT", "INCORRECT (W)"],
+        ["BAD_KEY_OR_UNSOLVABLE", "坏键/不可解 (X)"]
+      ];
+      const RULES = ["R1", "R2", "R3", "R4", "R5", "R6"];
+      const basePack = JSON.parse(document.getElementById("blind-pack-data").textContent);
+
+      function loadSaved() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          return raw ? JSON.parse(raw) : { role: "reviewer_a", entries: {} };
+        } catch (err) {
+          return { role: "reviewer_a", entries: {} };
+        }
+      }
+
+      const saved = loadSaved();
+      let currentRole = saved.role || "reviewer_a";
+      let currentFilter = "all";
+      let searchQuery = "";
+      const stateMap = saved.entries || {};
+
+      function keyOf(rid, cid) { return rid + "::" + cid; }
+      function getEntry(rid, cid) {
+        const k = keyOf(rid, cid);
+        if (!stateMap[k]) {
+          stateMap[k] = {
+            reviewer_a_verdict: "",
+            reviewer_b_verdict: "",
+            adjudicated_verdict: "",
+            adjudication_rule_id: "",
+            notes: ""
+          };
+        }
+        return stateMap[k];
+      }
+      function roleField(role) {
+        if (role === "reviewer_b") return "reviewer_b_verdict";
+        if (role === "adjudicated") return "adjudicated_verdict";
+        return "reviewer_a_verdict";
+      }
+      function persist() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({ role: currentRole, entries: stateMap }));
+        } catch (err) {}
+      }
+      function showToast(msg) {
+        const t = document.getElementById("toast");
+        t.textContent = msg;
+        t.classList.add("show");
+        setTimeout(() => t.classList.remove("show"), 2000);
+      }
+      function hasMathDelim(s) {
+        return s.includes("$") || s.includes("\\(") || s.includes("\\[");
+      }
+      function setPreviewMath(el, rawText) {
+        if (rawText === null || rawText === undefined || String(rawText).trim() === "") {
+          el.innerHTML = '<span class="empty-val">(空)</span>';
+          return;
+        }
+        const s = String(rawText).replace(/\r?\n/g, " ").trim();
+        el.textContent = hasMathDelim(s) ? s : "\\(" + s + "\\)";
+      }
+      function renderAllMath() {
+        const st = document.getElementById("katexStatus");
+        if (typeof renderMathInElement === "function") {
+          document.querySelectorAll(".math-render-target").forEach((el) => {
+            try {
+              renderMathInElement(el, {
+                delimiters: [
+                  { left: "$$", right: "$$", display: true },
+                  { left: "$", right: "$", display: false },
+                  { left: "\\[", right: "\\]", display: true },
+                  { left: "\\(", right: "\\)", display: false }
+                ],
+                throwOnError: false,
+                strict: false
+              });
+            } catch (err) {}
+          });
+          st.textContent = "公式渲染：KaTeX 已启用";
+        } else {
+          st.textContent = "公式渲染：离线纯文本模式";
+        }
+      }
+      function updateStats() {
+        const rf = roleField(currentRole);
+        let total = 0, done = 0, cOk = 0, cBad = 0, cX = 0;
+        basePack.forEach((item) => {
+          item.candidate_items.forEach((cand) => {
+            total += 1;
+            const v = getEntry(item.review_id, cand.cand_id)[rf];
+            if (v) {
+              done += 1;
+              if (v === "CORRECT") cOk += 1;
+              else if (v === "INCORRECT") cBad += 1;
+              else if (v === "BAD_KEY_OR_UNSOLVABLE") cX += 1;
+            }
+          });
+        });
+        const pct = total ? Math.round((100 * done) / total) : 0;
+        document.getElementById("progressFill").style.width = pct + "%";
+        document.getElementById("progressText").textContent =
+          done + " / " + total + " 已审 (" + pct + "%) · CORRECT=" + cOk + " · INCORRECT=" + cBad + " · 坏键/不可解=" + cX;
+      }
+      function matchesCandidateFilter(item, cand, rf) {
+        const v = getEntry(item.review_id, cand.cand_id)[rf];
+        if (currentFilter === "unreviewed" && v) return false;
+        if (currentFilter === "reviewed" && !v) return false;
+        if (currentFilter === "badkey" && v !== "BAD_KEY_OR_UNSOLVABLE") return false;
+        return true;
+      }
+      function renderCards() {
+        const root = document.getElementById("cardsRoot");
+        root.innerHTML = "";
+        const rf = roleField(currentRole);
+        const q = searchQuery.trim().toLowerCase();
+
+        basePack.forEach((item) => {
+          const rid = item.review_id;
+          if (q) {
+            const hay = (rid + "\n" + item.problem + "\n" + (item.reference_answer || "") + "\n" +
+              item.candidate_items.map((c) => c.cand_id + " " + c.extracted_answer).join("\n")).toLowerCase();
+            if (!hay.includes(q)) return;
+          }
+          const visibleCands = item.candidate_items.filter((c) => matchesCandidateFilter(item, c, rf));
+          if (!visibleCands.length) return;
+
+          const doneInProb = item.candidate_items.filter((c) => Boolean(getEntry(rid, c.cand_id)[rf])).length;
+          const allDone = doneInProb === item.candidate_items.length;
+
+          const card = document.createElement("section");
+          card.className = "card" + (allDone ? " done" : "");
+          card.id = "card-" + rid;
+
+          const head = document.createElement("div");
+          head.className = "card-head";
+          head.innerHTML = '<span class="card-title">' + rid + '</span>' +
+            '<span style="font-size:12.5px;color:var(--muted);">本组进度：' + doneInProb + ' / ' + item.candidate_items.length + '</span>';
+          card.appendChild(head);
+
+          const body = document.createElement("div");
+          body.className = "card-body";
+
+          const probWrap = document.createElement("div");
+          const probLbl = document.createElement("div");
+          probLbl.className = "lbl";
+          probLbl.textContent = "题面";
+          const probBox = document.createElement("div");
+          probBox.className = "prob-box math-render-target";
+          probBox.textContent = item.problem;
+          probWrap.appendChild(probLbl);
+          probWrap.appendChild(probBox);
+          body.appendChild(probWrap);
+
+          const refRow = document.createElement("div");
+          refRow.className = "ref-row";
+          const refPrevCol = document.createElement("div");
+          refPrevCol.className = "ref-col";
+          refPrevCol.innerHTML = '<div class="lbl">参考答案（渲染预览）</div>';
+          const refPrev = document.createElement("div");
+          refPrev.className = "math-preview math-render-target";
+          setPreviewMath(refPrev, item.reference_answer);
+          refPrevCol.appendChild(refPrev);
+
+          const refRawCol = document.createElement("div");
+          refRawCol.className = "ref-col";
+          refRawCol.innerHTML = '<div class="lbl">参考答案（原始 LaTeX）</div>';
+          const refRaw = document.createElement("code");
+          refRaw.className = "raw-code";
+          refRaw.textContent = item.reference_answer === null ? "(空)" : String(item.reference_answer);
+          refRawCol.appendChild(refRaw);
+          refRow.appendChild(refPrevCol);
+          refRow.appendChild(refRawCol);
+          body.appendChild(refRow);
+
+          visibleCands.forEach((cand) => {
+            const st = getEntry(rid, cand.cand_id);
+            const cDiv = document.createElement("div");
+            cDiv.className = "cand-item";
+            cDiv.id = "cand-" + rid + "-" + cand.cand_id;
+
+            const top = document.createElement("div");
+            top.className = "cand-top";
+            const cidBadge = document.createElement("span");
+            cidBadge.className = "cand-id";
+            cidBadge.textContent = cand.cand_id;
+            top.appendChild(cidBadge);
+
+            const prevCol = document.createElement("div");
+            prevCol.style.flex = "1";
+            prevCol.style.minWidth = "220px";
+            prevCol.innerHTML = '<div class="lbl">候选渲染预览</div>';
+            const prevEl = document.createElement("div");
+            prevEl.className = "math-preview math-render-target";
+            setPreviewMath(prevEl, cand.extracted_answer);
+            prevCol.appendChild(prevEl);
+            top.appendChild(prevCol);
+
+            const rawCol = document.createElement("div");
+            rawCol.style.flex = "1";
+            rawCol.style.minWidth = "240px";
+            rawCol.innerHTML = '<div class="lbl">候选原始 LaTeX</div>';
+            const rawEl = document.createElement("code");
+            rawEl.className = "raw-code";
+            rawEl.textContent = cand.extracted_answer === null ? "(空)" : String(cand.extracted_answer);
+            rawCol.appendChild(rawEl);
+            top.appendChild(rawCol);
+            cDiv.appendChild(top);
+
+            const act = document.createElement("div");
+            act.className = "cand-actions";
+            VERDICTS.forEach(([val, lbl]) => {
+              const b = document.createElement("button");
+              b.type = "button";
+              b.className = "v-btn" + (st[rf] === val ? " sel-" + val : "");
+              b.textContent = lbl;
+              b.addEventListener("click", () => {
+                st[rf] = st[rf] === val ? "" : val;
+                persist();
+                updateStats();
+                renderCards();
+              });
+              act.appendChild(b);
+            });
+
+            const activeRules = new Set((st.adjudication_rule_id || "").split(",").map((x) => x.trim()).filter(Boolean));
+            RULES.forEach((rc) => {
+              const rb = document.createElement("button");
+              rb.type = "button";
+              rb.className = "rule-pill" + (activeRules.has(rc) ? " active" : "");
+              rb.textContent = rc;
+              rb.addEventListener("click", () => {
+                if (activeRules.has(rc)) activeRules.delete(rc);
+                else activeRules.add(rc);
+                st.adjudication_rule_id = RULES.filter((x) => activeRules.has(x)).join(",");
+                persist();
+                rb.className = "rule-pill" + (activeRules.has(rc) ? " active" : "");
+              });
+              act.appendChild(rb);
+            });
+
+            const note = document.createElement("input");
+            note.type = "text";
+            note.className = "note-input";
+            note.placeholder = "备注（例如：缺少 \\f / 参考键错 / 无插图）";
+            note.value = st.notes || "";
+            note.addEventListener("input", () => {
+              st.notes = note.value;
+              persist();
+            });
+            act.appendChild(note);
+            cDiv.appendChild(act);
+
+            const otherBits = [
+              currentRole !== "reviewer_a" && st.reviewer_a_verdict ? "Reviewer A=" + st.reviewer_a_verdict : "",
+              currentRole !== "reviewer_b" && st.reviewer_b_verdict ? "Reviewer B=" + st.reviewer_b_verdict : "",
+              currentRole !== "adjudicated" && st.adjudicated_verdict ? "Adjudicated=" + st.adjudicated_verdict : ""
+            ].filter(Boolean);
+            if (otherBits.length) {
+              const oDiv = document.createElement("div");
+              oDiv.className = "other-roles";
+              oDiv.textContent = "其他角色记录：" + otherBits.join(" | ");
+              cDiv.appendChild(oDiv);
+            }
+            body.appendChild(cDiv);
+          });
+
+          card.appendChild(body);
+          root.appendChild(card);
+        });
+
+        renderAllMath();
+      }
+
+      function csvCell(val) {
+        const s = val === null || val === undefined ? "" : String(val);
+        return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+      }
+
+      function downloadFile(name, mime, content) {
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = name;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      }
+
+      document.getElementById("roleSelect").value = currentRole;
+      document.getElementById("roleSelect").addEventListener("change", (ev) => {
+        currentRole = ev.target.value;
+        persist();
+        updateStats();
+        renderCards();
+      });
+
+      document.querySelectorAll(".filter-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".filter-btn").forEach((x) => x.classList.remove("active"));
+          btn.classList.add("active");
+          currentFilter = btn.dataset.filter;
+          renderCards();
+        });
+      });
+
+      document.getElementById("searchInput").addEventListener("input", (ev) => {
+        searchQuery = ev.target.value;
+        renderCards();
+      });
+
+      document.getElementById("nextUnreviewedBtn").addEventListener("click", () => {
+        const rf = roleField(currentRole);
+        for (const item of basePack) {
+          for (const cand of item.candidate_items) {
+            if (!getEntry(item.review_id, cand.cand_id)[rf]) {
+              const target = document.getElementById("cand-" + item.review_id + "-" + cand.cand_id) ||
+                document.getElementById("card-" + item.review_id);
+              if (target) {
+                target.scrollIntoView({ behavior: "smooth", block: "center" });
+                showToast("已跳转至 " + item.review_id + " / " + cand.cand_id);
+                return;
+              }
+            }
+          }
+        }
+        showToast("当前角色全部条目均已审核完毕");
+      });
+
+      document.getElementById("exportCsvBtn").addEventListener("click", () => {
+        const cols = [
+          "review_id", "cand_id", "problem", "reference_answer", "extracted_answer",
+          "reviewer_a_verdict", "reviewer_b_verdict", "adjudicated_verdict", "adjudication_rule_id", "notes"
+        ];
+        const rows = [cols.join(",")];
+        basePack.forEach((item) => {
+          item.candidate_items.forEach((cand) => {
+            const st = getEntry(item.review_id, cand.cand_id);
+            rows.push([
+              item.review_id,
+              cand.cand_id,
+              item.problem,
+              item.reference_answer || "",
+              cand.extracted_answer || "",
+              st.reviewer_a_verdict || "",
+              st.reviewer_b_verdict || "",
+              st.adjudicated_verdict || "",
+              st.adjudication_rule_id || "",
+              st.notes || ""
+            ].map(csvCell).join(","));
+          });
+        });
+        downloadFile("blind_review_worksheet.csv", "text/csv;charset=utf-8", rows.join("\n") + "\n");
+        showToast("已导出 blind_review_worksheet.csv");
+      });
+
+      document.getElementById("exportJsonBtn").addEventListener("click", () => {
+        const outItems = basePack.map((item) => ({
+          review_id: item.review_id,
+          problem: item.problem,
+          reference_answer: item.reference_answer,
+          candidate_items: item.candidate_items.map((cand) => {
+            const st = getEntry(item.review_id, cand.cand_id);
+            return {
+              cand_id: cand.cand_id,
+              extracted_answer: cand.extracted_answer,
+              reviewer_a_verdict: st.reviewer_a_verdict || null,
+              reviewer_b_verdict: st.reviewer_b_verdict || null,
+              adjudicated_verdict: st.adjudicated_verdict || null,
+              adjudication_rule_id: st.adjudication_rule_id || null,
+              notes: st.notes || null
+            };
+          })
+        }));
+        const payload = { role: currentRole, exported_at: new Date().toISOString(), items: outItems };
+        downloadFile("blind_review_verdicts.json", "application/json;charset=utf-8", JSON.stringify(payload, null, 2) + "\n");
+        showToast("已导出 blind_review_verdicts.json");
+      });
+
+      document.getElementById("importJsonBtn").addEventListener("click", () => {
+        document.getElementById("importJsonInput").click();
+      });
+
+      document.getElementById("importJsonInput").addEventListener("change", (ev) => {
+        const file = ev.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const data = JSON.parse(String(reader.result));
+            const items = Array.isArray(data) ? data : (data.items || []);
+            let count = 0;
+            items.forEach((it) => {
+              (it.candidate_items || []).forEach((c) => {
+                const dst = getEntry(it.review_id, c.cand_id);
+                if (c.reviewer_a_verdict) dst.reviewer_a_verdict = c.reviewer_a_verdict;
+                if (c.reviewer_b_verdict) dst.reviewer_b_verdict = c.reviewer_b_verdict;
+                if (c.adjudicated_verdict) dst.adjudicated_verdict = c.adjudicated_verdict;
+                if (c.adjudication_rule_id) dst.adjudication_rule_id = c.adjudication_rule_id;
+                if (c.notes) dst.notes = c.notes;
+                count += 1;
+              });
+            });
+            persist();
+            updateStats();
+            renderCards();
+            showToast("已导入 " + count + " 条候选记录");
+          } catch (err) {
+            showToast("导入失败：JSON 格式无效");
+          }
+          ev.target.value = "";
+        };
+        reader.readAsText(file, "utf-8");
+      });
+
+      document.getElementById("copySummaryBtn").addEventListener("click", async () => {
+        const rf = roleField(currentRole);
+        const lines = ["[P0.3 盲审复核摘要 · 角色=" + currentRole + "]"];
+        basePack.forEach((item) => {
+          item.candidate_items.forEach((cand) => {
+            const st = getEntry(item.review_id, cand.cand_id);
+            if (st[rf] || st.adjudication_rule_id || st.notes) {
+              lines.push(
+                item.review_id + " " + cand.cand_id + ": " + (st[rf] || "PENDING") +
+                (st.adjudication_rule_id ? " [" + st.adjudication_rule_id + "]" : "") +
+                (st.notes ? " // " + st.notes : "")
+              );
+            }
+          });
+        });
+        const text = lines.join("\n");
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast("已复制 " + (lines.length - 1) + " 条已审摘要");
+        } catch (err) {
+          downloadFile("blind_review_summary.txt", "text/plain;charset=utf-8", text + "\n");
+          showToast("已下载摘要文本");
+        }
+      });
+
+      document.getElementById("resetBtn").addEventListener("click", () => {
+        if (!window.confirm("确认清空浏览器本地暂存的所有复核判定？")) return;
+        localStorage.removeItem(STORAGE_KEY);
+        Object.keys(stateMap).forEach((k) => delete stateMap[k]);
+        updateStats();
+        renderCards();
+        showToast("已清空本地缓存");
+      });
+
+      updateStats();
+      renderCards();
+      window.addEventListener("load", renderAllMath);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+pool	horizon	B	algorithm	variant	cov_pct	c100_pct	selective_risk_pct	mean_calls	rounds_serial	rounds_static	rounds_alt	rounds_bstar	delta_r_static_minus_bstar	ci95_dr_lo	ci95_dr_hi	wait_static_s	wait_bstar_s	overshoot_violations	decision_mismatches	delta_r_leader_minus_bstar	ci95_dr_l1b_lo	ci95_dr_l1b_hi	wait_leader_s
+K32_Combined_60_Binary	32	8	ASC_Dirichlet	p=0.9	100.0	85.0	15.0	7.2	7.2	2.217	2.217	2.067	0.15	0.0667	0.25	563.07	552.66	0	0				
+K32_Combined_60_Binary	32	8	ASC_Dirichlet	p=0.95	100.0	85.0	15.0	10.0	10.0	2.183	2.117	2.0	0.183	0.0833	0.2833	626.22	577.15	0	0				
+K32_Combined_60_Binary	32	8	ASC_Dirichlet_Native_Beta1	p=0.95,alpha=1.0,D=1..H	100.0	85.0	15.0	10.183	10.183	7.183	4.717	3.083	4.1	2.2996	6.1333	1540.27	945.74	0	0	1.633	0.7167	2.7167	1143.74
+K32_Combined_60_Binary	32	8	DSC_DifficultyBudget	4/16	100.0	83.333	16.67	10.0	10.0	1.5		1.5	0.0	0.0	0.0	424.54	424.54	0	0				
+K32_Combined_60_Binary	32	8	Speculative_FixedBatch_Abort	vs_S(tau=0.45)_over=88.3%				5.0		1.433	1.933	1.433				415.85	510.61	300	0				
+K32_Combined_60_PRM	32	8	CISC_Normalized	raw_softmax	100.0	83.33	16.67	5.033	5.033	1.733	1.733	1.733	0.0	0.0	0.0	360.09	360.09	0	0				
+K32_Combined_60_PRM	32	8	CISC_Normalized	minmax_softmax	100.0	81.67	18.33	3.267	3.267	1.333	1.333	1.333	0.0	0.0	0.0	326.84	326.84	0	0				
+K32_Combined_60_PRM	32	8	RASC_EarlyStop	agree>=0.5,qual>=0.45	100.0	85.0	15.0	8.5	8.5	2.467		2.3	0.167	0.0833	0.2667	728.12	671.7	0	0				
+K32_Combined_60_PRM	32	8	DeepConf_Offline	keep_top50	100.0	85.0	15.0	32.0	32.0	4.0		4.0	0.0	0.0	0.0			0	0				
+K32_Combined_60_PRM	32	8	DeepConf_Online_Plus_bstar	prune=9.48%	86.667	78.333	9.615	6.467	6.467			1.933					510.608	0	0				
+K32_Combined_60_PRM	32	8	DSC_DifficultyBudget	4/16	100.0	83.333	16.67	10.0	10.0	1.5		1.5	0.0	0.0	0.0	424.54	424.54	0	0				
+K32_Combined_60_PRM	32	8	Speculative_FixedBatch_Abort	vs_S(tau=0.45)_over=86.7%				4.133		1.567	2.567	1.567				467.88	616.86	248	0				
+main100_hard_Binary	32	8	ASC_Dirichlet	p=0.9	100.0	96.0	4.0	4.22	4.22	1.61	1.61	1.49	0.12	0.06	0.19	234.33	226.71	0	0				
+main100_hard_Binary	32	8	ASC_Dirichlet	p=0.95	100.0	96.0	4.0	6.84	6.84	1.63	1.63	1.55	0.08	0.03	0.14	297.36	290.36	0	0				
+main100_hard_Binary	32	8	ASC_Dirichlet_Native_Beta1	p=0.95,alpha=1.0,D=1..H	100.0	96.0	4.0	6.6	6.6	3.6	2.91	1.86	1.74	0.84	2.82	376.53	314.62	0	0	1.05	0.43	1.7802	347.19
+main100_hard_Binary	32	8	DSC_DifficultyBudget	4/16	100.0	95.0	5.0	10.0	10.0	1.5		1.5	0.0	0.0	0.0	391.363	391.363	0	0				
+main100_hard_Binary	32	8	Speculative_FixedBatch_Abort	vs_S(tau=0.45)_over=94.0%				5.22		1.24	1.69	1.24				277.07	318.17	522	0				
+main100_hard_Stage0PRM	32	8	CISC_Normalized	raw_softmax	100.0	90.0	10.0	3.34	3.34	1.29	1.29	1.26	0.03	0.0	0.07	165.16	163.81	0	0				
+main100_hard_Stage0PRM	32	8	CISC_Normalized	minmax_softmax	100.0	90.0	10.0	2.04	2.04	1.02	1.02	1.02	0.0	0.0	0.0	142.54	142.54	0	0				
+main100_hard_Stage0PRM	32	8	RASC_EarlyStop	agree>=0.5,qual>=0.45	100.0	95.0	5.0	6.2	6.2	2.02		1.98	0.04	0.01	0.08	414.6	400.81	0	0				
+main100_hard_Stage0PRM	32	8	DeepConf_Offline	keep_top50	100.0	93.0	7.0	32.0	32.0	4.0		4.0	0.0	0.0	0.0			0	0				
+main100_hard_Stage0PRM	32	8	DeepConf_Online_Plus_bstar	prune=44.44%	95.0	93.0	2.105	4.78	4.78			1.7					318.344	0	0				
+main100_hard_Stage0PRM	32	8	DSC_DifficultyBudget	4/16	100.0	94.0	6.0	10.0	10.0	1.5		1.5	0.0	0.0	0.0	391.363	391.363	0	0				
+main100_hard_Stage0PRM	32	8	Speculative_FixedBatch_Abort	vs_S(tau=0.45)_over=87.0%				4.14		1.43	2.38	1.43				340.25	464.09	414	0				
+Pilot300	8	4	ASC_Dirichlet	p=0.9	98.33	91.0	7.46	3.08	3.08	1.54	1.54	1.417	0.123	0.09	0.16	179.78	174.34	0	0				
+Pilot300	8	4	ASC_Dirichlet	p=0.95	98.33	91.33	7.12	4.867	4.867	1.433	1.407	1.293	0.14	0.1033	0.18	174.9	156.57	0	0				
+Pilot300	8	4	ASC_Dirichlet_Native_Beta1	p=0.95,alpha=1.0,D=1..H	98.33	91.33	7.12	4.983	4.983	1.983	1.597	1.343	0.64	0.5132	0.7667	208.61	158.7	0	0	0.253	0.19	0.3167	169.81
+Pilot300	8	4	CISC_Normalized	raw_softmax	98.33	89.67	8.81	2.567	2.567	1.283	1.283	1.273	0.01	0.0	0.0233	133.91	133.57	0	0				
+Pilot300	8	4	CISC_Normalized	minmax_softmax	98.33	88.0	10.51	2.173	2.173	1.087	1.087	1.087	0.0	0.0	0.0	118.26	118.26	0	0				
+Pilot300	8	4	RASC_EarlyStop	agree>=0.5,qual>=0.45	98.33	91.33	7.12	3.213	3.213	1.607		1.53	0.077	0.0467	0.1067	193.69	172.62	0	0				
+Pilot300	8	4	DeepConf_Offline	keep_top50	98.333	91.0	7.458	8.0	8.0	2.0		2.0	0.0	0.0	0.0			0	0				
+Pilot300	8	4	DeepConf_Online_Plus_bstar	prune=21.0%	92.667	88.333	4.676	2.887	2.887			1.4					149.044	0	0				
+Pilot300	8	4	DSC_DifficultyBudget	2/8	100.0	90.333	9.67	5.0	5.0	1.5		1.5	0.0	0.0	0.0	183.248	183.248	0	0				
+Pilot300	8	4	Speculative_FixedBatch_Abort	vs_S(tau=0.35)_over=83.0%				1.66		1.18	1.487	1.18				140.07	154.89	498	0				
+GPQA_Verif	8	4	ASC_Dirichlet	p=0.9	100.0	91.92	8.08	2.465	2.465	1.232	1.232	1.167	0.066	0.0354	0.1061	279.8	256.83	0	0				
+GPQA_Verif	8	4	ASC_Dirichlet	p=0.95	100.0	91.92	8.08	4.434	4.434	1.217	1.217	1.152	0.066	0.0354	0.1011	300.54	272.79	0	0				
+GPQA_Verif	8	4	ASC_Dirichlet_Native_Beta1	p=0.95,alpha=1.0,D=1..H	100.0	91.92	8.08	4.49	4.49	1.49	1.318	1.187	0.303	0.1919	0.4293	338.96	284.04	0	0	0.131	0.0758	0.1919	317.71
+GPQA_Verif	8	4	CISC_Normalized	raw_softmax	100.0	90.91	9.09	2.111	2.111	1.056	1.056	1.056	0.0	0.0	0.0	167.97	167.97	0	0				
+GPQA_Verif	8	4	CISC_Normalized	minmax_softmax	100.0	89.9	10.1	2.0	2.0	1.0	1.0	1.0	0.0	0.0	0.0	157.11	157.11	0	0				
+GPQA_Verif	8	4	RASC_EarlyStop	agree>=0.5,qual>=0.45	100.0	91.92	8.08	6.293	6.293	3.146		2.944	0.202	0.1515	0.2576	591.5	526.18	0	0				
+GPQA_Verif	8	4	DeepConf_Offline	keep_top50	100.0	91.414	8.586	8.0	8.0	2.0		2.0	0.0	0.0	0.0			0	0				
+GPQA_Verif	8	4	DeepConf_Online_Plus_bstar	prune=18.06%	97.475	91.414	6.218	2.414	2.414			1.207					269.018	0	0				
+GPQA_Verif	8	4	DSC_DifficultyBudget	2/8	100.0	91.414	8.59	5.0	5.0	1.5		1.5	0.0	0.0	0.0	350.482	350.482	0	0				
+GPQA_Verif	8	4	Speculative_FixedBatch_Abort	vs_S(tau=0.35)_over=34.8%				0.697		1.662	2.975	1.662				358.23	536.15	138	0				
+MMLU_Pro_Verif	8	4	ASC_Dirichlet	p=0.9	100.0	93.5	6.5	2.43	2.43	1.215	1.215	1.16	0.055	0.025	0.09	97.43	90.11	0	0				
+MMLU_Pro_Verif	8	4	ASC_Dirichlet	p=0.95	100.0	93.5	6.5	4.29	4.29	1.145	1.145	1.115	0.03	0.01	0.055	102.28	98.93	0	0				
+MMLU_Pro_Verif	8	4	ASC_Dirichlet_Native_Beta1	p=0.95,alpha=1.0,D=1..H	100.0	93.5	6.5	4.4	4.4	1.4	1.29	1.2	0.2	0.11	0.3	113.05	103.55	0	0	0.09	0.045	0.14	108.67
+MMLU_Pro_Verif	8	4	CISC_Normalized	raw_softmax	100.0	91.5	8.5	2.06	2.06	1.03	1.03	1.03	0.0	0.0	0.0	65.13	65.13	0	0				
+MMLU_Pro_Verif	8	4	CISC_Normalized	minmax_softmax	100.0	92.0	8.0	2.0	2.0	1.0	1.0	1.0	0.0	0.0	0.0	61.25	61.25	0	0				
+MMLU_Pro_Verif	8	4	RASC_EarlyStop	agree>=0.5,qual>=0.45	100.0	94.0	6.0	5.94	5.94	2.97		2.875	0.095	0.055	0.135	180.0	175.61	0	0				
+MMLU_Pro_Verif	8	4	DeepConf_Offline	keep_top50	100.0	93.5	6.5	8.0	8.0	2.0		2.0	0.0	0.0	0.0			0	0				
+MMLU_Pro_Verif	8	4	DeepConf_Online_Plus_bstar	prune=27.0%	98.5	93.0	5.584	2.36	2.36			1.18					89.408	0	0				
+MMLU_Pro_Verif	8	4	DSC_DifficultyBudget	2/8	100.0	94.0	6.0	5.0	5.0	1.5		1.5	0.0	0.0	0.0	132.957	132.957	0	0				
+MMLU_Pro_Verif	8	4	Speculative_FixedBatch_Abort	vs_S(tau=0.35)_over=26.0%				0.52		1.54	2.82	1.54				116.59	168.15	104	0				

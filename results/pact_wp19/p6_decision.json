@@ -1,0 +1,416 @@
+{
+  "schema_version": "wp19_p6_confirmation_decision_v1",
+  "generated_utc": "2026-12-15T12:08:03.907850+00:00",
+  "git_head": "6d7852e5b9d403cc2d76c45a00deb3ca6dcdad47",
+  "elapsed_s": 0.08,
+  "provenance": {
+    "code_sha256": {
+      "D:/project/RiCL-woDAG-v2/scripts/run_wp19_p6_decision.py": "505542a3b6bf7a9cb0d3936cdd43df707821e4b1e1cf501dced44ccd1ef6a21a"
+    },
+    "input_sha256": {
+      "g3": "ccb595298e0a0280b39edf78c58e6f750ec11cc1b1999fe45782cb56cc6813d0",
+      "e8": "13015cfacb366d969297c67fac22afc5d282f4e149a7480993a2719452d2e897",
+      "p1_p4": "2514bf8db9f2d3861c383e79041ab897f0da72e28fa7749ec18dd1b693afa244",
+      "batch1": "66d11d41cb88a47d3a68eb69a60900866860dc84312949ba52074eee6005b906",
+      "p2": "a92a4db829643ad8135d712eb7fb5a3921b2bae4c688be2c28254c24ee152982",
+      "p3": "49dbfb00cb853c636ef972fee64a8d3395ca6dd2ac97050ec0b3ecdea2fcc7cb",
+      "p4": "fe9b4bc524439dea46ae782222e7cecc343a34b29dab4d32d6bb712216d086c0",
+      "p5": "5e82075207443a73cb3f20df14d876006d3bf5fc8d274a9aa10df059017379ff"
+    },
+    "config": {
+      "offline_only": true,
+      "zero_api_zero_gpu": true
+    },
+    "config_sha256": "efde51300361516d40ef11dfe9acfb9bde7d5d9f19d91958748c6295f43273b2",
+    "seeds": null,
+    "seeds_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+  },
+  "preserved_historical_verdicts": {
+    "wp18_pilot300_screening_verdict": "FAIL",
+    "wp19_g3_original_cost_ratio_verdict": "STOP_AT_OFFLINE_STAGE",
+    "wp19_g3_locked_primary_pair": "S_Odd8_Q_lin_OOF_vs_K2_Exact8_Odd_Joint_lin_OOF",
+    "wp19_g3_primary_power_uncond": 0.0004,
+    "wp19_g3_rho_mean": 0.95072,
+    "wp19_g3_stage_pass_rates": {
+      "arm_a": {
+        "cal_certified": 1.0,
+        "positive_coverage": 1.0,
+        "eval_budget_ok": 1.0,
+        "eval_risk_ok": 0.9998,
+        "all_conditions_pass": 0.9998
+      },
+      "arm_b": {
+        "cal_certified": 1.0,
+        "positive_coverage": 1.0,
+        "eval_budget_ok": 1.0,
+        "eval_risk_ok": 0.9999,
+        "all_conditions_pass": 0.9999
+      },
+      "joint": {
+        "cal_certified": 1.0,
+        "positive_coverage": 1.0,
+        "eval_budget_ok": 1.0,
+        "eval_risk_ok": 0.9998,
+        "all_conditions_pass": 0.9998
+      }
+    },
+    "e8_s_odd8_loso_old_vs_all_conditions": {
+      "old_feas_count": 6,
+      "all_conditions_count": 5,
+      "max_risk_pct": 25.42
+    },
+    "e9_reserve_pool_1996_untouched": true,
+    "old_1940_sample_plan_not_reused": true
+  },
+  "batch1_to_3_synthesis": {
+    "p1_multi_schedule_cells": 2065600,
+    "p1_multi_schedule_mismatches": 0,
+    "batch1_three_way_max_gid_overlap": 0,
+    "batch1_min_answered_m320": {
+      "0": 50,
+      "1": 66,
+      "2": 79,
+      "3": 91
+    },
+    "p2_oracle_configs": 320,
+    "p2_oracle_mismatches": 0,
+    "p2_dp_trees": 144,
+    "p2_dp_gaps": 0,
+    "p2_fixed40_main_cells": 161760,
+    "p2_fixed40_mismatches": 0,
+    "p2_t4_max_additive_residual": 1.1102230246251565e-16,
+    "p3_go_nogo_verdict": "KEEP_FINITE_SAMPLE_EXPLANATION_AND_PHASE_DIAGRAM_ONLY",
+    "p3_passes_3_criteria_count": 0,
+    "p4_total_grid_cells_checked": 840280,
+    "p4_k32_h32_k2_rounds_fixed40": {
+      "serial_td": 12.2271,
+      "b2": 7.1325,
+      "b4": 4.7142
+    },
+    "p4_k32_h32_exact_rounds_fixed40": {
+      "serial_td": 19.0287,
+      "b2": 10.685,
+      "b4": 6.3646
+    },
+    "p5_pilot300_paired_jf_highlights": {
+      "P_B2_vs_dev_ze": {
+        "n_splits": 20,
+        "valid": true,
+        "delta_usd_lower": 0.0,
+        "delta_usd_lower_ci95": [
+          0.0,
+          0.0
+        ],
+        "delta_usd_mid": 0.0,
+        "delta_usd_mid_ci95": [
+          0.0,
+          0.0
+        ],
+        "delta_calls": 0.0,
+        "delta_calls_ci95": [
+          0.0,
+          0.0
+        ],
+        "delta_extra_calls": 0.0,
+        "delta_extra_calls_ci95": [
+          0.0,
+          0.0
+        ],
+        "delta_sync_rounds": -0.077,
+        "delta_sync_rounds_ci95": [
+          -0.1178,
+          -0.0386
+        ],
+        "delta_wait_mean_s": -10.0,
+        "delta_wait_mean_s_ci95": [
+          -15.8,
+          -4.85
+        ],
+        "delta_wait_plus_prm_seq_mean_s": -10.0,
+        "delta_wait_plus_prm_seq_mean_s_ci95": [
+          -15.8,
+          -4.85
+        ],
+        "usd_ratio": 1.0,
+        "usd_ratio_ci95": [
+          1.0,
+          1.0
+        ],
+        "delta_wait_p95_s": -42.07,
+        "delta_wait_p95_s_ci95": [
+          -137.86,
+          -3.27
+        ]
+      },
+      "S_B2_vs_dev_ze": {
+        "n_splits": 20,
+        "valid": true,
+        "delta_usd_lower": 0.0,
+        "delta_usd_lower_ci95": [
+          0.0,
+          0.0
+        ],
+        "delta_usd_mid": 0.0,
+        "delta_usd_mid_ci95": [
+          0.0,
+          0.0
+        ],
+        "delta_calls": 0.0,
+        "delta_calls_ci95": [
+          0.0,
+          0.0
+        ],
+        "delta_extra_calls": 0.0,
+        "delta_extra_calls_ci95": [
+          0.0,
+          0.0
+        ],
+        "delta_sync_rounds": -0.013,
+        "delta_sync_rounds_ci95": [
+          -0.0253,
+          -0.003
+        ],
+        "delta_wait_mean_s": -2.14,
+        "delta_wait_mean_s_ci95": [
+          -4.2,
+          -0.39
+        ],
+        "delta_wait_plus_prm_seq_mean_s": -2.14,
+        "delta_wait_plus_prm_seq_mean_s_ci95": [
+          -4.2,
+          -0.39
+        ],
+        "usd_ratio": 1.0,
+        "usd_ratio_ci95": [
+          1.0,
+          1.0
+        ],
+        "delta_wait_p95_s": -4.27,
+        "delta_wait_p95_s_ci95": [
+          -37.98,
+          0.0
+        ]
+      },
+      "K2_B2_vs_dev_ze": {
+        "n_splits": 15,
+        "valid": true,
+        "delta_usd_lower": 0.0,
+        "delta_usd_lower_ci95": [
+          0.0,
+          0.0
+        ],
+        "delta_usd_mid": 0.0,
+        "delta_usd_mid_ci95": [
+          0.0,
+          0.0
+        ],
+        "delta_calls": 0.0,
+        "delta_calls_ci95": [
+          0.0,
+          0.0
+        ],
+        "delta_extra_calls": 0.0,
+        "delta_extra_calls_ci95": [
+          0.0,
+          0.0
+        ],
+        "delta_sync_rounds": -0.1933,
+        "delta_sync_rounds_ci95": [
+          -0.2394,
+          -0.1484
+        ],
+        "delta_wait_mean_s": -10.28,
+        "delta_wait_mean_s_ci95": [
+          -13.86,
+          -6.95
+        ],
+        "delta_wait_plus_prm_seq_mean_s": -10.28,
+        "delta_wait_plus_prm_seq_mean_s_ci95": [
+          -13.86,
+          -6.95
+        ],
+        "usd_ratio": 1.0,
+        "usd_ratio_ci95": [
+          1.0,
+          1.0
+        ],
+        "delta_wait_p95_s": -98.53,
+        "delta_wait_p95_s_ci95": [
+          -112.88,
+          -27.12
+        ]
+      },
+      "K2_B4_vs_dev_ze": {
+        "n_splits": 15,
+        "valid": true,
+        "delta_usd_lower": 0.0,
+        "delta_usd_lower_ci95": [
+          0.0,
+          0.0
+        ],
+        "delta_usd_mid": 0.0,
+        "delta_usd_mid_ci95": [
+          0.0,
+          0.0
+        ],
+        "delta_calls": 0.0,
+        "delta_calls_ci95": [
+          0.0,
+          0.0
+        ],
+        "delta_extra_calls": 0.0,
+        "delta_extra_calls_ci95": [
+          0.0,
+          0.0
+        ],
+        "delta_sync_rounds": -0.3356,
+        "delta_sync_rounds_ci95": [
+          -0.4174,
+          -0.2602
+        ],
+        "delta_wait_mean_s": -39.32,
+        "delta_wait_mean_s_ci95": [
+          -53.74,
+          -26.63
+        ],
+        "delta_wait_plus_prm_seq_mean_s": -39.32,
+        "delta_wait_plus_prm_seq_mean_s_ci95": [
+          -53.74,
+          -26.63
+        ],
+        "usd_ratio": 1.0,
+        "usd_ratio_ci95": [
+          1.0,
+          1.0
+        ],
+        "delta_wait_p95_s": -357.27,
+        "delta_wait_p95_s_ci95": [
+          -433.24,
+          -150.43
+        ]
+      },
+      "K6_B4_vs_dev_ze": {
+        "n_splits": 20,
+        "valid": true,
+        "delta_usd_lower": 0.0,
+        "delta_usd_lower_ci95": [
+          0.0,
+          0.0
+        ],
+        "delta_usd_mid": 0.0,
+        "delta_usd_mid_ci95": [
+          0.0,
+          0.0
+        ],
+        "delta_calls": 0.0,
+        "delta_calls_ci95": [
+          0.0,
+          0.0
+        ],
+        "delta_extra_calls": 0.0,
+        "delta_extra_calls_ci95": [
+          0.0,
+          0.0
+        ],
+        "delta_sync_rounds": -0.2163,
+        "delta_sync_rounds_ci95": [
+          -0.2661,
+          -0.168
+        ],
+        "delta_wait_mean_s": -44.58,
+        "delta_wait_mean_s_ci95": [
+          -56.88,
+          -33.52
+        ],
+        "delta_wait_plus_prm_seq_mean_s": -44.58,
+        "delta_wait_plus_prm_seq_mean_s_ci95": [
+          -56.88,
+          -33.52
+        ],
+        "usd_ratio": 1.0,
+        "usd_ratio_ci95": [
+          1.0,
+          1.0
+        ],
+        "delta_wait_p95_s": -285.72,
+        "delta_wait_p95_s_ci95": [
+          -354.44,
+          -180.24
+        ]
+      },
+      "K6_B4_vs_parent_pair": {
+        "n_splits": 16,
+        "valid": true,
+        "delta_usd_lower": -0.000408,
+        "delta_usd_lower_ci95": [
+          -0.000657,
+          -0.000191
+        ],
+        "delta_usd_mid": -0.000413,
+        "delta_usd_mid_ci95": [
+          -0.000664,
+          -0.000193
+        ],
+        "delta_calls": -0.1237,
+        "delta_calls_ci95": [
+          -0.1678,
+          -0.0829
+        ],
+        "delta_extra_calls": 0.0,
+        "delta_extra_calls_ci95": [
+          0.0,
+          0.0
+        ],
+        "delta_sync_rounds": -0.0992,
+        "delta_sync_rounds_ci95": [
+          -0.1397,
+          -0.0616
+        ],
+        "delta_wait_mean_s": -33.17,
+        "delta_wait_mean_s_ci95": [
+          -43.62,
+          -24.71
+        ],
+        "delta_wait_plus_prm_seq_mean_s": -33.21,
+        "delta_wait_plus_prm_seq_mean_s_ci95": [
+          -43.66,
+          -24.74
+        ],
+        "usd_ratio": 0.9588,
+        "usd_ratio_ci95": [
+          0.9351,
+          0.98
+        ],
+        "delta_wait_p95_s": -158.96,
+        "delta_wait_p95_s_ci95": [
+          -228.38,
+          -109.03
+        ]
+      }
+    }
+  },
+  "p6_decision": {
+    "verdict": "PAUSE_RESERVE_COLLECTION_PENDING_USER_APPROVAL_ON_PARALLEL_LATENCY_PROTOCOL",
+    "main_paper_claim": "Decision-preserving prefix stopping + maximal safe parallelism b*(h_k) eliminates over-shot calls while matching exact serial outputs and reducing synchronous rounds & wall-clock wait latency vs dev-frozen zero-extra fixed schedules.",
+    "p3_claim_disposition": "Drop standalone cross-source extrapolation claim (keep finite-sample B* phase diagram & domain-shift failure analysis only).",
+    "should_launch_old_cost_ratio_1940_collection": false,
+    "recommended_next_live_experiment_if_approved": {
+      "objective": "End-to-end synchronous wall-clock latency & USD invariance under live concurrency (NOT old cost-ratio gate)",
+      "locked_parent_policies": [
+        "K2_then_Exact8",
+        "Exact_Stop_K6"
+      ],
+      "candidate_execution_arm": "P2_Safe_Parallel_B4 (with P2_B2 secondary)",
+      "strongest_deployable_fixed_controls": {
+        "K2_then_Exact8": "dev_frozen_zero_extra (2+2+1+1+1+1), serial_2_then_1, parent_pair (2+2+2+2)",
+        "Exact_Stop_K6": "dev_frozen_zero_extra (2+2+1+1), serial_2_then_1, parent_pair (2+2+2)"
+      },
+      "locked_operating_point_source": "Independent disjoint Cal (matching >= 150 answered problems at M<=80/320) -> frozen threshold locked BEFORE T9/live test",
+      "primary_metric": "Paired per-problem end-to-end wait latency (mean Wait_s & P95) at identical mother policy output and <= alpha risk",
+      "minimum_meaningful_improvement": "Mean Wait_s reduction >= 15s (or >= 10%) at <= 0 extra calls vs dev_frozen_zero_extra",
+      "billing_contract": "All-in actual USD (prompt + reasoning + output + retry + overshoot + PRM) + recorded live queueing delay",
+      "randomization_and_blocking": "Paired within-problem trace reuse OR blocked day/time interleaved live API scheduling with identical prompt/provider concurrency cap",
+      "sequence_required": "G3 power check on new latency endpoint -> small T5 live queueing pilot -> independent Cal -> lock threshold -> T9 confirmation (never reuse 1,940 sample plan automatically)"
+    }
+  }
+}

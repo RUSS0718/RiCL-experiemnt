@@ -41,9 +41,6 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from ricl_experiment.datasets.hard310 import is_near_duplicate
-from ricl_experiment.datasets.manifest import normalize_problem, problem_fingerprint
-from ricl_experiment.pact.math_equivalence import compare_math_answers
 from scripts.build_wp18_round1_dataset import (
     FROZEN_COST_RATES_USD,
     OMNI_SNAPSHOT_PATH,
@@ -66,6 +63,9 @@ from scripts.wp18_core import (
     exact_binomial_cert_pass_prob,
     fixed40_taus,
 )
+from sharppar.datasets.hard310 import is_near_duplicate
+from sharppar.datasets.manifest import normalize_problem, problem_fingerprint
+from sharppar.parallel.math_equivalence import compare_math_answers
 
 OUT_DIR = WP18_OUT_ROOT / "stage18_0_pool_inventory"
 TARGET_OUT_DIR = WP18_OUT_ROOT / "stage18_0_target_prep"
@@ -649,7 +649,7 @@ def run_inventory() -> dict[str, Any]:
         "## 4. 一键离线复现命令",
         "",
         "```powershell",
-        r"Set-Location D:\project\RiCL-woDAG-v2",
+        r"Set-Location D:\project\SharpPar",
         r".\.venv\Scripts\python.exe -B scripts\build_wp18_19_master_pool.py --stage inventory",
         "```",
     ])
@@ -1011,7 +1011,7 @@ def run_target_prep() -> dict[str, Any]:
         "## 4. 一键离线复现命令",
         "",
         "```powershell",
-        r"Set-Location D:\project\RiCL-woDAG-v2",
+        r"Set-Location D:\project\SharpPar",
         r".\.venv\Scripts\python.exe -B scripts\build_wp18_19_master_pool.py --stage all",
         "```",
     ])

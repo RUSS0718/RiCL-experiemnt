@@ -13,8 +13,6 @@ from typing import Any
 import numpy as np
 from scipy.stats import binom
 
-from ricl_experiment.pact import compute_tpcs_support, ensure_canonical_answers
-from ricl_experiment.pact.evaluation import _summarize_bootstrap_diff
 from scripts.eval_pact_b1_blind260 import _merge_blind260
 from scripts.run_pact_p0_frontier import (
     LTT_DELTA,
@@ -39,6 +37,8 @@ from scripts.wp16_evaluators import (
     make_static_ltt_tensors,
     prefix_decisions_safe,
 )
+from sharppar.parallel import compute_tpcs_support, ensure_canonical_answers
+from sharppar.parallel.evaluation import _summarize_bootstrap_diff
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 ALPHAS_CONF = (0.08, 0.10, 0.12, 0.15, 0.20)

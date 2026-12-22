@@ -1,0 +1,3168 @@
+{
+  "loso_cohorts": [
+    "Hard-201",
+    "fresh2025",
+    "BlindDeepMath-100",
+    "Blind2026-90",
+    "P1_Blind120",
+    "B1_New140"
+  ],
+  "loso_cells": {
+    "a0.15_cap0.65_m80": {
+      "folds": {
+        "Hard-201": {
+          "n_cal": 510,
+          "n_eval": 201,
+          "arms": {
+            "Stable": {
+              "status": "FEASIBLE",
+              "chosen_idx": 8,
+              "c100": 80.6,
+              "coverage_pct": 88.56,
+              "risk_pct": 8.99,
+              "mean_tok": 66409.7
+            },
+            "P": {
+              "status": "FEASIBLE",
+              "chosen_idx": 12,
+              "c100": 76.62,
+              "coverage_pct": 83.08,
+              "risk_pct": 7.78,
+              "mean_tok": 65012.2
+            },
+            "K2_then_Exact8": {
+              "status": "FEASIBLE",
+              "chosen_idx": 8,
+              "c100": 80.6,
+              "coverage_pct": 88.56,
+              "risk_pct": 8.99,
+              "mean_tok": 70817.5
+            },
+            "K6": {
+              "status": "FEASIBLE",
+              "chosen_idx": 10,
+              "c100": 77.61,
+              "coverage_pct": 83.58,
+              "risk_pct": 7.14,
+              "mean_tok": 84866.9
+            },
+            "ReASC_LTT": {
+              "status": "EVAL_OVER_BUDGET",
+              "chosen_idx": 8,
+              "c100": 80.1,
+              "coverage_pct": 88.06,
+              "risk_pct": 9.04,
+              "mean_tok": 89993.2
+            },
+            "DualThr_LTT": {
+              "status": "FEASIBLE",
+              "chosen_idx": 8,
+              "c100": 69.65,
+              "coverage_pct": 77.11,
+              "risk_pct": 9.68,
+              "mean_tok": 34159.3
+            },
+            "F2R2_LTT": {
+              "status": "FEASIBLE",
+              "chosen_idx": 12,
+              "c100": 72.14,
+              "coverage_pct": 77.11,
+              "risk_pct": 6.45,
+              "mean_tok": 47228.8
+            },
+            "F2R3_LTT": {
+              "status": "FEASIBLE",
+              "chosen_idx": 8,
+              "c100": 78.11,
+              "coverage_pct": 84.58,
+              "risk_pct": 7.65,
+              "mean_tok": 80802.6
+            },
+            "K4": {
+              "status": "FEASIBLE",
+              "chosen_idx": 11,
+              "c100": 76.62,
+              "coverage_pct": 83.58,
+              "risk_pct": 8.33,
+              "mean_tok": 68307.5
+            },
+            "K8": {
+              "status": "FEASIBLE",
+              "chosen_idx": 34,
+              "c100": 39.8,
+              "coverage_pct": 40.8,
+              "risk_pct": 2.44,
+              "mean_tok": 76221.8
+            },
+            "Random_K_mixture": {
+              "status": "FEASIBLE",
+              "chosen_idx": 9,
+              "c100": 76.62,
+              "coverage_pct": 83.08,
+              "risk_pct": 7.78,
+              "mean_tok": 84044.8
+            }
+          }
+        },
+        "fresh2025": {
+          "n_cal": 651,
+          "n_eval": 60,
+          "arms": {
+            "Stable": {
+              "status": "FEASIBLE",
+              "chosen_idx": 8,
+              "c100": 100.0,
+              "coverage_pct": 100.0,
+              "risk_pct": 0.0,
+              "mean_tok": 33688.4
+            },
+            "P": {
+              "status": "FEASIBLE",
+              "chosen_idx": 12,
+              "c100": 100.0,
+              "coverage_pct": 100.0,
+              "risk_pct": 0.0,
+              "mean_tok": 33688.4
+            },
+            "K2_then_Exact8": {
+              "status": "FEASIBLE",
+              "chosen_idx": 8,
+              "c100": 100.0,
+              "coverage_pct": 100.0,
+              "risk_pct": 0.0,
+              "mean_tok": 39822.6
+            },
+            "K6": {
+              "status": "FEASIBLE",
+              "chosen_idx": 9,
+              "c100": 100.0,
+              "coverage_pct": 100.0,
+              "risk_pct": 0.0,
+              "mean_tok": 56426.8
+            },
+            "ReASC_LTT": {
+              "status": "FEASIBLE",
+              "chosen_idx": 8,
+              "c100": 100.0,
+              "coverage_pct": 100.0,
+              "risk_pct": 0.0,
+              "mean_tok": 36929.7
+            },
+            "DualThr_LTT": {
+              "status": "FEASIBLE",
+              "chosen_idx": 10,
+              "c100": 100.0,
+              "coverage_pct": 100.0,
+              "risk_pct": 0.0,
+              "mean_tok": 33688.4
+            },
+            "F2R2_LTT": {
+              "status": "FEASIBLE",
+              "chosen_idx": 12,
+              "c100": 100.0,
+              "coverage_pct": 100.0,
+              "risk_pct": 0.0,
+              "mean_tok": 33688.4
+            },
+            "F2R3_LTT": {
+              "status": "FEASIBLE",
+              "chosen_idx": 8,
+              "c100": 100.0,
+              "coverage_pct": 100.0,
+              "risk_pct": 0.0,
+              "mean_tok": 55471.2
+            },
+            "K4": {
+              "status": "FEASIBLE",
+              "chosen_idx": 11,
+              "c100": 100.0,
+              "coverage_pct": 100.0,
+              "risk_pct": 0.0,
+              "mean_tok": 55075.9
+            },
+            "K8": {
+              "status": "EVAL_OVER_BUDGET",
+              "chosen_idx": 33,
+              "c100": 71.67,
+              "coverage_pct": 71.67,
+              "risk_pct": 0.0,
+              "mean_tok": 90316.7
+            },
+            "Random_K_mixture": {
+              "status": "FEASIBLE",
+              "chosen_idx": 8,
+              "c100": 100.0,
+              "coverage_pct": 100.0,
+              "risk_pct": 0.0,
+              "mean_tok": 59183.6
+            }
+          }
+        },
+        "BlindDeepMath-100": {
+          "n_cal": 611,
+          "n_eval": 100,
+          "arms": {
+            "Stable": {
+              "status": "FEASIBLE",
+              "chosen_idx": 7,
+              "c100": 76.0,
+              "coverage_pct": 85.0,
+              "risk_pct": 10.59,
+              "mean_tok": 43262.7
+            },
+            "P": {
+              "status": "FEASIBLE",
+              "chosen_idx": 10,
+              "c100": 75.0,
+              "coverage_pct": 82.0,
+              "risk_pct": 8.54,
+              "mean_tok": 40915.8
+            },
+            "K2_then_Exact8": {
+              "status": "FEASIBLE",
+              "chosen_idx": 7,
+              "c100": 77.0,
+              "coverage_pct": 86.0,
+              "risk_pct": 10.47,
+              "mean_tok": 42100.8
+            },
+            "K6": {
+              "status": "EVAL_OVER_BUDGET",
+              "chosen_idx": 7,
+              "c100": 73.0,
+              "coverage_pct": 82.0,
+              "risk_pct": 10.98,
+              "mean_tok": 46455.3
+            },
+            "ReASC_LTT": {
+              "status": "EVAL_OVER_BUDGET",
+              "chosen_idx": 7,
+              "c100": 75.0,
+              "coverage_pct": 85.0,
+              "risk_pct": 11.76,
+              "mean_tok": 58560.5
+            },
+            "DualThr_LTT": {
+              "status": "EVAL_OVER_BUDGET",
+              "chosen_idx": 10,
+              "c100": 67.0,
+              "coverage_pct": 69.0,
+              "risk_pct": 2.9,
+              "mean_tok": 50445.6
+            },
+            "F2R2_LTT": {
+              "status": "FEASIBLE",
+              "chosen_idx": 10,
+              "c100": 70.0,
+              "coverage_pct": 79.0,
+              "risk_pct": 11.39,
+              "mean_tok": 36217.9
+            },
+            "F2R3_LTT": {
+              "status": "EVAL_OVER_BUDGET",
+              "chosen_idx": 4,
+              "c100": 76.0,
+              "coverage_pct": 90.0,
+              "risk_pct": 15.56,
+              "mean_tok": 49954.2
+            },
+            "K4": {
+              "status": "FEASIBLE",
+              "chosen_idx": 8,
+              "c100": 75.0,
+              "coverage_pct": 83.0,
+              "risk_pct": 9.64,
+              "mean_tok": 35120.4
+            },
+            "K8": {
+              "status": "FEASIBLE",
+              "chosen_idx": 34,
+              "c100": 7.0,
+              "coverage_pct": 7.0,
+              "risk_pct": 0.0,
+              "mean_tok": 27852.6
+            },
+            "Random_K_mixture": {
+              "status": "FEASIBLE",
+              "chosen_idx": 7,
+              "c100": 74.0,
+              "coverage_pct": 84.0,
+              "risk_pct": 11.9,
+              "mean_tok": 38969.4
+            }
+          }
+        },
+        "Blind2026-90": {
+          "n_cal": 621,
+          "n_eval": 90,
+          "arms": {
+            "Stable": {
+              "status": "FEASIBLE",
+              "chosen_idx": 9,
+              "c100": 95.56,
+              "coverage_pct": 95.56,
+              "risk_pct": 0.0,
+              "mean_tok": 52113.2
+            },
+            "P": {
+              "status": "FEASIBLE",
+              "chosen_idx": 14,
+              "c100": 92.22,
+              "coverage_pct": 92.22,
+              "risk_pct": 0.0,
+              "mean_tok": 52005.2
+            },
+            "K2_then_Exact8": {
+              "status": "FEASIBLE",
+              "chosen_idx": 9,
+              "c100": 96.67,
+              "coverage_pct": 96.67,
+              "risk_pct": 0.0,
+              "mean_tok": 45217.4
+            },
+            "K6": {
+              "status": "FEASIBLE",
+              "chosen_idx": 10,
+              "c100": 93.33,
+              "coverage_pct": 93.33,
+              "risk_pct": 0.0,
+              "mean_tok": 70624.8
+            },
+            "ReASC_LTT": {
+              "status": "EVAL_OVER_BUDGET",
+              "chosen_idx": 9,
+              "c100": 95.56,
+              "coverage_pct": 95.56,
+              "risk_pct": 0.0,
+              "mean_tok": 81262.0
+            },
+            "DualThr_LTT": {
+              "status": "FEASIBLE",
+              "chosen_idx": 10,
+              "c100": 88.89,
+              "coverage_pct": 88.89,
+              "risk_pct": 0.0,
+              "mean_tok": 56373.8
+            },
+            "F2R2_LTT": {
+              "status": "FEASIBLE",
+              "chosen_idx": 12,
+              "c100": 88.89,
+              "coverage_pct": 90.0,
+              "risk_pct": 1.23,
+              "mean_tok": 36273.1
+            },
+            "F2R3_LTT": {
+              "status": "FEASIBLE",
+              "chosen_idx": 9,
+              "c100": 95.56,
+              "coverage_pct": 95.56,
+              "risk_pct": 0.0,
+              "mean_tok": 65375.9
+            },
+            "K4": {
+              "status": "FEASIBLE",
+              "chosen_idx": 14,
+              "c100": 91.11,
+              "coverage_pct": 91.11,
+              "risk_pct": 0.0,
+              "mean_tok": 60499.0
+            },
+            "K8": {
+              "status": "FEASIBLE",
+              "chosen_idx": 33,
+              "c100": 13.33,
+              "coverage_pct": 13.33,
+              "risk_pct": 0.0,
+              "mean_tok": 70728.3
+            },
+            "Random_K_mixture": {
+              "status": "FEASIBLE",
+              "chosen_idx": 11,
+              "c100": 92.22,
+              "coverage_pct": 92.22,
+              "risk_pct": 0.0,
+              "mean_tok": 69902.8
+            }
+          }
+        },
+        "P1_Blind120": {
+          "n_cal": 591,
+          "n_eval": 120,
+          "arms": {
+            "Stable": {
+              "status": "FEASIBLE",
+              "chosen_idx": 1,
+              "c100": 73.33,
+              "coverage_pct": 100.0,
+              "risk_pct": 26.67,
+              "mean_tok": 86219.3
+            },
+            "P": {
+              "status": "FEASIBLE",
+              "chosen_idx": 4,
+              "c100": 72.5,
+              "coverage_pct": 98.33,
+              "risk_pct": 26.27,
+              "mean_tok": 71486.1
+            },
+            "K2_then_Exact8": {
+              "status": "FEASIBLE",
+              "chosen_idx": 1,
+              "c100": 73.33,
+              "coverage_pct": 100.0,
+              "risk_pct": 26.67,
+              "mean_tok": 96867.6
+            },
+            "K6": {
+              "status": "FEASIBLE",
+              "chosen_idx": 2,
+              "c100": 73.33,
+              "coverage_pct": 100.0,
+              "risk_pct": 26.67,
+              "mean_tok": 107132.7
+            },
+            "ReASC_LTT": {
+              "status": "FEASIBLE",
+              "chosen_idx": 2,
+              "c100": 73.33,
+              "coverage_pct": 98.33,
+              "risk_pct": 25.42,
+              "mean_tok": 106550.3
+            },
+            "DualThr_LTT": {
+              "status": "FEASIBLE",
+              "chosen_idx": 1,
+              "c100": 70.83,
+              "coverage_pct": 98.33,
+              "risk_pct": 27.97,
+              "mean_tok": 49633.4
+            },
+            "F2R2_LTT": {
+              "status": "FEASIBLE",
+              "chosen_idx": 1,
+              "c100": 72.5,
+              "coverage_pct": 99.17,
+              "risk_pct": 26.89,
+              "mean_tok": 73255.9
+            },
+            "F2R3_LTT": {
+              "status": "EVAL_OVER_BUDGET",
+              "chosen_idx": 0,
+              "c100": 74.17,
+              "coverage_pct": 100.0,
+              "risk_pct": 25.83,
+              "mean_tok": 111043.2
+            },
+            "K4": {
+              "status": "FEASIBLE",
+              "chosen_idx": 4,
+              "c100": 72.5,
+              "coverage_pct": 99.17,
+              "risk_pct": 26.89,
+              "mean_tok": 83208.6
+            },
+            "K8": {
+              "status": "FEASIBLE",
+              "chosen_idx": 33,
+              "c100": 49.17,
+              "coverage_pct": 56.67,
+              "risk_pct": 13.24,
+              "mean_tok": 107270.1
+            },
+            "Random_K_mixture": {
+              "status": "FEASIBLE",
+              "chosen_idx": 3,
+              "c100": 73.33,
+              "coverage_pct": 99.17,
+              "risk_pct": 26.05,
+              "mean_tok": 100970.3
+            }
+          }
+        },
+        "B1_New140": {
+          "n_cal": 571,
+          "n_eval": 140,
+          "arms": {
+            "Stable": {
+              "status": "FEASIBLE",
+              "chosen_idx": 7,
+              "c100": 86.43,
+              "coverage_pct": 98.57,
+              "risk_pct": 12.32,
+              "mean_tok": 42779.8
+            },
+            "P": {
+              "status": "FEASIBLE",
+              "chosen_idx": 9,
+              "c100": 85.71,
+              "coverage_pct": 98.57,
+              "risk_pct": 13.04,
+              "mean_tok": 42675.2
+            },
+            "K2_then_Exact8": {
+              "status": "FEASIBLE",
+              "chosen_idx": 7,
+              "c100": 86.43,
+              "coverage_pct": 97.86,
+              "risk_pct": 11.68,
+              "mean_tok": 52409.1
+            },
+            "K6": {
+              "status": "FEASIBLE",
+              "chosen_idx": 6,
+              "c100": 86.43,
+              "coverage_pct": 98.57,
+              "risk_pct": 12.32,
+              "mean_tok": 63049.4
+            },
+            "ReASC_LTT": {
+              "status": "FEASIBLE",
+              "chosen_idx": 7,
+              "c100": 86.43,
+              "coverage_pct": 97.86,
+              "risk_pct": 11.68,
+              "mean_tok": 57227.9
+            },
+            "DualThr_LTT": {
+              "status": "FEASIBLE",
+              "chosen_idx": 5,
+              "c100": 85.0,
+              "coverage_pct": 97.86,
+              "risk_pct": 13.14,
+              "mean_tok": 39491.5
+            },
+            "F2R2_LTT": {
+              "status": "FEASIBLE",
+              "chosen_idx": 11,
+              "c100": 85.0,
+              "coverage_pct": 95.0,
+              "risk_pct": 10.53,
+              "mean_tok": 41180.5
+            },
+            "F2R3_LTT": {
+              "status": "FEASIBLE",
+              "chosen_idx": 7,
+              "c100": 86.43,
+              "coverage_pct": 97.86,
+              "risk_pct": 11.68,
+              "mean_tok": 65749.0
+            },
+            "K4": {
+              "status": "FEASIBLE",
+              "chosen_idx": 8,
+              "c100": 85.0,
+              "coverage_pct": 97.14,
+              "risk_pct": 12.5,
+              "mean_tok": 53951.6
+            },
+            "K8": {
+              "status": "EVAL_OVER_BUDGET",
+              "chosen_idx": 33,
+              "c100": 69.29,
+              "coverage_pct": 72.14,
+              "risk_pct": 3.96,
+              "mean_tok": 82439.8
+            },
+            "Random_K_mixture": {
+              "status": "FEASIBLE",
+              "chosen_idx": 7,
+              "c100": 86.43,
+              "coverage_pct": 97.86,
+              "risk_pct": 11.68,
+              "mean_tok": 59185.3
+            }
+          }
+        }
+      },
+      "summary_by_arm": {
+        "Stable": {
+          "n_feasible_folds": 6,
+          "failures_by_cohort": {},
+          "mean_feasible_c100": 85.32,
+          "mean_feasible_risk_pct": 9.762,
+          "mean_feasible_tok": 54078.8,
+          "worst_group_feasible": {
+            "cohort": "P1_Blind120",
+            "c100": 73.33,
+            "risk_pct": 26.67
+          }
+        },
+        "P": {
+          "n_feasible_folds": 6,
+          "failures_by_cohort": {},
+          "mean_feasible_c100": 83.675,
+          "mean_feasible_risk_pct": 9.272,
+          "mean_feasible_tok": 50963.8,
+          "worst_group_feasible": {
+            "cohort": "P1_Blind120",
+            "c100": 72.5,
+            "risk_pct": 26.27
+          }
+        },
+        "K2_then_Exact8": {
+          "n_feasible_folds": 6,
+          "failures_by_cohort": {},
+          "mean_feasible_c100": 85.672,
+          "mean_feasible_risk_pct": 9.635,
+          "mean_feasible_tok": 57872.5,
+          "worst_group_feasible": {
+            "cohort": "P1_Blind120",
+            "c100": 73.33,
+            "risk_pct": 26.67
+          }
+        },
+        "K6": {
+          "n_feasible_folds": 5,
+          "failures_by_cohort": {
+            "BlindDeepMath-100": "EVAL_OVER_BUDGET"
+          },
+          "mean_feasible_c100": 86.14,
+          "mean_feasible_risk_pct": 9.226,
+          "mean_feasible_tok": 76420.1,
+          "worst_group_feasible": {
+            "cohort": "P1_Blind120",
+            "c100": 73.33,
+            "risk_pct": 26.67
+          }
+        },
+        "ReASC_LTT": {
+          "n_feasible_folds": 3,
+          "failures_by_cohort": {
+            "Hard-201": "EVAL_OVER_BUDGET",
+            "BlindDeepMath-100": "EVAL_OVER_BUDGET",
+            "Blind2026-90": "EVAL_OVER_BUDGET"
+          },
+          "mean_feasible_c100": 86.587,
+          "mean_feasible_risk_pct": 12.367,
+          "mean_feasible_tok": 66902.6,
+          "worst_group_feasible": {
+            "cohort": "P1_Blind120",
+            "c100": 73.33,
+            "risk_pct": 25.42
+          }
+        },
+        "DualThr_LTT": {
+          "n_feasible_folds": 5,
+          "failures_by_cohort": {
+            "BlindDeepMath-100": "EVAL_OVER_BUDGET"
+          },
+          "mean_feasible_c100": 82.874,
+          "mean_feasible_risk_pct": 10.158,
+          "mean_feasible_tok": 42669.3,
+          "worst_group_feasible": {
+            "cohort": "Hard-201",
+            "c100": 69.65,
+            "risk_pct": 9.68
+          }
+        },
+        "F2R2_LTT": {
+          "n_feasible_folds": 6,
+          "failures_by_cohort": {},
+          "mean_feasible_c100": 81.422,
+          "mean_feasible_risk_pct": 9.415,
+          "mean_feasible_tok": 44640.8,
+          "worst_group_feasible": {
+            "cohort": "BlindDeepMath-100",
+            "c100": 70.0,
+            "risk_pct": 11.39
+          }
+        },
+        "F2R3_LTT": {
+          "n_feasible_folds": 4,
+          "failures_by_cohort": {
+            "BlindDeepMath-100": "EVAL_OVER_BUDGET",
+            "P1_Blind120": "EVAL_OVER_BUDGET"
+          },
+          "mean_feasible_c100": 90.025,
+          "mean_feasible_risk_pct": 4.832,
+          "mean_feasible_tok": 66849.7,
+          "worst_group_feasible": {
+            "cohort": "Hard-201",
+            "c100": 78.11,
+            "risk_pct": 7.65
+          }
+        },
+        "K4": {
+          "n_feasible_folds": 6,
+          "failures_by_cohort": {},
+          "mean_feasible_c100": 83.372,
+          "mean_feasible_risk_pct": 9.56,
+          "mean_feasible_tok": 59360.5,
+          "worst_group_feasible": {
+            "cohort": "P1_Blind120",
+            "c100": 72.5,
+            "risk_pct": 26.89
+          }
+        },
+        "K8": {
+          "n_feasible_folds": 4,
+          "failures_by_cohort": {
+            "fresh2025": "EVAL_OVER_BUDGET",
+            "B1_New140": "EVAL_OVER_BUDGET"
+          },
+          "mean_feasible_c100": 27.325,
+          "mean_feasible_risk_pct": 3.92,
+          "mean_feasible_tok": 70518.2,
+          "worst_group_feasible": {
+            "cohort": "BlindDeepMath-100",
+            "c100": 7.0,
+            "risk_pct": 0.0
+          }
+        },
+        "Random_K_mixture": {
+          "n_feasible_folds": 6,
+          "failures_by_cohort": {},
+          "mean_feasible_c100": 83.767,
+          "mean_feasible_risk_pct": 9.568,
+          "mean_feasible_tok": 68709.4,
+          "worst_group_feasible": {
+            "cohort": "P1_Blind120",
+            "c100": 73.33,
+            "risk_pct": 26.05
+          }
+        }
+      }
+    },
+    "a0.15_cap0.65_m320": {
+      "folds": {
+        "Hard-201": {
+          "n_cal": 510,
+          "n_eval": 201,
+          "arms": {
+            "Stable": {
+              "status": "FEASIBLE",
+              "chosen_idx": 10,
+              "c100": 78.11,
+              "coverage_pct": 83.58,
+              "risk_pct": 6.55,
+              "mean_tok": 69185.3
+            },
+            "P": {
+              "status": "FEASIBLE",
+              "chosen_idx": 14,
+              "c100": 75.62,
+              "coverage_pct": 81.09,
+              "risk_pct": 6.75,
+              "mean_tok": 66917.1
+            },
+            "K2_then_Exact8": {
+              "status": "FEASIBLE",
+              "chosen_idx": 10,
+              "c100": 77.61,
+              "coverage_pct": 83.58,
+              "risk_pct": 7.14,
+              "mean_tok": 72797.6
+            },
+            "K6": {
+              "status": "FEASIBLE",
+              "chosen_idx": 11,
+              "c100": 76.62,
+              "coverage_pct": 82.09,
+              "risk_pct": 6.67,
+              "mean_tok": 84866.9
+            },
+            "ReASC_LTT": {
+              "status": "EVAL_OVER_BUDGET",
+              "chosen_idx": 9,
+              "c100": 79.6,
+              "coverage_pct": 86.07,
+              "risk_pct": 7.51,
+              "mean_tok": 89993.2
+            },
+            "DualThr_LTT": {
+              "status": "FEASIBLE",
+              "chosen_idx": 12,
+              "c100": 72.14,
+              "coverage_pct": 77.61,
+              "risk_pct": 7.05,
+              "mean_tok": 49414.5
+            },
+            "F2R2_LTT": {
+              "status": "FEASIBLE",
+              "chosen_idx": 13,
+              "c100": 70.15,
+              "coverage_pct": 75.12,
+              "risk_pct": 6.62,
+              "mean_tok": 47228.8
+            },
+            "F2R3_LTT": {
+              "status": "FEASIBLE",
+              "chosen_idx": 10,
+              "c100": 75.62,
+              "coverage_pct": 81.59,
+              "risk_pct": 7.32,
+              "mean_tok": 80802.6
+            },
+            "K4": {
+              "status": "FEASIBLE",
+              "chosen_idx": 13,
+              "c100": 73.13,
+              "coverage_pct": 79.6,
+              "risk_pct": 8.12,
+              "mean_tok": 68307.5
+            },
+            "K8": {
+              "status": "FEASIBLE",
+              "chosen_idx": 34,
+              "c100": 39.8,
+              "coverage_pct": 40.8,
+              "risk_pct": 2.44,
+              "mean_tok": 76221.8
+            },
+            "Random_K_mixture": {
+              "status": "FEASIBLE",
+              "chosen_idx": 11,
+              "c100": 73.63,
+              "coverage_pct": 79.6,
+              "risk_pct": 7.5,
+              "mean_tok": 84304.7
+            }
+          }
+        },
+        "fresh2025": {
+          "n_cal": 651,
+          "n_eval": 60,
+          "arms": {
+            "Stable": {
+              "status": "FEASIBLE",
+              "chosen_idx": 9,
+              "c100": 100.0,
+              "coverage_pct": 100.0,
+              "risk_pct": 0.0,
+              "mean_tok": 33688.4
+            },
+            "P": {
+              "status": "FEASIBLE",
+              "chosen_idx": 14,
+              "c100": 100.0,
+              "coverage_pct": 100.0,
+              "risk_pct": 0.0,
+              "mean_tok": 33688.4
+            },
+            "K2_then_Exact8": {
+              "status": "FEASIBLE",
+              "chosen_idx": 9,
+              "c100": 100.0,
+              "coverage_pct": 100.0,
+              "risk_pct": 0.0,
+              "mean_tok": 39822.6
+            },
+            "K6": {
+              "status": "FEASIBLE",
+              "chosen_idx": 10,
+              "c100": 100.0,
+              "coverage_pct": 100.0,
+              "risk_pct": 0.0,
+              "mean_tok": 56426.8
+            },
+            "ReASC_LTT": {
+              "status": "FEASIBLE",
+              "chosen_idx": 9,
+              "c100": 100.0,
+              "coverage_pct": 100.0,
+              "risk_pct": 0.0,
+              "mean_tok": 36929.7
+            },
+            "DualThr_LTT": {
+              "status": "FEASIBLE",
+              "chosen_idx": 10,
+              "c100": 100.0,
+              "coverage_pct": 100.0,
+              "risk_pct": 0.0,
+              "mean_tok": 33688.4
+            },
+            "F2R2_LTT": {
+              "status": "FEASIBLE",
+              "chosen_idx": 12,
+              "c100": 100.0,
+              "coverage_pct": 100.0,
+              "risk_pct": 0.0,
+              "mean_tok": 33688.4
+            },
+            "F2R3_LTT": {
+              "status": "FEASIBLE",
+              "chosen_idx": 9,
+              "c100": 100.0,
+              "coverage_pct": 100.0,
+              "risk_pct": 0.0,
+              "mean_tok": 55471.2
+            },
+            "K4": {
+              "status": "FEASIBLE",
+              "chosen_idx": 14,
+              "c100": 100.0,
+              "coverage_pct": 100.0,
+              "risk_pct": 0.0,
+              "mean_tok": 55075.9
+            },
+            "K8": {
+              "status": "EVAL_OVER_BUDGET",
+              "chosen_idx": 33,
+              "c100": 71.67,
+              "coverage_pct": 71.67,
+              "risk_pct": 0.0,
+              "mean_tok": 90316.7
+            },
+            "Random_K_mixture": {
+              "status": "FEASIBLE",
+              "chosen_idx": 11,
+              "c100": 100.0,
+              "coverage_pct": 100.0,
+              "risk_pct": 0.0,
+              "mean_tok": 59183.6
+            }
+          }
+        },
+        "BlindDeepMath-100": {
+          "n_cal": 611,
+          "n_eval": 100,
+          "arms": {
+            "Stable": {
+              "status": "FEASIBLE",
+              "chosen_idx": 8,
+              "c100": 75.0,
+              "coverage_pct": 82.0,
+              "risk_pct": 8.54,
+              "mean_tok": 43262.7
+            },
+            "P": {
+              "status": "FEASIBLE",
+              "chosen_idx": 12,
+              "c100": 73.0,
+              "coverage_pct": 79.0,
+              "risk_pct": 7.59,
+              "mean_tok": 39630.5
+            },
+            "K2_then_Exact8": {
+              "status": "FEASIBLE",
+              "chosen_idx": 8,
+              "c100": 76.0,
+              "coverage_pct": 83.0,
+              "risk_pct": 8.43,
+              "mean_tok": 44106.0
+            },
+            "K6": {
+              "status": "EVAL_OVER_BUDGET",
+              "chosen_idx": 9,
+              "c100": 73.0,
+              "coverage_pct": 80.0,
+              "risk_pct": 8.75,
+              "mean_tok": 46455.3
+            },
+            "ReASC_LTT": {
+              "status": "EVAL_OVER_BUDGET",
+              "chosen_idx": 8,
+              "c100": 74.0,
+              "coverage_pct": 82.0,
+              "risk_pct": 9.76,
+              "mean_tok": 58560.5
+            },
+            "DualThr_LTT": {
+              "status": "EVAL_OVER_BUDGET",
+              "chosen_idx": 10,
+              "c100": 67.0,
+              "coverage_pct": 69.0,
+              "risk_pct": 2.9,
+              "mean_tok": 50445.6
+            },
+            "F2R2_LTT": {
+              "status": "FEASIBLE",
+              "chosen_idx": 11,
+              "c100": 68.0,
+              "coverage_pct": 76.0,
+              "risk_pct": 10.53,
+              "mean_tok": 36217.9
+            },
+            "F2R3_LTT": {
+              "status": "EVAL_OVER_BUDGET",
+              "chosen_idx": 7,
+              "c100": 75.0,
+              "coverage_pct": 85.0,
+              "risk_pct": 11.76,
+              "mean_tok": 49954.2
+            },
+            "K4": {
+              "status": "FEASIBLE",
+              "chosen_idx": 9,
+              "c100": 75.0,
+              "coverage_pct": 83.0,
+              "risk_pct": 9.64,
+              "mean_tok": 35120.4
+            },
+            "K8": {
+              "status": "FEASIBLE",
+              "chosen_idx": 34,
+              "c100": 7.0,
+              "coverage_pct": 7.0,
+              "risk_pct": 0.0,
+              "mean_tok": 27852.6
+            },
+            "Random_K_mixture": {
+              "status": "FEASIBLE",
+              "chosen_idx": 8,
+              "c100": 74.0,
+              "coverage_pct": 83.0,
+              "risk_pct": 10.84,
+              "mean_tok": 38969.4
+            }
+          }
+        },
+        "Blind2026-90": {
+          "n_cal": 621,
+          "n_eval": 90,
+          "arms": {
+            "Stable": {
+              "status": "FEASIBLE",
+              "chosen_idx": 10,
+              "c100": 95.56,
+              "coverage_pct": 95.56,
+              "risk_pct": 0.0,
+              "mean_tok": 52408.1
+            },
+            "P": {
+              "status": "FEASIBLE",
+              "chosen_idx": 14,
+              "c100": 92.22,
+              "coverage_pct": 92.22,
+              "risk_pct": 0.0,
+              "mean_tok": 52005.2
+            },
+            "K2_then_Exact8": {
+              "status": "FEASIBLE",
+              "chosen_idx": 11,
+              "c100": 94.44,
+              "coverage_pct": 94.44,
+              "risk_pct": 0.0,
+              "mean_tok": 45957.5
+            },
+            "K6": {
+              "status": "FEASIBLE",
+              "chosen_idx": 11,
+              "c100": 92.22,
+              "coverage_pct": 92.22,
+              "risk_pct": 0.0,
+              "mean_tok": 70624.8
+            },
+            "ReASC_LTT": {
+              "status": "EVAL_OVER_BUDGET",
+              "chosen_idx": 10,
+              "c100": 95.56,
+              "coverage_pct": 95.56,
+              "risk_pct": 0.0,
+              "mean_tok": 81262.0
+            },
+            "DualThr_LTT": {
+              "status": "FEASIBLE",
+              "chosen_idx": 10,
+              "c100": 88.89,
+              "coverage_pct": 88.89,
+              "risk_pct": 0.0,
+              "mean_tok": 56373.8
+            },
+            "F2R2_LTT": {
+              "status": "FEASIBLE",
+              "chosen_idx": 13,
+              "c100": 85.56,
+              "coverage_pct": 86.67,
+              "risk_pct": 1.28,
+              "mean_tok": 36273.1
+            },
+            "F2R3_LTT": {
+              "status": "FEASIBLE",
+              "chosen_idx": 11,
+              "c100": 91.11,
+              "coverage_pct": 91.11,
+              "risk_pct": 0.0,
+              "mean_tok": 65375.9
+            },
+            "K4": {
+              "status": "FEASIBLE",
+              "chosen_idx": 14,
+              "c100": 91.11,
+              "coverage_pct": 91.11,
+              "risk_pct": 0.0,
+              "mean_tok": 60499.0
+            },
+            "K8": {
+              "status": "FEASIBLE",
+              "chosen_idx": 33,
+              "c100": 13.33,
+              "coverage_pct": 13.33,
+              "risk_pct": 0.0,
+              "mean_tok": 70728.3
+            },
+            "Random_K_mixture": {
+              "status": "FEASIBLE",
+              "chosen_idx": 12,
+              "c100": 92.22,
+              "coverage_pct": 92.22,
+              "risk_pct": 0.0,
+              "mean_tok": 70379.4
+            }
+          }
+        },
+        "P1_Blind120": {
+          "n_cal": 591,
+          "n_eval": 120,
+          "arms": {
+            "Stable": {
+              "status": "FEASIBLE",
+              "chosen_idx": 2,
+              "c100": 73.33,
+              "coverage_pct": 98.33,
+              "risk_pct": 25.42,
+              "mean_tok": 86219.3
+            },
+            "P": {
+              "status": "FEASIBLE",
+              "chosen_idx": 5,
+              "c100": 71.67,
+              "coverage_pct": 97.5,
+              "risk_pct": 26.5,
+              "mean_tok": 71486.1
+            },
+            "K2_then_Exact8": {
+              "status": "FEASIBLE",
+              "chosen_idx": 2,
+              "c100": 73.33,
+              "coverage_pct": 98.33,
+              "risk_pct": 25.42,
+              "mean_tok": 96867.6
+            },
+            "K6": {
+              "status": "FEASIBLE",
+              "chosen_idx": 3,
+              "c100": 73.33,
+              "coverage_pct": 98.33,
+              "risk_pct": 25.42,
+              "mean_tok": 107132.7
+            },
+            "ReASC_LTT": {
+              "status": "FEASIBLE",
+              "chosen_idx": 2,
+              "c100": 73.33,
+              "coverage_pct": 98.33,
+              "risk_pct": 25.42,
+              "mean_tok": 106550.3
+            },
+            "DualThr_LTT": {
+              "status": "FEASIBLE",
+              "chosen_idx": 5,
+              "c100": 70.0,
+              "coverage_pct": 94.17,
+              "risk_pct": 25.66,
+              "mean_tok": 73365.5
+            },
+            "F2R2_LTT": {
+              "status": "FEASIBLE",
+              "chosen_idx": 2,
+              "c100": 72.5,
+              "coverage_pct": 98.33,
+              "risk_pct": 26.27,
+              "mean_tok": 73255.9
+            },
+            "F2R3_LTT": {
+              "status": "EVAL_OVER_BUDGET",
+              "chosen_idx": 1,
+              "c100": 74.17,
+              "coverage_pct": 99.17,
+              "risk_pct": 25.21,
+              "mean_tok": 111043.2
+            },
+            "K4": {
+              "status": "FEASIBLE",
+              "chosen_idx": 5,
+              "c100": 72.5,
+              "coverage_pct": 96.67,
+              "risk_pct": 25.0,
+              "mean_tok": 83208.6
+            },
+            "K8": {
+              "status": "FEASIBLE",
+              "chosen_idx": 33,
+              "c100": 49.17,
+              "coverage_pct": 56.67,
+              "risk_pct": 13.24,
+              "mean_tok": 107270.1
+            },
+            "Random_K_mixture": {
+              "status": "FEASIBLE",
+              "chosen_idx": 4,
+              "c100": 73.33,
+              "coverage_pct": 96.67,
+              "risk_pct": 24.14,
+              "mean_tok": 100970.3
+            }
+          }
+        },
+        "B1_New140": {
+          "n_cal": 571,
+          "n_eval": 140,
+          "arms": {
+            "Stable": {
+              "status": "FEASIBLE",
+              "chosen_idx": 8,
+              "c100": 86.43,
+              "coverage_pct": 98.57,
+              "risk_pct": 12.32,
+              "mean_tok": 44292.1
+            },
+            "P": {
+              "status": "FEASIBLE",
+              "chosen_idx": 9,
+              "c100": 85.71,
+              "coverage_pct": 98.57,
+              "risk_pct": 13.04,
+              "mean_tok": 42675.2
+            },
+            "K2_then_Exact8": {
+              "status": "FEASIBLE",
+              "chosen_idx": 8,
+              "c100": 86.43,
+              "coverage_pct": 97.86,
+              "risk_pct": 11.68,
+              "mean_tok": 52409.1
+            },
+            "K6": {
+              "status": "FEASIBLE",
+              "chosen_idx": 9,
+              "c100": 86.43,
+              "coverage_pct": 97.86,
+              "risk_pct": 11.68,
+              "mean_tok": 63049.4
+            },
+            "ReASC_LTT": {
+              "status": "FEASIBLE",
+              "chosen_idx": 8,
+              "c100": 86.43,
+              "coverage_pct": 97.14,
+              "risk_pct": 11.03,
+              "mean_tok": 57227.9
+            },
+            "DualThr_LTT": {
+              "status": "FEASIBLE",
+              "chosen_idx": 10,
+              "c100": 85.0,
+              "coverage_pct": 90.71,
+              "risk_pct": 6.3,
+              "mean_tok": 53558.5
+            },
+            "F2R2_LTT": {
+              "status": "FEASIBLE",
+              "chosen_idx": 12,
+              "c100": 85.0,
+              "coverage_pct": 94.29,
+              "risk_pct": 9.85,
+              "mean_tok": 41180.5
+            },
+            "F2R3_LTT": {
+              "status": "FEASIBLE",
+              "chosen_idx": 7,
+              "c100": 86.43,
+              "coverage_pct": 97.86,
+              "risk_pct": 11.68,
+              "mean_tok": 65749.0
+            },
+            "K4": {
+              "status": "FEASIBLE",
+              "chosen_idx": 8,
+              "c100": 85.0,
+              "coverage_pct": 97.14,
+              "risk_pct": 12.5,
+              "mean_tok": 53951.6
+            },
+            "K8": {
+              "status": "EVAL_OVER_BUDGET",
+              "chosen_idx": 33,
+              "c100": 69.29,
+              "coverage_pct": 72.14,
+              "risk_pct": 3.96,
+              "mean_tok": 82439.8
+            },
+            "Random_K_mixture": {
+              "status": "FEASIBLE",
+              "chosen_idx": 7,
+              "c100": 86.43,
+              "coverage_pct": 97.86,
+              "risk_pct": 11.68,
+              "mean_tok": 59185.3
+            }
+          }
+        }
+      },
+      "summary_by_arm": {
+        "Stable": {
+          "n_feasible_folds": 6,
+          "failures_by_cohort": {},
+          "mean_feasible_c100": 84.738,
+          "mean_feasible_risk_pct": 8.805,
+          "mean_feasible_tok": 54842.7,
+          "worst_group_feasible": {
+            "cohort": "P1_Blind120",
+            "c100": 73.33,
+            "risk_pct": 25.42
+          }
+        },
+        "P": {
+          "n_feasible_folds": 6,
+          "failures_by_cohort": {},
+          "mean_feasible_c100": 83.037,
+          "mean_feasible_risk_pct": 8.98,
+          "mean_feasible_tok": 51067.1,
+          "worst_group_feasible": {
+            "cohort": "P1_Blind120",
+            "c100": 71.67,
+            "risk_pct": 26.5
+          }
+        },
+        "K2_then_Exact8": {
+          "n_feasible_folds": 6,
+          "failures_by_cohort": {},
+          "mean_feasible_c100": 84.635,
+          "mean_feasible_risk_pct": 8.778,
+          "mean_feasible_tok": 58660.1,
+          "worst_group_feasible": {
+            "cohort": "P1_Blind120",
+            "c100": 73.33,
+            "risk_pct": 25.42
+          }
+        },
+        "K6": {
+          "n_feasible_folds": 5,
+          "failures_by_cohort": {
+            "BlindDeepMath-100": "EVAL_OVER_BUDGET"
+          },
+          "mean_feasible_c100": 85.72,
+          "mean_feasible_risk_pct": 8.754,
+          "mean_feasible_tok": 76420.1,
+          "worst_group_feasible": {
+            "cohort": "P1_Blind120",
+            "c100": 73.33,
+            "risk_pct": 25.42
+          }
+        },
+        "ReASC_LTT": {
+          "n_feasible_folds": 3,
+          "failures_by_cohort": {
+            "Hard-201": "EVAL_OVER_BUDGET",
+            "BlindDeepMath-100": "EVAL_OVER_BUDGET",
+            "Blind2026-90": "EVAL_OVER_BUDGET"
+          },
+          "mean_feasible_c100": 86.587,
+          "mean_feasible_risk_pct": 12.15,
+          "mean_feasible_tok": 66902.6,
+          "worst_group_feasible": {
+            "cohort": "P1_Blind120",
+            "c100": 73.33,
+            "risk_pct": 25.42
+          }
+        },
+        "DualThr_LTT": {
+          "n_feasible_folds": 5,
+          "failures_by_cohort": {
+            "BlindDeepMath-100": "EVAL_OVER_BUDGET"
+          },
+          "mean_feasible_c100": 83.206,
+          "mean_feasible_risk_pct": 7.802,
+          "mean_feasible_tok": 53280.1,
+          "worst_group_feasible": {
+            "cohort": "P1_Blind120",
+            "c100": 70.0,
+            "risk_pct": 25.66
+          }
+        },
+        "F2R2_LTT": {
+          "n_feasible_folds": 6,
+          "failures_by_cohort": {},
+          "mean_feasible_c100": 80.202,
+          "mean_feasible_risk_pct": 9.092,
+          "mean_feasible_tok": 44640.8,
+          "worst_group_feasible": {
+            "cohort": "BlindDeepMath-100",
+            "c100": 68.0,
+            "risk_pct": 10.53
+          }
+        },
+        "F2R3_LTT": {
+          "n_feasible_folds": 4,
+          "failures_by_cohort": {
+            "BlindDeepMath-100": "EVAL_OVER_BUDGET",
+            "P1_Blind120": "EVAL_OVER_BUDGET"
+          },
+          "mean_feasible_c100": 88.29,
+          "mean_feasible_risk_pct": 4.75,
+          "mean_feasible_tok": 66849.7,
+          "worst_group_feasible": {
+            "cohort": "Hard-201",
+            "c100": 75.62,
+            "risk_pct": 7.32
+          }
+        },
+        "K4": {
+          "n_feasible_folds": 6,
+          "failures_by_cohort": {},
+          "mean_feasible_c100": 82.79,
+          "mean_feasible_risk_pct": 9.21,
+          "mean_feasible_tok": 59360.5,
+          "worst_group_feasible": {
+            "cohort": "P1_Blind120",
+            "c100": 72.5,
+            "risk_pct": 25.0
+          }
+        },
+        "K8": {
+          "n_feasible_folds": 4,
+          "failures_by_cohort": {
+            "fresh2025": "EVAL_OVER_BUDGET",
+            "B1_New140": "EVAL_OVER_BUDGET"
+          },
+          "mean_feasible_c100": 27.325,
+          "mean_feasible_risk_pct": 3.92,
+          "mean_feasible_tok": 70518.2,
+          "worst_group_feasible": {
+            "cohort": "BlindDeepMath-100",
+            "c100": 7.0,
+            "risk_pct": 0.0
+          }
+        },
+        "Random_K_mixture": {
+          "n_feasible_folds": 6,
+          "failures_by_cohort": {},
+          "mean_feasible_c100": 83.268,
+          "mean_feasible_risk_pct": 9.027,
+          "mean_feasible_tok": 68832.1,
+          "worst_group_feasible": {
+            "cohort": "P1_Blind120",
+            "c100": 73.33,
+            "risk_pct": 24.14
+          }
+        }
+      }
+    },
+    "a0.1_cap0.65_m80": {
+      "folds": {
+        "Hard-201": {
+          "n_cal": 510,
+          "n_eval": 201,
+          "arms": {
+            "Stable": {
+              "status": "FEASIBLE",
+              "chosen_idx": 20,
+              "c100": 69.15,
+              "coverage_pct": 72.14,
+              "risk_pct": 4.14,
+              "mean_tok": 85586.2
+            },
+            "P": {
+              "status": "FEASIBLE",
+              "chosen_idx": 29,
+              "c100": 51.74,
+              "coverage_pct": 53.73,
+              "risk_pct": 3.7,
+              "mean_tok": 81208.9
+            },
+            "K2_then_Exact8": {
+              "status": "FEASIBLE",
+              "chosen_idx": 20,
+              "c100": 69.15,
+              "coverage_pct": 72.14,
+              "risk_pct": 4.14,
+              "mean_tok": 77489.0
+            },
+            "K6": {
+              "status": "FEASIBLE",
+              "chosen_idx": 27,
+              "c100": 56.72,
+              "coverage_pct": 59.7,
+              "risk_pct": 5.0,
+              "mean_tok": 82614.1
+            },
+            "ReASC_LTT": {
+              "status": "EVAL_OVER_BUDGET",
+              "chosen_idx": 20,
+              "c100": 69.15,
+              "coverage_pct": 72.14,
+              "risk_pct": 4.14,
+              "mean_tok": 89993.2
+            },
+            "DualThr_LTT": {
+              "status": "FEASIBLE",
+              "chosen_idx": 28,
+              "c100": 50.75,
+              "coverage_pct": 52.24,
+              "risk_pct": 2.86,
+              "mean_tok": 74485.2
+            },
+            "F2R2_LTT": {
+              "status": "UNCERTIFIED_RISK",
+              "chosen_idx": -1,
+              "c100": 0.0,
+              "coverage_pct": 0.0,
+              "risk_pct": null,
+              "mean_tok": 0.0
+            },
+            "F2R3_LTT": {
+              "status": "UNCERTIFIED_RISK",
+              "chosen_idx": -1,
+              "c100": 0.0,
+              "coverage_pct": 0.0,
+              "risk_pct": null,
+              "mean_tok": 0.0
+            },
+            "K4": {
+              "status": "UNCERTIFIED_RISK",
+              "chosen_idx": -1,
+              "c100": 0.0,
+              "coverage_pct": 0.0,
+              "risk_pct": null,
+              "mean_tok": 0.0
+            },
+            "K8": {
+              "status": "CAL_BUDGET_INFEASIBLE",
+              "chosen_idx": -1,
+              "c100": 0.0,
+              "coverage_pct": 0.0,
+              "risk_pct": null,
+              "mean_tok": 0.0
+            },
+            "Random_K_mixture": {
+              "status": "FEASIBLE",
+              "chosen_idx": 20,
+              "c100": 64.68,
+              "coverage_pct": 67.66,
+              "risk_pct": 4.41,
+              "mean_tok": 78184.2
+            }
+          }
+        },
+        "fresh2025": {
+          "n_cal": 651,
+          "n_eval": 60,
+          "arms": {
+            "Stable": {
+              "status": "FEASIBLE",
+              "chosen_idx": 17,
+              "c100": 100.0,
+              "coverage_pct": 100.0,
+              "risk_pct": 0.0,
+              "mean_tok": 38105.1
+            },
+            "P": {
+              "status": "FEASIBLE",
+              "chosen_idx": 29,
+              "c100": 85.0,
+              "coverage_pct": 85.0,
+              "risk_pct": 0.0,
+              "mean_tok": 64110.0
+            },
+            "K2_then_Exact8": {
+              "status": "FEASIBLE",
+              "chosen_idx": 20,
+              "c100": 96.67,
+              "coverage_pct": 96.67,
+              "risk_pct": 0.0,
+              "mean_tok": 46034.7
+            },
+            "K6": {
+              "status": "EVAL_OVER_BUDGET",
+              "chosen_idx": 28,
+              "c100": 86.67,
+              "coverage_pct": 86.67,
+              "risk_pct": 0.0,
+              "mean_tok": 79949.6
+            },
+            "ReASC_LTT": {
+              "status": "FEASIBLE",
+              "chosen_idx": 20,
+              "c100": 96.67,
+              "coverage_pct": 96.67,
+              "risk_pct": 0.0,
+              "mean_tok": 36929.7
+            },
+            "DualThr_LTT": {
+              "status": "FEASIBLE",
+              "chosen_idx": 24,
+              "c100": 91.67,
+              "coverage_pct": 91.67,
+              "risk_pct": 0.0,
+              "mean_tok": 34235.8
+            },
+            "F2R2_LTT": {
+              "status": "UNCERTIFIED_RISK",
+              "chosen_idx": -1,
+              "c100": 0.0,
+              "coverage_pct": 0.0,
+              "risk_pct": null,
+              "mean_tok": 0.0
+            },
+            "F2R3_LTT": {
+              "status": "UNCERTIFIED_RISK",
+              "chosen_idx": -1,
+              "c100": 0.0,
+              "coverage_pct": 0.0,
+              "risk_pct": null,
+              "mean_tok": 0.0
+            },
+            "K4": {
+              "status": "FEASIBLE",
+              "chosen_idx": 28,
+              "c100": 83.33,
+              "coverage_pct": 83.33,
+              "risk_pct": 0.0,
+              "mean_tok": 52071.2
+            },
+            "K8": {
+              "status": "CAL_BUDGET_INFEASIBLE",
+              "chosen_idx": -1,
+              "c100": 0.0,
+              "coverage_pct": 0.0,
+              "risk_pct": null,
+              "mean_tok": 0.0
+            },
+            "Random_K_mixture": {
+              "status": "FEASIBLE",
+              "chosen_idx": 24,
+              "c100": 88.33,
+              "coverage_pct": 88.33,
+              "risk_pct": 0.0,
+              "mean_tok": 58391.8
+            }
+          }
+        },
+        "BlindDeepMath-100": {
+          "n_cal": 611,
+          "n_eval": 100,
+          "arms": {
+            "Stable": {
+              "status": "EVAL_OVER_BUDGET",
+              "chosen_idx": 17,
+              "c100": 64.0,
+              "coverage_pct": 66.0,
+              "risk_pct": 3.03,
+              "mean_tok": 50237.4
+            },
+            "P": {
+              "status": "EVAL_OVER_BUDGET",
+              "chosen_idx": 20,
+              "c100": 60.0,
+              "coverage_pct": 62.0,
+              "risk_pct": 3.23,
+              "mean_tok": 46580.7
+            },
+            "K2_then_Exact8": {
+              "status": "EVAL_OVER_BUDGET",
+              "chosen_idx": 19,
+              "c100": 61.0,
+              "coverage_pct": 63.0,
+              "risk_pct": 3.17,
+              "mean_tok": 50398.8
+            },
+            "K6": {
+              "status": "FEASIBLE",
+              "chosen_idx": 19,
+              "c100": 60.0,
+              "coverage_pct": 62.0,
+              "risk_pct": 3.23,
+              "mean_tok": 42855.4
+            },
+            "ReASC_LTT": {
+              "status": "EVAL_OVER_BUDGET",
+              "chosen_idx": 17,
+              "c100": 64.0,
+              "coverage_pct": 66.0,
+              "risk_pct": 3.03,
+              "mean_tok": 58560.5
+            },
+            "DualThr_LTT": {
+              "status": "EVAL_OVER_BUDGET",
+              "chosen_idx": 15,
+              "c100": 60.0,
+              "coverage_pct": 62.0,
+              "risk_pct": 3.23,
+              "mean_tok": 55452.7
+            },
+            "F2R2_LTT": {
+              "status": "UNCERTIFIED_RISK",
+              "chosen_idx": -1,
+              "c100": 0.0,
+              "coverage_pct": 0.0,
+              "risk_pct": null,
+              "mean_tok": 0.0
+            },
+            "F2R3_LTT": {
+              "status": "UNCERTIFIED_RISK",
+              "chosen_idx": -1,
+              "c100": 0.0,
+              "coverage_pct": 0.0,
+              "risk_pct": null,
+              "mean_tok": 0.0
+            },
+            "K4": {
+              "status": "FEASIBLE",
+              "chosen_idx": 25,
+              "c100": 48.0,
+              "coverage_pct": 49.0,
+              "risk_pct": 2.04,
+              "mean_tok": 28872.2
+            },
+            "K8": {
+              "status": "FEASIBLE",
+              "chosen_idx": 34,
+              "c100": 7.0,
+              "coverage_pct": 7.0,
+              "risk_pct": 0.0,
+              "mean_tok": 27852.6
+            },
+            "Random_K_mixture": {
+              "status": "FEASIBLE",
+              "chosen_idx": 19,
+              "c100": 54.0,
+              "coverage_pct": 56.0,
+              "risk_pct": 3.57,
+              "mean_tok": 37326.2
+            }
+          }
+        },
+        "Blind2026-90": {
+          "n_cal": 621,
+          "n_eval": 90,
+          "arms": {
+            "Stable": {
+              "status": "EVAL_OVER_BUDGET",
+              "chosen_idx": 23,
+              "c100": 70.0,
+              "coverage_pct": 70.0,
+              "risk_pct": 0.0,
+              "mean_tok": 96085.0
+            },
+            "P": {
+              "status": "EVAL_OVER_BUDGET",
+              "chosen_idx": 29,
+              "c100": 38.89,
+              "coverage_pct": 38.89,
+              "risk_pct": 0.0,
+              "mean_tok": 83178.3
+            },
+            "K2_then_Exact8": {
+              "status": "EVAL_OVER_BUDGET",
+              "chosen_idx": 22,
+              "c100": 72.22,
+              "coverage_pct": 72.22,
+              "risk_pct": 0.0,
+              "mean_tok": 85668.6
+            },
+            "K6": {
+              "status": "FEASIBLE",
+              "chosen_idx": 27,
+              "c100": 51.11,
+              "coverage_pct": 51.11,
+              "risk_pct": 0.0,
+              "mean_tok": 77631.7
+            },
+            "ReASC_LTT": {
+              "status": "UNCERTIFIED_RISK",
+              "chosen_idx": -1,
+              "c100": 0.0,
+              "coverage_pct": 0.0,
+              "risk_pct": null,
+              "mean_tok": 0.0
+            },
+            "DualThr_LTT": {
+              "status": "FEASIBLE",
+              "chosen_idx": 24,
+              "c100": 61.11,
+              "coverage_pct": 61.11,
+              "risk_pct": 0.0,
+              "mean_tok": 64113.0
+            },
+            "F2R2_LTT": {
+              "status": "UNCERTIFIED_RISK",
+              "chosen_idx": -1,
+              "c100": 0.0,
+              "coverage_pct": 0.0,
+              "risk_pct": null,
+              "mean_tok": 0.0
+            },
+            "F2R3_LTT": {
+              "status": "UNCERTIFIED_RISK",
+              "chosen_idx": -1,
+              "c100": 0.0,
+              "coverage_pct": 0.0,
+              "risk_pct": null,
+              "mean_tok": 0.0
+            },
+            "K4": {
+              "status": "FEASIBLE",
+              "chosen_idx": 28,
+              "c100": 47.78,
+              "coverage_pct": 47.78,
+              "risk_pct": 0.0,
+              "mean_tok": 51985.9
+            },
+            "K8": {
+              "status": "FEASIBLE",
+              "chosen_idx": 33,
+              "c100": 13.33,
+              "coverage_pct": 13.33,
+              "risk_pct": 0.0,
+              "mean_tok": 70728.3
+            },
+            "Random_K_mixture": {
+              "status": "FEASIBLE",
+              "chosen_idx": 25,
+              "c100": 51.11,
+              "coverage_pct": 51.11,
+              "risk_pct": 0.0,
+              "mean_tok": 64936.8
+            }
+          }
+        },
+        "P1_Blind120": {
+          "n_cal": 591,
+          "n_eval": 120,
+          "arms": {
+            "Stable": {
+              "status": "FEASIBLE",
+              "chosen_idx": 10,
+              "c100": 71.67,
+              "coverage_pct": 90.83,
+              "risk_pct": 21.1,
+              "mean_tok": 90208.9
+            },
+            "P": {
+              "status": "FEASIBLE",
+              "chosen_idx": 14,
+              "c100": 67.5,
+              "coverage_pct": 86.67,
+              "risk_pct": 22.12,
+              "mean_tok": 94918.8
+            },
+            "K2_then_Exact8": {
+              "status": "FEASIBLE",
+              "chosen_idx": 11,
+              "c100": 70.83,
+              "coverage_pct": 89.17,
+              "risk_pct": 20.56,
+              "mean_tok": 104039.2
+            },
+            "K6": {
+              "status": "FEASIBLE",
+              "chosen_idx": 11,
+              "c100": 70.83,
+              "coverage_pct": 89.17,
+              "risk_pct": 20.56,
+              "mean_tok": 107132.7
+            },
+            "ReASC_LTT": {
+              "status": "FEASIBLE",
+              "chosen_idx": 10,
+              "c100": 71.67,
+              "coverage_pct": 90.83,
+              "risk_pct": 21.1,
+              "mean_tok": 106550.3
+            },
+            "DualThr_LTT": {
+              "status": "FEASIBLE",
+              "chosen_idx": 10,
+              "c100": 65.83,
+              "coverage_pct": 82.5,
+              "risk_pct": 20.2,
+              "mean_tok": 102306.7
+            },
+            "F2R2_LTT": {
+              "status": "FEASIBLE",
+              "chosen_idx": 12,
+              "c100": 66.67,
+              "coverage_pct": 86.67,
+              "risk_pct": 23.08,
+              "mean_tok": 73255.9
+            },
+            "F2R3_LTT": {
+              "status": "EVAL_OVER_BUDGET",
+              "chosen_idx": 11,
+              "c100": 71.67,
+              "coverage_pct": 90.0,
+              "risk_pct": 20.37,
+              "mean_tok": 111043.2
+            },
+            "K4": {
+              "status": "FEASIBLE",
+              "chosen_idx": 14,
+              "c100": 67.5,
+              "coverage_pct": 85.83,
+              "risk_pct": 21.36,
+              "mean_tok": 83208.6
+            },
+            "K8": {
+              "status": "FEASIBLE",
+              "chosen_idx": 33,
+              "c100": 49.17,
+              "coverage_pct": 56.67,
+              "risk_pct": 13.24,
+              "mean_tok": 107270.1
+            },
+            "Random_K_mixture": {
+              "status": "FEASIBLE",
+              "chosen_idx": 12,
+              "c100": 69.17,
+              "coverage_pct": 88.33,
+              "risk_pct": 21.7,
+              "mean_tok": 105508.4
+            }
+          }
+        },
+        "B1_New140": {
+          "n_cal": 571,
+          "n_eval": 140,
+          "arms": {
+            "Stable": {
+              "status": "FEASIBLE",
+              "chosen_idx": 16,
+              "c100": 84.29,
+              "coverage_pct": 90.0,
+              "risk_pct": 6.35,
+              "mean_tok": 53341.2
+            },
+            "P": {
+              "status": "FEASIBLE",
+              "chosen_idx": 20,
+              "c100": 84.29,
+              "coverage_pct": 89.29,
+              "risk_pct": 5.6,
+              "mean_tok": 49453.5
+            },
+            "K2_then_Exact8": {
+              "status": "FEASIBLE",
+              "chosen_idx": 19,
+              "c100": 84.29,
+              "coverage_pct": 90.0,
+              "risk_pct": 6.35,
+              "mean_tok": 48875.7
+            },
+            "K6": {
+              "status": "FEASIBLE",
+              "chosen_idx": 19,
+              "c100": 84.29,
+              "coverage_pct": 88.57,
+              "risk_pct": 4.84,
+              "mean_tok": 62975.3
+            },
+            "ReASC_LTT": {
+              "status": "FEASIBLE",
+              "chosen_idx": 17,
+              "c100": 84.29,
+              "coverage_pct": 89.29,
+              "risk_pct": 5.6,
+              "mean_tok": 57227.9
+            },
+            "DualThr_LTT": {
+              "status": "FEASIBLE",
+              "chosen_idx": 15,
+              "c100": 84.29,
+              "coverage_pct": 89.29,
+              "risk_pct": 5.6,
+              "mean_tok": 55662.1
+            },
+            "F2R2_LTT": {
+              "status": "UNCERTIFIED_RISK",
+              "chosen_idx": -1,
+              "c100": 0.0,
+              "coverage_pct": 0.0,
+              "risk_pct": null,
+              "mean_tok": 0.0
+            },
+            "F2R3_LTT": {
+              "status": "UNCERTIFIED_RISK",
+              "chosen_idx": -1,
+              "c100": 0.0,
+              "coverage_pct": 0.0,
+              "risk_pct": null,
+              "mean_tok": 0.0
+            },
+            "K4": {
+              "status": "FEASIBLE",
+              "chosen_idx": 19,
+              "c100": 84.29,
+              "coverage_pct": 90.0,
+              "risk_pct": 6.35,
+              "mean_tok": 53951.6
+            },
+            "K8": {
+              "status": "CAL_BUDGET_INFEASIBLE",
+              "chosen_idx": -1,
+              "c100": 0.0,
+              "coverage_pct": 0.0,
+              "risk_pct": null,
+              "mean_tok": 0.0
+            },
+            "Random_K_mixture": {
+              "status": "FEASIBLE",
+              "chosen_idx": 16,
+              "c100": 84.29,
+              "coverage_pct": 90.0,
+              "risk_pct": 6.35,
+              "mean_tok": 59185.3
+            }
+          }
+        }
+      },
+      "summary_by_arm": {
+        "Stable": {
+          "n_feasible_folds": 4,
+          "failures_by_cohort": {
+            "BlindDeepMath-100": "EVAL_OVER_BUDGET",
+            "Blind2026-90": "EVAL_OVER_BUDGET"
+          },
+          "mean_feasible_c100": 81.278,
+          "mean_feasible_risk_pct": 7.898,
+          "mean_feasible_tok": 66810.3,
+          "worst_group_feasible": {
+            "cohort": "Hard-201",
+            "c100": 69.15,
+            "risk_pct": 4.14
+          }
+        },
+        "P": {
+          "n_feasible_folds": 4,
+          "failures_by_cohort": {
+            "BlindDeepMath-100": "EVAL_OVER_BUDGET",
+            "Blind2026-90": "EVAL_OVER_BUDGET"
+          },
+          "mean_feasible_c100": 72.133,
+          "mean_feasible_risk_pct": 7.855,
+          "mean_feasible_tok": 72422.8,
+          "worst_group_feasible": {
+            "cohort": "Hard-201",
+            "c100": 51.74,
+            "risk_pct": 3.7
+          }
+        },
+        "K2_then_Exact8": {
+          "n_feasible_folds": 4,
+          "failures_by_cohort": {
+            "BlindDeepMath-100": "EVAL_OVER_BUDGET",
+            "Blind2026-90": "EVAL_OVER_BUDGET"
+          },
+          "mean_feasible_c100": 80.235,
+          "mean_feasible_risk_pct": 7.762,
+          "mean_feasible_tok": 69109.6,
+          "worst_group_feasible": {
+            "cohort": "Hard-201",
+            "c100": 69.15,
+            "risk_pct": 4.14
+          }
+        },
+        "K6": {
+          "n_feasible_folds": 5,
+          "failures_by_cohort": {
+            "fresh2025": "EVAL_OVER_BUDGET"
+          },
+          "mean_feasible_c100": 64.59,
+          "mean_feasible_risk_pct": 6.726,
+          "mean_feasible_tok": 74641.8,
+          "worst_group_feasible": {
+            "cohort": "Blind2026-90",
+            "c100": 51.11,
+            "risk_pct": 0.0
+          }
+        },
+        "ReASC_LTT": {
+          "n_feasible_folds": 3,
+          "failures_by_cohort": {
+            "Hard-201": "EVAL_OVER_BUDGET",
+            "BlindDeepMath-100": "EVAL_OVER_BUDGET",
+            "Blind2026-90": "UNCERTIFIED_RISK"
+          },
+          "mean_feasible_c100": 84.21,
+          "mean_feasible_risk_pct": 8.9,
+          "mean_feasible_tok": 66902.6,
+          "worst_group_feasible": {
+            "cohort": "P1_Blind120",
+            "c100": 71.67,
+            "risk_pct": 21.1
+          }
+        },
+        "DualThr_LTT": {
+          "n_feasible_folds": 5,
+          "failures_by_cohort": {
+            "BlindDeepMath-100": "EVAL_OVER_BUDGET"
+          },
+          "mean_feasible_c100": 70.73,
+          "mean_feasible_risk_pct": 5.732,
+          "mean_feasible_tok": 66160.6,
+          "worst_group_feasible": {
+            "cohort": "Hard-201",
+            "c100": 50.75,
+            "risk_pct": 2.86
+          }
+        },
+        "F2R2_LTT": {
+          "n_feasible_folds": 1,
+          "failures_by_cohort": {
+            "Hard-201": "UNCERTIFIED_RISK",
+            "fresh2025": "UNCERTIFIED_RISK",
+            "BlindDeepMath-100": "UNCERTIFIED_RISK",
+            "Blind2026-90": "UNCERTIFIED_RISK",
+            "B1_New140": "UNCERTIFIED_RISK"
+          },
+          "mean_feasible_c100": 66.67,
+          "mean_feasible_risk_pct": 23.08,
+          "mean_feasible_tok": 73255.9,
+          "worst_group_feasible": {
+            "cohort": "P1_Blind120",
+            "c100": 66.67,
+            "risk_pct": 23.08
+          }
+        },
+        "F2R3_LTT": {
+          "n_feasible_folds": 0,
+          "failures_by_cohort": {
+            "Hard-201": "UNCERTIFIED_RISK",
+            "fresh2025": "UNCERTIFIED_RISK",
+            "BlindDeepMath-100": "UNCERTIFIED_RISK",
+            "Blind2026-90": "UNCERTIFIED_RISK",
+            "P1_Blind120": "EVAL_OVER_BUDGET",
+            "B1_New140": "UNCERTIFIED_RISK"
+          },
+          "mean_feasible_c100": null,
+          "mean_feasible_risk_pct": null,
+          "mean_feasible_tok": null,
+          "worst_group_feasible": null
+        },
+        "K4": {
+          "n_feasible_folds": 5,
+          "failures_by_cohort": {
+            "Hard-201": "UNCERTIFIED_RISK"
+          },
+          "mean_feasible_c100": 66.18,
+          "mean_feasible_risk_pct": 5.95,
+          "mean_feasible_tok": 54017.9,
+          "worst_group_feasible": {
+            "cohort": "Blind2026-90",
+            "c100": 47.78,
+            "risk_pct": 0.0
+          }
+        },
+        "K8": {
+          "n_feasible_folds": 3,
+          "failures_by_cohort": {
+            "Hard-201": "CAL_BUDGET_INFEASIBLE",
+            "fresh2025": "CAL_BUDGET_INFEASIBLE",
+            "B1_New140": "CAL_BUDGET_INFEASIBLE"
+          },
+          "mean_feasible_c100": 23.167,
+          "mean_feasible_risk_pct": 4.413,
+          "mean_feasible_tok": 68617.0,
+          "worst_group_feasible": {
+            "cohort": "BlindDeepMath-100",
+            "c100": 7.0,
+            "risk_pct": 0.0
+          }
+        },
+        "Random_K_mixture": {
+          "n_feasible_folds": 6,
+          "failures_by_cohort": {},
+          "mean_feasible_c100": 68.597,
+          "mean_feasible_risk_pct": 6.005,
+          "mean_feasible_tok": 67255.4,
+          "worst_group_feasible": {
+            "cohort": "Blind2026-90",
+            "c100": 51.11,
+            "risk_pct": 0.0
+          }
+        }
+      }
+    },
+    "a0.1_cap0.65_m320": {
+      "folds": {
+        "Hard-201": {
+          "n_cal": 510,
+          "n_eval": 201,
+          "arms": {
+            "Stable": {
+              "status": "CAL_BUDGET_INFEASIBLE",
+              "chosen_idx": -1,
+              "c100": 0.0,
+              "coverage_pct": 0.0,
+              "risk_pct": null,
+              "mean_tok": 0.0
+            },
+            "P": {
+              "status": "UNCERTIFIED_RISK",
+              "chosen_idx": -1,
+              "c100": 0.0,
+              "coverage_pct": 0.0,
+              "risk_pct": null,
+              "mean_tok": 0.0
+            },
+            "K2_then_Exact8": {
+              "status": "CAL_BUDGET_INFEASIBLE",
+              "chosen_idx": -1,
+              "c100": 0.0,
+              "coverage_pct": 0.0,
+              "risk_pct": null,
+              "mean_tok": 0.0
+            },
+            "K6": {
+              "status": "FEASIBLE",
+              "chosen_idx": 28,
+              "c100": 55.22,
+              "coverage_pct": 57.71,
+              "risk_pct": 4.31,
+              "mean_tok": 80660.0
+            },
+            "ReASC_LTT": {
+              "status": "UNCERTIFIED_RISK",
+              "chosen_idx": -1,
+              "c100": 0.0,
+              "coverage_pct": 0.0,
+              "risk_pct": null,
+              "mean_tok": 0.0
+            },
+            "DualThr_LTT": {
+              "status": "UNCERTIFIED_RISK",
+              "chosen_idx": -1,
+              "c100": 0.0,
+              "coverage_pct": 0.0,
+              "risk_pct": null,
+              "mean_tok": 0.0
+            },
+            "F2R2_LTT": {
+              "status": "UNCERTIFIED_RISK",
+              "chosen_idx": -1,
+              "c100": 0.0,
+              "coverage_pct": 0.0,
+              "risk_pct": null,
+              "mean_tok": 0.0
+            },
+            "F2R3_LTT": {
+              "status": "UNCERTIFIED_RISK",
+              "chosen_idx": -1,
+              "c100": 0.0,
+              "coverage_pct": 0.0,
+              "risk_pct": null,
+              "mean_tok": 0.0
+            },
+            "K4": {
+              "status": "UNCERTIFIED_RISK",
+              "chosen_idx": -1,
+              "c100": 0.0,
+              "coverage_pct": 0.0,
+              "risk_pct": null,
+              "mean_tok": 0.0
+            },
+            "K8": {
+              "status": "CAL_BUDGET_INFEASIBLE",
+              "chosen_idx": -1,
+              "c100": 0.0,
+              "coverage_pct": 0.0,
+              "risk_pct": null,
+              "mean_tok": 0.0
+            },
+            "Random_K_mixture": {
+              "status": "UNCERTIFIED_RISK",
+              "chosen_idx": -1,
+              "c100": 0.0,
+              "coverage_pct": 0.0,
+              "risk_pct": null,
+              "mean_tok": 0.0
+            }
+          }
+        },
+        "fresh2025": {
+          "n_cal": 651,
+          "n_eval": 60,
+          "arms": {
+            "Stable": {
+              "status": "CAL_BUDGET_INFEASIBLE",
+              "chosen_idx": -1,
+              "c100": 0.0,
+              "coverage_pct": 0.0,
+              "risk_pct": null,
+              "mean_tok": 0.0
+            },
+            "P": {
+              "status": "EVAL_OVER_BUDGET",
+              "chosen_idx": 31,
+              "c100": 80.0,
+              "coverage_pct": 80.0,
+              "risk_pct": 0.0,
+              "mean_tok": 72542.8
+            },
+            "K2_then_Exact8": {
+              "status": "CAL_BUDGET_INFEASIBLE",
+              "chosen_idx": -1,
+              "c100": 0.0,
+              "coverage_pct": 0.0,
+              "risk_pct": null,
+              "mean_tok": 0.0
+            },
+            "K6": {
+              "status": "EVAL_OVER_BUDGET",
+              "chosen_idx": 28,
+              "c100": 86.67,
+              "coverage_pct": 86.67,
+              "risk_pct": 0.0,
+              "mean_tok": 79949.6
+            },
+            "ReASC_LTT": {
+              "status": "UNCERTIFIED_RISK",
+              "chosen_idx": -1,
+              "c100": 0.0,
+              "coverage_pct": 0.0,
+              "risk_pct": null,
+              "mean_tok": 0.0
+            },
+            "DualThr_LTT": {
+              "status": "UNCERTIFIED_RISK",
+              "chosen_idx": -1,
+              "c100": 0.0,
+              "coverage_pct": 0.0,
+              "risk_pct": null,
+              "mean_tok": 0.0
+            },
+            "F2R2_LTT": {
+              "status": "UNCERTIFIED_RISK",
+              "chosen_idx": -1,
+              "c100": 0.0,
+              "coverage_pct": 0.0,
+              "risk_pct": null,
+              "mean_tok": 0.0
+            },
+            "F2R3_LTT": {
+              "status": "UNCERTIFIED_RISK",
+              "chosen_idx": -1,
+              "c100": 0.0,
+              "coverage_pct": 0.0,
+              "risk_pct": null,
+              "mean_tok": 0.0
+            },
+            "K4": {
+              "status": "UNCERTIFIED_RISK",
+              "chosen_idx": -1,
+              "c100": 0.0,
+              "coverage_pct": 0.0,
+              "risk_pct": null,
+              "mean_tok": 0.0
+            },
+            "K8": {
+              "status": "CAL_BUDGET_INFEASIBLE",
+              "chosen_idx": -1,
+              "c100": 0.0,
+              "coverage_pct": 0.0,
+              "risk_pct": null,
+              "mean_tok": 0.0
+            },
+            "Random_K_mixture": {
+              "status": "FEASIBLE",
+              "chosen_idx": 25,
+              "c100": 83.33,
+              "coverage_pct": 83.33,
+              "risk_pct": 0.0,
+              "mean_tok": 58391.8
+            }
+          }
+        },
+        "BlindDeepMath-100": {
+          "n_cal": 611,
+          "n_eval": 100,
+          "arms": {
+            "Stable": {
+              "status": "CAL_BUDGET_INFEASIBLE",
+              "chosen_idx": -1,
+              "c100": 0.0,
+              "coverage_pct": 0.0,
+              "risk_pct": null,
+              "mean_tok": 0.0
+            },
+            "P": {
+              "status": "FEASIBLE",
+              "chosen_idx": 31,
+              "c100": 25.0,
+              "coverage_pct": 25.0,
+              "risk_pct": 0.0,
+              "mean_tok": 39841.8
+            },
+            "K2_then_Exact8": {
+              "status": "CAL_BUDGET_INFEASIBLE",
+              "chosen_idx": -1,
+              "c100": 0.0,
+              "coverage_pct": 0.0,
+              "risk_pct": null,
+              "mean_tok": 0.0
+            },
+            "K6": {
+              "status": "FEASIBLE",
+              "chosen_idx": 28,
+              "c100": 39.0,
+              "coverage_pct": 39.0,
+              "risk_pct": 0.0,
+              "mean_tok": 38119.2
+            },
+            "ReASC_LTT": {
+              "status": "UNCERTIFIED_RISK",
+              "chosen_idx": -1,
+              "c100": 0.0,
+              "coverage_pct": 0.0,
+              "risk_pct": null,
+              "mean_tok": 0.0
+            },
+            "DualThr_LTT": {
+              "status": "FEASIBLE",
+              "chosen_idx": 28,
+              "c100": 36.0,
+              "coverage_pct": 36.0,
+              "risk_pct": 0.0,
+              "mean_tok": 34192.0
+            },
+            "F2R2_LTT": {
+              "status": "UNCERTIFIED_RISK",
+              "chosen_idx": -1,
+              "c100": 0.0,
+              "coverage_pct": 0.0,
+              "risk_pct": null,
+              "mean_tok": 0.0
+            },
+            "F2R3_LTT": {
+              "status": "UNCERTIFIED_RISK",
+              "chosen_idx": -1,
+              "c100": 0.0,
+              "coverage_pct": 0.0,
+              "risk_pct": null,
+              "mean_tok": 0.0
+            },
+            "K4": {
+              "status": "UNCERTIFIED_RISK",
+              "chosen_idx": -1,
+              "c100": 0.0,
+              "coverage_pct": 0.0,
+              "risk_pct": null,
+              "mean_tok": 0.0
+            },
+            "K8": {
+              "status": "CAL_BUDGET_INFEASIBLE",
+              "chosen_idx": -1,
+              "c100": 0.0,
+              "coverage_pct": 0.0,
+              "risk_pct": null,
+              "mean_tok": 0.0
+            },
+            "Random_K_mixture": {
+              "status": "FEASIBLE",
+              "chosen_idx": 24,
+              "c100": 42.0,
+              "coverage_pct": 42.0,
+              "risk_pct": 0.0,
+              "mean_tok": 29724.0
+            }
+          }
+        },
+        "Blind2026-90": {
+          "n_cal": 621,
+          "n_eval": 90,
+          "arms": {
+            "Stable": {
+              "status": "CAL_BUDGET_INFEASIBLE",
+              "chosen_idx": -1,
+              "c100": 0.0,
+              "coverage_pct": 0.0,
+              "risk_pct": null,
+              "mean_tok": 0.0
+            },
+            "P": {
+              "status": "EVAL_OVER_BUDGET",
+              "chosen_idx": 31,
+              "c100": 30.0,
+              "coverage_pct": 30.0,
+              "risk_pct": 0.0,
+              "mean_tok": 81491.0
+            },
+            "K2_then_Exact8": {
+              "status": "CAL_BUDGET_INFEASIBLE",
+              "chosen_idx": -1,
+              "c100": 0.0,
+              "coverage_pct": 0.0,
+              "risk_pct": null,
+              "mean_tok": 0.0
+            },
+            "K6": {
+              "status": "FEASIBLE",
+              "chosen_idx": 28,
+              "c100": 48.89,
+              "coverage_pct": 48.89,
+              "risk_pct": 0.0,
+              "mean_tok": 76517.3
+            },
+            "ReASC_LTT": {
+              "status": "UNCERTIFIED_RISK",
+              "chosen_idx": -1,
+              "c100": 0.0,
+              "coverage_pct": 0.0,
+              "risk_pct": null,
+              "mean_tok": 0.0
+            },
+            "DualThr_LTT": {
+              "status": "EVAL_OVER_BUDGET",
+              "chosen_idx": 28,
+              "c100": 38.89,
+              "coverage_pct": 38.89,
+              "risk_pct": 0.0,
+              "mean_tok": 88875.2
+            },
+            "F2R2_LTT": {
+              "status": "UNCERTIFIED_RISK",
+              "chosen_idx": -1,
+              "c100": 0.0,
+              "coverage_pct": 0.0,
+              "risk_pct": null,
+              "mean_tok": 0.0
+            },
+            "F2R3_LTT": {
+              "status": "UNCERTIFIED_RISK",
+              "chosen_idx": -1,
+              "c100": 0.0,
+              "coverage_pct": 0.0,
+              "risk_pct": null,
+              "mean_tok": 0.0
+            },
+            "K4": {
+              "status": "UNCERTIFIED_RISK",
+              "chosen_idx": -1,
+              "c100": 0.0,
+              "coverage_pct": 0.0,
+              "risk_pct": null,
+              "mean_tok": 0.0
+            },
+            "K8": {
+              "status": "CAL_BUDGET_INFEASIBLE",
+              "chosen_idx": -1,
+              "c100": 0.0,
+              "coverage_pct": 0.0,
+              "risk_pct": null,
+              "mean_tok": 0.0
+            },
+            "Random_K_mixture": {
+              "status": "UNCERTIFIED_RISK",
+              "chosen_idx": -1,
+              "c100": 0.0,
+              "coverage_pct": 0.0,
+              "risk_pct": null,
+              "mean_tok": 0.0
+            }
+          }
+        },
+        "P1_Blind120": {
+          "n_cal": 591,
+          "n_eval": 120,
+          "arms": {
+            "Stable": {
+              "status": "FEASIBLE",
+              "chosen_idx": 11,
+              "c100": 70.83,
+              "coverage_pct": 90.0,
+              "risk_pct": 21.3,
+              "mean_tok": 95468.6
+            },
+            "P": {
+              "status": "FEASIBLE",
+              "chosen_idx": 14,
+              "c100": 67.5,
+              "coverage_pct": 86.67,
+              "risk_pct": 22.12,
+              "mean_tok": 94918.8
+            },
+            "K2_then_Exact8": {
+              "status": "FEASIBLE",
+              "chosen_idx": 12,
+              "c100": 70.0,
+              "coverage_pct": 88.33,
+              "risk_pct": 20.75,
+              "mean_tok": 102126.9
+            },
+            "K6": {
+              "status": "FEASIBLE",
+              "chosen_idx": 12,
+              "c100": 70.83,
+              "coverage_pct": 89.17,
+              "risk_pct": 20.56,
+              "mean_tok": 107132.7
+            },
+            "ReASC_LTT": {
+              "status": "FEASIBLE",
+              "chosen_idx": 11,
+              "c100": 70.83,
+              "coverage_pct": 89.17,
+              "risk_pct": 20.56,
+              "mean_tok": 106550.3
+            },
+            "DualThr_LTT": {
+              "status": "FEASIBLE",
+              "chosen_idx": 10,
+              "c100": 65.83,
+              "coverage_pct": 82.5,
+              "risk_pct": 20.2,
+              "mean_tok": 102306.7
+            },
+            "F2R2_LTT": {
+              "status": "FEASIBLE",
+              "chosen_idx": 13,
+              "c100": 65.83,
+              "coverage_pct": 83.33,
+              "risk_pct": 21.0,
+              "mean_tok": 73255.9
+            },
+            "F2R3_LTT": {
+              "status": "EVAL_OVER_BUDGET",
+              "chosen_idx": 12,
+              "c100": 70.83,
+              "coverage_pct": 89.17,
+              "risk_pct": 20.56,
+              "mean_tok": 111043.2
+            },
+            "K4": {
+              "status": "FEASIBLE",
+              "chosen_idx": 14,
+              "c100": 67.5,
+              "coverage_pct": 85.83,
+              "risk_pct": 21.36,
+              "mean_tok": 83208.6
+            },
+            "K8": {
+              "status": "FEASIBLE",
+              "chosen_idx": 33,
+              "c100": 49.17,
+              "coverage_pct": 56.67,
+              "risk_pct": 13.24,
+              "mean_tok": 107270.1
+            },
+            "Random_K_mixture": {
+              "status": "FEASIBLE",
+              "chosen_idx": 13,
+              "c100": 69.17,
+              "coverage_pct": 85.83,
+              "risk_pct": 19.42,
+              "mean_tok": 105508.4
+            }
+          }
+        },
+        "B1_New140": {
+          "n_cal": 571,
+          "n_eval": 140,
+          "arms": {
+            "Stable": {
+              "status": "FEASIBLE",
+              "chosen_idx": 19,
+              "c100": 84.29,
+              "coverage_pct": 89.29,
+              "risk_pct": 5.6,
+              "mean_tok": 54158.5
+            },
+            "P": {
+              "status": "FEASIBLE",
+              "chosen_idx": 31,
+              "c100": 74.29,
+              "coverage_pct": 77.14,
+              "risk_pct": 3.7,
+              "mean_tok": 62087.0
+            },
+            "K2_then_Exact8": {
+              "status": "CAL_BUDGET_INFEASIBLE",
+              "chosen_idx": -1,
+              "c100": 0.0,
+              "coverage_pct": 0.0,
+              "risk_pct": null,
+              "mean_tok": 0.0
+            },
+            "K6": {
+              "status": "EVAL_OVER_BUDGET",
+              "chosen_idx": 29,
+              "c100": 78.57,
+              "coverage_pct": 81.43,
+              "risk_pct": 3.51,
+              "mean_tok": 70779.7
+            },
+            "ReASC_LTT": {
+              "status": "UNCERTIFIED_RISK",
+              "chosen_idx": -1,
+              "c100": 0.0,
+              "coverage_pct": 0.0,
+              "risk_pct": null,
+              "mean_tok": 0.0
+            },
+            "DualThr_LTT": {
+              "status": "UNCERTIFIED_RISK",
+              "chosen_idx": -1,
+              "c100": 0.0,
+              "coverage_pct": 0.0,
+              "risk_pct": null,
+              "mean_tok": 0.0
+            },
+            "F2R2_LTT": {
+              "status": "UNCERTIFIED_RISK",
+              "chosen_idx": -1,
+              "c100": 0.0,
+              "coverage_pct": 0.0,
+              "risk_pct": null,
+              "mean_tok": 0.0
+            },
+            "F2R3_LTT": {
+              "status": "UNCERTIFIED_RISK",
+              "chosen_idx": -1,
+              "c100": 0.0,
+              "coverage_pct": 0.0,
+              "risk_pct": null,
+              "mean_tok": 0.0
+            },
+            "K4": {
+              "status": "FEASIBLE",
+              "chosen_idx": 28,
+              "c100": 78.57,
+              "coverage_pct": 82.86,
+              "risk_pct": 5.17,
+              "mean_tok": 47232.7
+            },
+            "K8": {
+              "status": "CAL_BUDGET_INFEASIBLE",
+              "chosen_idx": -1,
+              "c100": 0.0,
+              "coverage_pct": 0.0,
+              "risk_pct": null,
+              "mean_tok": 0.0
+            },
+            "Random_K_mixture": {
+              "status": "FEASIBLE",
+              "chosen_idx": 25,
+              "c100": 80.71,
+              "coverage_pct": 84.29,
+              "risk_pct": 4.24,
+              "mean_tok": 52644.1
+            }
+          }
+        }
+      },
+      "summary_by_arm": {
+        "Stable": {
+          "n_feasible_folds": 2,
+          "failures_by_cohort": {
+            "Hard-201": "CAL_BUDGET_INFEASIBLE",
+            "fresh2025": "CAL_BUDGET_INFEASIBLE",
+            "BlindDeepMath-100": "CAL_BUDGET_INFEASIBLE",
+            "Blind2026-90": "CAL_BUDGET_INFEASIBLE"
+          },
+          "mean_feasible_c100": 77.56,
+          "mean_feasible_risk_pct": 13.45,
+          "mean_feasible_tok": 74813.6,
+          "worst_group_feasible": {
+            "cohort": "P1_Blind120",
+            "c100": 70.83,
+            "risk_pct": 21.3
+          }
+        },
+        "P": {
+          "n_feasible_folds": 3,
+          "failures_by_cohort": {
+            "Hard-201": "UNCERTIFIED_RISK",
+            "fresh2025": "EVAL_OVER_BUDGET",
+            "Blind2026-90": "EVAL_OVER_BUDGET"
+          },
+          "mean_feasible_c100": 55.597,
+          "mean_feasible_risk_pct": 8.607,
+          "mean_feasible_tok": 65615.9,
+          "worst_group_feasible": {
+            "cohort": "BlindDeepMath-100",
+            "c100": 25.0,
+            "risk_pct": 0.0
+          }
+        },
+        "K2_then_Exact8": {
+          "n_feasible_folds": 1,
+          "failures_by_cohort": {
+            "Hard-201": "CAL_BUDGET_INFEASIBLE",
+            "fresh2025": "CAL_BUDGET_INFEASIBLE",
+            "BlindDeepMath-100": "CAL_BUDGET_INFEASIBLE",
+            "Blind2026-90": "CAL_BUDGET_INFEASIBLE",
+            "B1_New140": "CAL_BUDGET_INFEASIBLE"
+          },
+          "mean_feasible_c100": 70.0,
+          "mean_feasible_risk_pct": 20.75,
+          "mean_feasible_tok": 102126.9,
+          "worst_group_feasible": {
+            "cohort": "P1_Blind120",
+            "c100": 70.0,
+            "risk_pct": 20.75
+          }
+        },
+        "K6": {
+          "n_feasible_folds": 4,
+          "failures_by_cohort": {
+            "fresh2025": "EVAL_OVER_BUDGET",
+            "B1_New140": "EVAL_OVER_BUDGET"
+          },
+          "mean_feasible_c100": 53.485,
+          "mean_feasible_risk_pct": 6.217,
+          "mean_feasible_tok": 75607.3,
+          "worst_group_feasible": {
+            "cohort": "BlindDeepMath-100",
+            "c100": 39.0,
+            "risk_pct": 0.0
+          }
+        },
+        "ReASC_LTT": {
+          "n_feasible_folds": 1,
+          "failures_by_cohort": {
+            "Hard-201": "UNCERTIFIED_RISK",
+            "fresh2025": "UNCERTIFIED_RISK",
+            "BlindDeepMath-100": "UNCERTIFIED_RISK",
+            "Blind2026-90": "UNCERTIFIED_RISK",
+            "B1_New140": "UNCERTIFIED_RISK"
+          },
+          "mean_feasible_c100": 70.83,
+          "mean_feasible_risk_pct": 20.56,
+          "mean_feasible_tok": 106550.3,
+          "worst_group_feasible": {
+            "cohort": "P1_Blind120",
+            "c100": 70.83,
+            "risk_pct": 20.56
+          }
+        },
+        "DualThr_LTT": {
+          "n_feasible_folds": 2,
+          "failures_by_cohort": {
+            "Hard-201": "UNCERTIFIED_RISK",
+            "fresh2025": "UNCERTIFIED_RISK",
+            "Blind2026-90": "EVAL_OVER_BUDGET",
+            "B1_New140": "UNCERTIFIED_RISK"
+          },
+          "mean_feasible_c100": 50.915,
+          "mean_feasible_risk_pct": 10.1,
+          "mean_feasible_tok": 68249.4,
+          "worst_group_feasible": {
+            "cohort": "BlindDeepMath-100",
+            "c100": 36.0,
+            "risk_pct": 0.0
+          }
+        },
+        "F2R2_LTT": {
+          "n_feasible_folds": 1,
+          "failures_by_cohort": {
+            "Hard-201": "UNCERTIFIED_RISK",
+            "fresh2025": "UNCERTIFIED_RISK",
+            "BlindDeepMath-100": "UNCERTIFIED_RISK",
+            "Blind2026-90": "UNCERTIFIED_RISK",
+            "B1_New140": "UNCERTIFIED_RISK"
+          },
+          "mean_feasible_c100": 65.83,
+          "mean_feasible_risk_pct": 21.0,
+          "mean_feasible_tok": 73255.9,
+          "worst_group_feasible": {
+            "cohort": "P1_Blind120",
+            "c100": 65.83,
+            "risk_pct": 21.0
+          }
+        },
+        "F2R3_LTT": {
+          "n_feasible_folds": 0,
+          "failures_by_cohort": {
+            "Hard-201": "UNCERTIFIED_RISK",
+            "fresh2025": "UNCERTIFIED_RISK",
+            "BlindDeepMath-100": "UNCERTIFIED_RISK",
+            "Blind2026-90": "UNCERTIFIED_RISK",
+            "P1_Blind120": "EVAL_OVER_BUDGET",
+            "B1_New140": "UNCERTIFIED_RISK"
+          },
+          "mean_feasible_c100": null,
+          "mean_feasible_risk_pct": null,
+          "mean_feasible_tok": null,
+          "worst_group_feasible": null
+        },
+        "K4": {
+          "n_feasible_folds": 2,
+          "failures_by_cohort": {
+            "Hard-201": "UNCERTIFIED_RISK",
+            "fresh2025": "UNCERTIFIED_RISK",
+            "BlindDeepMath-100": "UNCERTIFIED_RISK",
+            "Blind2026-90": "UNCERTIFIED_RISK"
+          },
+          "mean_feasible_c100": 73.035,
+          "mean_feasible_risk_pct": 13.265,
+          "mean_feasible_tok": 65220.7,
+          "worst_group_feasible": {
+            "cohort": "P1_Blind120",
+            "c100": 67.5,
+            "risk_pct": 21.36
+          }
+        },
+        "K8": {
+          "n_feasible_folds": 1,
+          "failures_by_cohort": {
+            "Hard-201": "CAL_BUDGET_INFEASIBLE",
+            "fresh2025": "CAL_BUDGET_INFEASIBLE",
+            "BlindDeepMath-100": "CAL_BUDGET_INFEASIBLE",
+            "Blind2026-90": "CAL_BUDGET_INFEASIBLE",
+            "B1_New140": "CAL_BUDGET_INFEASIBLE"
+          },
+          "mean_feasible_c100": 49.17,
+          "mean_feasible_risk_pct": 13.24,
+          "mean_feasible_tok": 107270.1,
+          "worst_group_feasible": {
+            "cohort": "P1_Blind120",
+            "c100": 49.17,
+            "risk_pct": 13.24
+          }
+        },
+        "Random_K_mixture": {
+          "n_feasible_folds": 4,
+          "failures_by_cohort": {
+            "Hard-201": "UNCERTIFIED_RISK",
+            "Blind2026-90": "UNCERTIFIED_RISK"
+          },
+          "mean_feasible_c100": 68.802,
+          "mean_feasible_risk_pct": 5.915,
+          "mean_feasible_tok": 61567.1,
+          "worst_group_feasible": {
+            "cohort": "BlindDeepMath-100",
+            "c100": 42.0,
+            "risk_pct": 0.0
+          }
+        }
+      }
+    }
+  },
+  "p_zs_sensitivity": {
+    "available_cohorts": [
+      "Hard-201",
+      "fresh2025",
+      "BlindDeepMath-100",
+      "Blind2026-90",
+      "P1_Blind120"
+    ],
+    "missing_cohorts": [
+      "B1_New140"
+    ],
+    "n_problems": 571,
+    "or_conflict_clusters": 0,
+    "cells_20splits": {
+      "a0.15_cap0.65_m80": {
+        "alpha": 0.15,
+        "cap": 0.65,
+        "n_hypotheses": 80,
+        "available": {
+          "Stable": 18,
+          "P": 18,
+          "K2_then_Exact8": 19,
+          "K6": 19,
+          "ReASC_LTT": 14,
+          "F2R2_LTT": 9,
+          "F2R3_LTT": 12
+        },
+        "failure_breakdown": {
+          "Stable": {
+            "CAL_BUDGET_INFEASIBLE": 2
+          },
+          "P": {
+            "UNCERTIFIED_RISK": 2
+          },
+          "K2_then_Exact8": {
+            "CAL_BUDGET_INFEASIBLE": 1
+          },
+          "K6": {
+            "UNCERTIFIED_RISK": 1
+          },
+          "ReASC_LTT": {
+            "UNCERTIFIED_RISK": 6
+          },
+          "F2R2_LTT": {
+            "UNCERTIFIED_RISK": 11
+          },
+          "F2R3_LTT": {
+            "UNCERTIFIED_RISK": 8
+          }
+        },
+        "paired": {
+          "Stable": {
+            "jointly_feasible": 18,
+            "ref_c100": 68.25889,
+            "other_c100": 68.25889,
+            "delta_c100_pp": 0.0,
+            "ref_risk_pct": 8.21556,
+            "other_risk_pct": 8.21556,
+            "mean_ref_over_other_token_ratio": 1.0,
+            "ref_more_correct_splits": 0
+          },
+          "P": {
+            "jointly_feasible": 17,
+            "ref_c100": 67.64647,
+            "other_c100": 75.23529,
+            "delta_c100_pp": -7.5888,
+            "ref_risk_pct": 8.24059,
+            "other_risk_pct": 8.87647,
+            "mean_ref_over_other_token_ratio": 1.08637,
+            "ref_more_correct_splits": 3
+          },
+          "K2_then_Exact8": {
+            "jointly_feasible": 18,
+            "ref_c100": 68.25889,
+            "other_c100": 75.23167,
+            "delta_c100_pp": -6.9728,
+            "ref_risk_pct": 8.21556,
+            "other_risk_pct": 8.38556,
+            "mean_ref_over_other_token_ratio": 0.98042,
+            "ref_more_correct_splits": 11
+          },
+          "K6": {
+            "jointly_feasible": 18,
+            "ref_c100": 68.25889,
+            "other_c100": 75.07611,
+            "delta_c100_pp": -6.8172,
+            "ref_risk_pct": 8.21556,
+            "other_risk_pct": 8.28611,
+            "mean_ref_over_other_token_ratio": 0.86969,
+            "ref_more_correct_splits": 11
+          },
+          "ReASC_LTT": {
+            "jointly_feasible": 14,
+            "ref_c100": 75.87286,
+            "other_c100": 75.27286,
+            "delta_c100_pp": 0.6,
+            "ref_risk_pct": 8.99214,
+            "other_risk_pct": 9.28,
+            "mean_ref_over_other_token_ratio": 0.91332,
+            "ref_more_correct_splits": 11
+          },
+          "F2R2_LTT": {
+            "jointly_feasible": 9,
+            "ref_c100": 78.47556,
+            "other_c100": 60.37333,
+            "delta_c100_pp": 18.1022,
+            "ref_risk_pct": 9.70222,
+            "other_risk_pct": 10.37333,
+            "mean_ref_over_other_token_ratio": 1.39197,
+            "ref_more_correct_splits": 9
+          },
+          "F2R3_LTT": {
+            "jointly_feasible": 12,
+            "ref_c100": 78.61167,
+            "other_c100": 72.875,
+            "delta_c100_pp": 5.7367,
+            "ref_risk_pct": 9.40167,
+            "other_risk_pct": 9.8925,
+            "mean_ref_over_other_token_ratio": 0.87594,
+            "ref_more_correct_splits": 12
+          }
+        }
+      },
+      "a0.15_cap0.65_m320": {
+        "alpha": 0.15,
+        "cap": 0.65,
+        "n_hypotheses": 320,
+        "available": {
+          "Stable": 9,
+          "P": 13,
+          "K2_then_Exact8": 12,
+          "K6": 15,
+          "ReASC_LTT": 9,
+          "F2R2_LTT": 4,
+          "F2R3_LTT": 9
+        },
+        "failure_breakdown": {
+          "Stable": {
+            "CAL_BUDGET_INFEASIBLE": 9,
+            "UNCERTIFIED_RISK": 2
+          },
+          "P": {
+            "UNCERTIFIED_RISK": 7
+          },
+          "K2_then_Exact8": {
+            "CAL_BUDGET_INFEASIBLE": 5,
+            "UNCERTIFIED_RISK": 3
+          },
+          "K6": {
+            "UNCERTIFIED_RISK": 5
+          },
+          "ReASC_LTT": {
+            "UNCERTIFIED_RISK": 11
+          },
+          "F2R2_LTT": {
+            "UNCERTIFIED_RISK": 16
+          },
+          "F2R3_LTT": {
+            "UNCERTIFIED_RISK": 11
+          }
+        },
+        "paired": {
+          "Stable": {
+            "jointly_feasible": 9,
+            "ref_c100": 73.23,
+            "other_c100": 73.23,
+            "delta_c100_pp": 0.0,
+            "ref_risk_pct": 9.06889,
+            "other_risk_pct": 9.06889,
+            "mean_ref_over_other_token_ratio": 1.0,
+            "ref_more_correct_splits": 0
+          },
+          "P": {
+            "jointly_feasible": 9,
+            "ref_c100": 73.23,
+            "other_c100": 72.64889,
+            "delta_c100_pp": 0.5811,
+            "ref_risk_pct": 9.06889,
+            "other_risk_pct": 9.22222,
+            "mean_ref_over_other_token_ratio": 1.11502,
+            "ref_more_correct_splits": 4
+          },
+          "K2_then_Exact8": {
+            "jointly_feasible": 9,
+            "ref_c100": 73.23,
+            "other_c100": 75.36667,
+            "delta_c100_pp": -2.1367,
+            "ref_risk_pct": 9.06889,
+            "other_risk_pct": 9.44667,
+            "mean_ref_over_other_token_ratio": 1.01463,
+            "ref_more_correct_splits": 7
+          },
+          "K6": {
+            "jointly_feasible": 9,
+            "ref_c100": 73.23,
+            "other_c100": 75.44444,
+            "delta_c100_pp": -2.2144,
+            "ref_risk_pct": 9.06889,
+            "other_risk_pct": 9.28111,
+            "mean_ref_over_other_token_ratio": 0.8959,
+            "ref_more_correct_splits": 5
+          },
+          "ReASC_LTT": {
+            "jointly_feasible": 8,
+            "ref_c100": 72.9,
+            "other_c100": 74.2125,
+            "delta_c100_pp": -1.3125,
+            "ref_risk_pct": 9.1475,
+            "other_risk_pct": 9.685,
+            "mean_ref_over_other_token_ratio": 0.94388,
+            "ref_more_correct_splits": 7
+          },
+          "F2R2_LTT": {
+            "jointly_feasible": 4,
+            "ref_c100": 77.5325,
+            "other_c100": 56.8175,
+            "delta_c100_pp": 20.715,
+            "ref_risk_pct": 10.1975,
+            "other_risk_pct": 11.7425,
+            "mean_ref_over_other_token_ratio": 1.41085,
+            "ref_more_correct_splits": 4
+          },
+          "F2R3_LTT": {
+            "jointly_feasible": 6,
+            "ref_c100": 77.67833,
+            "other_c100": 69.34667,
+            "delta_c100_pp": 8.3317,
+            "ref_risk_pct": 9.785,
+            "other_risk_pct": 10.16167,
+            "mean_ref_over_other_token_ratio": 0.89132,
+            "ref_more_correct_splits": 6
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,1074 @@
+{
+  "schema_version": "wp19_e6_pzs_paired_v1",
+  "generated_utc": "2026-12-15T08:33:38.225789+00:00",
+  "git_head": "5b23f49adfa134562164a1be10f440890683e122",
+  "elapsed_s": 30.72,
+  "n_shared_problems": 571,
+  "shared_cohorts": [
+    "Hard-201",
+    "fresh2025",
+    "BlindDeepMath-100",
+    "Blind2026-90",
+    "P1_Blind120"
+  ],
+  "excluded_cohort": "B1_New140 (no p_zs)",
+  "tables_recalibrated": {
+    "padapt_20splits_m80": {
+      "P": {
+        "n_splits": 20,
+        "n_feasible": 20,
+        "full_service_c100": 78.479,
+        "full_service_tok": 62115.6,
+        "cond_feasible_c100": 78.479,
+        "cond_feasible_tok": 62115.6
+      },
+      "Odd8": {
+        "n_splits": 20,
+        "n_feasible": 20,
+        "full_service_c100": 78.479,
+        "full_service_tok": 58631.8,
+        "cond_feasible_c100": 78.479,
+        "cond_feasible_tok": 58631.8
+      },
+      "Stable": {
+        "n_splits": 20,
+        "n_feasible": 20,
+        "full_service_c100": 79.4231,
+        "full_service_tok": 66790.2,
+        "cond_feasible_c100": 79.4231,
+        "cond_feasible_tok": 66790.2
+      },
+      "S_Odd8": {
+        "n_splits": 20,
+        "n_feasible": 20,
+        "full_service_c100": 79.4231,
+        "full_service_tok": 64069.9,
+        "cond_feasible_c100": 79.4231,
+        "cond_feasible_tok": 64069.9
+      },
+      "K6": {
+        "n_splits": 20,
+        "n_feasible": 20,
+        "full_service_c100": 78.6189,
+        "full_service_tok": 79076.9,
+        "cond_feasible_c100": 78.6189,
+        "cond_feasible_tok": 79076.9
+      },
+      "K6_Odd": {
+        "n_splits": 20,
+        "n_feasible": 20,
+        "full_service_c100": 78.6189,
+        "full_service_tok": 73413.9,
+        "cond_feasible_c100": 78.6189,
+        "cond_feasible_tok": 73413.9
+      },
+      "K2_then_Exact8": {
+        "n_splits": 20,
+        "n_feasible": 20,
+        "full_service_c100": 79.0035,
+        "full_service_tok": 69014.4,
+        "cond_feasible_c100": 79.0035,
+        "cond_feasible_tok": 69014.4
+      },
+      "K2_then_Exact8_Odd": {
+        "n_splits": 20,
+        "n_feasible": 20,
+        "full_service_c100": 79.0035,
+        "full_service_tok": 65691.1,
+        "cond_feasible_c100": 79.0035,
+        "cond_feasible_tok": 65691.1
+      },
+      "F2R3_LTT_per_trace": {
+        "n_splits": 20,
+        "n_feasible": 20,
+        "full_service_c100": 77.6224,
+        "full_service_tok": 65103.7,
+        "cond_feasible_c100": 77.6224,
+        "cond_feasible_tok": 65103.7
+      },
+      "S_Odd8_Joint_lin_OOF": {
+        "n_splits": 20,
+        "n_feasible": 20,
+        "full_service_c100": 78.951,
+        "full_service_tok": 55931.2,
+        "cond_feasible_c100": 78.951,
+        "cond_feasible_tok": 55931.2
+      }
+    },
+    "padapt_20splits_m320": {
+      "P": {
+        "n_splits": 20,
+        "n_feasible": 20,
+        "full_service_c100": 74.9126,
+        "full_service_tok": 65270.6,
+        "cond_feasible_c100": 74.9126,
+        "cond_feasible_tok": 65270.6
+      },
+      "Odd8": {
+        "n_splits": 20,
+        "n_feasible": 20,
+        "full_service_c100": 74.9126,
+        "full_service_tok": 60742.6,
+        "cond_feasible_c100": 74.9126,
+        "cond_feasible_tok": 60742.6
+      },
+      "Stable": {
+        "n_splits": 20,
+        "n_feasible": 20,
+        "full_service_c100": 77.9371,
+        "full_service_tok": 68900.4,
+        "cond_feasible_c100": 77.9371,
+        "cond_feasible_tok": 68900.4
+      },
+      "S_Odd8": {
+        "n_splits": 20,
+        "n_feasible": 20,
+        "full_service_c100": 77.9371,
+        "full_service_tok": 65305.2,
+        "cond_feasible_c100": 77.9371,
+        "cond_feasible_tok": 65305.2
+      },
+      "K6": {
+        "n_splits": 20,
+        "n_feasible": 20,
+        "full_service_c100": 76.9755,
+        "full_service_tok": 78804.8,
+        "cond_feasible_c100": 76.9755,
+        "cond_feasible_tok": 78804.8
+      },
+      "K6_Odd": {
+        "n_splits": 20,
+        "n_feasible": 20,
+        "full_service_c100": 76.9755,
+        "full_service_tok": 72955.1,
+        "cond_feasible_c100": 76.9755,
+        "cond_feasible_tok": 72955.1
+      },
+      "K2_then_Exact8": {
+        "n_splits": 20,
+        "n_feasible": 20,
+        "full_service_c100": 77.2378,
+        "full_service_tok": 70182.6,
+        "cond_feasible_c100": 77.2378,
+        "cond_feasible_tok": 70182.6
+      },
+      "K2_then_Exact8_Odd": {
+        "n_splits": 20,
+        "n_feasible": 20,
+        "full_service_c100": 77.2378,
+        "full_service_tok": 65758.1,
+        "cond_feasible_c100": 77.2378,
+        "cond_feasible_tok": 65758.1
+      },
+      "F2R3_LTT_per_trace": {
+        "n_splits": 20,
+        "n_feasible": 19,
+        "full_service_c100": 72.2902,
+        "full_service_tok": 61996.0,
+        "cond_feasible_c100": 76.095,
+        "cond_feasible_tok": 65258.9
+      },
+      "S_Odd8_Joint_lin_OOF": {
+        "n_splits": 20,
+        "n_feasible": 20,
+        "full_service_c100": 77.3601,
+        "full_service_tok": 57745.8,
+        "cond_feasible_c100": 77.3601,
+        "cond_feasible_tok": 57745.8
+      }
+    },
+    "pzs_20splits_m80": {
+      "P": {
+        "n_splits": 20,
+        "n_feasible": 18,
+        "full_service_c100": 66.1888,
+        "full_service_tok": 58239.1,
+        "cond_feasible_c100": 73.5431,
+        "cond_feasible_tok": 64710.1
+      },
+      "Odd8": {
+        "n_splits": 20,
+        "n_feasible": 18,
+        "full_service_c100": 66.1888,
+        "full_service_tok": 53950.9,
+        "cond_feasible_c100": 73.5431,
+        "cond_feasible_tok": 59945.5
+      },
+      "Stable": {
+        "n_splits": 20,
+        "n_feasible": 18,
+        "full_service_c100": 61.4336,
+        "full_service_tok": 62539.0,
+        "cond_feasible_c100": 68.2595,
+        "cond_feasible_tok": 69487.8
+      },
+      "S_Odd8": {
+        "n_splits": 20,
+        "n_feasible": 20,
+        "full_service_c100": 74.8601,
+        "full_service_tok": 69944.2,
+        "cond_feasible_c100": 74.8601,
+        "cond_feasible_tok": 69944.2
+      },
+      "K6": {
+        "n_splits": 20,
+        "n_feasible": 19,
+        "full_service_c100": 70.1399,
+        "full_service_tok": 75792.3,
+        "cond_feasible_c100": 73.8314,
+        "cond_feasible_tok": 79781.3
+      },
+      "K6_Odd": {
+        "n_splits": 20,
+        "n_feasible": 19,
+        "full_service_c100": 70.1399,
+        "full_service_tok": 68510.7,
+        "cond_feasible_c100": 73.8314,
+        "cond_feasible_tok": 72116.5
+      },
+      "K2_then_Exact8": {
+        "n_splits": 20,
+        "n_feasible": 19,
+        "full_service_c100": 71.1713,
+        "full_service_tok": 67546.0,
+        "cond_feasible_c100": 74.9172,
+        "cond_feasible_tok": 71101.1
+      },
+      "K2_then_Exact8_Odd": {
+        "n_splits": 20,
+        "n_feasible": 19,
+        "full_service_c100": 71.1713,
+        "full_service_tok": 62806.6,
+        "cond_feasible_c100": 74.9172,
+        "cond_feasible_tok": 66112.2
+      },
+      "F2R3_LTT_per_trace": {
+        "n_splits": 20,
+        "n_feasible": 12,
+        "full_service_c100": 43.7238,
+        "full_service_tok": 39704.4,
+        "cond_feasible_c100": 72.873,
+        "cond_feasible_tok": 66173.9
+      },
+      "S_Odd8_Joint_lin_OOF": {
+        "n_splits": 20,
+        "n_feasible": 20,
+        "full_service_c100": 75.4545,
+        "full_service_tok": 64577.3,
+        "cond_feasible_c100": 75.4545,
+        "cond_feasible_tok": 64577.3
+      }
+    },
+    "pzs_20splits_m320": {
+      "P": {
+        "n_splits": 20,
+        "n_feasible": 13,
+        "full_service_c100": 45.6818,
+        "full_service_tok": 42612.1,
+        "cond_feasible_c100": 70.2797,
+        "cond_feasible_tok": 65557.0
+      },
+      "Odd8": {
+        "n_splits": 20,
+        "n_feasible": 13,
+        "full_service_c100": 45.6818,
+        "full_service_tok": 39489.7,
+        "cond_feasible_c100": 70.2797,
+        "cond_feasible_tok": 60753.4
+      },
+      "Stable": {
+        "n_splits": 20,
+        "n_feasible": 9,
+        "full_service_c100": 32.9545,
+        "full_service_tok": 32528.6,
+        "cond_feasible_c100": 73.2323,
+        "cond_feasible_tok": 72285.8
+      },
+      "S_Odd8": {
+        "n_splits": 20,
+        "n_feasible": 17,
+        "full_service_c100": 61.049,
+        "full_service_tok": 67976.7,
+        "cond_feasible_c100": 71.8223,
+        "cond_feasible_tok": 74945.0
+      },
+      "K6": {
+        "n_splits": 20,
+        "n_feasible": 15,
+        "full_service_c100": 52.8846,
+        "full_service_tok": 59452.6,
+        "cond_feasible_c100": 70.5128,
+        "cond_feasible_tok": 79270.1
+      },
+      "K6_Odd": {
+        "n_splits": 20,
+        "n_feasible": 15,
+        "full_service_c100": 53.0594,
+        "full_service_tok": 54209.0,
+        "cond_feasible_c100": 70.7459,
+        "cond_feasible_tok": 72278.6
+      },
+      "K2_then_Exact8": {
+        "n_splits": 20,
+        "n_feasible": 12,
+        "full_service_c100": 44.7203,
+        "full_service_tok": 43075.4,
+        "cond_feasible_c100": 74.5338,
+        "cond_feasible_tok": 71792.4
+      },
+      "K2_then_Exact8_Odd": {
+        "n_splits": 20,
+        "n_feasible": 14,
+        "full_service_c100": 49.9825,
+        "full_service_tok": 51317.8,
+        "cond_feasible_c100": 71.4036,
+        "cond_feasible_tok": 67441.5
+      },
+      "F2R3_LTT_per_trace": {
+        "n_splits": 20,
+        "n_feasible": 9,
+        "full_service_c100": 30.3497,
+        "full_service_tok": 29726.0,
+        "cond_feasible_c100": 67.4437,
+        "cond_feasible_tok": 66057.8
+      },
+      "S_Odd8_Joint_lin_OOF": {
+        "n_splits": 20,
+        "n_feasible": 18,
+        "full_service_c100": 64.4755,
+        "full_service_tok": 63498.2,
+        "cond_feasible_c100": 71.6395,
+        "cond_feasible_tok": 70553.5
+      }
+    },
+    "padapt_loso5_m320": {
+      "P": {
+        "n_splits": 5,
+        "n_feasible": 5,
+        "full_service_c100": 82.4022,
+        "full_service_tok": 53415.0,
+        "cond_feasible_c100": 82.4022,
+        "cond_feasible_tok": 53415.0
+      },
+      "Odd8": {
+        "n_splits": 5,
+        "n_feasible": 5,
+        "full_service_c100": 82.4022,
+        "full_service_tok": 51030.9,
+        "cond_feasible_c100": 82.4022,
+        "cond_feasible_tok": 51030.9
+      },
+      "Stable": {
+        "n_splits": 5,
+        "n_feasible": 5,
+        "full_service_c100": 83.2355,
+        "full_service_tok": 59093.4,
+        "cond_feasible_c100": 83.2355,
+        "cond_feasible_tok": 59093.4
+      },
+      "S_Odd8": {
+        "n_splits": 5,
+        "n_feasible": 5,
+        "full_service_c100": 83.2355,
+        "full_service_tok": 57333.7,
+        "cond_feasible_c100": 83.2355,
+        "cond_feasible_tok": 57333.7
+      },
+      "K6": {
+        "n_splits": 5,
+        "n_feasible": 4,
+        "full_service_c100": 68.4345,
+        "full_service_tok": 73115.7,
+        "cond_feasible_c100": 85.5431,
+        "cond_feasible_tok": 79780.8
+      },
+      "K6_Odd": {
+        "n_splits": 5,
+        "n_feasible": 5,
+        "full_service_c100": 82.8355,
+        "full_service_tok": 68438.5,
+        "cond_feasible_c100": 82.8355,
+        "cond_feasible_tok": 68438.5
+      },
+      "K2_then_Exact8": {
+        "n_splits": 5,
+        "n_feasible": 5,
+        "full_service_c100": 83.734,
+        "full_service_tok": 62315.2,
+        "cond_feasible_c100": 83.734,
+        "cond_feasible_tok": 62315.2
+      },
+      "K2_then_Exact8_Odd": {
+        "n_splits": 5,
+        "n_feasible": 5,
+        "full_service_c100": 83.734,
+        "full_service_tok": 59633.6,
+        "cond_feasible_c100": 83.734,
+        "cond_feasible_tok": 59633.6
+      },
+      "F2R3_LTT_per_trace": {
+        "n_splits": 5,
+        "n_feasible": 5,
+        "full_service_c100": 82.8814,
+        "full_service_tok": 59730.5,
+        "cond_feasible_c100": 82.8814,
+        "cond_feasible_tok": 59730.5
+      },
+      "S_Odd8_Joint_lin_OOF": {
+        "n_splits": 5,
+        "n_feasible": 5,
+        "full_service_c100": 83.9653,
+        "full_service_tok": 50800.8,
+        "cond_feasible_c100": 83.9653,
+        "cond_feasible_tok": 50800.8
+      }
+    },
+    "pzs_loso5_m320": {
+      "P": {
+        "n_splits": 5,
+        "n_feasible": 5,
+        "full_service_c100": 78.1967,
+        "full_service_tok": 58752.5,
+        "cond_feasible_c100": 78.1967,
+        "cond_feasible_tok": 58752.5
+      },
+      "Odd8": {
+        "n_splits": 5,
+        "n_feasible": 5,
+        "full_service_c100": 78.1967,
+        "full_service_tok": 56058.6,
+        "cond_feasible_c100": 78.1967,
+        "cond_feasible_tok": 56058.6
+      },
+      "Stable": {
+        "n_splits": 5,
+        "n_feasible": 5,
+        "full_service_c100": 69.3209,
+        "full_service_tok": 64276.5,
+        "cond_feasible_c100": 69.3209,
+        "cond_feasible_tok": 64276.5
+      },
+      "S_Odd8": {
+        "n_splits": 5,
+        "n_feasible": 4,
+        "full_service_c100": 63.9876,
+        "full_service_tok": 65087.3,
+        "cond_feasible_c100": 79.9845,
+        "cond_feasible_tok": 60424.7
+      },
+      "K6": {
+        "n_splits": 5,
+        "n_feasible": 3,
+        "full_service_c100": 48.7537,
+        "full_service_tok": 77040.9,
+        "cond_feasible_c100": 81.2562,
+        "cond_feasible_tok": 85802.9
+      },
+      "K6_Odd": {
+        "n_splits": 5,
+        "n_feasible": 5,
+        "full_service_c100": 78.4204,
+        "full_service_tok": 71235.8,
+        "cond_feasible_c100": 78.4204,
+        "cond_feasible_tok": 71235.8
+      },
+      "K2_then_Exact8": {
+        "n_splits": 5,
+        "n_feasible": 5,
+        "full_service_c100": 79.2214,
+        "full_service_tok": 67071.1,
+        "cond_feasible_c100": 79.2214,
+        "cond_feasible_tok": 67071.1
+      },
+      "K2_then_Exact8_Odd": {
+        "n_splits": 5,
+        "n_feasible": 5,
+        "full_service_c100": 79.2214,
+        "full_service_tok": 63469.2,
+        "cond_feasible_c100": 79.2214,
+        "cond_feasible_tok": 63469.2
+      },
+      "F2R3_LTT_per_trace": {
+        "n_splits": 5,
+        "n_feasible": 4,
+        "full_service_c100": 59.5244,
+        "full_service_tok": 49593.9,
+        "cond_feasible_c100": 74.4055,
+        "cond_feasible_tok": 61992.4
+      },
+      "S_Odd8_Joint_lin_OOF": {
+        "n_splits": 5,
+        "n_feasible": 4,
+        "full_service_c100": 63.6542,
+        "full_service_tok": 59645.2,
+        "cond_feasible_c100": 79.5678,
+        "cond_feasible_tok": 54145.5
+      }
+    }
+  },
+  "jointly_feasible_paired": {
+    "padapt_m320": {
+      "S_Odd8_vs_Stable": {
+        "n_splits_total": 20,
+        "n_both_feasible": 20,
+        "a_only_feasible": 0,
+        "b_only_feasible": 0,
+        "both_infeasible": 0,
+        "a_cond_c100_on_common": 77.9371,
+        "b_cond_c100_on_common": 77.9371,
+        "delta_c100_on_common_pp": 0.0,
+        "a_cond_tok_on_common": 65305.2,
+        "b_cond_tok_on_common": 68900.4,
+        "mean_tok_ratio_a_over_b": 0.94868,
+        "note": "Resplits share problem groups across the 571 pool; counts are resplit proportions, NOT independent replications."
+      },
+      "S_Odd8_vs_Odd8": {
+        "n_splits_total": 20,
+        "n_both_feasible": 20,
+        "a_only_feasible": 0,
+        "b_only_feasible": 0,
+        "both_infeasible": 0,
+        "a_cond_c100_on_common": 77.9371,
+        "b_cond_c100_on_common": 74.9126,
+        "delta_c100_on_common_pp": 3.0245,
+        "a_cond_tok_on_common": 65305.2,
+        "b_cond_tok_on_common": 60742.6,
+        "mean_tok_ratio_a_over_b": 1.07669,
+        "note": "Resplits share problem groups across the 571 pool; counts are resplit proportions, NOT independent replications."
+      },
+      "S_Odd8_vs_K2_then_Exact8_Odd": {
+        "n_splits_total": 20,
+        "n_both_feasible": 20,
+        "a_only_feasible": 0,
+        "b_only_feasible": 0,
+        "both_infeasible": 0,
+        "a_cond_c100_on_common": 77.9371,
+        "b_cond_c100_on_common": 77.2378,
+        "delta_c100_on_common_pp": 0.6993,
+        "a_cond_tok_on_common": 65305.2,
+        "b_cond_tok_on_common": 65758.1,
+        "mean_tok_ratio_a_over_b": 0.99305,
+        "note": "Resplits share problem groups across the 571 pool; counts are resplit proportions, NOT independent replications."
+      },
+      "S_Odd8_vs_K6_Odd": {
+        "n_splits_total": 20,
+        "n_both_feasible": 20,
+        "a_only_feasible": 0,
+        "b_only_feasible": 0,
+        "both_infeasible": 0,
+        "a_cond_c100_on_common": 77.9371,
+        "b_cond_c100_on_common": 76.9755,
+        "delta_c100_on_common_pp": 0.9615,
+        "a_cond_tok_on_common": 65305.2,
+        "b_cond_tok_on_common": 72955.1,
+        "mean_tok_ratio_a_over_b": 0.8965,
+        "note": "Resplits share problem groups across the 571 pool; counts are resplit proportions, NOT independent replications."
+      },
+      "S_Odd8_vs_F2R3_LTT_per_trace": {
+        "n_splits_total": 20,
+        "n_both_feasible": 19,
+        "a_only_feasible": 1,
+        "b_only_feasible": 0,
+        "both_infeasible": 0,
+        "a_cond_c100_on_common": 78.0272,
+        "b_cond_c100_on_common": 76.095,
+        "delta_c100_on_common_pp": 1.9323,
+        "a_cond_tok_on_common": 65206.0,
+        "b_cond_tok_on_common": 65258.9,
+        "mean_tok_ratio_a_over_b": 1.00025,
+        "note": "Resplits share problem groups across the 571 pool; counts are resplit proportions, NOT independent replications."
+      },
+      "S_Odd8_Joint_lin_OOF_vs_Stable": {
+        "n_splits_total": 20,
+        "n_both_feasible": 20,
+        "a_only_feasible": 0,
+        "b_only_feasible": 0,
+        "both_infeasible": 0,
+        "a_cond_c100_on_common": 77.3601,
+        "b_cond_c100_on_common": 77.9371,
+        "delta_c100_on_common_pp": -0.5769,
+        "a_cond_tok_on_common": 57745.8,
+        "b_cond_tok_on_common": 68900.4,
+        "mean_tok_ratio_a_over_b": 0.83883,
+        "note": "Resplits share problem groups across the 571 pool; counts are resplit proportions, NOT independent replications."
+      },
+      "S_Odd8_Joint_lin_OOF_vs_S_Odd8": {
+        "n_splits_total": 20,
+        "n_both_feasible": 20,
+        "a_only_feasible": 0,
+        "b_only_feasible": 0,
+        "both_infeasible": 0,
+        "a_cond_c100_on_common": 77.3601,
+        "b_cond_c100_on_common": 77.9371,
+        "delta_c100_on_common_pp": -0.5769,
+        "a_cond_tok_on_common": 57745.8,
+        "b_cond_tok_on_common": 65305.2,
+        "mean_tok_ratio_a_over_b": 0.88415,
+        "note": "Resplits share problem groups across the 571 pool; counts are resplit proportions, NOT independent replications."
+      },
+      "S_Odd8_Joint_lin_OOF_vs_K2_then_Exact8_Odd": {
+        "n_splits_total": 20,
+        "n_both_feasible": 20,
+        "a_only_feasible": 0,
+        "b_only_feasible": 0,
+        "both_infeasible": 0,
+        "a_cond_c100_on_common": 77.3601,
+        "b_cond_c100_on_common": 77.2378,
+        "delta_c100_on_common_pp": 0.1224,
+        "a_cond_tok_on_common": 57745.8,
+        "b_cond_tok_on_common": 65758.1,
+        "mean_tok_ratio_a_over_b": 0.878,
+        "note": "Resplits share problem groups across the 571 pool; counts are resplit proportions, NOT independent replications."
+      }
+    },
+    "pzs_m320": {
+      "S_Odd8_vs_Stable": {
+        "n_splits_total": 20,
+        "n_both_feasible": 9,
+        "a_only_feasible": 8,
+        "b_only_feasible": 0,
+        "both_infeasible": 3,
+        "a_cond_c100_on_common": 76.9619,
+        "b_cond_c100_on_common": 73.2323,
+        "delta_c100_on_common_pp": 3.7296,
+        "a_cond_tok_on_common": 68812.9,
+        "b_cond_tok_on_common": 72285.8,
+        "mean_tok_ratio_a_over_b": 0.9519,
+        "note": "Resplits share problem groups across the 571 pool; counts are resplit proportions, NOT independent replications."
+      },
+      "S_Odd8_vs_Odd8": {
+        "n_splits_total": 20,
+        "n_both_feasible": 12,
+        "a_only_feasible": 5,
+        "b_only_feasible": 1,
+        "both_infeasible": 2,
+        "a_cond_c100_on_common": 74.2716,
+        "b_cond_c100_on_common": 70.5128,
+        "delta_c100_on_common_pp": 3.7587,
+        "a_cond_tok_on_common": 72020.1,
+        "b_cond_tok_on_common": 60463.6,
+        "mean_tok_ratio_a_over_b": 1.1914,
+        "note": "Resplits share problem groups across the 571 pool; counts are resplit proportions, NOT independent replications."
+      },
+      "S_Odd8_vs_K2_then_Exact8_Odd": {
+        "n_splits_total": 20,
+        "n_both_feasible": 13,
+        "a_only_feasible": 4,
+        "b_only_feasible": 1,
+        "both_infeasible": 2,
+        "a_cond_c100_on_common": 73.7493,
+        "b_cond_c100_on_common": 71.5438,
+        "delta_c100_on_common_pp": 2.2055,
+        "a_cond_tok_on_common": 72753.6,
+        "b_cond_tok_on_common": 67219.6,
+        "mean_tok_ratio_a_over_b": 1.08409,
+        "note": "Resplits share problem groups across the 571 pool; counts are resplit proportions, NOT independent replications."
+      },
+      "S_Odd8_vs_K6_Odd": {
+        "n_splits_total": 20,
+        "n_both_feasible": 14,
+        "a_only_feasible": 3,
+        "b_only_feasible": 1,
+        "both_infeasible": 2,
+        "a_cond_c100_on_common": 73.2268,
+        "b_cond_c100_on_common": 70.4545,
+        "delta_c100_on_common_pp": 2.7722,
+        "a_cond_tok_on_common": 73542.6,
+        "b_cond_tok_on_common": 72038.3,
+        "mean_tok_ratio_a_over_b": 1.02842,
+        "note": "Resplits share problem groups across the 571 pool; counts are resplit proportions, NOT independent replications."
+      },
+      "S_Odd8_vs_F2R3_LTT_per_trace": {
+        "n_splits_total": 20,
+        "n_both_feasible": 8,
+        "a_only_feasible": 9,
+        "b_only_feasible": 1,
+        "both_infeasible": 2,
+        "a_cond_c100_on_common": 74.6066,
+        "b_cond_c100_on_common": 68.4441,
+        "delta_c100_on_common_pp": 6.1626,
+        "a_cond_tok_on_common": 70249.0,
+        "b_cond_tok_on_common": 65724.0,
+        "mean_tok_ratio_a_over_b": 1.06773,
+        "note": "Resplits share problem groups across the 571 pool; counts are resplit proportions, NOT independent replications."
+      },
+      "S_Odd8_Joint_lin_OOF_vs_Stable": {
+        "n_splits_total": 20,
+        "n_both_feasible": 9,
+        "a_only_feasible": 9,
+        "b_only_feasible": 0,
+        "both_infeasible": 2,
+        "a_cond_c100_on_common": 77.2339,
+        "b_cond_c100_on_common": 73.2323,
+        "delta_c100_on_common_pp": 4.0016,
+        "a_cond_tok_on_common": 62384.1,
+        "b_cond_tok_on_common": 72285.8,
+        "mean_tok_ratio_a_over_b": 0.86275,
+        "note": "Resplits share problem groups across the 571 pool; counts are resplit proportions, NOT independent replications."
+      },
+      "S_Odd8_Joint_lin_OOF_vs_S_Odd8": {
+        "n_splits_total": 20,
+        "n_both_feasible": 17,
+        "a_only_feasible": 1,
+        "b_only_feasible": 0,
+        "both_infeasible": 2,
+        "a_cond_c100_on_common": 71.9251,
+        "b_cond_c100_on_common": 71.8223,
+        "delta_c100_on_common_pp": 0.1028,
+        "a_cond_tok_on_common": 69988.2,
+        "b_cond_tok_on_common": 74945.0,
+        "mean_tok_ratio_a_over_b": 0.93147,
+        "note": "Resplits share problem groups across the 571 pool; counts are resplit proportions, NOT independent replications."
+      },
+      "S_Odd8_Joint_lin_OOF_vs_K2_then_Exact8_Odd": {
+        "n_splits_total": 20,
+        "n_both_feasible": 14,
+        "a_only_feasible": 4,
+        "b_only_feasible": 0,
+        "both_infeasible": 2,
+        "a_cond_c100_on_common": 74.3257,
+        "b_cond_c100_on_common": 71.4036,
+        "delta_c100_on_common_pp": 2.9221,
+        "a_cond_tok_on_common": 67942.2,
+        "b_cond_tok_on_common": 67441.5,
+        "mean_tok_ratio_a_over_b": 1.00805,
+        "note": "Resplits share problem groups across the 571 pool; counts are resplit proportions, NOT independent replications."
+      }
+    },
+    "pzs_m80": {
+      "S_Odd8_vs_Stable": {
+        "n_splits_total": 20,
+        "n_both_feasible": 18,
+        "a_only_feasible": 2,
+        "b_only_feasible": 0,
+        "both_infeasible": 0,
+        "a_cond_c100_on_common": 76.1267,
+        "b_cond_c100_on_common": 68.2595,
+        "delta_c100_on_common_pp": 7.8671,
+        "a_cond_tok_on_common": 68683.1,
+        "b_cond_tok_on_common": 69487.8,
+        "mean_tok_ratio_a_over_b": 0.99058,
+        "note": "Resplits share problem groups across the 571 pool; counts are resplit proportions, NOT independent replications."
+      },
+      "S_Odd8_vs_Odd8": {
+        "n_splits_total": 20,
+        "n_both_feasible": 18,
+        "a_only_feasible": 2,
+        "b_only_feasible": 0,
+        "both_infeasible": 0,
+        "a_cond_c100_on_common": 75.5439,
+        "b_cond_c100_on_common": 73.5431,
+        "delta_c100_on_common_pp": 2.0008,
+        "a_cond_tok_on_common": 69830.9,
+        "b_cond_tok_on_common": 59945.5,
+        "mean_tok_ratio_a_over_b": 1.1636,
+        "note": "Resplits share problem groups across the 571 pool; counts are resplit proportions, NOT independent replications."
+      },
+      "S_Odd8_vs_K2_then_Exact8_Odd": {
+        "n_splits_total": 20,
+        "n_both_feasible": 19,
+        "a_only_feasible": 1,
+        "b_only_feasible": 0,
+        "both_infeasible": 0,
+        "a_cond_c100_on_common": 75.7085,
+        "b_cond_c100_on_common": 74.9172,
+        "delta_c100_on_common_pp": 0.7913,
+        "a_cond_tok_on_common": 69417.7,
+        "b_cond_tok_on_common": 66112.2,
+        "mean_tok_ratio_a_over_b": 1.04976,
+        "note": "Resplits share problem groups across the 571 pool; counts are resplit proportions, NOT independent replications."
+      },
+      "S_Odd8_vs_K6_Odd": {
+        "n_splits_total": 20,
+        "n_both_feasible": 19,
+        "a_only_feasible": 1,
+        "b_only_feasible": 0,
+        "both_infeasible": 0,
+        "a_cond_c100_on_common": 75.7085,
+        "b_cond_c100_on_common": 73.8314,
+        "delta_c100_on_common_pp": 1.8771,
+        "a_cond_tok_on_common": 69417.7,
+        "b_cond_tok_on_common": 72116.5,
+        "mean_tok_ratio_a_over_b": 0.96738,
+        "note": "Resplits share problem groups across the 571 pool; counts are resplit proportions, NOT independent replications."
+      },
+      "S_Odd8_vs_F2R3_LTT_per_trace": {
+        "n_splits_total": 20,
+        "n_both_feasible": 12,
+        "a_only_feasible": 8,
+        "b_only_feasible": 0,
+        "both_infeasible": 0,
+        "a_cond_c100_on_common": 78.6131,
+        "b_cond_c100_on_common": 72.873,
+        "delta_c100_on_common_pp": 5.7401,
+        "a_cond_tok_on_common": 65626.6,
+        "b_cond_tok_on_common": 66173.9,
+        "mean_tok_ratio_a_over_b": 0.99122,
+        "note": "Resplits share problem groups across the 571 pool; counts are resplit proportions, NOT independent replications."
+      },
+      "S_Odd8_Joint_lin_OOF_vs_Stable": {
+        "n_splits_total": 20,
+        "n_both_feasible": 18,
+        "a_only_feasible": 2,
+        "b_only_feasible": 0,
+        "both_infeasible": 0,
+        "a_cond_c100_on_common": 76.7483,
+        "b_cond_c100_on_common": 68.2595,
+        "delta_c100_on_common_pp": 8.4887,
+        "a_cond_tok_on_common": 62914.9,
+        "b_cond_tok_on_common": 69487.8,
+        "mean_tok_ratio_a_over_b": 0.90669,
+        "note": "Resplits share problem groups across the 571 pool; counts are resplit proportions, NOT independent replications."
+      },
+      "S_Odd8_Joint_lin_OOF_vs_S_Odd8": {
+        "n_splits_total": 20,
+        "n_both_feasible": 20,
+        "a_only_feasible": 0,
+        "b_only_feasible": 0,
+        "both_infeasible": 0,
+        "a_cond_c100_on_common": 75.4545,
+        "b_cond_c100_on_common": 74.8601,
+        "delta_c100_on_common_pp": 0.5944,
+        "a_cond_tok_on_common": 64577.3,
+        "b_cond_tok_on_common": 69944.2,
+        "mean_tok_ratio_a_over_b": 0.91924,
+        "note": "Resplits share problem groups across the 571 pool; counts are resplit proportions, NOT independent replications."
+      },
+      "S_Odd8_Joint_lin_OOF_vs_K2_then_Exact8_Odd": {
+        "n_splits_total": 20,
+        "n_both_feasible": 19,
+        "a_only_feasible": 1,
+        "b_only_feasible": 0,
+        "both_infeasible": 0,
+        "a_cond_c100_on_common": 76.3526,
+        "b_cond_c100_on_common": 74.9172,
+        "delta_c100_on_common_pp": 1.4354,
+        "a_cond_tok_on_common": 63801.8,
+        "b_cond_tok_on_common": 66112.2,
+        "mean_tok_ratio_a_over_b": 0.96421,
+        "note": "Resplits share problem groups across the 571 pool; counts are resplit proportions, NOT independent replications."
+      }
+    }
+  },
+  "fixed_tau_padapt_anchor_m320": {
+    "P": {
+      "p_adapt_c100": 78.6713,
+      "p_adapt_tok": 62174.4,
+      "p_zs_c100": 82.5,
+      "p_zs_tok": 56633.7,
+      "delta_c100_pzs_minus_padapt": 3.8287
+    },
+    "Odd8": {
+      "p_adapt_c100": 78.6713,
+      "p_adapt_tok": 58381.3,
+      "p_zs_c100": 82.5,
+      "p_zs_tok": 53943.8,
+      "delta_c100_pzs_minus_padapt": 3.8287
+    },
+    "Stable": {
+      "p_adapt_c100": 77.9371,
+      "p_adapt_tok": 68900.4,
+      "p_zs_c100": 81.6958,
+      "p_zs_tok": 64038.8,
+      "delta_c100_pzs_minus_padapt": 3.7587
+    },
+    "S_Odd8": {
+      "p_adapt_c100": 77.9371,
+      "p_adapt_tok": 65305.2,
+      "p_zs_c100": 81.6958,
+      "p_zs_tok": 61394.7,
+      "delta_c100_pzs_minus_padapt": 3.7587
+    },
+    "K6": {
+      "p_adapt_c100": 77.8322,
+      "p_adapt_tok": 78784.6,
+      "p_zs_c100": 80.9965,
+      "p_zs_tok": 78521.2,
+      "delta_c100_pzs_minus_padapt": 3.1643
+    },
+    "K6_Odd": {
+      "p_adapt_c100": 77.8322,
+      "p_adapt_tok": 72984.2,
+      "p_zs_c100": 80.9965,
+      "p_zs_tok": 73516.7,
+      "delta_c100_pzs_minus_padapt": 3.1643
+    },
+    "K2_then_Exact8": {
+      "p_adapt_c100": 77.9545,
+      "p_adapt_tok": 69754.3,
+      "p_zs_c100": 81.4685,
+      "p_zs_tok": 67273.1,
+      "delta_c100_pzs_minus_padapt": 3.514
+    },
+    "K2_then_Exact8_Odd": {
+      "p_adapt_c100": 77.9545,
+      "p_adapt_tok": 65792.0,
+      "p_zs_c100": 81.4685,
+      "p_zs_tok": 64087.3,
+      "delta_c100_pzs_minus_padapt": 3.514
+    },
+    "F2R3_LTT_per_trace": {
+      "p_adapt_c100": 75.9441,
+      "p_adapt_tok": 65103.7,
+      "p_zs_c100": 78.479,
+      "p_zs_tok": 65103.7,
+      "delta_c100_pzs_minus_padapt": 2.535
+    },
+    "S_Odd8_Joint_lin_OOF": {
+      "p_adapt_c100": 77.0629,
+      "p_adapt_tok": 58018.8,
+      "p_zs_c100": 81.4336,
+      "p_zs_tok": 55592.8,
+      "delta_c100_pzs_minus_padapt": 4.3706
+    }
+  },
+  "controlled_perturbation_m320": {
+    "note": "Synthetic perturbation on DevMath-571; real unadapted scorer is p_zs.",
+    "shrink_toward_0_5": {
+      "shrink_0.0": {
+        "S_feas": 20,
+        "S_full_c100": 77.9371,
+        "S_Odd8_feas": 20,
+        "S_Odd8_full_c100": 77.9371,
+        "S_Odd8_cond_tok": 65305.2,
+        "K2_Odd_feas": 20,
+        "K2_Odd_full_c100": 77.2378,
+        "common_S_vs_SOdd8": {
+          "n_splits_total": 20,
+          "n_both_feasible": 20,
+          "a_only_feasible": 0,
+          "b_only_feasible": 0,
+          "both_infeasible": 0,
+          "a_cond_c100_on_common": 77.9371,
+          "b_cond_c100_on_common": 77.9371,
+          "delta_c100_on_common_pp": 0.0,
+          "a_cond_tok_on_common": 65305.2,
+          "b_cond_tok_on_common": 68900.4,
+          "mean_tok_ratio_a_over_b": 0.94868
+        }
+      },
+      "shrink_0.2": {
+        "S_feas": 20,
+        "S_full_c100": 77.9021,
+        "S_Odd8_feas": 20,
+        "S_Odd8_full_c100": 77.9021,
+        "S_Odd8_cond_tok": 67205.7,
+        "K2_Odd_feas": 20,
+        "K2_Odd_full_c100": 77.4476,
+        "common_S_vs_SOdd8": {
+          "n_splits_total": 20,
+          "n_both_feasible": 20,
+          "a_only_feasible": 0,
+          "b_only_feasible": 0,
+          "both_infeasible": 0,
+          "a_cond_c100_on_common": 77.9021,
+          "b_cond_c100_on_common": 77.9021,
+          "delta_c100_on_common_pp": 0.0,
+          "a_cond_tok_on_common": 67205.7,
+          "b_cond_tok_on_common": 70144.2,
+          "mean_tok_ratio_a_over_b": 0.95847
+        }
+      },
+      "shrink_0.4": {
+        "S_feas": 19,
+        "S_full_c100": 73.8287,
+        "S_Odd8_feas": 20,
+        "S_Odd8_full_c100": 77.5699,
+        "S_Odd8_cond_tok": 70089.7,
+        "K2_Odd_feas": 20,
+        "K2_Odd_full_c100": 77.2378,
+        "common_S_vs_SOdd8": {
+          "n_splits_total": 20,
+          "n_both_feasible": 19,
+          "a_only_feasible": 1,
+          "b_only_feasible": 0,
+          "both_infeasible": 0,
+          "a_cond_c100_on_common": 77.7144,
+          "b_cond_c100_on_common": 77.7144,
+          "delta_c100_on_common_pp": 0.0,
+          "a_cond_tok_on_common": 69553.9,
+          "b_cond_tok_on_common": 72480.2,
+          "mean_tok_ratio_a_over_b": 0.95977
+        }
+      },
+      "shrink_0.6": {
+        "S_feas": 15,
+        "S_full_c100": 58.3741,
+        "S_Odd8_feas": 15,
+        "S_Odd8_full_c100": 58.3741,
+        "S_Odd8_cond_tok": 71924.7,
+        "K2_Odd_feas": 20,
+        "K2_Odd_full_c100": 77.2028,
+        "common_S_vs_SOdd8": {
+          "n_splits_total": 20,
+          "n_both_feasible": 15,
+          "a_only_feasible": 0,
+          "b_only_feasible": 0,
+          "both_infeasible": 5,
+          "a_cond_c100_on_common": 77.8322,
+          "b_cond_c100_on_common": 77.8322,
+          "delta_c100_on_common_pp": 0.0,
+          "a_cond_tok_on_common": 71924.7,
+          "b_cond_tok_on_common": 74596.6,
+          "mean_tok_ratio_a_over_b": 0.96466
+        }
+      },
+      "shrink_0.8": {
+        "S_feas": 4,
+        "S_full_c100": 15.7517,
+        "S_Odd8_feas": 4,
+        "S_Odd8_full_c100": 15.7517,
+        "S_Odd8_cond_tok": 69846.7,
+        "K2_Odd_feas": 17,
+        "K2_Odd_full_c100": 65.2622,
+        "common_S_vs_SOdd8": {
+          "n_splits_total": 20,
+          "n_both_feasible": 4,
+          "a_only_feasible": 0,
+          "b_only_feasible": 0,
+          "both_infeasible": 16,
+          "a_cond_c100_on_common": 78.7587,
+          "b_cond_c100_on_common": 78.7587,
+          "delta_c100_on_common_pp": 0.0,
+          "a_cond_tok_on_common": 69846.7,
+          "b_cond_tok_on_common": 72288.0,
+          "mean_tok_ratio_a_over_b": 0.96663
+        }
+      }
+    },
+    "gaussian_noise": {
+      "gauss_0.05": {
+        "S_feas_mean": 20.0,
+        "S_full_c100": 77.797,
+        "S_Odd8_feas_mean": 20.0,
+        "S_Odd8_full_c100": 77.797,
+        "K2_Odd_feas_mean": 20.0,
+        "K2_Odd_full_c100": 77.092
+      },
+      "gauss_0.10": {
+        "S_feas_mean": 20.0,
+        "S_full_c100": 77.162,
+        "S_Odd8_feas_mean": 20.0,
+        "S_Odd8_full_c100": 77.162,
+        "K2_Odd_feas_mean": 19.67,
+        "K2_Odd_full_c100": 75.472
+      },
+      "gauss_0.20": {
+        "S_feas_mean": 19.33,
+        "S_full_c100": 75.635,
+        "S_Odd8_feas_mean": 20.0,
+        "S_Odd8_full_c100": 78.048,
+        "K2_Odd_feas_mean": 20.0,
+        "K2_Odd_full_c100": 77.22
+      },
+      "gauss_0.30": {
+        "S_feas_mean": 19.33,
+        "S_full_c100": 74.505,
+        "S_Odd8_feas_mean": 20.0,
+        "S_Odd8_full_c100": 76.871,
+        "K2_Odd_feas_mean": 20.0,
+        "K2_Odd_full_c100": 76.043
+      }
+    }
+  }
+}

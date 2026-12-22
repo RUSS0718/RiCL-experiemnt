@@ -29,16 +29,16 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from ricl_experiment.pact.math_equivalence import (
-    offline_grade_math_answer,
-    online_prefix_cluster_answers,
-)
 from scripts.run_pact_wp16_suite import MATH_SOURCE_COHORTS, _git_head
 from scripts.run_wp17_stage2_collect import is_truncated_trace
 from scripts.run_wp18_round0 import _clipped_sfn, _extract_paths_and_gids
 from scripts.wp16_evaluators import evaluate_5arm_paths
 from scripts.wp17_common import load_all_diagnostic_cohorts, load_jsonl
 from scripts.wp18_core import clip01, evaluate_sfg_for_path
+from sharppar.parallel.math_equivalence import (
+    offline_grade_math_answer,
+    online_prefix_cluster_answers,
+)
 
 OUT_DIR = REPO_ROOT / "results" / "pact_wp17_grading_audit"
 

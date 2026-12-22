@@ -1,0 +1,10 @@
+{
+  "gpu": "NVIDIA L4",
+  "attn_impl": "sdpa",
+  "vram_peak_gb": 13.5,
+  "stage0_p_zs": {
+    "n": 654,
+    "mean_ms": 263.53
+  },
+  "complete": true
+}

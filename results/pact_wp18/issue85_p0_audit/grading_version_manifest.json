@@ -1,0 +1,299 @@
+{
+  "adjudication_status": "SIGNED_OFF_SINGLE_REVIEWER",
+  "anti_peeking_note": "Single-arm frozen bounds only; NO post-adjudication paired delta is computed until human sign-off.",
+  "math_equivalence_sha256": "b2cc191c73ddc56fa5975d356ac42dc5f23bc3acb9c88ff861045deca0ca2078",
+  "blind_pack_summary": {
+    "n_unique_problems": 39,
+    "n_unique_candidate_pairs": 62,
+    "n_raw_observations": 117,
+    "zero_leak_schema_enforced": true
+  },
+  "pilot300_needs_audit_counts": {
+    "n_traces": 92,
+    "n_problems": 25,
+    "n_winning_clusters_pact_idx18": 6,
+    "n_winning_clusters_k6_idx16": 6,
+    "n_unique_winning_clusters_blinded": 6
+  },
+  "missed_submissions_counts": {
+    "t9_homogeneous_qwen36_k6_vs_pact": 9,
+    "pilot300_k6_vs_pact": 6,
+    "total": 15
+  },
+  "mixed_correctness_clusters": {},
+  "pilot300_single_arm_bounds_n300": {
+    "Full_PACT_H8_idx18": {
+      "frozen_conservative_lower": {
+        "n_total": 300,
+        "n_accepted": 262,
+        "n_errors": 10,
+        "coverage": 0.8733333333333333,
+        "c100": 84.0,
+        "selective_risk": 0.03816793893129771
+      },
+      "pending_optimistic_upper": {
+        "n_total": 300,
+        "n_accepted": 262,
+        "n_errors": 4,
+        "coverage": 0.8733333333333333,
+        "c100": 86.0,
+        "selective_risk": 0.015267175572519083
+      }
+    },
+    "Fixed_K6_ExactStop_H6_idx16": {
+      "frozen_conservative_lower": {
+        "n_total": 300,
+        "n_accepted": 266,
+        "n_errors": 9,
+        "coverage": 0.8866666666666667,
+        "c100": 85.66666666666667,
+        "selective_risk": 0.03383458646616541
+      },
+      "pending_optimistic_upper": {
+        "n_total": 300,
+        "n_accepted": 266,
+        "n_errors": 3,
+        "coverage": 0.8866666666666667,
+        "c100": 87.66666666666667,
+        "selective_risk": 0.011278195488721804
+      }
+    }
+  },
+  "adjudication_csv_sha256": "b3d579058f71c4426b54a88232a389a6c1ba502c0247df785e36b152ba71a980",
+  "adjudication_lock_file": "p03_adjudication_lock.json",
+  "candidate_verdict_counts": {
+    "CORRECT": 40,
+    "BAD_KEY_OR_UNSOLVABLE": 15,
+    "INCORRECT": 7
+  },
+  "excluded_bad_key_count": 6,
+  "post_adjudication_pilot300_three_track": {
+    "track1_frozen_conservative_n300": {
+      "full_k8_total_usd": 4.89018,
+      "full_pact_h8": {
+        "arm": "Full_PACT_H8",
+        "n": 300,
+        "accepted_n": 262,
+        "correct_n": 252,
+        "wrong_n": 10,
+        "abstain_n": 38,
+        "coverage_pct": 87.33,
+        "c100": 84.0,
+        "w100": 3.33,
+        "risk_pct": 3.82,
+        "mean_usd": 0.009121,
+        "total_usd": 2.73638,
+        "usd_frac_of_full_k8": 0.5596,
+        "mean_tokens": 17947.1,
+        "tok_frac_of_full_k8": 0.5563,
+        "mean_stop_k": 3.02
+      },
+      "fixed_k6_h6": {
+        "arm": "Fixed_K6_ExactStop_H6",
+        "n": 300,
+        "accepted_n": 266,
+        "correct_n": 257,
+        "wrong_n": 9,
+        "abstain_n": 34,
+        "coverage_pct": 88.67,
+        "c100": 85.67,
+        "w100": 3.0,
+        "risk_pct": 3.38,
+        "mean_usd": 0.009631,
+        "total_usd": 2.88935,
+        "usd_frac_of_full_k8": 0.5908,
+        "mean_tokens": 19025.9,
+        "tok_frac_of_full_k8": 0.5897,
+        "mean_stop_k": 4.46
+      },
+      "paired": {
+        "n": 300,
+        "n11": 250,
+        "n10": 2,
+        "n01": 7,
+        "n00": 41,
+        "discordant_n": 9,
+        "discordant_rate": 0.03,
+        "delta_c100_pp": -1.67,
+        "tango_ci95_c100": [
+          -4.16,
+          0.36
+        ],
+        "mean_usd_diff_pact_minus_k6": -0.00051,
+        "rho_usd": 0.9471,
+        "rho_usd_boot95_ci": [
+          0.8603,
+          1.0253
+        ],
+        "rho_tok": 0.9433,
+        "rho_tok_boot95_ci": [
+          0.8563,
+          1.0218
+        ]
+      },
+      "gates": {
+        "all_passed": false,
+        "gates": {
+          "positive_coverage_both_arms": true,
+          "eval_observed_risk_le_10pct": true,
+          "mean_actual_usd_le_065_k8": true,
+          "paired_delta_c100_gt_minus2pp": true,
+          "actual_usd_cost_ratio_le_090": false
+        },
+        "budget_cap_usd": 0.010595
+      }
+    },
+    "track2_post_adjudication_full_n300": {
+      "full_k8_total_usd": 4.89018,
+      "full_pact_h8": {
+        "arm": "Full_PACT_H8",
+        "n": 300,
+        "accepted_n": 262,
+        "correct_n": 258,
+        "wrong_n": 4,
+        "abstain_n": 38,
+        "coverage_pct": 87.33,
+        "c100": 86.0,
+        "w100": 1.33,
+        "risk_pct": 1.53,
+        "mean_usd": 0.009121,
+        "total_usd": 2.73638,
+        "usd_frac_of_full_k8": 0.5596,
+        "mean_tokens": 17947.1,
+        "tok_frac_of_full_k8": 0.5563,
+        "mean_stop_k": 3.02
+      },
+      "fixed_k6_h6": {
+        "arm": "Fixed_K6_ExactStop_H6",
+        "n": 300,
+        "accepted_n": 266,
+        "correct_n": 263,
+        "wrong_n": 3,
+        "abstain_n": 34,
+        "coverage_pct": 88.67,
+        "c100": 87.67,
+        "w100": 1.0,
+        "risk_pct": 1.13,
+        "mean_usd": 0.009631,
+        "total_usd": 2.88935,
+        "usd_frac_of_full_k8": 0.5908,
+        "mean_tokens": 19025.9,
+        "tok_frac_of_full_k8": 0.5897,
+        "mean_stop_k": 4.46
+      },
+      "paired": {
+        "n": 300,
+        "n11": 256,
+        "n10": 2,
+        "n01": 7,
+        "n00": 35,
+        "discordant_n": 9,
+        "discordant_rate": 0.03,
+        "delta_c100_pp": -1.67,
+        "tango_ci95_c100": [
+          -4.16,
+          0.36
+        ],
+        "mean_usd_diff_pact_minus_k6": -0.00051,
+        "rho_usd": 0.9471,
+        "rho_usd_boot95_ci": [
+          0.8603,
+          1.0253
+        ],
+        "rho_tok": 0.9433,
+        "rho_tok_boot95_ci": [
+          0.8563,
+          1.0218
+        ]
+      },
+      "gates": {
+        "all_passed": false,
+        "gates": {
+          "positive_coverage_both_arms": true,
+          "eval_observed_risk_le_10pct": true,
+          "mean_actual_usd_le_065_k8": true,
+          "paired_delta_c100_gt_minus2pp": true,
+          "actual_usd_cost_ratio_le_090": false
+        },
+        "budget_cap_usd": 0.010595
+      }
+    },
+    "track3_post_adjudication_valid_keys_only": {
+      "full_k8_total_usd": 4.67206,
+      "full_pact_h8": {
+        "arm": "Full_PACT_H8",
+        "n": 294,
+        "accepted_n": 262,
+        "correct_n": 258,
+        "wrong_n": 4,
+        "abstain_n": 32,
+        "coverage_pct": 89.12,
+        "c100": 87.76,
+        "w100": 1.36,
+        "risk_pct": 1.53,
+        "mean_usd": 0.008747,
+        "total_usd": 2.57171,
+        "usd_frac_of_full_k8": 0.5504,
+        "mean_tokens": 17267.4,
+        "tok_frac_of_full_k8": 0.5476,
+        "mean_stop_k": 2.959
+      },
+      "fixed_k6_h6": {
+        "arm": "Fixed_K6_ExactStop_H6",
+        "n": 294,
+        "accepted_n": 266,
+        "correct_n": 263,
+        "wrong_n": 3,
+        "abstain_n": 28,
+        "coverage_pct": 90.48,
+        "c100": 89.46,
+        "w100": 1.02,
+        "risk_pct": 1.13,
+        "mean_usd": 0.009438,
+        "total_usd": 2.77469,
+        "usd_frac_of_full_k8": 0.5939,
+        "mean_tokens": 18685.8,
+        "tok_frac_of_full_k8": 0.5925,
+        "mean_stop_k": 4.456
+      },
+      "paired": {
+        "n": 294,
+        "n11": 256,
+        "n10": 2,
+        "n01": 7,
+        "n00": 29,
+        "discordant_n": 9,
+        "discordant_rate": 0.0306,
+        "delta_c100_pp": -1.7,
+        "tango_ci95_c100": [
+          -4.24,
+          0.37
+        ],
+        "mean_usd_diff_pact_minus_k6": -0.00069,
+        "rho_usd": 0.9268,
+        "rho_usd_boot95_ci": [
+          0.8367,
+          1.0065
+        ],
+        "rho_tok": 0.9241,
+        "rho_tok_boot95_ci": [
+          0.8341,
+          1.0036
+        ]
+      },
+      "gates": {
+        "all_passed": false,
+        "gates": {
+          "positive_coverage_both_arms": true,
+          "eval_observed_risk_le_10pct": true,
+          "mean_actual_usd_le_065_k8": true,
+          "paired_delta_c100_gt_minus2pp": true,
+          "actual_usd_cost_ratio_le_090": false
+        },
+        "budget_cap_usd": 0.010329
+      }
+    },
+    "track3_n_problems": 294,
+    "post_adjudication_or_conflict_clusters": 0
+  }
+}

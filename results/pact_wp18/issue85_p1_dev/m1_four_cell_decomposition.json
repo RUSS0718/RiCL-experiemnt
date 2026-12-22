@@ -1,0 +1,811 @@
+{
+  "a0.15_cap0.65_m80": {
+    "terminology_note": "Strictly termed 'fixed-threshold rule difference + calibration threshold release difference' (threshold is batch-selected on calibration set, not single-problem natural mediation).",
+    "splits_20_summary": {
+      "n_valid": 20,
+      "arm_means": {
+        "P_tP": {
+          "c100": 79.8174,
+          "w100": 7.2472,
+          "coverage_pct": 87.0646,
+          "risk_pct": 8.2582,
+          "mean_tok": 60034.2013
+        },
+        "S_tP": {
+          "c100": 79.1994,
+          "w100": 6.3483,
+          "coverage_pct": 85.5478,
+          "risk_pct": 7.3638,
+          "mean_tok": 65753.627
+        },
+        "P_tS": {
+          "c100": 81.6994,
+          "w100": 8.75,
+          "coverage_pct": 90.4494,
+          "risk_pct": 9.6096,
+          "mean_tok": 55852.6618
+        },
+        "S_tS": {
+          "c100": 81.4466,
+          "w100": 7.486,
+          "coverage_pct": 88.9326,
+          "risk_pct": 8.3523,
+          "mean_tok": 61904.4882
+        }
+      },
+      "decompositions": {
+        "c100": {
+          "total_S_tS_minus_P_tP": 1.6292,
+          "order1_fixed_threshold_rule_diff_S_tP_minus_P_tP": -0.618,
+          "order1_calibration_threshold_release_S_tS_minus_S_tP": 2.2472,
+          "order2_calibration_threshold_shift_P_tS_minus_P_tP": 1.882,
+          "order2_rule_diff_at_tS_S_tS_minus_P_tS": -0.2528,
+          "interaction_term": 0.3652
+        },
+        "w100": {
+          "total_S_tS_minus_P_tP": 0.2388,
+          "order1_fixed_threshold_rule_diff_S_tP_minus_P_tP": -0.8989,
+          "order1_calibration_threshold_release_S_tS_minus_S_tP": 1.1376,
+          "order2_calibration_threshold_shift_P_tS_minus_P_tP": 1.5028,
+          "order2_rule_diff_at_tS_S_tS_minus_P_tS": -1.264,
+          "interaction_term": -0.3652
+        },
+        "coverage_pct": {
+          "total_S_tS_minus_P_tP": 1.868,
+          "order1_fixed_threshold_rule_diff_S_tP_minus_P_tP": -1.5169,
+          "order1_calibration_threshold_release_S_tS_minus_S_tP": 3.3848,
+          "order2_calibration_threshold_shift_P_tS_minus_P_tP": 3.3848,
+          "order2_rule_diff_at_tS_S_tS_minus_P_tS": -1.5169,
+          "interaction_term": 0.0
+        },
+        "risk_pct": {
+          "total_S_tS_minus_P_tP": 0.0941,
+          "order1_fixed_threshold_rule_diff_S_tP_minus_P_tP": -0.8944,
+          "order1_calibration_threshold_release_S_tS_minus_S_tP": 0.9885,
+          "order2_calibration_threshold_shift_P_tS_minus_P_tP": 1.3515,
+          "order2_rule_diff_at_tS_S_tS_minus_P_tS": -1.2574,
+          "interaction_term": -0.363
+        },
+        "mean_tok": {
+          "total_S_tS_minus_P_tP": 1870.2869,
+          "order1_fixed_threshold_rule_diff_S_tP_minus_P_tP": 5719.4257,
+          "order1_calibration_threshold_release_S_tS_minus_S_tP": -3849.1388,
+          "order2_calibration_threshold_shift_P_tS_minus_P_tP": -4181.5395,
+          "order2_rule_diff_at_tS_S_tS_minus_P_tS": 6051.8264,
+          "interaction_term": 332.4007
+        }
+      },
+      "mean_tP_tau": 0.329829,
+      "mean_tS_tau": 0.269521,
+      "n_tS_le_tP": 20
+    },
+    "transitions_20splits_counts": {
+      "P_tP_to_S_tP_rule_diff": {
+        "R->R": 921,
+        "W->R": 48,
+        "W->W": 452,
+        "W->Y": 16,
+        "Y->R": 60,
+        "Y->Y": 5623
+      },
+      "S_tP_to_S_tS_threshold_release": {
+        "R->R": 788,
+        "R->Y": 160,
+        "W->W": 452,
+        "Y->Y": 5639,
+        "R->W": 81
+      },
+      "P_tP_to_S_tS_net": {
+        "R->R": 764,
+        "R->Y": 109,
+        "W->R": 15,
+        "W->W": 485,
+        "W->Y": 16,
+        "Y->R": 9,
+        "Y->Y": 5674,
+        "R->W": 48
+      }
+    },
+    "loso_summary": {
+      "n_valid": 6,
+      "arm_means": {
+        "P_tP": {
+          "c100": 83.6756,
+          "w100": 8.693,
+          "coverage_pct": 92.3686,
+          "risk_pct": 9.2726,
+          "mean_tok": 50963.8153
+        },
+        "S_tP": {
+          "c100": 83.5825,
+          "w100": 8.0197,
+          "coverage_pct": 91.6021,
+          "risk_pct": 8.5538,
+          "mean_tok": 56673.1761
+        },
+        "P_tS": {
+          "c100": 85.2463,
+          "w100": 9.8025,
+          "coverage_pct": 95.0488,
+          "risk_pct": 10.2781,
+          "mean_tok": 45961.0937
+        },
+        "S_tS": {
+          "c100": 85.3191,
+          "w100": 9.295,
+          "coverage_pct": 94.614,
+          "risk_pct": 9.7604,
+          "mean_tok": 54078.8363
+        }
+      },
+      "decompositions": {
+        "c100": {
+          "total_S_tS_minus_P_tP": 1.6435,
+          "order1_fixed_threshold_rule_diff_S_tP_minus_P_tP": -0.0931,
+          "order1_calibration_threshold_release_S_tS_minus_S_tP": 1.7366,
+          "order2_calibration_threshold_shift_P_tS_minus_P_tP": 1.5708,
+          "order2_rule_diff_at_tS_S_tS_minus_P_tS": 0.0728,
+          "interaction_term": 0.1658
+        },
+        "w100": {
+          "total_S_tS_minus_P_tP": 0.6019,
+          "order1_fixed_threshold_rule_diff_S_tP_minus_P_tP": -0.6734,
+          "order1_calibration_threshold_release_S_tS_minus_S_tP": 1.2753,
+          "order2_calibration_threshold_shift_P_tS_minus_P_tP": 1.1095,
+          "order2_rule_diff_at_tS_S_tS_minus_P_tS": -0.5075,
+          "interaction_term": 0.1658
+        },
+        "coverage_pct": {
+          "total_S_tS_minus_P_tP": 2.2454,
+          "order1_fixed_threshold_rule_diff_S_tP_minus_P_tP": -0.7664,
+          "order1_calibration_threshold_release_S_tS_minus_S_tP": 3.0119,
+          "order2_calibration_threshold_shift_P_tS_minus_P_tP": 2.6802,
+          "order2_rule_diff_at_tS_S_tS_minus_P_tS": -0.4348,
+          "interaction_term": 0.3317
+        },
+        "risk_pct": {
+          "total_S_tS_minus_P_tP": 0.4878,
+          "order1_fixed_threshold_rule_diff_S_tP_minus_P_tP": -0.7188,
+          "order1_calibration_threshold_release_S_tS_minus_S_tP": 1.2066,
+          "order2_calibration_threshold_shift_P_tS_minus_P_tP": 1.0055,
+          "order2_rule_diff_at_tS_S_tS_minus_P_tS": -0.5177,
+          "interaction_term": 0.2011
+        },
+        "mean_tok": {
+          "total_S_tS_minus_P_tP": 3115.021,
+          "order1_fixed_threshold_rule_diff_S_tP_minus_P_tP": 5709.3608,
+          "order1_calibration_threshold_release_S_tS_minus_S_tP": -2594.3398,
+          "order2_calibration_threshold_shift_P_tS_minus_P_tP": -5002.7216,
+          "order2_rule_diff_at_tS_S_tS_minus_P_tS": 8117.7425,
+          "interaction_term": 2408.3818
+        }
+      },
+      "mean_tP_tau": 0.263419,
+      "mean_tS_tau": 0.188034,
+      "n_tS_le_tP": 6
+    },
+    "loso_folds": {
+      "Hard-201": {
+        "holdout": "Hard-201",
+        "both_certified": true,
+        "idx_P": 12,
+        "idx_S": 8,
+        "tP_tau": 0.302906,
+        "tS_tau": 0.216752,
+        "P_tP": {
+          "c100": 76.61691542288557,
+          "w100": 6.467661691542289,
+          "coverage_pct": 83.08457711442786,
+          "risk_pct": 7.7844311377245505,
+          "mean_tok": 65012.18905472637
+        },
+        "S_tP": {
+          "c100": 75.62189054726367,
+          "w100": 4.975124378109452,
+          "coverage_pct": 80.59701492537313,
+          "risk_pct": 6.172839506172839,
+          "mean_tok": 71018.64676616916
+        },
+        "P_tS": {
+          "c100": 80.59701492537313,
+          "w100": 8.457711442786069,
+          "coverage_pct": 89.05472636815921,
+          "risk_pct": 9.497206703910615,
+          "mean_tok": 60331.42288557214
+        },
+        "S_tS": {
+          "c100": 80.59701492537313,
+          "w100": 7.960199004975125,
+          "coverage_pct": 88.55721393034825,
+          "risk_pct": 8.98876404494382,
+          "mean_tok": 66409.70646766169
+        }
+      },
+      "fresh2025": {
+        "holdout": "fresh2025",
+        "both_certified": true,
+        "idx_P": 12,
+        "idx_S": 8,
+        "tP_tau": 0.302906,
+        "tS_tau": 0.216752,
+        "P_tP": {
+          "c100": 100.0,
+          "w100": 0.0,
+          "coverage_pct": 100.0,
+          "risk_pct": 0.0,
+          "mean_tok": 33688.36666666667
+        },
+        "S_tP": {
+          "c100": 100.0,
+          "w100": 0.0,
+          "coverage_pct": 100.0,
+          "risk_pct": 0.0,
+          "mean_tok": 33688.36666666667
+        },
+        "P_tS": {
+          "c100": 100.0,
+          "w100": 0.0,
+          "coverage_pct": 100.0,
+          "risk_pct": 0.0,
+          "mean_tok": 33688.36666666667
+        },
+        "S_tS": {
+          "c100": 100.0,
+          "w100": 0.0,
+          "coverage_pct": 100.0,
+          "risk_pct": 0.0,
+          "mean_tok": 33688.36666666667
+        }
+      },
+      "BlindDeepMath-100": {
+        "holdout": "BlindDeepMath-100",
+        "both_certified": true,
+        "idx_P": 10,
+        "idx_S": 7,
+        "tP_tau": 0.259829,
+        "tS_tau": 0.195214,
+        "P_tP": {
+          "c100": 75.0,
+          "w100": 7.0,
+          "coverage_pct": 82.0,
+          "risk_pct": 8.536585365853659,
+          "mean_tok": 40915.8
+        },
+        "S_tP": {
+          "c100": 75.0,
+          "w100": 6.0,
+          "coverage_pct": 81.0,
+          "risk_pct": 7.407407407407407,
+          "mean_tok": 42480.88
+        },
+        "P_tS": {
+          "c100": 76.0,
+          "w100": 10.0,
+          "coverage_pct": 86.0,
+          "risk_pct": 11.627906976744185,
+          "mean_tok": 38333.43
+        },
+        "S_tS": {
+          "c100": 76.0,
+          "w100": 9.0,
+          "coverage_pct": 85.0,
+          "risk_pct": 10.588235294117647,
+          "mean_tok": 43262.66
+        }
+      },
+      "Blind2026-90": {
+        "holdout": "Blind2026-90",
+        "both_certified": true,
+        "idx_P": 14,
+        "idx_S": 9,
+        "tP_tau": 0.345983,
+        "tS_tau": 0.238291,
+        "P_tP": {
+          "c100": 92.22222222222223,
+          "w100": 0.0,
+          "coverage_pct": 92.22222222222223,
+          "risk_pct": 0.0,
+          "mean_tok": 52005.21111111111
+        },
+        "S_tP": {
+          "c100": 91.11111111111111,
+          "w100": 0.0,
+          "coverage_pct": 91.11111111111111,
+          "risk_pct": 0.0,
+          "mean_tok": 61189.73333333333
+        },
+        "P_tS": {
+          "c100": 96.66666666666667,
+          "w100": 0.0,
+          "coverage_pct": 96.66666666666667,
+          "risk_pct": 0.0,
+          "mean_tok": 39881.0
+        },
+        "S_tS": {
+          "c100": 95.55555555555556,
+          "w100": 0.0,
+          "coverage_pct": 95.55555555555556,
+          "risk_pct": 0.0,
+          "mean_tok": 52113.23333333333
+        }
+      },
+      "P1_Blind120": {
+        "holdout": "P1_Blind120",
+        "both_certified": true,
+        "idx_P": 4,
+        "idx_S": 1,
+        "tP_tau": 0.130598,
+        "tS_tau": 0.065983,
+        "P_tP": {
+          "c100": 72.5,
+          "w100": 25.833333333333332,
+          "coverage_pct": 98.33333333333333,
+          "risk_pct": 26.271186440677965,
+          "mean_tok": 71486.075
+        },
+        "S_tP": {
+          "c100": 73.33333333333333,
+          "w100": 25.0,
+          "coverage_pct": 98.33333333333333,
+          "risk_pct": 25.423728813559322,
+          "mean_tok": 86219.25833333333
+        },
+        "P_tS": {
+          "c100": 72.5,
+          "w100": 27.5,
+          "coverage_pct": 100.0,
+          "risk_pct": 27.5,
+          "mean_tok": 62351.8
+        },
+        "S_tS": {
+          "c100": 73.33333333333333,
+          "w100": 26.666666666666668,
+          "coverage_pct": 100.0,
+          "risk_pct": 26.666666666666668,
+          "mean_tok": 86219.25833333333
+        }
+      },
+      "B1_New140": {
+        "holdout": "B1_New140",
+        "both_certified": true,
+        "idx_P": 9,
+        "idx_S": 7,
+        "tP_tau": 0.238291,
+        "tS_tau": 0.195214,
+        "P_tP": {
+          "c100": 85.71428571428571,
+          "w100": 12.857142857142858,
+          "coverage_pct": 98.57142857142857,
+          "risk_pct": 13.043478260869565,
+          "mean_tok": 42675.25
+        },
+        "S_tP": {
+          "c100": 86.42857142857143,
+          "w100": 12.142857142857142,
+          "coverage_pct": 98.57142857142857,
+          "risk_pct": 12.318840579710145,
+          "mean_tok": 45442.171428571426
+        },
+        "P_tS": {
+          "c100": 85.71428571428571,
+          "w100": 12.857142857142858,
+          "coverage_pct": 98.57142857142857,
+          "risk_pct": 13.043478260869565,
+          "mean_tok": 41180.54285714286
+        },
+        "S_tS": {
+          "c100": 86.42857142857143,
+          "w100": 12.142857142857142,
+          "coverage_pct": 98.57142857142857,
+          "risk_pct": 12.318840579710145,
+          "mean_tok": 42779.79285714286
+        }
+      }
+    }
+  },
+  "a0.15_cap0.65_m320": {
+    "terminology_note": "Strictly termed 'fixed-threshold rule difference + calibration threshold release difference' (threshold is batch-selected on calibration set, not single-problem natural mediation).",
+    "splits_20_summary": {
+      "n_valid": 20,
+      "arm_means": {
+        "P_tP": {
+          "c100": 79.2556,
+          "w100": 6.8258,
+          "coverage_pct": 86.0815,
+          "risk_pct": 7.87,
+          "mean_tok": 61080.9531
+        },
+        "S_tP": {
+          "c100": 78.6096,
+          "w100": 6.0393,
+          "coverage_pct": 84.6489,
+          "risk_pct": 7.0871,
+          "mean_tok": 66608.9938
+        },
+        "P_tS": {
+          "c100": 80.632,
+          "w100": 7.9916,
+          "coverage_pct": 88.6236,
+          "risk_pct": 8.9524,
+          "mean_tok": 58233.5449
+        },
+        "S_tS": {
+          "c100": 80.2388,
+          "w100": 6.882,
+          "coverage_pct": 87.1208,
+          "risk_pct": 7.8327,
+          "mean_tok": 63916.9211
+        }
+      },
+      "decompositions": {
+        "c100": {
+          "total_S_tS_minus_P_tP": 0.9831,
+          "order1_fixed_threshold_rule_diff_S_tP_minus_P_tP": -0.6461,
+          "order1_calibration_threshold_release_S_tS_minus_S_tP": 1.6292,
+          "order2_calibration_threshold_shift_P_tS_minus_P_tP": 1.3764,
+          "order2_rule_diff_at_tS_S_tS_minus_P_tS": -0.3933,
+          "interaction_term": 0.2528
+        },
+        "w100": {
+          "total_S_tS_minus_P_tP": 0.0562,
+          "order1_fixed_threshold_rule_diff_S_tP_minus_P_tP": -0.7865,
+          "order1_calibration_threshold_release_S_tS_minus_S_tP": 0.8427,
+          "order2_calibration_threshold_shift_P_tS_minus_P_tP": 1.1657,
+          "order2_rule_diff_at_tS_S_tS_minus_P_tS": -1.1096,
+          "interaction_term": -0.323
+        },
+        "coverage_pct": {
+          "total_S_tS_minus_P_tP": 1.0393,
+          "order1_fixed_threshold_rule_diff_S_tP_minus_P_tP": -1.4326,
+          "order1_calibration_threshold_release_S_tS_minus_S_tP": 2.4719,
+          "order2_calibration_threshold_shift_P_tS_minus_P_tP": 2.5421,
+          "order2_rule_diff_at_tS_S_tS_minus_P_tS": -1.5028,
+          "interaction_term": -0.0702
+        },
+        "risk_pct": {
+          "total_S_tS_minus_P_tP": -0.0373,
+          "order1_fixed_threshold_rule_diff_S_tP_minus_P_tP": -0.7829,
+          "order1_calibration_threshold_release_S_tS_minus_S_tP": 0.7457,
+          "order2_calibration_threshold_shift_P_tS_minus_P_tP": 1.0825,
+          "order2_rule_diff_at_tS_S_tS_minus_P_tS": -1.1197,
+          "interaction_term": -0.3368
+        },
+        "mean_tok": {
+          "total_S_tS_minus_P_tP": 2835.968,
+          "order1_fixed_threshold_rule_diff_S_tP_minus_P_tP": 5528.0407,
+          "order1_calibration_threshold_release_S_tS_minus_S_tP": -2692.0728,
+          "order2_calibration_threshold_shift_P_tS_minus_P_tP": -2847.4081,
+          "order2_rule_diff_at_tS_S_tS_minus_P_tS": 5683.3761,
+          "interaction_term": 155.3354
+        }
+      },
+      "mean_tP_tau": 0.345983,
+      "mean_tS_tau": 0.301829,
+      "n_tS_le_tP": 20
+    },
+    "transitions_20splits_counts": {
+      "P_tP_to_S_tP_rule_diff": {
+        "R->R": 991,
+        "W->R": 41,
+        "W->W": 430,
+        "W->Y": 15,
+        "Y->R": 61,
+        "Y->Y": 5582
+      },
+      "S_tP_to_S_tS_threshold_release": {
+        "R->R": 917,
+        "R->Y": 117,
+        "W->W": 430,
+        "Y->Y": 5596,
+        "R->W": 59,
+        "Y->W": 1
+      },
+      "P_tP_to_S_tS_net": {
+        "R->R": 879,
+        "R->Y": 76,
+        "W->R": 17,
+        "W->W": 454,
+        "W->Y": 15,
+        "Y->R": 21,
+        "Y->Y": 5622,
+        "R->W": 36
+      }
+    },
+    "loso_summary": {
+      "n_valid": 6,
+      "arm_means": {
+        "P_tP": {
+          "c100": 83.0375,
+          "w100": 8.3605,
+          "coverage_pct": 91.398,
+          "risk_pct": 8.9804,
+          "mean_tok": 51067.0862
+        },
+        "S_tP": {
+          "c100": 82.8607,
+          "w100": 8.0197,
+          "coverage_pct": 90.8803,
+          "risk_pct": 8.6439,
+          "mean_tok": 57883.3758
+        },
+        "P_tS": {
+          "c100": 84.9976,
+          "w100": 9.5537,
+          "coverage_pct": 94.5513,
+          "risk_pct": 10.044,
+          "mean_tok": 46562.788
+        },
+        "S_tS": {
+          "c100": 84.7378,
+          "w100": 8.2692,
+          "coverage_pct": 93.0071,
+          "risk_pct": 8.8045,
+          "mean_tok": 54842.6245
+        }
+      },
+      "decompositions": {
+        "c100": {
+          "total_S_tS_minus_P_tP": 1.7003,
+          "order1_fixed_threshold_rule_diff_S_tP_minus_P_tP": -0.1768,
+          "order1_calibration_threshold_release_S_tS_minus_S_tP": 1.8771,
+          "order2_calibration_threshold_shift_P_tS_minus_P_tP": 1.9601,
+          "order2_rule_diff_at_tS_S_tS_minus_P_tS": -0.2598,
+          "interaction_term": -0.0829
+        },
+        "w100": {
+          "total_S_tS_minus_P_tP": -0.0913,
+          "order1_fixed_threshold_rule_diff_S_tP_minus_P_tP": -0.3409,
+          "order1_calibration_threshold_release_S_tS_minus_S_tP": 0.2496,
+          "order2_calibration_threshold_shift_P_tS_minus_P_tP": 1.1932,
+          "order2_rule_diff_at_tS_S_tS_minus_P_tS": -1.2845,
+          "interaction_term": -0.9436
+        },
+        "coverage_pct": {
+          "total_S_tS_minus_P_tP": 1.609,
+          "order1_fixed_threshold_rule_diff_S_tP_minus_P_tP": -0.5177,
+          "order1_calibration_threshold_release_S_tS_minus_S_tP": 2.1267,
+          "order2_calibration_threshold_shift_P_tS_minus_P_tP": 3.1533,
+          "order2_rule_diff_at_tS_S_tS_minus_P_tS": -1.5442,
+          "interaction_term": -1.0265
+        },
+        "risk_pct": {
+          "total_S_tS_minus_P_tP": -0.176,
+          "order1_fixed_threshold_rule_diff_S_tP_minus_P_tP": -0.3365,
+          "order1_calibration_threshold_release_S_tS_minus_S_tP": 0.1606,
+          "order2_calibration_threshold_shift_P_tS_minus_P_tP": 1.0635,
+          "order2_rule_diff_at_tS_S_tS_minus_P_tS": -1.2395,
+          "interaction_term": -0.903
+        },
+        "mean_tok": {
+          "total_S_tS_minus_P_tP": 3775.5383,
+          "order1_fixed_threshold_rule_diff_S_tP_minus_P_tP": 6816.2896,
+          "order1_calibration_threshold_release_S_tS_minus_S_tP": -3040.7512,
+          "order2_calibration_threshold_shift_P_tS_minus_P_tP": -4504.2982,
+          "order2_rule_diff_at_tS_S_tS_minus_P_tS": 8279.8366,
+          "interaction_term": 1463.547
+        }
+      },
+      "mean_tP_tau": 0.288547,
+      "mean_tS_tau": 0.213162,
+      "n_tS_le_tP": 6
+    },
+    "loso_folds": {
+      "Hard-201": {
+        "holdout": "Hard-201",
+        "both_certified": true,
+        "idx_P": 14,
+        "idx_S": 10,
+        "tP_tau": 0.345983,
+        "tS_tau": 0.259829,
+        "P_tP": {
+          "c100": 75.62189054726367,
+          "w100": 5.472636815920398,
+          "coverage_pct": 81.09452736318408,
+          "risk_pct": 6.748466257668712,
+          "mean_tok": 66917.09452736318
+        },
+        "S_tP": {
+          "c100": 75.12437810945273,
+          "w100": 4.975124378109452,
+          "coverage_pct": 80.09950248756219,
+          "risk_pct": 6.211180124223603,
+          "mean_tok": 74124.3383084577
+        },
+        "P_tS": {
+          "c100": 79.1044776119403,
+          "w100": 6.965174129353234,
+          "coverage_pct": 86.06965174129353,
+          "risk_pct": 8.092485549132949,
+          "mean_tok": 62589.338308457714
+        },
+        "S_tS": {
+          "c100": 78.1094527363184,
+          "w100": 5.472636815920398,
+          "coverage_pct": 83.58208955223881,
+          "risk_pct": 6.5476190476190474,
+          "mean_tok": 69185.32338308457
+        }
+      },
+      "fresh2025": {
+        "holdout": "fresh2025",
+        "both_certified": true,
+        "idx_P": 14,
+        "idx_S": 9,
+        "tP_tau": 0.345983,
+        "tS_tau": 0.238291,
+        "P_tP": {
+          "c100": 100.0,
+          "w100": 0.0,
+          "coverage_pct": 100.0,
+          "risk_pct": 0.0,
+          "mean_tok": 33688.36666666667
+        },
+        "S_tP": {
+          "c100": 100.0,
+          "w100": 0.0,
+          "coverage_pct": 100.0,
+          "risk_pct": 0.0,
+          "mean_tok": 35039.183333333334
+        },
+        "P_tS": {
+          "c100": 100.0,
+          "w100": 0.0,
+          "coverage_pct": 100.0,
+          "risk_pct": 0.0,
+          "mean_tok": 33688.36666666667
+        },
+        "S_tS": {
+          "c100": 100.0,
+          "w100": 0.0,
+          "coverage_pct": 100.0,
+          "risk_pct": 0.0,
+          "mean_tok": 33688.36666666667
+        }
+      },
+      "BlindDeepMath-100": {
+        "holdout": "BlindDeepMath-100",
+        "both_certified": true,
+        "idx_P": 12,
+        "idx_S": 8,
+        "tP_tau": 0.302906,
+        "tS_tau": 0.216752,
+        "P_tP": {
+          "c100": 73.0,
+          "w100": 6.0,
+          "coverage_pct": 79.0,
+          "risk_pct": 7.594936708860759,
+          "mean_tok": 39630.52
+        },
+        "S_tP": {
+          "c100": 72.0,
+          "w100": 6.0,
+          "coverage_pct": 78.0,
+          "risk_pct": 7.6923076923076925,
+          "mean_tok": 45285.57
+        },
+        "P_tS": {
+          "c100": 76.0,
+          "w100": 10.0,
+          "coverage_pct": 86.0,
+          "risk_pct": 11.627906976744185,
+          "mean_tok": 39685.68
+        },
+        "S_tS": {
+          "c100": 75.0,
+          "w100": 7.0,
+          "coverage_pct": 82.0,
+          "risk_pct": 8.536585365853659,
+          "mean_tok": 43262.66
+        }
+      },
+      "Blind2026-90": {
+        "holdout": "Blind2026-90",
+        "both_certified": true,
+        "idx_P": 14,
+        "idx_S": 10,
+        "tP_tau": 0.345983,
+        "tS_tau": 0.259829,
+        "P_tP": {
+          "c100": 92.22222222222223,
+          "w100": 0.0,
+          "coverage_pct": 92.22222222222223,
+          "risk_pct": 0.0,
+          "mean_tok": 52005.21111111111
+        },
+        "S_tP": {
+          "c100": 91.11111111111111,
+          "w100": 0.0,
+          "coverage_pct": 91.11111111111111,
+          "risk_pct": 0.0,
+          "mean_tok": 61189.73333333333
+        },
+        "P_tS": {
+          "c100": 96.66666666666667,
+          "w100": 0.0,
+          "coverage_pct": 96.66666666666667,
+          "risk_pct": 0.0,
+          "mean_tok": 39881.0
+        },
+        "S_tS": {
+          "c100": 95.55555555555556,
+          "w100": 0.0,
+          "coverage_pct": 95.55555555555556,
+          "risk_pct": 0.0,
+          "mean_tok": 52408.08888888889
+        }
+      },
+      "P1_Blind120": {
+        "holdout": "P1_Blind120",
+        "both_certified": true,
+        "idx_P": 5,
+        "idx_S": 2,
+        "tP_tau": 0.152137,
+        "tS_tau": 0.087521,
+        "P_tP": {
+          "c100": 71.66666666666667,
+          "w100": 25.833333333333332,
+          "coverage_pct": 97.5,
+          "risk_pct": 26.495726495726494,
+          "mean_tok": 71486.075
+        },
+        "S_tP": {
+          "c100": 72.5,
+          "w100": 25.0,
+          "coverage_pct": 97.5,
+          "risk_pct": 25.641025641025642,
+          "mean_tok": 86219.25833333333
+        },
+        "P_tS": {
+          "c100": 72.5,
+          "w100": 27.5,
+          "coverage_pct": 100.0,
+          "risk_pct": 27.5,
+          "mean_tok": 62351.8
+        },
+        "S_tS": {
+          "c100": 73.33333333333333,
+          "w100": 25.0,
+          "coverage_pct": 98.33333333333333,
+          "risk_pct": 25.423728813559322,
+          "mean_tok": 86219.25833333333
+        }
+      },
+      "B1_New140": {
+        "holdout": "B1_New140",
+        "both_certified": true,
+        "idx_P": 9,
+        "idx_S": 8,
+        "tP_tau": 0.238291,
+        "tS_tau": 0.216752,
+        "P_tP": {
+          "c100": 85.71428571428571,
+          "w100": 12.857142857142858,
+          "coverage_pct": 98.57142857142857,
+          "risk_pct": 13.043478260869565,
+          "mean_tok": 42675.25
+        },
+        "S_tP": {
+          "c100": 86.42857142857143,
+          "w100": 12.142857142857142,
+          "coverage_pct": 98.57142857142857,
+          "risk_pct": 12.318840579710145,
+          "mean_tok": 45442.171428571426
+        },
+        "P_tS": {
+          "c100": 85.71428571428571,
+          "w100": 12.857142857142858,
+          "coverage_pct": 98.57142857142857,
+          "risk_pct": 13.043478260869565,
+          "mean_tok": 41180.54285714286
+        },
+        "S_tS": {
+          "c100": 86.42857142857143,
+          "w100": 12.142857142857142,
+          "coverage_pct": 98.57142857142857,
+          "risk_pct": 12.318840579710145,
+          "mean_tok": 44292.05
+        }
+      }
+    }
+  }
+}

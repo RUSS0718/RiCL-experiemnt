@@ -1,0 +1,13 @@
+problem_id	source	arm	k_serial	calls_dispatched	extra_calls	n_rounds	problem_wall_s	batch_wait_sum_s	accepted	correct	tokens_all_in	usd_all_in	usd_uniform_all_in	zero_overshoot_violations	serial_decision_mismatches	full_batch_halt_round	full_batch_calls_dispatched	full_batch_wait_sum_s	full_batch_tokens_all_in	full_batch_usd_all_in
+wp20_ga_aime24__0001	aime2024	full_32_complete_anchor	2	32	0	4	456.9254	456.8276	True	True	141839	0.32338248	0.4453096	0	0	1	8	80.3618	37382	0.09162678
+wp20_ga_aime24__0001	aime2024	p2_safe_b8	2	2	0	1	50.1193	50.1174	True	True	8223	0.01665354	0.0257592	0	0					
+wp20_ga_aime24__0001	aime2024	protocol_safe_static_b8	2	2	0	1	82.9207	82.9191	True	True	12480	0.02350108	0.0393816	0	0					
+wp20_ga_baime__0002	beyondaime	full_32_complete_anchor	26	32	0	4	2013.2	2012.928	False	False	831381	1.37047936	2.6476704	0	0	4	32	2012.928	831381	1.37047936
+wp20_ga_baime__0002	beyondaime	p2_safe_b8	23	23	0	6	4066.1609	4066.0638	False	False	608312	1.05976476	1.9378336	0	0					
+wp20_ga_baime__0002	beyondaime	protocol_safe_static_b8	24	24	0	19	7672.1278	7671.9561	False	False	632811	1.05754032	2.0154336	0	0					
+wp20_ga_baime__0003	beyondaime	full_32_complete_anchor	2	32	0	4	406.7803	406.5915	True	True	134265	0.21044736	0.4187808	0	0	1	8	117.4162	33888	0.05379434
+wp20_ga_baime__0003	beyondaime	p2_safe_b8	4	4	0	2	57.5885	57.4662	True	True	10234	0.0199187	0.0313904	0	0					
+wp20_ga_baime__0003	beyondaime	protocol_safe_static_b8	2	2	0	1	44.5305	44.529	True	True	6353	0.01086072	0.0196504	0	0					
+wp20_ga_baime__0004	beyondaime	full_32_complete_anchor	2	32	0	4	895.5386	895.4422	True	True	313784	0.58351606	0.9935872	0	0	1	8	321.9026	84408	0.13496608
+wp20_ga_baime__0004	beyondaime	p2_safe_b8	4	4	0	2	329.4802	329.4764	True	True	28950	0.06045964	0.0913248	0	0					
+wp20_ga_baime__0004	beyondaime	protocol_safe_static_b8	2	2	0	1	135.9282	135.9249	True	True	17688	0.03138468	0.055944	0	0					

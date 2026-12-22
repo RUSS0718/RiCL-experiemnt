@@ -12,12 +12,12 @@ from typing import Any
 
 import numpy as np
 
-from ricl_experiment.pact import compute_tpcs_support, ensure_canonical_answers
-from ricl_experiment.pact.math_equivalence import online_prefix_cluster_answers
-from ricl_experiment.pact.support import _aggregate_weighted_clusters
 from scripts.run_pact_p0_frontier import LTT_DELTA, MAX_GRID_POINTS
 from scripts.run_pact_stage0_redteam import _clopper_pearson_upper_cached
 from scripts.run_pact_upgrade_suite import _asc_dirichlet_pmax
+from sharppar.parallel import compute_tpcs_support, ensure_canonical_answers
+from sharppar.parallel.math_equivalence import online_prefix_cluster_answers
+from sharppar.parallel.support import _aggregate_weighted_clusters
 
 PRUNE_EPS = 1e-11
 

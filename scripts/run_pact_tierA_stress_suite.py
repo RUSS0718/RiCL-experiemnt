@@ -36,8 +36,6 @@ if str(REPO_ROOT) not in sys.path:
 
 import numpy as np
 
-from ricl_experiment.pact import compute_tpcs_support, ensure_canonical_answers
-from ricl_experiment.pact.evaluation import _summarize_bootstrap_diff
 from scripts.eval_pact_p1_blind120 import _load_p1_dataset
 from scripts.eval_wp14_blind import DM100_DIR
 from scripts.run_pact_p0_frontier import (
@@ -58,6 +56,8 @@ from scripts.run_pact_stage0_redteam import (
     _split_group_ids_50_50,
 )
 from scripts.run_pact_upgrade_suite import _load_jsonl
+from sharppar.parallel import compute_tpcs_support, ensure_canonical_answers
+from sharppar.parallel.evaluation import _summarize_bootstrap_diff
 
 OUT_DIR = REPO_ROOT / "results" / "pact_tierA_stress"
 P1_DIR = REPO_ROOT / "results" / "pact_p1_blind120"

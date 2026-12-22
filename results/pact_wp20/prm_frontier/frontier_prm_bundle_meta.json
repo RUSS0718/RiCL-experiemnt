@@ -1,0 +1,21 @@
+{
+  "n_problems": 80,
+  "n_full_batch_8x4_traces": 968,
+  "n_to_score": 654,
+  "n_skipped": 314,
+  "by_split": {
+    "gate_b_60": {
+      "n_problems": 60,
+      "n_full_batch_traces": 664,
+      "n_to_score": 477,
+      "n_skipped": 187
+    },
+    "gate_a_20": {
+      "n_problems": 20,
+      "n_full_batch_traces": 304,
+      "n_to_score": 177,
+      "n_skipped": 127
+    }
+  },
+  "gz_bytes": 319402
+}

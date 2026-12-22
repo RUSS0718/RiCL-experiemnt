@@ -34,13 +34,6 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from ricl_experiment.baselines.cisc import build_math_cot_prompt
-from ricl_experiment.care_study.client_pool import CARE_MODELS
-from ricl_experiment.care_study.datasets import CareProblem
-from ricl_experiment.evaluation.answer import extract_final_answer
-from ricl_experiment.motivation_v4.client import CallRecord
-from ricl_experiment.motivation_v5.grading import is_answer_correct
-from ricl_experiment.pact import ensure_canonical_answers
 from scripts.build_wp18_round1_dataset import (
     BLIND_SHORT_SOLVE_PROMPT_TEMPLATE,
     ROUND1_DIR,
@@ -60,6 +53,13 @@ from scripts.wp17_common import (
     write_jsonl,
 )
 from scripts.wp18_core import clip01, evaluate_sfg_for_path
+from sharppar.baselines.cisc import build_math_cot_prompt
+from sharppar.care_study.client_pool import CARE_MODELS
+from sharppar.care_study.datasets import CareProblem
+from sharppar.evaluation.answer import extract_final_answer
+from sharppar.motivation_v4.client import CallRecord
+from sharppar.motivation_v5.grading import is_answer_correct
+from sharppar.parallel import ensure_canonical_answers
 
 LOCK_PATH = ROUND1_DIR / "wp18_round1_protocol_lock.json"
 TRACES_PATH = ROUND1_DIR / "traces_k8.jsonl"

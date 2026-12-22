@@ -38,17 +38,7 @@ if str(REPO_ROOT) not in sys.path:
 
 import numpy as np
 
-import ricl_experiment.care_study.client_pool as _client_pool_mod
-from ricl_experiment.care_study.client_pool import CARE_MODELS
-from ricl_experiment.care_study.datasets import CareProblem
-from ricl_experiment.motivation_v4.client import CallRecord
-from ricl_experiment.pact import compute_tpcs_support, ensure_canonical_answers
-from ricl_experiment.runtime.providers.chat_completions import (
-    ProviderHTTPError,
-    ProviderOutcomeUnknownError,
-    ProviderProtocolError,
-    ProviderTimeoutError,
-)
+import sharppar.care_study.client_pool as _client_pool_mod
 from scripts.run_pact_b3_batch_throughput import _clip01, _SafeHttpPrmClient, _SlotController
 from scripts.run_pact_b3_v2_batch_throughput import _BoundedCareSSEClient
 from scripts.run_pact_p1_online_router import (
@@ -63,6 +53,16 @@ from scripts.run_pact_p1_online_router import (
 )
 from scripts.run_pact_upgrade_suite import _load_jsonl
 from scripts.wp16_evaluators import evaluate_5arm_paths, prefix_decisions_safe
+from sharppar.care_study.client_pool import CARE_MODELS
+from sharppar.care_study.datasets import CareProblem
+from sharppar.motivation_v4.client import CallRecord
+from sharppar.parallel import compute_tpcs_support, ensure_canonical_answers
+from sharppar.runtime.providers.chat_completions import (
+    ProviderHTTPError,
+    ProviderOutcomeUnknownError,
+    ProviderProtocolError,
+    ProviderTimeoutError,
+)
 
 WP16_LOCK_PATH = REPO_ROOT / "results" / "pact_wp16" / "wp16_protocol_lock.json"
 DEFAULT_P1_PROBLEMS = REPO_ROOT / "results" / "pact_p1_blind120" / "dataset" / "problems.jsonl"
@@ -247,7 +247,7 @@ def _generate_tracked_trace(
     max_drop_retries: int = 1,
 ) -> tuple[dict[str, Any], dict[str, int]]:
     """Call tracked SSE (or mock) client with drop-retry recovery and full waste telemetry."""
-    from ricl_experiment.baselines.cisc import build_math_cot_prompt
+    from sharppar.baselines.cisc import build_math_cot_prompt
 
     prompt = build_math_cot_prompt(prob.problem)
     drop_retries = 0

@@ -34,9 +34,6 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from ricl_experiment.baselines.cisc import MATH_COT_PROMPT, build_math_cot_prompt
-from ricl_experiment.datasets.manifest import normalize_problem, problem_fingerprint
-from ricl_experiment.pact.math_equivalence import compare_math_answers
 from scripts.build_wp18_19_master_pool import (
     DeterministicNearDupIndex,
     _build_combined_blocklist,
@@ -47,11 +44,14 @@ from scripts.build_wp18_round1_dataset import FROZEN_COST_RATES_USD, LORA_WEIGHT
 from scripts.run_pact_wp16_suite import _git_head
 from scripts.wp17_common import assert_not_frozen200_write, sha256_file, write_jsonl
 from scripts.wp18_core import WP18_OUT_ROOT, fixed40_taus
+from sharppar.baselines.cisc import MATH_COT_PROMPT, build_math_cot_prompt
+from sharppar.datasets.manifest import normalize_problem, problem_fingerprint
+from sharppar.parallel.math_equivalence import compare_math_answers
 
 PILOT300_DIR = WP18_OUT_ROOT / "pilot300"
 DATASET_DIR = PILOT300_DIR / "dataset"
 
-MATH_EQ_PATH = REPO_ROOT / "src" / "ricl_experiment" / "pact" / "math_equivalence.py"
+MATH_EQ_PATH = REPO_ROOT / "src" / "sharppar" / "parallel" / "math_equivalence.py"
 WP18_CORE_PATH = REPO_ROOT / "scripts" / "wp18_core.py"
 WP16_EVAL_PATH = REPO_ROOT / "scripts" / "wp16_evaluators.py"
 EXPECTED_LORA_SHA256 = "af8239b2ecc60aee9db3d2d2b6accc97cdc9f08a263f72f8011637d2cd8c9687"

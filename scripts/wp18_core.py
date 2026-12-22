@@ -15,9 +15,9 @@ import numpy as np
 from scipy.optimize import brentq
 from scipy.stats import binom, norm
 
-from ricl_experiment.pact import ensure_canonical_answers
-from ricl_experiment.pact.math_equivalence import online_prefix_cluster_answers
 from scripts.wp17_common import RESULTS_ROOT
+from sharppar.parallel import ensure_canonical_answers
+from sharppar.parallel.math_equivalence import online_prefix_cluster_answers
 
 PRUNE_EPS: float = 1e-11
 WP18_OUT_ROOT = RESULTS_ROOT / "pact_wp18"

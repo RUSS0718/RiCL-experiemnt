@@ -23,9 +23,26 @@ if str(REPO_ROOT) not in sys.path:
 
 import numpy as np
 
-from ricl_experiment.evaluation.trustworthy import TrustworthyItem
-from ricl_experiment.motivation_v5.ms1_censored import compute_auroc
-from ricl_experiment.pact import (
+from scripts.run_pact_phase3_suite import (
+    GEN_USD_PER_1M_REF,
+    GPU_USD_PER_HOUR,
+    _compute_e2e_fields,
+    _gen_par_asc,
+    _gen_par_esc,
+    _gen_par_modelswitch,
+    _gen_par_pact,
+    _has_valid_correct,
+    _prefix_traces_for_pact_tier,
+)
+from scripts.run_pact_upgrade_suite import (
+    _load_jsonl,
+    _run_asc_causal,
+    _run_esc_causal,
+    _summarize_selective_draws,
+)
+from sharppar.evaluation.trustworthy import TrustworthyItem
+from sharppar.motivation_v5.ms1_censored import compute_auroc
+from sharppar.parallel import (
     PactRoutingConfig,
     PlattCalibrator,
     analyze_early_stop_mechanism,
@@ -39,19 +56,7 @@ from ricl_experiment.pact import (
     route_2x2_ablation,
     route_prefix_causal,
 )
-from ricl_experiment.wodag_v2.evaluation import pre_canonicalize_records
-from scripts.run_pact_phase3_suite import (
-    GEN_USD_PER_1M_REF,
-    GPU_USD_PER_HOUR,
-    _compute_e2e_fields,
-    _gen_par_asc,
-    _gen_par_esc,
-    _gen_par_modelswitch,
-    _gen_par_pact,
-    _has_valid_correct,
-    _prefix_traces_for_pact_tier,
-)
-from scripts.run_pact_upgrade_suite import _load_jsonl, _run_asc_causal, _run_esc_causal, _summarize_selective_draws
+from sharppar.wodag_v2.evaluation import pre_canonicalize_records
 
 DM100_DIR = REPO_ROOT / "results" / "pact_wp14_deepmath100"
 BLIND90_DIR = REPO_ROOT / "results" / "pact_wp14_blind"

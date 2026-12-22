@@ -1,0 +1,232 @@
+{
+  "schema_version": "wp21_stage1_theory_audit_v1",
+  "generated_utc": "2026-12-17T11:08:52.618728+00:00",
+  "proposition_1": {
+    "n_witnesses": 3,
+    "all_verified": true,
+    "witnesses": [
+      {
+        "name": "S_sparse32_tau0.45_k23_W11",
+        "policy": "S",
+        "checkpoints": [
+          2,
+          4,
+          6,
+          12,
+          18,
+          24,
+          32
+        ],
+        "horizon": 32,
+        "tau": 0.45,
+        "B": 8,
+        "k": 23,
+        "w1": 11.0,
+        "h1_counts": {
+          "A": 11,
+          "B": 10,
+          "C": 2
+        },
+        "h1_b_star": 1,
+        "h1_t_min": 24,
+        "h2_counts": {
+          "A": 11,
+          "B": 11,
+          "C": 1
+        },
+        "h2_b_star": 5,
+        "h2_t_min": 28,
+        "slot_loss": 4,
+        "level1b_b_safe": 1,
+        "verified": true
+      },
+      {
+        "name": "ExactStop_32_tau0.35_k21_W11",
+        "policy": "Exact_Stop",
+        "checkpoints": [
+          2,
+          4,
+          6,
+          8,
+          10,
+          12,
+          14,
+          16,
+          18,
+          20,
+          22,
+          24,
+          26,
+          28,
+          30,
+          32
+        ],
+        "horizon": 32,
+        "tau": 0.35,
+        "B": 8,
+        "k": 21,
+        "w1": 11.0,
+        "h1_counts": {
+          "A": 11,
+          "singletons_10": 10
+        },
+        "h1_b_star": 1,
+        "h1_t_min": 22,
+        "h2_counts": {
+          "A": 11,
+          "B": 10
+        },
+        "h2_b_star": 6,
+        "h2_t_min": 27,
+        "slot_loss": 5,
+        "level1b_b_safe": 1,
+        "verified": true
+      },
+      {
+        "name": "S_8_tau0.35_k5_W2",
+        "policy": "S",
+        "checkpoints": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "horizon": 8,
+        "tau": 0.35,
+        "B": 4,
+        "k": 5,
+        "w1": 2.0,
+        "h1_counts": {
+          "A": 2,
+          "C": 1,
+          "D": 1,
+          "E": 1
+        },
+        "h1_b_star": 1,
+        "h1_t_min": 6,
+        "h2_counts": {
+          "A": 2,
+          "B": 2,
+          "C": 1
+        },
+        "h2_b_star": 2,
+        "h2_t_min": 7,
+        "slot_loss": 1,
+        "level1b_b_safe": 1,
+        "verified": true
+      }
+    ]
+  },
+  "proposition_2": {
+    "total_k_w1_slices_checked": 2455,
+    "strict_competitive_boost_slices": 478,
+    "strict_boost_rate": 0.1947,
+    "max_competitive_boost_slots": 4,
+    "monotonicity_violations": 0,
+    "sample_boosts": [
+      {
+        "H": 6,
+        "policy": "Exact_Stop",
+        "tau": 0.2,
+        "B": 4,
+        "k": 2,
+        "w1": 0.5,
+        "w2_lo": 0.0,
+        "b_lo": 2,
+        "w2_hi": 0.5,
+        "b_hi": 3
+      },
+      {
+        "H": 6,
+        "policy": "Exact_Stop",
+        "tau": 0.2,
+        "B": 4,
+        "k": 2,
+        "w1": 1.0,
+        "w2_lo": 0.5,
+        "b_lo": 2,
+        "w2_hi": 1.0,
+        "b_hi": 3
+      },
+      {
+        "H": 6,
+        "policy": "Exact_Stop",
+        "tau": 0.2,
+        "B": 4,
+        "k": 3,
+        "w1": 1.0,
+        "w2_lo": 0.0,
+        "b_lo": 1,
+        "w2_hi": 0.5,
+        "b_hi": 2
+      },
+      {
+        "H": 6,
+        "policy": "Exact_Stop",
+        "tau": 0.2,
+        "B": 4,
+        "k": 3,
+        "w1": 1.2,
+        "w2_lo": 0.0,
+        "b_lo": 1,
+        "w2_hi": 0.5,
+        "b_hi": 2
+      },
+      {
+        "H": 6,
+        "policy": "Exact_Stop",
+        "tau": 0.2,
+        "B": 4,
+        "k": 3,
+        "w1": 1.5,
+        "w2_lo": 0.0,
+        "b_lo": 1,
+        "w2_hi": 0.5,
+        "b_hi": 2
+      },
+      {
+        "H": 6,
+        "policy": "Exact_Stop",
+        "tau": 0.2,
+        "B": 4,
+        "k": 4,
+        "w1": 1.0,
+        "w2_lo": 0.5,
+        "b_lo": 1,
+        "w2_hi": 1.0,
+        "b_hi": 2
+      },
+      {
+        "H": 6,
+        "policy": "Exact_Stop",
+        "tau": 0.2,
+        "B": 4,
+        "k": 4,
+        "w1": 2.0,
+        "w2_lo": 1.5,
+        "b_lo": 1,
+        "w2_hi": 2.0,
+        "b_hi": 2
+      },
+      {
+        "H": 6,
+        "policy": "Exact_Stop",
+        "tau": 0.35,
+        "B": 4,
+        "k": 2,
+        "w1": 0.5,
+        "w2_lo": 0.0,
+        "b_lo": 2,
+        "w2_hi": 0.5,
+        "b_hi": 3
+      }
+    ]
+  },
+  "h_le_6_oracle": {
+    "configs_checked": 56,
+    "total_leaves_verified": 2685,
+    "order_violations": 0,
+    "overshoot_violations": 0,
+    "l1b_safe_rate": 1.0
+  }
+}

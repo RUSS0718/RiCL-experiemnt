@@ -1,0 +1,177 @@
+{
+  "schema_version": "wp19_e0_manifest_v1",
+  "generated_utc": "2026-12-15T07:45:10.523163+00:00",
+  "branch": "feat/issue85-p0-audit",
+  "git_head": "5b23f49adfa134562164a1be10f440890683e122",
+  "offline_only": true,
+  "issue_refs": [
+    "#85",
+    "#87"
+  ],
+  "snapshots": {
+    "p0": {
+      "short_ref": "fdd6874",
+      "commit_sha": "fdd6874226e90f6f564b214996fcd9eb3f5a22c7",
+      "subject": "Issue #85 P0/G0: unified causal kernel, strict integrity, signed P0.3 blind adjudication, and retry billing audit",
+      "committed_iso": "2026-12-15T12:33:09+08:00"
+    },
+    "layer2": {
+      "short_ref": "20e93c5",
+      "commit_sha": "20e93c51355bfeecf48f65a5686bae4c41adc6d7",
+      "subject": "feat(pact): complete Issue #85 Layer 2 DevMath-711 repro, ablations, Odd8 and M1-M4",
+      "committed_iso": "2026-12-15T13:04:17+08:00"
+    },
+    "layer3": {
+      "short_ref": "a549a44",
+      "commit_sha": "a549a44e8f5c8624a48617dd8b9b9760ad00a628",
+      "subject": "feat(pact): complete Layer 3 matched-M G1 suite, S_Odd8, and B1-B4 offline evaluation",
+      "committed_iso": "2026-12-15T14:20:26+08:00"
+    },
+    "layer4": {
+      "short_ref": "5b23f49",
+      "commit_sha": "5b23f49adfa134562164a1be10f440890683e122",
+      "subject": "feat(pact): complete Issue #85 Layer 4 10k power gate and G1.1 orthogonal frontier",
+      "committed_iso": "2026-12-15T15:44:34+08:00"
+    }
+  },
+  "reused_p0_audits": {
+    "strict_score_loader": "ricl_experiment.pact.integrity.load_raw_score_rows",
+    "strict_trace_assembler": "ricl_experiment.pact.integrity.assemble_trace_paths",
+    "automated_unit_tests_reused": 215,
+    "skip_redundant_raw_devmath_reaudit": true,
+    "p0_3_adjudication_status": "SIGNED_OFF_SINGLE_REVIEWER",
+    "private_mapping_and_prompts_excluded_from_public_issue": true
+  },
+  "read_only_directories": [
+    "results/track2-frozen200/",
+    "results/pact_wp18/pilot300/",
+    "results/pact_wp17/"
+  ],
+  "frozen_inputs": {
+    "pilot300_protocol_lock": {
+      "path": "results/pact_wp18/pilot300/wp18_pilot300_protocol_lock.json",
+      "sha256": "ed002a3ac1667441dbff03f238b7eaa8d7a70e6539f1cdf3238525ff90b81a1f",
+      "bytes": 14845
+    },
+    "pilot300_traces": {
+      "path": "results/pact_wp18/pilot300/traces_k8.jsonl",
+      "sha256": "282b2391dc702b257c7ad6e42eccb1d1024f2dafe0242d66737922f9ce63db9a",
+      "bytes": 4702163
+    },
+    "pilot300_stage2b_scores": {
+      "path": "results/pact_wp18/pilot300/prm/pilot300_stage2b_scores.jsonl",
+      "sha256": "1a75da2bbfa9cf7433f23d22d0f3318e96dda8758456693c369441b3d99dace8",
+      "bytes": 821172
+    },
+    "pilot300_stage0_scores": {
+      "path": "results/pact_wp18/pilot300/prm/pilot300_stage0_scores.jsonl",
+      "sha256": "fa0ea1aa5901d23bd7221a129e6f7320ce227aeb8b020e5dead4bcfd4643e4ff",
+      "bytes": 717973
+    },
+    "pilot300_reserve_1996": {
+      "path": "results/pact_wp18/pilot300/dataset/pilot300_reserve_1996.jsonl",
+      "sha256": "e27107a5f33b48cc1db28bd3af5092551bcd6e3df6a9c4ab7c66d5496729e4fe",
+      "bytes": 359331
+    },
+    "stage2_datasets_manifest": {
+      "path": "results/pact_wp17/stage2_datasets/stage2_datasets_manifest.json",
+      "sha256": "18f5ed31be64fc23d57c80c00f3cc16433f64d45fb1bb6a2a77cab5dc997b222",
+      "bytes": 4739
+    },
+    "pool_inventory_report": {
+      "path": "results/pact_wp18/stage18_0_pool_inventory/pool_inventory_report.json",
+      "sha256": "fc14ea6c96fa09a4afaea1649f390fe48c7fdb9e3ebf3a420610103c6f63028b",
+      "bytes": 5577
+    },
+    "p0_audit_billing": {
+      "path": "results/pact_wp18/issue85_p0_audit/billing_ledger_audit.json",
+      "sha256": "17516bf7001031b30c5797e8a22ed0b66310b959445a3d844039f925f65fcb83",
+      "bytes": 18681
+    },
+    "p0_audit_grading_manifest": {
+      "path": "results/pact_wp18/issue85_p0_audit/grading_version_manifest.json",
+      "sha256": "2262ae87b03f635138c188873464ac5efec644367ee687ae0835373976e8c27a",
+      "bytes": 8457
+    },
+    "layer3_selection_log": {
+      "path": "results/pact_wp18/issue85_p1_dev/selection_log.json",
+      "sha256": "376c337c37d72196c1d17e005e8f0c1c0cf54ca7ed83dd6163dd693e5cf3c961",
+      "bytes": 6595
+    },
+    "layer3_baseline_registry": {
+      "path": "results/pact_wp18/issue85_p1_dev/baseline_registry.json",
+      "sha256": "6d6cac18e6446beec5ce8a107d72c4ee1495a8d5d810d0ecc3a0de0a68490603",
+      "bytes": 15203
+    },
+    "layer3_paired_frontier": {
+      "path": "results/pact_wp18/issue85_p1_dev/paired_frontier.json",
+      "sha256": "60b5e1977f9090e9d30686eabc09ffdd2814aaaefff47ec62fcbdcdc51fe4af8",
+      "bytes": 690339
+    },
+    "layer4_g1_1_frontier": {
+      "path": "results/pact_wp18/issue85_layer4_power/g1_1_orthogonal_frontier.json",
+      "sha256": "299f6f030f0d80f538a67c5d0ea7a962f6f7a527e538ce12c8b6eda879d65757",
+      "bytes": 37213
+    },
+    "layer4_power_gate_10k": {
+      "path": "results/pact_wp18/issue85_layer4_power/layer4_power_gate_10k.json",
+      "sha256": "a2a468b9bd020b54321b78a0a4576be06ea28dbce271f4b1e0313b713279c8aa",
+      "bytes": 245665
+    }
+  },
+  "protocol_partition_separation": {
+    "layer3_locked_baselines": {
+      "locked_A": "Stable",
+      "lossless_cert_for_S": "S_Odd8",
+      "m80_selected_B": "B2_DifficultyOnly",
+      "m80_selected_non_learned_B": "K2_then_Exact8",
+      "m320_selected_B": "B2_DifficultyOnly",
+      "m320_selected_non_learned_B": "K2_then_Exact8"
+    },
+    "g1_1_exploratory_candidates": {
+      "candidate_stage": "G1.1_exploratory",
+      "candidates": [],
+      "note": "DevMath-711 exploratory frontier candidates remain strictly separated from locked baselines and blind confirmation."
+    }
+  },
+  "fixed_seeds_and_runtime": {
+    "gid_split_seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "oof_cv_seed": 2026,
+    "power_mc_seed": 20261215,
+    "bootstrap_crn_seed": 20261214,
+    "env_thread_caps": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    },
+    "python_version": "3.12.13",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "packages": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "matplotlib": "3.11.2",
+      "pytest": "9.2.0"
+    }
+  }
+}

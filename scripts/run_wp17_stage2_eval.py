@@ -34,7 +34,6 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from ricl_experiment.pact import compute_tpcs_support
 from scripts.run_pact_p0_frontier import LTT_DELTA
 from scripts.run_pact_stage0_redteam import _clopper_pearson_upper_cached
 from scripts.run_wp17_dir_b import (
@@ -52,6 +51,7 @@ from scripts.wp16_evaluators import (
 )
 from scripts.wp16_experiments import _paired_diff_summary
 from scripts.wp17_common import WP17_OUT_ROOT, load_jsonl
+from sharppar.parallel import compute_tpcs_support
 
 LOCK_PATH = WP17_OUT_ROOT / "wp17_t5_protocol_lock.json"
 STAGE2_DATA_DIR = WP17_OUT_ROOT / "stage2_datasets"

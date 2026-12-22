@@ -1,0 +1,23 @@
+{
+  "split": "dry_run_mock",
+  "updated_utc": "2026-12-17T12:05:31.263822+00:00",
+  "completed_pairs": 24,
+  "target_pairs": 24,
+  "probe": {
+    "mode": "dry_run_mock",
+    "hosts": {
+      "deepseek": "eo.aigcpro.org",
+      "glm53": "tokenrhythm.studio"
+    },
+    "aigcpro_active": [
+      "mock_aigc"
+    ],
+    "jiyuan_active": [
+      "mock_jiyuan"
+    ],
+    "models": [
+      "deepseek-v4.1-flash",
+      "glm-5.3-flash"
+    ]
+  }
+}

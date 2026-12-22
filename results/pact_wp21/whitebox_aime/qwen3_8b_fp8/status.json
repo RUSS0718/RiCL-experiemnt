@@ -1,0 +1,20 @@
+{
+  "model": "Qwen/Qwen3-8B-FP8",
+  "model_tag": "qwen3_8b_fp8",
+  "dtype": "auto",
+  "kv_cache_dtype": "auto",
+  "init_s": 66.07,
+  "completed_problems": 60,
+  "target_problems": 60,
+  "last_problem_id": "aime2025__29",
+  "last_problem_wall_s": 1332.82,
+  "last_problem_out_tokens": 262144,
+  "total_output_tokens": 14900864,
+  "elapsed_s": 20519.03,
+  "avg_tok_per_s": 198.52,
+  "avg_sec_per_problem": 1282.44,
+  "eta_remaining_s": 0.0,
+  "pass1_acc": 0.333333,
+  "maj32_acc": 0.433333,
+  "updated_utc": "2026-12-18T14:11:33.602996+00:00"
+}

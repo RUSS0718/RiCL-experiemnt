@@ -36,20 +36,20 @@ if str(REPO_ROOT) not in sys.path:
 
 import numpy as np
 
-from ricl_experiment.care_study.client_pool import CARE_MODELS, CareSSEClient
-from ricl_experiment.care_study.datasets import CareProblem
-from ricl_experiment.pact import compute_tpcs_support, ensure_canonical_answers
 from scripts.run_pact_p1_online_router import (
     COHORT_TO_MODEL,
     MODEL_DS,
     MODEL_Q38,
-    _HttpPrmClient,
     _generate_clean_trace,
+    _HttpPrmClient,
     _load_problems,
     _refresh_hkcu_keys,
     _score_live_traces,
 )
 from scripts.run_pact_upgrade_suite import _load_jsonl
+from sharppar.care_study.client_pool import CARE_MODELS, CareSSEClient
+from sharppar.care_study.datasets import CareProblem
+from sharppar.parallel import compute_tpcs_support, ensure_canonical_answers
 
 P1_DIR = REPO_ROOT / "results" / "pact_p1_blind120"
 OUT_DIR = REPO_ROOT / "results" / "pact_b3_batch_throughput"
@@ -729,8 +729,8 @@ def _render_markdown(report: dict[str, Any]) -> str:
 
 
 def _run_dry_run_mock() -> None:
-    from scripts.colab_l4_prm_service import _ThreadingHTTPServer, _make_handler
-    from ricl_experiment.motivation_v4.client import CallRecord
+    from scripts.colab_l4_prm_service import _make_handler, _ThreadingHTTPServer
+    from sharppar.motivation_v4.client import CallRecord
 
     probs = _load_problems(limit=12)
 

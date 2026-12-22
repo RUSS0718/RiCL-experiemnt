@@ -18,12 +18,12 @@ os.environ.setdefault("MKL_NUM_THREADS", "1")
 
 import argparse
 import collections
-from concurrent.futures import ThreadPoolExecutor, as_completed
 import json
 import random
 import sys
 import threading
 import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any
 
@@ -33,35 +33,35 @@ if str(REPO_ROOT) not in sys.path:
 
 import numpy as np
 
-import ricl_experiment.care_study.client_pool as _client_pool_mod
-from ricl_experiment.care_study.client_pool import CARE_MODELS, CareSSEClient
-from ricl_experiment.care_study.datasets import CareProblem
-from ricl_experiment.motivation_v4.client import CallRecord
-from ricl_experiment.pact import compute_tpcs_support
-from ricl_experiment.runtime.providers.chat_completions import (
-    ProviderHTTPError,
-    ProviderOutcomeUnknownError,
-    ProviderProtocolError,
-    ProviderTimeoutError,
-)
+import sharppar.care_study.client_pool as _client_pool_mod
 from scripts.run_pact_b3_batch_throughput import (
-    _SafeHttpPrmClient,
-    _SlotController,
     _clip01,
     _run_slotted_certpact,
+    _SafeHttpPrmClient,
+    _SlotController,
     _summarize_live_batch,
 )
 from scripts.run_pact_p1_online_router import (
     COHORT_TO_MODEL,
     MODEL_DS,
     MODEL_Q38,
-    _HttpPrmClient,
     _generate_clean_trace,
+    _HttpPrmClient,
     _load_problems,
     _refresh_hkcu_keys,
     _score_live_traces,
 )
 from scripts.run_pact_upgrade_suite import _load_jsonl
+from sharppar.care_study.client_pool import CARE_MODELS, CareSSEClient
+from sharppar.care_study.datasets import CareProblem
+from sharppar.motivation_v4.client import CallRecord
+from sharppar.parallel import compute_tpcs_support
+from sharppar.runtime.providers.chat_completions import (
+    ProviderHTTPError,
+    ProviderOutcomeUnknownError,
+    ProviderProtocolError,
+    ProviderTimeoutError,
+)
 
 OUT_DIR = REPO_ROOT / "results" / "pact_b3_v2_batch_throughput"
 
@@ -434,8 +434,8 @@ def _render_markdown(rep: dict[str, Any]) -> str:
 
 
 def _run_dry_run_mock() -> None:
-    from ricl_experiment.motivation_v4.client import CallRecord
-    from scripts.colab_l4_prm_service import _ThreadingHTTPServer, _make_handler
+    from scripts.colab_l4_prm_service import _make_handler, _ThreadingHTTPServer
+    from sharppar.motivation_v4.client import CallRecord
 
     probs = _load_problems(stratified_limit=12)
     random.Random(42).shuffle(probs)

@@ -1,0 +1,90 @@
+{
+  "uncertainty_cells": {
+    "a0.15_cap0.65_m80": {
+      "eval_gid_bootstrap_2000_split0": {
+        "delta_c100_S_tS_minus_P_tP_mean_ci95": [
+          0.812,
+          -0.281,
+          2.247
+        ],
+        "delta_w100_S_tP_minus_P_tP_mean_ci95": [
+          -0.848,
+          -1.966,
+          0.0
+        ],
+        "delta_c100_S_tS_minus_S_tP_mean_ci95": [
+          1.666,
+          0.562,
+          3.09
+        ]
+      },
+      "calibration_reselection_1000_reps": {
+        "both_certified_rate": 0.988,
+        "chosen_idx_P_std": 4.683,
+        "chosen_idx_S_std": 4.349,
+        "delta_c100_mean_std_iqr": [
+          1.478,
+          3.77,
+          1.685
+        ]
+      }
+    },
+    "a0.15_cap0.65_m320": {
+      "eval_gid_bootstrap_2000_split0": {
+        "delta_c100_S_tS_minus_P_tP_mean_ci95": [
+          0.284,
+          -0.562,
+          1.124
+        ],
+        "delta_w100_S_tP_minus_P_tP_mean_ci95": [
+          -0.835,
+          -1.966,
+          0.0
+        ],
+        "delta_c100_S_tS_minus_S_tP_mean_ci95": [
+          1.117,
+          0.281,
+          2.247
+        ]
+      },
+      "calibration_reselection_1000_reps": {
+        "both_certified_rate": 0.966,
+        "chosen_idx_P_std": 5.547,
+        "chosen_idx_S_std": 4.879,
+        "delta_c100_mean_std_iqr": [
+          1.869,
+          5.507,
+          1.685
+        ]
+      }
+    }
+  },
+  "h1_diagnosis": {
+    "link1_tighter_early_accept_reduces_fixed_tP_error": {
+      "status": "PASS",
+      "m80_delta_w100_pp": -0.8989,
+      "m80_delta_risk_pp": -0.8944,
+      "m320_delta_w100_pp": -0.7865,
+      "m320_delta_risk_pp": -0.7829
+    },
+    "link2_recalibration_releases_threshold_recovers_coverage": {
+      "status": "PASS",
+      "m80_release_c100_pp": 2.2472,
+      "m80_release_cov_pp": 3.3848,
+      "m320_release_c100_pp": 1.6292,
+      "m320_release_cov_pp": 2.4719
+    },
+    "link3_net_c100_gain_within_budget_and_loso": {
+      "status": "PASS",
+      "m80_net_c100_pp": 1.6292,
+      "m320_net_c100_pp": 0.9831,
+      "loso_m80_net_c100_pp": 1.6435,
+      "loso_m80_feasible_S_vs_P": [
+        6,
+        6
+      ],
+      "caveat_note": "Token ratio S/P is ~1.03-1.05x (slightly higher cost than P), and 10% alpha / 0.65x exhibits severe LTT certification fragility."
+    },
+    "all_three_links_pass_at_15pct": true
+  }
+}

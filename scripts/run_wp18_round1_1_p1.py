@@ -42,12 +42,6 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from ricl_experiment.evaluation.answer import extract_final_answer
-from ricl_experiment.pact.math_equivalence import (
-    are_online_answers_equivalent,
-    offline_grade_math_answer,
-    online_prefix_cluster_answers,
-)
 from scripts.build_wp18_round1_dataset import (
     BLIND_SHORT_SOLVE_PROMPT_TEMPLATE,
     FROZEN_COST_RATES_USD,
@@ -89,6 +83,12 @@ from scripts.wp18_core import (
     evaluate_sfg_for_path,
     paired_binary_score_ci,
     wilson_ci,
+)
+from sharppar.evaluation.answer import extract_final_answer
+from sharppar.parallel.math_equivalence import (
+    are_online_answers_equivalent,
+    offline_grade_math_answer,
+    online_prefix_cluster_answers,
 )
 
 P1_DIR = ROUND1_1_DIR / "p1"

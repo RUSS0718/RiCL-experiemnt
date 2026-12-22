@@ -33,8 +33,6 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from ricl_experiment.datasets.manifest import normalize_problem, problem_fingerprint
-from ricl_experiment.evaluation.answer import extract_final_answer
 from scripts.wp17_common import (
     OMNI_SNAPSHOT_PATH,
     WP17_OUT_ROOT,
@@ -42,6 +40,8 @@ from scripts.wp17_common import (
     load_jsonl,
     write_jsonl,
 )
+from sharppar.datasets.manifest import normalize_problem, problem_fingerprint
+from sharppar.evaluation.answer import extract_final_answer
 
 LOCK_PATH = WP17_OUT_ROOT / "wp17_t5_protocol_lock.json"
 STAGE2_DATA_DIR = WP17_OUT_ROOT / "stage2_datasets"
@@ -120,7 +120,7 @@ def grade_task_answer(task_type: str, extracted_raw: str | None, reference_answe
         return slug, bool(slug is not None and ref_slug is not None and slug == ref_slug)
 
     # Default math grading
-    from ricl_experiment.motivation_v5.grading import is_answer_correct
+    from sharppar.motivation_v5.grading import is_answer_correct
 
     ans = extracted_raw if extracted_raw is not None else extract_final_answer(response_text)
     if ans is None:

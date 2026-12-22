@@ -1,0 +1,781 @@
+{
+  "schema_version": "wp19_e7_counterfactuals_v1",
+  "generated_utc": "2026-12-15T08:40:58.043435+00:00",
+  "git_head": "5b23f49adfa134562164a1be10f440890683e122",
+  "elapsed_s": 16.38,
+  "reused_issue85_archives": {
+    "p_vs_s_m1_four_cell": "results/pact_wp18/issue85_p1_dev/m1_four_cell_decomposition.json",
+    "b3_direct_net_utility_and_shuffles": "results/pact_wp18/issue85_p1_dev/baseline_registry.json"
+  },
+  "identifiability_scope": "Cached fixed-order prefix replay identifies counterfactual along-path action differences (SubmitNow on valid-leader subset vs RejectNow vs ContinueThen S_Odd8). It does not equate observational natural-stop vs continue gaps to causal treatment effects.",
+  "four_cell_s_vs_sodd8": {
+    "padapt711_20splits_m80": {
+      "n_splits": 20,
+      "all_split_buckets": {
+        "both_feasible": {
+          "count": 20,
+          "mean_full_service_delta_c100_pp": 0.0,
+          "mean_full_service_delta_tok": -2158.4
+        }
+      },
+      "four_cell_jointly_feasible": {
+        "n_jointly_feasible": 20,
+        "max_fixed_tau_c100_diff": 0.0,
+        "cell_means": {
+          "S_tS": {
+            "c100": 81.4466,
+            "w100": 7.486,
+            "cov_pct": 88.9326,
+            "risk_pct": 8.3523,
+            "mean_tok": 61904.4882
+          },
+          "SOdd_tS": {
+            "c100": 81.4466,
+            "w100": 7.486,
+            "cov_pct": 88.9326,
+            "risk_pct": 8.3523,
+            "mean_tok": 59746.0878
+          },
+          "S_tSOdd": {
+            "c100": 81.4466,
+            "w100": 7.486,
+            "cov_pct": 88.9326,
+            "risk_pct": 8.3523,
+            "mean_tok": 61904.4882
+          },
+          "SOdd_tSOdd": {
+            "c100": 81.4466,
+            "w100": 7.486,
+            "cov_pct": 88.9326,
+            "risk_pct": 8.3523,
+            "mean_tok": 59746.0878
+          }
+        },
+        "decompositions": {
+          "c100": {
+            "total_SOdd_minus_S": 0.0,
+            "order1_fixed_tau_odd_effect": 0.0,
+            "order1_rethresholding_effect": 0.0,
+            "order2_rethresholding_on_S": 0.0,
+            "order2_odd_effect_at_tSOdd": 0.0,
+            "interaction_term": 0.0
+          },
+          "w100": {
+            "total_SOdd_minus_S": 0.0,
+            "order1_fixed_tau_odd_effect": 0.0,
+            "order1_rethresholding_effect": 0.0,
+            "order2_rethresholding_on_S": 0.0,
+            "order2_odd_effect_at_tSOdd": 0.0,
+            "interaction_term": 0.0
+          },
+          "cov_pct": {
+            "total_SOdd_minus_S": 0.0,
+            "order1_fixed_tau_odd_effect": 0.0,
+            "order1_rethresholding_effect": 0.0,
+            "order2_rethresholding_on_S": 0.0,
+            "order2_odd_effect_at_tSOdd": 0.0,
+            "interaction_term": 0.0
+          },
+          "risk_pct": {
+            "total_SOdd_minus_S": 0.0,
+            "order1_fixed_tau_odd_effect": 0.0,
+            "order1_rethresholding_effect": 0.0,
+            "order2_rethresholding_on_S": 0.0,
+            "order2_odd_effect_at_tSOdd": 0.0,
+            "interaction_term": 0.0
+          },
+          "mean_tok": {
+            "total_SOdd_minus_S": -2158.4004,
+            "order1_fixed_tau_odd_effect": -2158.4004,
+            "order1_rethresholding_effect": 0.0,
+            "order2_rethresholding_on_S": 0.0,
+            "order2_odd_effect_at_tSOdd": -2158.4004,
+            "interaction_term": 0.0
+          }
+        },
+        "n_threshold_changed": 0
+      }
+    },
+    "padapt711_20splits_m320": {
+      "n_splits": 20,
+      "all_split_buckets": {
+        "both_feasible": {
+          "count": 20,
+          "mean_full_service_delta_c100_pp": 0.0,
+          "mean_full_service_delta_tok": -2670.9
+        }
+      },
+      "four_cell_jointly_feasible": {
+        "n_jointly_feasible": 20,
+        "max_fixed_tau_c100_diff": 0.0,
+        "cell_means": {
+          "S_tS": {
+            "c100": 80.2388,
+            "w100": 6.882,
+            "cov_pct": 87.1208,
+            "risk_pct": 7.8327,
+            "mean_tok": 63916.9211
+          },
+          "SOdd_tS": {
+            "c100": 80.2388,
+            "w100": 6.882,
+            "cov_pct": 87.1208,
+            "risk_pct": 7.8327,
+            "mean_tok": 61246.0542
+          },
+          "S_tSOdd": {
+            "c100": 80.2388,
+            "w100": 6.882,
+            "cov_pct": 87.1208,
+            "risk_pct": 7.8327,
+            "mean_tok": 63916.9211
+          },
+          "SOdd_tSOdd": {
+            "c100": 80.2388,
+            "w100": 6.882,
+            "cov_pct": 87.1208,
+            "risk_pct": 7.8327,
+            "mean_tok": 61246.0542
+          }
+        },
+        "decompositions": {
+          "c100": {
+            "total_SOdd_minus_S": 0.0,
+            "order1_fixed_tau_odd_effect": 0.0,
+            "order1_rethresholding_effect": 0.0,
+            "order2_rethresholding_on_S": 0.0,
+            "order2_odd_effect_at_tSOdd": 0.0,
+            "interaction_term": 0.0
+          },
+          "w100": {
+            "total_SOdd_minus_S": 0.0,
+            "order1_fixed_tau_odd_effect": 0.0,
+            "order1_rethresholding_effect": 0.0,
+            "order2_rethresholding_on_S": 0.0,
+            "order2_odd_effect_at_tSOdd": 0.0,
+            "interaction_term": 0.0
+          },
+          "cov_pct": {
+            "total_SOdd_minus_S": 0.0,
+            "order1_fixed_tau_odd_effect": 0.0,
+            "order1_rethresholding_effect": 0.0,
+            "order2_rethresholding_on_S": 0.0,
+            "order2_odd_effect_at_tSOdd": 0.0,
+            "interaction_term": 0.0
+          },
+          "risk_pct": {
+            "total_SOdd_minus_S": 0.0,
+            "order1_fixed_tau_odd_effect": 0.0,
+            "order1_rethresholding_effect": 0.0,
+            "order2_rethresholding_on_S": 0.0,
+            "order2_odd_effect_at_tSOdd": 0.0,
+            "interaction_term": 0.0
+          },
+          "mean_tok": {
+            "total_SOdd_minus_S": -2670.8669,
+            "order1_fixed_tau_odd_effect": -2670.8669,
+            "order1_rethresholding_effect": 0.0,
+            "order2_rethresholding_on_S": 0.0,
+            "order2_odd_effect_at_tSOdd": -2670.8669,
+            "interaction_term": 0.0
+          }
+        },
+        "n_threshold_changed": 0
+      }
+    },
+    "padapt711_loso6_m320": {
+      "n_splits": 6,
+      "all_split_buckets": {
+        "both_feasible": {
+          "count": 6,
+          "mean_full_service_delta_c100_pp": 0.0,
+          "mean_full_service_delta_tok": -1359.0
+        }
+      },
+      "four_cell_jointly_feasible": {
+        "n_jointly_feasible": 6,
+        "max_fixed_tau_c100_diff": 0.0,
+        "cell_means": {
+          "S_tS": {
+            "c100": 84.7378,
+            "w100": 8.2692,
+            "cov_pct": 93.0071,
+            "risk_pct": 8.8045,
+            "mean_tok": 54842.6245
+          },
+          "SOdd_tS": {
+            "c100": 84.7378,
+            "w100": 8.2692,
+            "cov_pct": 93.0071,
+            "risk_pct": 8.8045,
+            "mean_tok": 53483.6708
+          },
+          "S_tSOdd": {
+            "c100": 84.7378,
+            "w100": 8.2692,
+            "cov_pct": 93.0071,
+            "risk_pct": 8.8045,
+            "mean_tok": 54842.6245
+          },
+          "SOdd_tSOdd": {
+            "c100": 84.7378,
+            "w100": 8.2692,
+            "cov_pct": 93.0071,
+            "risk_pct": 8.8045,
+            "mean_tok": 53483.6708
+          }
+        },
+        "decompositions": {
+          "c100": {
+            "total_SOdd_minus_S": 0.0,
+            "order1_fixed_tau_odd_effect": 0.0,
+            "order1_rethresholding_effect": 0.0,
+            "order2_rethresholding_on_S": 0.0,
+            "order2_odd_effect_at_tSOdd": 0.0,
+            "interaction_term": 0.0
+          },
+          "w100": {
+            "total_SOdd_minus_S": 0.0,
+            "order1_fixed_tau_odd_effect": 0.0,
+            "order1_rethresholding_effect": 0.0,
+            "order2_rethresholding_on_S": 0.0,
+            "order2_odd_effect_at_tSOdd": 0.0,
+            "interaction_term": 0.0
+          },
+          "cov_pct": {
+            "total_SOdd_minus_S": 0.0,
+            "order1_fixed_tau_odd_effect": 0.0,
+            "order1_rethresholding_effect": 0.0,
+            "order2_rethresholding_on_S": 0.0,
+            "order2_odd_effect_at_tSOdd": 0.0,
+            "interaction_term": 0.0
+          },
+          "risk_pct": {
+            "total_SOdd_minus_S": 0.0,
+            "order1_fixed_tau_odd_effect": 0.0,
+            "order1_rethresholding_effect": 0.0,
+            "order2_rethresholding_on_S": 0.0,
+            "order2_odd_effect_at_tSOdd": 0.0,
+            "interaction_term": 0.0
+          },
+          "mean_tok": {
+            "total_SOdd_minus_S": -1358.9538,
+            "order1_fixed_tau_odd_effect": -1358.9538,
+            "order1_rethresholding_effect": 0.0,
+            "order2_rethresholding_on_S": 0.0,
+            "order2_odd_effect_at_tSOdd": -1358.9538,
+            "interaction_term": 0.0
+          }
+        },
+        "n_threshold_changed": 0
+      }
+    },
+    "pzs571_20splits_m80": {
+      "n_splits": 20,
+      "all_split_buckets": {
+        "S:cal_over_budget__SOdd:feasible": {
+          "count": 2,
+          "mean_full_service_delta_c100_pp": 63.4615,
+          "mean_full_service_delta_tok": 81293.4
+        },
+        "both_feasible": {
+          "count": 18,
+          "mean_full_service_delta_c100_pp": 7.8671,
+          "mean_full_service_delta_tok": -804.7
+        }
+      },
+      "four_cell_jointly_feasible": {
+        "n_jointly_feasible": 18,
+        "max_fixed_tau_c100_diff": 0.0,
+        "cell_means": {
+          "S_tS": {
+            "c100": 68.2595,
+            "w100": 6.5851,
+            "cov_pct": 74.8446,
+            "risk_pct": 8.216,
+            "mean_tok": 69487.7799
+          },
+          "SOdd_tS": {
+            "c100": 68.2595,
+            "w100": 6.5851,
+            "cov_pct": 74.8446,
+            "risk_pct": 8.216,
+            "mean_tok": 65181.9545
+          },
+          "S_tSOdd": {
+            "c100": 76.1267,
+            "w100": 7.1873,
+            "cov_pct": 83.3139,
+            "risk_pct": 8.4955,
+            "mean_tok": 72973.0179
+          },
+          "SOdd_tSOdd": {
+            "c100": 76.1267,
+            "w100": 7.1873,
+            "cov_pct": 83.3139,
+            "risk_pct": 8.4955,
+            "mean_tok": 68683.1261
+          }
+        },
+        "decompositions": {
+          "c100": {
+            "total_SOdd_minus_S": 7.8671,
+            "order1_fixed_tau_odd_effect": 0.0,
+            "order1_rethresholding_effect": 7.8671,
+            "order2_rethresholding_on_S": 7.8671,
+            "order2_odd_effect_at_tSOdd": 0.0,
+            "interaction_term": 0.0
+          },
+          "w100": {
+            "total_SOdd_minus_S": 0.6022,
+            "order1_fixed_tau_odd_effect": 0.0,
+            "order1_rethresholding_effect": 0.6022,
+            "order2_rethresholding_on_S": 0.6022,
+            "order2_odd_effect_at_tSOdd": 0.0,
+            "interaction_term": 0.0
+          },
+          "cov_pct": {
+            "total_SOdd_minus_S": 8.4693,
+            "order1_fixed_tau_odd_effect": 0.0,
+            "order1_rethresholding_effect": 8.4693,
+            "order2_rethresholding_on_S": 8.4693,
+            "order2_odd_effect_at_tSOdd": 0.0,
+            "interaction_term": 0.0
+          },
+          "risk_pct": {
+            "total_SOdd_minus_S": 0.2795,
+            "order1_fixed_tau_odd_effect": 0.0,
+            "order1_rethresholding_effect": 0.2795,
+            "order2_rethresholding_on_S": 0.2795,
+            "order2_odd_effect_at_tSOdd": 0.0,
+            "interaction_term": 0.0
+          },
+          "mean_tok": {
+            "total_SOdd_minus_S": -804.6538,
+            "order1_fixed_tau_odd_effect": -4305.8254,
+            "order1_rethresholding_effect": 3501.1715,
+            "order2_rethresholding_on_S": 3485.238,
+            "order2_odd_effect_at_tSOdd": -4289.8918,
+            "interaction_term": 15.9336
+          }
+        },
+        "n_threshold_changed": 4
+      }
+    },
+    "pzs571_20splits_m320": {
+      "n_splits": 20,
+      "all_split_buckets": {
+        "S:cal_over_budget__SOdd:eval_over_budget": {
+          "count": 1,
+          "mean_full_service_delta_c100_pp": 0.0,
+          "mean_full_service_delta_tok": 85467.8
+        },
+        "S:cal_over_budget__SOdd:feasible": {
+          "count": 8,
+          "mean_full_service_delta_c100_pp": 66.0402,
+          "mean_full_service_delta_tok": 81843.7
+        },
+        "S:risk_uncertified__SOdd:risk_uncertified": {
+          "count": 2,
+          "mean_full_service_delta_c100_pp": 0.0,
+          "mean_full_service_delta_tok": 0.0
+        },
+        "both_feasible": {
+          "count": 9,
+          "mean_full_service_delta_c100_pp": 3.7296,
+          "mean_full_service_delta_tok": -3472.9
+        }
+      },
+      "four_cell_jointly_feasible": {
+        "n_jointly_feasible": 9,
+        "max_fixed_tau_c100_diff": 0.0,
+        "cell_means": {
+          "S_tS": {
+            "c100": 73.2323,
+            "w100": 7.4981,
+            "cov_pct": 80.7304,
+            "risk_pct": 9.0699,
+            "mean_tok": 72285.7782
+          },
+          "SOdd_tS": {
+            "c100": 73.2323,
+            "w100": 7.4981,
+            "cov_pct": 80.7304,
+            "risk_pct": 9.0699,
+            "mean_tok": 67952.2261
+          },
+          "S_tSOdd": {
+            "c100": 76.9619,
+            "w100": 7.9643,
+            "cov_pct": 84.9262,
+            "risk_pct": 9.3477,
+            "mean_tok": 73238.8846
+          },
+          "SOdd_tSOdd": {
+            "c100": 76.9619,
+            "w100": 7.9643,
+            "cov_pct": 84.9262,
+            "risk_pct": 9.3477,
+            "mean_tok": 68812.8691
+          }
+        },
+        "decompositions": {
+          "c100": {
+            "total_SOdd_minus_S": 3.7296,
+            "order1_fixed_tau_odd_effect": 0.0,
+            "order1_rethresholding_effect": 3.7296,
+            "order2_rethresholding_on_S": 3.7296,
+            "order2_odd_effect_at_tSOdd": 0.0,
+            "interaction_term": 0.0
+          },
+          "w100": {
+            "total_SOdd_minus_S": 0.4662,
+            "order1_fixed_tau_odd_effect": 0.0,
+            "order1_rethresholding_effect": 0.4662,
+            "order2_rethresholding_on_S": 0.4662,
+            "order2_odd_effect_at_tSOdd": 0.0,
+            "interaction_term": 0.0
+          },
+          "cov_pct": {
+            "total_SOdd_minus_S": 4.1958,
+            "order1_fixed_tau_odd_effect": 0.0,
+            "order1_rethresholding_effect": 4.1958,
+            "order2_rethresholding_on_S": 4.1958,
+            "order2_odd_effect_at_tSOdd": 0.0,
+            "interaction_term": 0.0
+          },
+          "risk_pct": {
+            "total_SOdd_minus_S": 0.2778,
+            "order1_fixed_tau_odd_effect": 0.0,
+            "order1_rethresholding_effect": 0.2778,
+            "order2_rethresholding_on_S": 0.2778,
+            "order2_odd_effect_at_tSOdd": 0.0,
+            "interaction_term": 0.0
+          },
+          "mean_tok": {
+            "total_SOdd_minus_S": -3472.9091,
+            "order1_fixed_tau_odd_effect": -4333.5521,
+            "order1_rethresholding_effect": 860.643,
+            "order2_rethresholding_on_S": 953.1064,
+            "order2_odd_effect_at_tSOdd": -4426.0155,
+            "interaction_term": -92.4635
+          }
+        },
+        "n_threshold_changed": 1
+      }
+    }
+  },
+  "k4_counterfactuals_devmath711": {
+    "tau_0.35": {
+      "full_stream": {
+        "n": 711,
+        "submit": {
+          "c100": 84.81,
+          "w100": 15.19,
+          "cov_pct": 100.0,
+          "mean_tok": 61223.0
+        },
+        "reject": {
+          "c100": 0.0,
+          "w100": 0.0,
+          "cov_pct": 0.0,
+          "mean_tok": 61223.0
+        },
+        "cont": {
+          "c100": 78.481,
+          "w100": 5.907,
+          "cov_pct": 84.388,
+          "mean_tok": 85379.8
+        },
+        "trans_RejectNow_to_ContinueS_Odd8": {
+          "R->R": 111,
+          "R->W": 42,
+          "R->Y": 558
+        },
+        "trans_SubmitNow_to_ContinueS_Odd8": {
+          "W->R": 63,
+          "W->W": 42,
+          "W->Y": 3,
+          "Y->R": 48,
+          "Y->Y": 555
+        },
+        "continue_minus_submit_pp": {
+          "dC100": -6.329,
+          "dW100": -9.283,
+          "dCov": -15.612,
+          "dTok": 24156.8
+        },
+        "continue_minus_reject_pp": {
+          "dC100": 78.481,
+          "dW100": 5.907,
+          "dCov": 84.388,
+          "dTok": 24156.8
+        }
+      },
+      "executable_leader_subpop": {
+        "n": 711,
+        "submit": {
+          "c100": 84.81,
+          "w100": 15.19,
+          "cov_pct": 100.0,
+          "mean_tok": 61223.0
+        },
+        "reject": {
+          "c100": 0.0,
+          "w100": 0.0,
+          "cov_pct": 0.0,
+          "mean_tok": 61223.0
+        },
+        "cont": {
+          "c100": 78.481,
+          "w100": 5.907,
+          "cov_pct": 84.388,
+          "mean_tok": 85379.8
+        },
+        "trans_RejectNow_to_ContinueS_Odd8": {
+          "R->R": 111,
+          "R->W": 42,
+          "R->Y": 558
+        },
+        "trans_SubmitNow_to_ContinueS_Odd8": {
+          "W->R": 63,
+          "W->W": 42,
+          "W->Y": 3,
+          "Y->R": 48,
+          "Y->Y": 555
+        },
+        "continue_minus_submit_pp": {
+          "dC100": -6.329,
+          "dW100": -9.283,
+          "dCov": -15.612,
+          "dTok": 24156.8
+        },
+        "continue_minus_reject_pp": {
+          "dC100": 78.481,
+          "dW100": 5.907,
+          "dCov": 84.388,
+          "dTok": 24156.8
+        }
+      },
+      "no_valid_leader_subpop": {
+        "n": 0
+      }
+    },
+    "tau_0.40": {
+      "full_stream": {
+        "n": 711,
+        "submit": {
+          "c100": 84.81,
+          "w100": 15.19,
+          "cov_pct": 100.0,
+          "mean_tok": 61223.0
+        },
+        "reject": {
+          "c100": 0.0,
+          "w100": 0.0,
+          "cov_pct": 0.0,
+          "mean_tok": 61223.0
+        },
+        "cont": {
+          "c100": 76.231,
+          "w100": 4.641,
+          "cov_pct": 80.872,
+          "mean_tok": 83794.5
+        },
+        "trans_RejectNow_to_ContinueS_Odd8": {
+          "R->R": 136,
+          "R->W": 33,
+          "R->Y": 542
+        },
+        "trans_SubmitNow_to_ContinueS_Odd8": {
+          "W->R": 74,
+          "W->W": 33,
+          "W->Y": 1,
+          "Y->R": 62,
+          "Y->Y": 541
+        },
+        "continue_minus_submit_pp": {
+          "dC100": -8.579,
+          "dW100": -10.549,
+          "dCov": -19.128,
+          "dTok": 22571.5
+        },
+        "continue_minus_reject_pp": {
+          "dC100": 76.231,
+          "dW100": 4.641,
+          "dCov": 80.872,
+          "dTok": 22571.5
+        }
+      },
+      "executable_leader_subpop": {
+        "n": 711,
+        "submit": {
+          "c100": 84.81,
+          "w100": 15.19,
+          "cov_pct": 100.0,
+          "mean_tok": 61223.0
+        },
+        "reject": {
+          "c100": 0.0,
+          "w100": 0.0,
+          "cov_pct": 0.0,
+          "mean_tok": 61223.0
+        },
+        "cont": {
+          "c100": 76.231,
+          "w100": 4.641,
+          "cov_pct": 80.872,
+          "mean_tok": 83794.5
+        },
+        "trans_RejectNow_to_ContinueS_Odd8": {
+          "R->R": 136,
+          "R->W": 33,
+          "R->Y": 542
+        },
+        "trans_SubmitNow_to_ContinueS_Odd8": {
+          "W->R": 74,
+          "W->W": 33,
+          "W->Y": 1,
+          "Y->R": 62,
+          "Y->Y": 541
+        },
+        "continue_minus_submit_pp": {
+          "dC100": -8.579,
+          "dW100": -10.549,
+          "dCov": -19.128,
+          "dTok": 22571.5
+        },
+        "continue_minus_reject_pp": {
+          "dC100": 76.231,
+          "dW100": 4.641,
+          "dCov": 80.872,
+          "dTok": 22571.5
+        }
+      },
+      "no_valid_leader_subpop": {
+        "n": 0
+      }
+    },
+    "tau_0.45": {
+      "full_stream": {
+        "n": 711,
+        "submit": {
+          "c100": 84.81,
+          "w100": 15.19,
+          "cov_pct": 100.0,
+          "mean_tok": 61223.0
+        },
+        "reject": {
+          "c100": 0.0,
+          "w100": 0.0,
+          "cov_pct": 0.0,
+          "mean_tok": 61223.0
+        },
+        "cont": {
+          "c100": 74.402,
+          "w100": 4.079,
+          "cov_pct": 78.481,
+          "mean_tok": 82889.4
+        },
+        "trans_RejectNow_to_ContinueS_Odd8": {
+          "R->R": 153,
+          "R->W": 29,
+          "R->Y": 529
+        },
+        "trans_SubmitNow_to_ContinueS_Odd8": {
+          "W->R": 78,
+          "W->W": 29,
+          "W->Y": 1,
+          "Y->R": 75,
+          "Y->Y": 528
+        },
+        "continue_minus_submit_pp": {
+          "dC100": -10.408,
+          "dW100": -11.111,
+          "dCov": -21.519,
+          "dTok": 21666.4
+        },
+        "continue_minus_reject_pp": {
+          "dC100": 74.402,
+          "dW100": 4.079,
+          "dCov": 78.481,
+          "dTok": 21666.4
+        }
+      },
+      "executable_leader_subpop": {
+        "n": 711,
+        "submit": {
+          "c100": 84.81,
+          "w100": 15.19,
+          "cov_pct": 100.0,
+          "mean_tok": 61223.0
+        },
+        "reject": {
+          "c100": 0.0,
+          "w100": 0.0,
+          "cov_pct": 0.0,
+          "mean_tok": 61223.0
+        },
+        "cont": {
+          "c100": 74.402,
+          "w100": 4.079,
+          "cov_pct": 78.481,
+          "mean_tok": 82889.4
+        },
+        "trans_RejectNow_to_ContinueS_Odd8": {
+          "R->R": 153,
+          "R->W": 29,
+          "R->Y": 529
+        },
+        "trans_SubmitNow_to_ContinueS_Odd8": {
+          "W->R": 78,
+          "W->W": 29,
+          "W->Y": 1,
+          "Y->R": 75,
+          "Y->Y": 528
+        },
+        "continue_minus_submit_pp": {
+          "dC100": -10.408,
+          "dW100": -11.111,
+          "dCov": -21.519,
+          "dTok": 21666.4
+        },
+        "continue_minus_reject_pp": {
+          "dC100": 74.402,
+          "dW100": 4.079,
+          "dCov": 78.481,
+          "dTok": 21666.4
+        }
+      },
+      "no_valid_leader_subpop": {
+        "n": 0
+      }
+    }
+  },
+  "e3_allocator_k4_mechanism": {
+    "Question_only": {
+      "n_splits": 10,
+      "mean_k4_reject_rate_on_active": 0.1815,
+      "mean_realized_net_util_continue_on_active": 0.12872,
+      "mean_eval_full_c100": 80.329,
+      "modal_lam": 0.5,
+      "modal_mu": 0.0
+    },
+    "Prefix_only": {
+      "n_splits": 10,
+      "mean_k4_reject_rate_on_active": 0.3514,
+      "mean_realized_net_util_continue_on_active": 0.11126,
+      "mean_eval_full_c100": 79.953,
+      "modal_lam": 0.5,
+      "modal_mu": 0.25
+    },
+    "Joint": {
+      "n_splits": 10,
+      "mean_k4_reject_rate_on_active": 0.2002,
+      "mean_realized_net_util_continue_on_active": 0.1865,
+      "mean_eval_full_c100": 80.141,
+      "modal_lam": 0.5,
+      "modal_mu": 0.0
+    }
+  }
+}

@@ -6,8 +6,8 @@ from collections import Counter
 
 import numpy as np
 
-from ricl_experiment.pact import ensure_canonical_answers
-from ricl_experiment.pact.support import compute_tpcs_support
+from sharppar.parallel import ensure_canonical_answers
+from sharppar.parallel.support import compute_tpcs_support
 
 
 def prefix_decisions(masses: dict[str, float], remaining: int, cutoff: float) -> tuple[bool, str]:

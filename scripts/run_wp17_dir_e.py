@@ -39,10 +39,10 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from ricl_experiment.pact import compute_tpcs_support, ensure_canonical_answers
 from scripts.run_pact_wp16_modern_budget_and_queue import LIVE_B3V3_DIR, _load_live_k8_paths
 from scripts.wp16_evaluators import prefix_decisions_safe
 from scripts.wp17_common import WP17_OUT_ROOT, load_jsonl
+from sharppar.parallel import compute_tpcs_support, ensure_canonical_answers
 
 DIR_E_OUT = WP17_OUT_ROOT / "dir_e"
 PRUNE_EPS = 1e-12
